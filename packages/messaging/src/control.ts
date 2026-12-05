@@ -26,6 +26,8 @@ export interface ControlLink {
   /** An output loaded or reconnected and asked for the state. */
   onOutputConnected(handler: () => void): () => void;
   onStatus(handler: (status: TransportStatus) => void): () => void;
+  /** The connection now. A page that renders late reads this, because it missed the event. */
+  readonly status: TransportStatus;
   dispose(): void;
 }
 
@@ -100,6 +102,9 @@ export function createControlLink(options: ControlLinkOptions): ControlLink {
       return () => connectedHandlers.delete(handler);
     },
     onStatus: (handler) => options.transport.onStatus(handler),
+    get status() {
+      return options.transport.status;
+    },
     dispose() {
       offStatus();
       options.transport.close();

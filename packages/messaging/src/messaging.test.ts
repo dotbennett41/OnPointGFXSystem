@@ -241,6 +241,23 @@ describe('control and output', () => {
     expect(rec.calls).toEqual(['panic']);
   });
 
+  it('reports the connection as it is now, for a page that renders after it opened', () => {
+    const hub = createMemoryHub();
+    expect(createControlLink({ transport: hub.connect() }).status).toBe('open');
+  });
+
+  it('lets the output page report its own problems to the control app', async () => {
+    const hub = createMemoryHub();
+    const control = createControlLink({ transport: hub.connect() });
+    const logs: string[] = [];
+    control.onLog((level, message) => logs.push(`${level}: ${message}`));
+    const output = createOutputLink({ transport: hub.connect(), handlers: recorder().handlers });
+    await flush();
+    output.log('warn', 'Logo for Liberty did not load');
+    await flush();
+    expect(logs).toEqual(['warn: Logo for Liberty did not load']);
+  });
+
   it('reports a failing handler to the control app and keeps going', async () => {
     const hub = createMemoryHub();
     const control = createControlLink({ transport: hub.connect() });

@@ -21,22 +21,29 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
       - name: Fetch the data branch
         env:
           GITHUB_TOKEN: ${{ github.token }}
         run: .github/scripts/data-branch.sh checkout
-      - name: Assemble the site
+      - name: Build the site
+        # No --demo-if-missing here: the published site must never show sample data as if it
+        # were real. With no data yet, the control page says so.
+        run: node scripts/build-site.ts --data data
+      - name: Check the site
         run: |
-          mkdir -p _site
-          # The apps are copied in as they are built (Phase 1 tasks 7 to 9).
-          for app in apps/*/dist; do
-            [ -d "$app" ] && cp -r "$app" "_site/$(basename "$(dirname "$app")")"
-          done
-          rsync -a --exclude .git data/ _site/data/
-          [ -f _site/index.html ] || echo '<!doctype html><title>The Extra Point</title><p>The Extra Point graphics system.</p>' > _site/index.html
+          test -f dist/site/index.html
+          test -f dist/site/control/index.html
+          test -f dist/site/output/index.html
+          test -f dist/site/sw.js
+          ls dist/site/data/latest.json || echo "No data yet: the control page will say so."
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: _site
+          path: dist/site
       - id: deployment
         uses: actions/deploy-pages@v4

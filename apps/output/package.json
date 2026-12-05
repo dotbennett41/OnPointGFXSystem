@@ -1,0 +1,11 @@
+{
+  "name": "@extra-point/output",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "dependencies": {
+    "@extra-point/messaging": "*",
+    "@extra-point/stage": "*",
+    "@extra-point/templates": "*"
+  }
+}

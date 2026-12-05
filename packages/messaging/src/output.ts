@@ -24,6 +24,8 @@ export interface OutputLink {
   state(): ProgramState;
   /** True once a state reply has arrived since the last connect. */
   readonly synced: boolean;
+  /** Tell the control app about a problem. It shows in its log panel and never on screen. */
+  log(level: 'info' | 'warn' | 'error', message: string): void;
   dispose(): void;
 }
 
@@ -139,6 +141,7 @@ export function createOutputLink(options: OutputLinkOptions): OutputLink {
     get synced() {
       return synced;
     },
+    log,
     dispose() {
       disposed = true;
       stopRetry();

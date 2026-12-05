@@ -1,20 +1,13 @@
-import { z } from 'zod';
 import type { Template, TemplateInstance } from '../contract.ts';
 import { fitSlot, fromHtml, setOptionalText, shortPerson, slot } from '../dom.ts';
 import manifest from './manifest.json' with { type: 'json' };
 import html from './template.html?raw';
 import './template.css';
 
+export { LowerThirdNameData } from './data.ts';
+import { LowerThirdNameData } from './data.ts';
+
 // Template 2: a name and an optional title or role, typed by the producer.
-const text = z.string().transform((s) => s.trim());
-export const LowerThirdNameData = z.object({
-  name: text.pipe(z.string().min(1)),
-  title: text
-    .nullable()
-    .default(null)
-    .transform((s) => (s ? s : null)),
-});
-export type LowerThirdNameData = z.infer<typeof LowerThirdNameData>;
 
 export const lowerThirdName: Template<LowerThirdNameData> = {
   manifest: manifest as Template<LowerThirdNameData>['manifest'],

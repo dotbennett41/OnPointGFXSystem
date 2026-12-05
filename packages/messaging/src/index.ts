@@ -7,3 +7,4 @@ export * from './protocol.ts';
 export * from './state.ts';
 export * from './transport.ts';
 export * from './websocket.ts';
+export * from './connect.ts';

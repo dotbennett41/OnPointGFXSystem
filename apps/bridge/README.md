@@ -9,6 +9,8 @@ A small Node script run on the graphics PC. It does four jobs:
 
 ## Start it
 
+`npm start` from the repository root builds the site and runs the bridge on it. To run only the bridge:
+
 ```bash
 node apps/bridge/src/main.ts --root dist/site --state bridge-state --token SECRET
 ```

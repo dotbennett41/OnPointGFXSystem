@@ -1,0 +1,254 @@
+import { cp, mkdtemp } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
+import path from 'node:path';
+import { expect, test, type Browser, type BrowserContext, type Page } from '@playwright/test';
+import { startBridge, type Bridge } from '../bridge/src/server.ts';
+
+// The built control and output pages, talking through the real bridge, in a real browser. The
+// output runs in its own browser context, like OBS's browser source: separate from the control
+// page, so only the bridge connects them.
+
+const SITE = path.resolve('dist/site');
+// The demo data has a finished game and a postponed one at WKU. This picks the finished one.
+const WKU_FINAL = /LIB \d+ at WKU \d+/;
+let bridge: Bridge;
+let origin: string;
+let opened: BrowserContext[] = [];
+
+test.beforeEach(async () => {
+  bridge = await startBridge({
+    port: 0,
+    host: '127.0.0.1',
+    root: SITE,
+    stateDir: await mkdtemp(path.join(tmpdir(), 'xp-bridge-')),
+  });
+  origin = `http://127.0.0.1:${bridge.port}`;
+});
+test.afterEach(async () => {
+  await Promise.all(opened.map((c) => c.close()));
+  opened = [];
+  await bridge.close().catch(() => {});
+});
+
+async function openPage(browser: Browser, url: string, viewport = { width: 1280, height: 900 }) {
+  const context = await browser.newContext({ viewport });
+  opened.push(context);
+  const page = await context.newPage();
+  const errors: string[] = [];
+  page.on('pageerror', (e) => errors.push(e.message));
+  await page.goto(url);
+  return { page, context, errors };
+}
+const openOutput = (browser: Browser, query = 'bridge=auto&bg=checker') =>
+  openPage(browser, `${origin}/output/?${query}`, { width: 1920, height: 1080 });
+const openControl = (browser: Browser, query = 'bridge=auto') =>
+  openPage(browser, `${origin}/control/?${query}`);
+
+const connected = (page: Page) =>
+  expect(page.getByTestId('link-status')).toContainText('Connected');
+const take = (page: Page) => page.getByRole('button', { name: /^Take/ }).click();
+const pickGame = (page: Page, text: RegExp) => page.getByRole('radio', { name: text }).check();
+const score = (page: Page, side: 'home' | 'away') => page.locator(`[data-slot="${side}-score"]`);
+
+test('control page to output page through the bridge: take, update, clear', async ({ browser }) => {
+  const out = await openOutput(browser);
+  const ctl = await openControl(browser);
+  await expect(out.page.locator('body')).toHaveAttribute('data-ready', 'bridge');
+  await connected(ctl.page);
+  await expect(ctl.page.getByText('Demo data')).toBeVisible();
+  await expect(ctl.page.getByTestId('output-seen')).toContainText('Output seen');
+
+  await pickGame(ctl.page, WKU_FINAL);
+  await ctl.page.getByLabel(/Headline/).fill('Week 6 results');
+  await take(ctl.page);
+  await expect(ctl.page.getByTestId('message')).toContainText('Taken: Final score');
+  await expect(out.page.locator('.xp-t-final-score')).toBeVisible();
+  await expect(out.page.locator('[data-slot="headline"]')).toHaveText('Week 6 results');
+  await expect(score(out.page, 'home')).not.toHaveText('');
+  await expect(ctl.page.getByTestId('layer-full')).toContainText('final-score');
+  // The logo is the file the data names, loaded from the bridge, not the abbreviation fallback.
+  await expect(out.page.locator('[data-slot="home-logo"]')).toBeVisible();
+  expect(
+    await out.page
+      .locator('[data-slot="home-logo"]')
+      .evaluate((i: HTMLImageElement) => i.naturalWidth),
+  ).toBeGreaterThan(0);
+  await out.page.waitForTimeout(700); // the entrance finishes
+  await out.page.screenshot({ path: 'test-results/shots/site-output-final-score.png' });
+  await ctl.page.screenshot({ path: 'test-results/shots/site-control.png', fullPage: true });
+
+  // Update in place: same element, new headline.
+  const element = await out.page.locator('.xp-t-final-score').elementHandle();
+  await ctl.page.getByLabel(/Headline/).fill('Corrected headline');
+  await ctl.page.getByRole('button', { name: /^Update on air/ }).click();
+  await expect(out.page.locator('[data-slot="headline"]')).toHaveText('Corrected headline');
+  expect(
+    await element?.evaluate(
+      (el, now) => el === now,
+      await out.page.locator('.xp-t-final-score').elementHandle(),
+    ),
+  ).toBe(true);
+
+  await ctl.page.getByTestId('layer-full').getByRole('button', { name: 'Clear' }).click();
+  await expect(out.page.locator('.xp-t-final-score')).toHaveCount(0);
+  expect(out.errors).toEqual([]);
+  expect(ctl.errors).toEqual([]);
+});
+
+test('keys: Enter takes, U updates, Esc clears the last layer, Shift+Esc cuts everything', async ({
+  browser,
+}) => {
+  const out = await openOutput(browser);
+  const ctl = await openControl(browser);
+  await connected(ctl.page);
+  await pickGame(ctl.page, WKU_FINAL);
+  await ctl.page.locator('body').click({ position: { x: 5, y: 5 } });
+
+  await ctl.page.keyboard.press('Enter');
+  await expect(out.page.locator('.xp-t-final-score')).toBeVisible();
+
+  // A lower third over the full-screen graphic leaves it up.
+  await ctl.page.getByRole('tab', { name: /Lower third/ }).click();
+  await ctl.page.getByLabel('Name', { exact: true }).fill('Sam Rivera');
+  // Typing a name and pressing Enter in the box must NOT take it.
+  await ctl.page.getByLabel('Name', { exact: true }).press('Enter');
+  await expect(out.page.locator('.xp-t-lower-name')).toHaveCount(0);
+  await ctl.page.locator('body').click({ position: { x: 5, y: 5 } });
+  await ctl.page.keyboard.press('Enter');
+  await expect(out.page.locator('.xp-t-lower-name [data-slot="name"]')).toHaveText('Sam Rivera');
+  await expect(out.page.locator('.xp-t-final-score')).toBeVisible();
+
+  // Esc clears the lower third, the last thing taken.
+  await ctl.page.keyboard.press('Escape');
+  await expect(out.page.locator('.xp-t-lower-name')).toHaveCount(0);
+  await expect(out.page.locator('.xp-t-final-score')).toBeVisible();
+
+  // Shift+Esc cuts everything, even from inside a text field.
+  await ctl.page.getByLabel('Name', { exact: true }).focus();
+  await ctl.page.keyboard.press('Shift+Escape');
+  await expect(out.page.locator('.xp-t-final-score')).toHaveCount(0);
+});
+
+test('an output that reloads gets what is on air back, without animating', async ({ browser }) => {
+  const out = await openOutput(browser);
+  const ctl = await openControl(browser);
+  await connected(ctl.page);
+  await pickGame(ctl.page, WKU_FINAL);
+  await take(ctl.page);
+  await expect(out.page.locator('.xp-t-final-score')).toBeVisible();
+
+  await out.page.reload();
+  const redrawn = out.page.locator('.xp-t-final-score');
+  await expect(redrawn).toBeVisible();
+  await expect(score(out.page, 'home')).not.toHaveText('');
+  await expect(redrawn).not.toHaveClass(/xp-enter/);
+});
+
+test('the output page is transparent for OBS, and green or key when asked', async ({ browser }) => {
+  const background = (page: Page, selector: string) =>
+    page.locator(selector).evaluate((el) => getComputedStyle(el).backgroundColor);
+  const clear = await openOutput(browser, 'bridge=auto');
+  await expect(clear.page.locator('body')).toHaveAttribute('data-ready', 'bridge');
+  expect(await background(clear.page, 'html')).toBe('rgba(0, 0, 0, 0)');
+  expect(await background(clear.page, 'body')).toBe('rgba(0, 0, 0, 0)');
+  expect(await background(clear.page, '.xp-stage')).toBe('rgba(0, 0, 0, 0)');
+
+  const green = await openOutput(browser, 'bridge=auto&mode=green');
+  await expect(green.page.locator('body')).toHaveAttribute('data-ready', 'bridge');
+  expect(await background(green.page, '.xp-stage')).toBe('rgb(0, 177, 64)');
+
+  const key = await openOutput(browser, 'bridge=auto&mode=key');
+  await expect(key.page.locator('body')).toHaveAttribute('data-ready', 'bridge');
+  expect(await background(key.page, '.xp-stage')).toBe('rgb(0, 0, 0)');
+  // An unknown mode falls back to transparent rather than showing something odd.
+  const odd = await openOutput(browser, 'bridge=auto&mode=nonsense');
+  await expect(odd.page.locator('body')).toHaveAttribute('data-mode', 'transparent');
+});
+
+test('with no data the control page says so, and clear and panic still work', async ({
+  browser,
+}) => {
+  const bare = await mkdtemp(path.join(tmpdir(), 'xp-nodata-'));
+  await cp(SITE, bare, { recursive: true, filter: (src) => !src.includes(`${path.sep}data`) });
+  const other = await startBridge({
+    port: 0,
+    host: '127.0.0.1',
+    root: bare,
+    stateDir: await mkdtemp(path.join(tmpdir(), 'xp-bridge-')),
+  });
+  try {
+    const url = `http://127.0.0.1:${other.port}`;
+    const out = await openPage(browser, `${url}/output/?bridge=auto`, {
+      width: 1920,
+      height: 1080,
+    });
+    const ctl = await openPage(browser, `${url}/control/?bridge=auto`);
+    await expect(ctl.page.getByRole('alert')).toContainText('latest-data pointer');
+    await connected(ctl.page);
+    // A lower third needs no data, so the operator is never locked out.
+    await ctl.page.getByRole('tab', { name: /Lower third/ }).click();
+    await ctl.page.getByLabel('Name', { exact: true }).fill('Sam Rivera');
+    await take(ctl.page);
+    await expect(out.page.locator('.xp-t-lower-name')).toBeVisible();
+    await ctl.page.getByRole('button', { name: /PANIC/ }).click();
+    await expect(out.page.locator('.xp-t-lower-name')).toHaveCount(0);
+  } finally {
+    await other.close();
+  }
+});
+
+test('after one visit the pages open with the server gone, and reconnect when it returns', async ({
+  browser,
+}) => {
+  const out = await openOutput(browser);
+  const ctl = await openControl(browser);
+  await connected(ctl.page);
+  const kept = async (page: Page) =>
+    page.evaluate(async () => {
+      await navigator.serviceWorker.ready;
+      const names = await caches.keys();
+      const urls: string[] = [];
+      for (const name of names)
+        for (const r of await (await caches.open(name)).keys()) urls.push(new URL(r.url).pathname);
+      return urls;
+    });
+  // The worker installs after the first load, then keeps the app and the data.
+  await expect
+    .poll(() => kept(ctl.page), { timeout: 15_000 })
+    .toEqual(
+      expect.arrayContaining([
+        '/control/',
+        '/output/',
+        '/data/latest.json',
+        '/data/assets/logos/wku.svg',
+      ]),
+    );
+  await expect
+    .poll(() => kept(out.page), { timeout: 15_000 })
+    .toEqual(expect.arrayContaining(['/themes/studio-gray/theme.css']));
+
+  // Unplug: stop the bridge entirely, so nothing can be served and no socket can connect.
+  const port = bridge.port;
+  await bridge.close();
+
+  await ctl.page.reload();
+  await expect(ctl.page.getByText('Demo data')).toBeVisible(); // data came from the cache
+  await expect(ctl.page.getByRole('radio', { name: /at WKU/ }).first()).toBeVisible();
+  await expect(ctl.page.getByTestId('link-status')).not.toContainText('Connected');
+
+  await out.page.reload();
+  await expect(out.page.locator('body')).toHaveAttribute('data-ready', 'bridge');
+  await expect(out.page.locator('.xp-stage')).toBeVisible();
+
+  // Plug back in on the same port. Both pages find the bridge again by themselves.
+  bridge = await startBridge({
+    port,
+    host: '127.0.0.1',
+    root: SITE,
+    stateDir: await mkdtemp(path.join(tmpdir(), 'xp-bridge-')),
+  });
+  await expect(ctl.page.getByTestId('link-status')).toContainText('Connected', { timeout: 15_000 });
+  await pickGame(ctl.page, WKU_FINAL);
+  await take(ctl.page);
+  await expect(out.page.locator('.xp-t-final-score')).toBeVisible({ timeout: 15_000 });
+});

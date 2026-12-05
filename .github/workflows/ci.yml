@@ -17,8 +17,9 @@ jobs:
       - run: npm run typecheck
       - run: npm test
 
-  # Layout checks in a real browser: overflow, title-safe area, contrast and chroma green for
-  # every template edge case. Once approved images exist, a changed picture fails the build too.
+  # Browser tests. Layout checks for every template edge case (overflow, title-safe area, contrast,
+  # chroma green), then the built control and output pages talking through the real bridge,
+  # including the offline case. Once approved images exist, a changed picture fails the build too.
   layout:
     runs-on: ubuntu-latest
     steps:
@@ -29,7 +30,7 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npx playwright install --with-deps chromium
-      - name: Run layout and screenshot tests
+      - name: Run browser tests (templates, and the built site through the bridge)
         run: |
           if ls packages/templates/e2e/baselines/*.png >/dev/null 2>&1; then
             export XP_COMPARE=1

@@ -1,0 +1,25 @@
+/* A transparent page, so OBS composites the graphics over video. */
+html,
+body {
+  margin: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: transparent;
+}
+/* Green and key outputs fill their own background in the stage. */
+body[data-mode='green'],
+body[data-mode='key'] {
+  background: #000;
+}
+/* For looking at a transparent output in an ordinary browser window. Never used on air. */
+body[data-bg='checker'] {
+  background-color: #8a8f98;
+  background-image:
+    linear-gradient(45deg, #5d626b 25%, transparent 25%, transparent 75%, #5d626b 75%),
+    linear-gradient(45deg, #5d626b 25%, transparent 25%, transparent 75%, #5d626b 75%);
+  background-size: 40px 40px;
+  background-position:
+    0 0,
+    20px 20px;
+}

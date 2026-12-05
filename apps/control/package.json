@@ -1,0 +1,13 @@
+{
+  "name": "@extra-point/control",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "dependencies": {
+    "@extra-point/messaging": "*",
+    "@extra-point/schema": "*",
+    "@extra-point/templates": "*",
+    "preact": "^11.3.0",
+    "zod": "^4.6.7"
+  }
+}
