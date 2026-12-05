@@ -7,7 +7,7 @@ on:
       sport:
         description: Sport to set up
         type: choice
-        options: [mbb]
+        options: [mbb, wbb, football, baseball, softball, volleyball, wsoccer]
         default: mbb
       season:
         description: Season, for example 2026-27. Leave empty to use config/scope.json.

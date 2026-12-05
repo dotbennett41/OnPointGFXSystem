@@ -5,6 +5,8 @@ import { Sport } from '@extra-point/schema';
 // config/scope.json: what the jobs pull. Edited by hand by the student lead each season.
 const SportScope = z.object({
   label: z.string(),
+  // Set to false when the sport is out of season. The weekly pull skips it, season data stays.
+  inSeason: z.boolean().default(true),
   homeEspnId: z.string(),
   conference: z.string(),
   conferenceGroupId: z.string(),

@@ -1,0 +1,948 @@
+{
+ "team": {
+  "abbreviation": "JXST",
+  "alternateColor": "000000",
+  "color": "cc0000",
+  "displayName": "Jacksonville State Gamecocks",
+  "groups": {
+   "id": "11",
+   "isConference": true,
+   "parent": {
+    "id": "50"
+   }
+  },
+  "id": "55",
+  "isActive": true,
+  "links": [
+   {
+    "href": "https://www.espn.com/womens-college-basketball/team/_/id/55/jacksonville-state-gamecocks",
+    "isExternal": false,
+    "isPremium": false,
+    "language": "en-US",
+    "rel": [
+     "clubhouse",
+     "desktop",
+     "team"
+    ],
+    "shortText": "Clubhouse",
+    "text": "Clubhouse"
+   },
+   {
+    "href": "https://m.espn.com/ncw/clubhouse?teamId=55",
+    "isExternal": false,
+    "isPremium": false,
+    "language": "en-US",
+    "rel": [
+     "clubhouse",
+     "mobile",
+     "team"
+    ],
+    "shortText": "Clubhouse",
+    "text": "Clubhouse"
+   },
+   {
+    "href": "https://www.espn.com/womens-college-basketball/team/roster/_/id/55",
+    "isExternal": false,
+    "isPremium": false,
+    "language": "en-US",
+    "rel": [
+     "roster",
+     "desktop",
+     "team"
+    ],
+    "shortText": "Roster",
+    "text": "Roster"
+   },
+   {
+    "href": "sportscenter://x-callback-url/showClubhouse?uid=s:40~l:54~t:55&section=roster",
+    "isExternal": false,
+    "isPremium": false,
+    "language": "en-US",
+    "rel": [
+     "roster",
+     "sportscenter",
+     "app",
+     "team"
+    ],
+    "shortText": "Roster",
+    "text": "Roster"
+   },
+   {
+    "href": "https://www.espn.com/womens-college-basketball/team/stats/_/id/55",
+    "isExternal": false,
+    "isPremium": false,
+    "language": "en-US",
+    "rel": [
+     "stats",
+     "desktop",
+     "team"
+    ],
+    "shortText": "Statistics",
+    "text": "Statistics"
+   },
+   {
+    "href": "sportscenter://x-callback-url/showClubhouse?uid=s:40~l:54~t:55&section=stats",
+    "isExternal": false,
+    "isPremium": false,
+    "language": "en-US",
+    "rel": [
+     "stats",
+     "sportscenter",
+     "app",
+     "team"
+    ],
+    "shortText": "Statistics",
+    "text": "Statistics"
+   },
+   {
+    "href": "https://www.espn.com/womens-college-basketball/team/schedule/_/id/55",
+    "isExternal": false,
+    "isPremium": false,
+    "language": "en-US",
+    "rel": [
+     "schedule",
+     "desktop",
+     "team"
+    ],
+    "shortText": "Schedule",
+    "text": "Schedule"
+   },
+   {
+    "href": "sportscenter://x-callback-url/showClubhouse?uid=s:40~l:54~t:55&section=scores",
+    "isExternal": false,
+    "isPremium": false,
+    "language": "en-US",
+    "rel": [
+     "schedule",
+     "sportscenter",
+     "app",
+     "team"
+    ],
+    "shortText": "Schedule",
+    "text": "Schedule"
+   },
+   {
+    "href": "https://www.espn.com/womens-college-basketball/team/photos/_/id/55",
+    "isExternal": false,
+    "isPremium": false,
+    "language": "en-US",
+    "rel": [
+     "photos",
+     "desktop",
+     "team"
+    ],
+    "shortText": "photos",
+    "text": "photos"
+   },
+   {
+    "href": "https://www.vividseats.com/jacksonville-state-gamecocks-womens-basketball-tickets--sports-ncaa-basketball/performer/51953?wsUser=717",
+    "isExternal": true,
+    "isPremium": false,
+    "language": "en-US",
+    "rel": [
+     "tickets",
+     "desktop",
+     "team"
+    ],
+    "shortText": "Tickets",
+    "text": "Tickets"
+   }
+  ],
+  "location": "Jacksonville State",
+  "logos": [
+   {
+    "alt": "",
+    "height": 500,
+    "href": "https://a.espncdn.com/i/teamlogos/ncaa/500/55.png",
+    "rel": [
+     "full",
+     "default"
+    ],
+    "width": 500
+   },
+   {
+    "alt": "",
+    "height": 500,
+    "href": "https://a.espncdn.com/i/teamlogos/ncaa/500-dark/55.png",
+    "rel": [
+     "full",
+     "dark"
+    ],
+    "width": 500
+   },
+   {
+    "alt": "",
+    "height": 4096,
+    "href": "https://a.espncdn.com/guid/b2691242-d687-507f-09a4-9986bc302f38/logos/primary_logo_on_white_color.png",
+    "rel": [
+     "full",
+     "primary_logo_on_white_color"
+    ],
+    "width": 4096
+   },
+   {
+    "alt": "",
+    "height": 4096,
+    "href": "https://a.espncdn.com/guid/b2691242-d687-507f-09a4-9986bc302f38/logos/primary_logo_on_black_color.png",
+    "rel": [
+     "full",
+     "primary_logo_on_black_color"
+    ],
+    "width": 4096
+   },
+   {
+    "alt": "",
+    "height": 4096,
+    "href": "https://a.espncdn.com/guid/b2691242-d687-507f-09a4-9986bc302f38/logos/primary_logo_on_primary_color.png",
+    "rel": [
+     "full",
+     "primary_logo_on_primary_color"
+    ],
+    "width": 4096
+   },
+   {
+    "alt": "",
+    "height": 4096,
+    "href": "https://a.espncdn.com/guid/b2691242-d687-507f-09a4-9986bc302f38/logos/primary_logo_on_secondary_color.png",
+    "rel": [
+     "full",
+     "primary_logo_on_secondary_color"
+    ],
+    "width": 4096
+   },
+   {
+    "alt": "",
+    "height": 4096,
+    "href": "https://a.espncdn.com/guid/b2691242-d687-507f-09a4-9986bc302f38/logos/primary_logo_black.png",
+    "rel": [
+     "full",
+     "primary_logo_black"
+    ],
+    "width": 4096
+   },
+   {
+    "alt": "",
+    "height": 4096,
+    "href": "https://a.espncdn.com/guid/b2691242-d687-507f-09a4-9986bc302f38/logos/primary_logo_white.png",
+    "rel": [
+     "full",
+     "primary_logo_white"
+    ],
+    "width": 4096
+   },
+   {
+    "alt": "",
+    "height": 4096,
+    "href": "https://a.espncdn.com/guid/b2691242-d687-507f-09a4-9986bc302f38/logos/secondary_logo_on_white_color.png",
+    "rel": [
+     "full",
+     "secondary_logo_on_white_color"
+    ],
+    "width": 4096
+   },
+   {
+    "alt": "",
+    "height": 4096,
+    "href": "https://a.espncdn.com/guid/b2691242-d687-507f-09a4-9986bc302f38/logos/secondary_logo_on_black_color.png",
+    "rel": [
+     "full",
+     "secondary_logo_on_black_color"
+    ],
+    "width": 4096
+   },
+   {
+    "alt": "",
+    "height": 4096,
+    "href": "https://a.espncdn.com/guid/b2691242-d687-507f-09a4-9986bc302f38/logos/secondary_logo_on_primary_color.png",
+    "rel": [
+     "full",
+     "secondary_logo_on_primary_color"
+    ],
+    "width": 4096
+   },
+   {
+    "alt": "",
+    "height": 4096,
+    "href": "https://a.espncdn.com/guid/b2691242-d687-507f-09a4-9986bc302f38/logos/secondary_logo_on_secondary_color.png",
+    "rel": [
+     "full",
+     "secondary_logo_on_secondary_color"
+    ],
+    "width": 4096
+   },
+   {
+    "alt": "",
+    "height": 4096,
+    "href": "https://a.espncdn.com/guid/b2691242-d687-507f-09a4-9986bc302f38/logos/secondary_logo_black.png",
+    "rel": [
+     "full",
+     "secondary_logo_black"
+    ],
+    "width": 4096
+   },
+   {
+    "alt": "",
+    "height": 4096,
+    "href": "https://a.espncdn.com/guid/b2691242-d687-507f-09a4-9986bc302f38/logos/secondary_logo_white.png",
+    "rel": [
+     "full",
+     "secondary_logo_white"
+    ],
+    "width": 4096
+   }
+  ],
+  "name": "Gamecocks",
+  "nextEvent": [
+   {
+    "competitions": [
+     {
+      "attendance": 0,
+      "boxscoreAvailable": false,
+      "broadcasts": [
+       {
+        "lang": "en",
+        "market": {
+         "id": "1",
+         "type": "National"
+        },
+        "media": {
+         "darkLogo": "https://a.espncdn.com/guid/322a7e47-3cdb-3b5c-ab1b-678e1f2c27e5/logos/default-dark.png",
+         "logo": "https://a.espncdn.com/guid/322a7e47-3cdb-3b5c-ab1b-678e1f2c27e5/logos/default.png",
+         "shortName": "ESPN+"
+        },
+        "partnered": false,
+        "region": "us",
+        "type": {
+         "id": "4",
+         "shortName": "Streaming"
+        }
+       }
+      ],
+      "competitors": [
+       {
+        "homeAway": "home",
+        "id": "55",
+        "order": 0,
+        "team": {
+         "abbreviation": "JXST",
+         "displayName": "Jacksonville State Gamecocks",
+         "id": "55",
+         "links": [
+          {
+           "href": "https://www.espn.com/womens-college-basketball/team/_/id/55/jacksonville-state-gamecocks",
+           "rel": [
+            "clubhouse",
+            "desktop",
+            "team"
+           ],
+           "text": "Clubhouse"
+          },
+          {
+           "href": "https://m.espn.com/ncw/clubhouse?teamId=55",
+           "rel": [
+            "clubhouse",
+            "mobile",
+            "team"
+           ],
+           "text": "Clubhouse"
+          },
+          {
+           "href": "https://www.espn.com/womens-college-basketball/team/roster/_/id/55",
+           "rel": [
+            "roster",
+            "desktop",
+            "team"
+           ],
+           "text": "Roster"
+          },
+          {
+           "href": "sportscenter://x-callback-url/showClubhouse?uid=s:40~l:54~t:55&section=roster",
+           "rel": [
+            "roster",
+            "sportscenter",
+            "app",
+            "team"
+           ],
+           "text": "Roster"
+          },
+          {
+           "href": "https://www.espn.com/womens-college-basketball/team/stats/_/id/55",
+           "rel": [
+            "stats",
+            "desktop",
+            "team"
+           ],
+           "text": "Statistics"
+          },
+          {
+           "href": "sportscenter://x-callback-url/showClubhouse?uid=s:40~l:54~t:55&section=stats",
+           "rel": [
+            "stats",
+            "sportscenter",
+            "app",
+            "team"
+           ],
+           "text": "Statistics"
+          },
+          {
+           "href": "https://www.espn.com/womens-college-basketball/team/schedule/_/id/55",
+           "rel": [
+            "schedule",
+            "desktop",
+            "team"
+           ],
+           "text": "Schedule"
+          },
+          {
+           "href": "sportscenter://x-callback-url/showClubhouse?uid=s:40~l:54~t:55&section=scores",
+           "rel": [
+            "schedule",
+            "sportscenter",
+            "app",
+            "team"
+           ],
+           "text": "Schedule"
+          },
+          {
+           "href": "https://www.espn.com/womens-college-basketball/team/photos/_/id/55",
+           "rel": [
+            "photos",
+            "desktop",
+            "team"
+           ],
+           "text": "photos"
+          },
+          {
+           "href": "https://www.vividseats.com/jacksonville-state-gamecocks-womens-basketball-tickets--sports-ncaa-basketball/performer/51953?wsUser=717",
+           "rel": [
+            "tickets",
+            "desktop",
+            "team"
+           ],
+           "text": "Tickets"
+          }
+         ],
+         "location": "Jacksonville State",
+         "logos": [
+          {
+           "alt": "",
+           "height": 500,
+           "href": "https://a.espncdn.com/i/teamlogos/ncaa/500/55.png",
+           "rel": [
+            "full",
+            "default"
+           ],
+           "width": 500
+          },
+          {
+           "alt": "",
+           "height": 500,
+           "href": "https://a.espncdn.com/i/teamlogos/ncaa/500-dark/55.png",
+           "rel": [
+            "full",
+            "dark"
+           ],
+           "width": 500
+          },
+          {
+           "alt": "",
+           "height": 4096,
+           "href": "https://a.espncdn.com/guid/b2691242-d687-507f-09a4-9986bc302f38/logos/primary_logo_on_white_color.png",
+           "rel": [
+            "full",
+            "primary_logo_on_white_color"
+           ],
+           "width": 4096
+          },
+          {
+           "alt": "",
+           "height": 4096,
+           "href": "https://a.espncdn.com/guid/b2691242-d687-507f-09a4-9986bc302f38/logos/primary_logo_on_black_color.png",
+           "rel": [
+            "full",
+            "primary_logo_on_black_color"
+           ],
+           "width": 4096
+          },
+          {
+           "alt": "",
+           "height": 4096,
+           "href": "https://a.espncdn.com/guid/b2691242-d687-507f-09a4-9986bc302f38/logos/primary_logo_on_primary_color.png",
+           "rel": [
+            "full",
+            "primary_logo_on_primary_color"
+           ],
+           "width": 4096
+          },
+          {
+           "alt": "",
+           "height": 4096,
+           "href": "https://a.espncdn.com/guid/b2691242-d687-507f-09a4-9986bc302f38/logos/primary_logo_on_secondary_color.png",
+           "rel": [
+            "full",
+            "primary_logo_on_secondary_color"
+           ],
+           "width": 4096
+          },
+          {
+           "alt": "",
+           "height": 4096,
+           "href": "https://a.espncdn.com/guid/b2691242-d687-507f-09a4-9986bc302f38/logos/primary_logo_black.png",
+           "rel": [
+            "full",
+            "primary_logo_black"
+           ],
+           "width": 4096
+          },
+          {
+           "alt": "",
+           "height": 4096,
+           "href": "https://a.espncdn.com/guid/b2691242-d687-507f-09a4-9986bc302f38/logos/primary_logo_white.png",
+           "rel": [
+            "full",
+            "primary_logo_white"
+           ],
+           "width": 4096
+          },
+          {
+           "alt": "",
+           "height": 4096,
+           "href": "https://a.espncdn.com/guid/b2691242-d687-507f-09a4-9986bc302f38/logos/secondary_logo_on_white_color.png",
+           "rel": [
+            "full",
+            "secondary_logo_on_white_color"
+           ],
+           "width": 4096
+          },
+          {
+           "alt": "",
+           "height": 4096,
+           "href": "https://a.espncdn.com/guid/b2691242-d687-507f-09a4-9986bc302f38/logos/secondary_logo_on_black_color.png",
+           "rel": [
+            "full",
+            "secondary_logo_on_black_color"
+           ],
+           "width": 4096
+          },
+          {
+           "alt": "",
+           "height": 4096,
+           "href": "https://a.espncdn.com/guid/b2691242-d687-507f-09a4-9986bc302f38/logos/secondary_logo_on_primary_color.png",
+           "rel": [
+            "full",
+            "secondary_logo_on_primary_color"
+           ],
+           "width": 4096
+          },
+          {
+           "alt": "",
+           "height": 4096,
+           "href": "https://a.espncdn.com/guid/b2691242-d687-507f-09a4-9986bc302f38/logos/secondary_logo_on_secondary_color.png",
+           "rel": [
+            "full",
+            "secondary_logo_on_secondary_color"
+           ],
+           "width": 4096
+          },
+          {
+           "alt": "",
+           "height": 4096,
+           "href": "https://a.espncdn.com/guid/b2691242-d687-507f-09a4-9986bc302f38/logos/secondary_logo_black.png",
+           "rel": [
+            "full",
+            "secondary_logo_black"
+           ],
+           "width": 4096
+          },
+          {
+           "alt": "",
+           "height": 4096,
+           "href": "https://a.espncdn.com/guid/b2691242-d687-507f-09a4-9986bc302f38/logos/secondary_logo_white.png",
+           "rel": [
+            "full",
+            "secondary_logo_white"
+           ],
+           "width": 4096
+          }
+         ],
+         "nickname": "Jax State",
+         "shortDisplayName": "Jax State"
+        },
+        "type": "team"
+       },
+       {
+        "homeAway": "away",
+        "id": "107607",
+        "order": 1,
+        "team": {
+         "abbreviation": "PONT",
+         "displayName": "Point Skyhawks",
+         "id": "107607",
+         "links": [
+          {
+           "href": "https://www.espn.com/womens-college-basketball/team/_/id/107607/point-skyhawks",
+           "rel": [
+            "clubhouse",
+            "desktop",
+            "team"
+           ],
+           "text": "Clubhouse"
+          },
+          {
+           "href": "https://m.espn.com/ncw/clubhouse?teamId=107607",
+           "rel": [
+            "clubhouse",
+            "mobile",
+            "team"
+           ],
+           "text": "Clubhouse"
+          },
+          {
+           "href": "https://www.espn.com/womens-college-basketball/team/roster/_/id/107607",
+           "rel": [
+            "roster",
+            "desktop",
+            "team"
+           ],
+           "text": "Roster"
+          },
+          {
+           "href": "sportscenter://x-callback-url/showClubhouse?uid=s:40~l:54~t:107607&section=roster",
+           "rel": [
+            "roster",
+            "sportscenter",
+            "app",
+            "team"
+           ],
+           "text": "Roster"
+          },
+          {
+           "href": "https://www.espn.com/womens-college-basketball/team/stats/_/id/107607",
+           "rel": [
+            "stats",
+            "desktop",
+            "team"
+           ],
+           "text": "Statistics"
+          },
+          {
+           "href": "sportscenter://x-callback-url/showClubhouse?uid=s:40~l:54~t:107607&section=stats",
+           "rel": [
+            "stats",
+            "sportscenter",
+            "app",
+            "team"
+           ],
+           "text": "Statistics"
+          },
+          {
+           "href": "https://www.espn.com/womens-college-basketball/team/schedule/_/id/107607",
+           "rel": [
+            "schedule",
+            "desktop",
+            "team"
+           ],
+           "text": "Schedule"
+          },
+          {
+           "href": "sportscenter://x-callback-url/showClubhouse?uid=s:40~l:54~t:107607&section=scores",
+           "rel": [
+            "schedule",
+            "sportscenter",
+            "app",
+            "team"
+           ],
+           "text": "Schedule"
+          },
+          {
+           "href": "https://www.espn.com/womens-college-basketball/team/photos/_/id/107607",
+           "rel": [
+            "photos",
+            "desktop",
+            "team"
+           ],
+           "text": "photos"
+          }
+         ],
+         "location": "Point",
+         "nickname": "Point",
+         "shortDisplayName": "Point"
+        },
+        "type": "team"
+       }
+      ],
+      "date": "2026-12-09T00:00Z",
+      "id": "401927992",
+      "neutralSite": false,
+      "notes": [],
+      "status": {
+       "clock": 0,
+       "displayClock": "0:00",
+       "period": 0,
+       "type": {
+        "completed": false,
+        "description": "Scheduled",
+        "detail": "Tue, December 8th at 7:00 PM EST",
+        "id": "1",
+        "name": "STATUS_SCHEDULED",
+        "shortDetail": "12/8 - 7:00 PM EST",
+        "state": "pre"
+       }
+      },
+      "tickets": [
+       {
+        "description": "Point University Skyhawks at Jacksonville State Gamecocks Womens Basketball",
+        "id": "7766617",
+        "links": [
+         {
+          "href": "https://www.vividseats.com/jacksonville-state-gamecocks-womens-basketball-tickets-pete-mathews-coliseum-12-8-2026--sports-ncaa-womens-basketball/production/7766617?wsUser=717",
+          "rel": [
+           "tickets",
+           "desktop",
+           "event"
+          ]
+         },
+         {
+          "href": "https://www.vividseats.com/venues/pete-mathews-coliseum-tickets.html?wsUser=717",
+          "rel": [
+           "tickets",
+           "desktop",
+           "venue"
+          ]
+         }
+        ],
+        "maxPrice": 30,
+        "numberAvailable": 10,
+        "startingPrice": 30,
+        "summary": "Tickets as low as $30",
+        "totalPostings": 1
+       }
+      ],
+      "ticketsAvailable": true,
+      "timeValid": true,
+      "type": {
+       "abbreviation": "STD",
+       "id": "1",
+       "slug": "standard",
+       "text": "Standard",
+       "type": "standard"
+      },
+      "venue": {
+       "address": {
+        "city": "Jacksonville",
+        "state": "AL"
+       },
+       "fullName": "Pete Mathews Coliseum"
+      }
+     }
+    ],
+    "date": "2026-12-09T00:00Z",
+    "id": "401927992",
+    "links": [
+     {
+      "href": "https://www.espn.com/womens-college-basketball/game/_/gameId/401927992/point-jax-state",
+      "isExternal": false,
+      "isPremium": false,
+      "language": "en-US",
+      "rel": [
+       "summary",
+       "desktop",
+       "event"
+      ],
+      "shortText": "Summary",
+      "text": "Gamecast"
+     },
+     {
+      "href": "sportscenter://x-callback-url/showGame?sportName=basketball&leagueAbbrev=womens-college-basketball&gameId=401927992",
+      "isExternal": false,
+      "isPremium": false,
+      "language": "en-US",
+      "rel": [
+       "summary",
+       "sportscenter",
+       "app",
+       "event"
+      ],
+      "shortText": "Summary",
+      "text": "Gamecast"
+     },
+     {
+      "href": "https://www.espn.com/watchespn/index?gameId=401927992&sourceLang=en",
+      "isExternal": false,
+      "isPremium": false,
+      "language": "en-US",
+      "rel": [
+       "watchespn",
+       "desktop",
+       "event"
+      ],
+      "shortText": "WatchESPN",
+      "text": "WatchESPN"
+     },
+     {
+      "href": "watchespn://showEvent?gameId=401927992&sourceLang=en",
+      "isExternal": false,
+      "isPremium": false,
+      "language": "en-US",
+      "rel": [
+       "watchespn",
+       "app",
+       "event"
+      ],
+      "shortText": "WatchESPN",
+      "text": "WatchESPN"
+     }
+    ],
+    "name": "Point Skyhawks at Jacksonville State Gamecocks",
+    "season": {
+     "displayName": "2026-27",
+     "year": 2027
+    },
+    "seasonType": {
+     "abbreviation": "reg",
+     "id": "2",
+     "name": "Regular Season",
+     "type": 2
+    },
+    "shortName": "PONT @ JXST",
+    "timeValid": true
+   }
+  ],
+  "nickname": "Jax State",
+  "record": {
+   "items": [
+    {
+     "description": "Overall Record",
+     "stats": [
+      {
+       "name": "wins",
+       "value": 3
+      },
+      {
+       "name": "losses",
+       "value": 5
+      },
+      {
+       "name": "ties",
+       "value": 0
+      },
+      {
+       "name": "OTWins",
+       "value": 0
+      },
+      {
+       "name": "OTLosses",
+       "value": 0
+      },
+      {
+       "name": "points",
+       "value": -1
+      },
+      {
+       "name": "pointsFor",
+       "value": 478
+      },
+      {
+       "name": "pointsAgainst",
+       "value": 498
+      },
+      {
+       "name": "avgPointsFor",
+       "value": 59.75
+      },
+      {
+       "name": "avgPointsAgainst",
+       "value": 62.25
+      },
+      {
+       "name": "gamesPlayed",
+       "value": 8
+      },
+      {
+       "name": "winPercent",
+       "value": 0.375
+      },
+      {
+       "name": "leagueWinPercent",
+       "value": 0
+      },
+      {
+       "name": "divisionWins",
+       "value": 0
+      },
+      {
+       "name": "divisionLosses",
+       "value": 0
+      },
+      {
+       "name": "divisionTies",
+       "value": 0
+      },
+      {
+       "name": "divisionWinPercent",
+       "value": 0
+      },
+      {
+       "name": "streak",
+       "value": -3
+      },
+      {
+       "name": "playoffSeed",
+       "value": 8
+      },
+      {
+       "name": "gamesBehind",
+       "value": 0
+      },
+      {
+       "name": "conferenceWins",
+       "value": 0
+      },
+      {
+       "name": "conferenceLosses",
+       "value": 0
+      },
+      {
+       "name": "conferenceTies",
+       "value": 0
+      },
+      {
+       "name": "homeWins",
+       "value": 2
+      },
+      {
+       "name": "homeLosses",
+       "value": 1
+      },
+      {
+       "name": "homeTies",
+       "value": 0
+      },
+      {
+       "name": "roadWins",
+       "value": 1
+      },
+      {
+       "name": "roadLosses",
+       "value": 3
+      },
+      {
+       "name": "roadTies",
+       "value": 0
+      },
+      {
+       "name": "gamesAhead",
+       "value": 0
+      }
+     ],
+     "summary": "3-5",
+     "type": "total"
+    }
+   ]
+  },
+  "shortDisplayName": "Jax State",
+  "slug": "jacksonville-state-gamecocks",
+  "standingSummary": "1st in CUSA",
+  "uid": "s:40~l:54~t:55"
+ }
+}

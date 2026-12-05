@@ -1,10 +1,23 @@
-import type { Game, SeasonData, Snapshot } from '@extra-point/schema';
+import type { Game, SeasonData, Snapshot, Sport } from '@extra-point/schema';
 import { formatWhen } from '@extra-point/templates/src/data.ts';
 
 // The list the producer picks a game from. Games the show cares about come first.
 
+// How each sport is named on the control page. Kept here, not read from config/scope.json,
+// because the page has only the snapshot and the season data.
+export const SPORT_LABEL: Record<Sport, string> = {
+  football: 'Football',
+  mbb: "Men's basketball",
+  wbb: "Women's basketball",
+  baseball: 'Baseball',
+  softball: 'Softball',
+  volleyball: 'Volleyball',
+  wsoccer: "Women's soccer",
+};
+
 export interface GameRow {
   game: Game;
+  sportLabel: string;
   /** "LIB 71 at WKU 78" or "WKU at MTSU". */
   title: string;
   /** "Final · Fri, Dec 4" or "Sat, Dec 12 · 7:00 PM CT". */
@@ -19,6 +32,8 @@ export interface GameGroups {
   upcoming: GameRow[];
   /** Games dropped because a team is missing from the season data. */
   skipped: number;
+  /** The sports that have a game in the snapshot, in a fixed order, for the sport picker. */
+  sports: Sport[];
 }
 
 const STATUS_WORD: Record<Game['status'], string> = {
@@ -32,13 +47,14 @@ const STATUS_WORD: Record<Game['status'], string> = {
 export function listGames(
   snapshot: Snapshot,
   season: SeasonData,
-  options: { timezone: string; homeTeamOnly: boolean; limit?: number },
+  options: { timezone: string; homeTeamOnly: boolean; sport?: Sport | null; limit?: number },
 ): GameGroups {
   const limit = options.limit ?? 30;
   const home = snapshot.meta.homeTeamId;
   const played: GameRow[] = [];
   const upcoming: GameRow[] = [];
   let skipped = 0;
+  const present = new Set<Sport>();
 
   for (const game of Object.values(snapshot.games)) {
     const away = season.teams[game.awayTeamId];
@@ -47,6 +63,8 @@ export function listGames(
       skipped++;
       continue;
     }
+    present.add(game.sport);
+    if (options.sport && game.sport !== options.sport) continue;
     const involvesHome = game.homeTeamId === home || game.awayTeamId === home;
     if (options.homeTeamOnly && !involvesHome) continue;
 
@@ -58,10 +76,22 @@ export function listGames(
       STATUS_WORD[game.status],
       game.status === 'scheduled' ? `${when.date} · ${when.time}` : when.date,
     ].join(' · ');
-    (isPlayed ? played : upcoming).push({ game, title, detail, involvesHome });
+    (isPlayed ? played : upcoming).push({
+      game,
+      sportLabel: SPORT_LABEL[game.sport],
+      title,
+      detail,
+      involvesHome,
+    });
   }
 
   played.sort((a, b) => b.game.date.localeCompare(a.game.date));
   upcoming.sort((a, b) => a.game.date.localeCompare(b.game.date));
-  return { played: played.slice(0, limit), upcoming: upcoming.slice(0, limit), skipped };
+  const sports = (Object.keys(SPORT_LABEL) as Sport[]).filter((sport) => present.has(sport));
+  return {
+    played: played.slice(0, limit),
+    upcoming: upcoming.slice(0, limit),
+    skipped,
+    sports,
+  };
 }

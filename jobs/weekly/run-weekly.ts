@@ -1,4 +1,5 @@
-// The Friday pull:  node jobs/weekly/run-weekly.ts --sport mbb [--data data]
+// The Friday pull:  node jobs/weekly/run-weekly.ts [--sport mbb] [--data data]
+// With no --sport it pulls every sport in season (config/scope.json) into one snapshot.
 // Exit code 1 when the pull failed, so GitHub marks the run failed and emails the owners.
 import { appendFileSync } from 'node:fs';
 import { mkdir, writeFile } from 'node:fs/promises';
@@ -6,7 +7,7 @@ import path from 'node:path';
 import { Sport } from '@extra-point/schema';
 import { buildUserAgent, createClient } from '../adapters/shared/http.ts';
 import { loadScope } from '../shared/config.ts';
-import { runWeekly } from './run.ts';
+import { runWeekly, sportsInSeason } from './run.ts';
 import { needsAttention, summarize } from './summary.ts';
 
 function arg(name: string): string | undefined {
@@ -15,8 +16,8 @@ function arg(name: string): string | undefined {
 }
 
 const scope = await loadScope();
-const sport = Sport.parse(arg('sport') ?? 'mbb');
-if (sport !== 'mbb') throw new Error(`The weekly pull for ${sport} is not built yet`);
+const only = arg('sport');
+const sports = only ? [Sport.parse(only)] : sportsInSeason(scope);
 const dataDir = path.resolve(arg('data') ?? 'data');
 
 const { status, report } = await runWeekly({
@@ -25,7 +26,7 @@ const { status, report } = await runWeekly({
     cacheDir: null,
   }),
   scope,
-  sport,
+  sports,
   dataDir,
   now: () => new Date(),
 });

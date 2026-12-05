@@ -1,0 +1,4360 @@
+{
+ "leagues": [
+  {
+   "id": "54",
+   "uid": "s:40~l:54",
+   "name": "NCAA Women's Basketball",
+   "abbreviation": "NCAAW",
+   "midsizeName": "NCAAW Basketball",
+   "slug": "womens-college-basketball",
+   "season": {
+    "year": 2027,
+    "startDate": "2026-07-13T07:00Z",
+    "endDate": "2027-04-07T06:59Z",
+    "displayName": "2026-27",
+    "type": {
+     "id": "2",
+     "type": 2,
+     "name": "Regular Season",
+     "abbreviation": "reg"
+    }
+   },
+   "logos": [
+    {
+     "href": "https://a.espncdn.com/redesign/assets/img/icons/NCAASports_WomensBasketball.png",
+     "width": 500,
+     "height": 500,
+     "alt": "",
+     "rel": [
+      "full",
+      "default"
+     ],
+     "lastUpdated": "2026-09-17T20:36Z"
+    },
+    {
+     "href": "https://a.espncdn.com/redesign/assets/img/icons/NCAASports_WomensBasketball.png",
+     "width": 500,
+     "height": 500,
+     "alt": "",
+     "rel": [
+      "full",
+      "dark"
+     ],
+     "lastUpdated": "2026-09-17T20:36Z"
+    }
+   ],
+   "calendarType": "day",
+   "calendarIsWhitelist": true,
+   "calendarStartDate": "2026-07-13T07:00Z",
+   "calendarEndDate": "2027-04-07T06:59Z",
+   "calendar": [
+    "2026-11-02T08:00Z",
+    "2026-11-03T08:00Z",
+    "2026-11-04T08:00Z",
+    "2026-11-05T08:00Z",
+    "2026-11-06T08:00Z",
+    "2026-11-07T08:00Z",
+    "2026-11-08T08:00Z",
+    "2026-11-09T08:00Z",
+    "2026-11-10T08:00Z",
+    "2026-11-11T08:00Z",
+    "2026-11-12T08:00Z",
+    "2026-11-13T08:00Z",
+    "2026-11-14T08:00Z",
+    "2026-11-15T08:00Z",
+    "2026-11-16T08:00Z",
+    "2026-11-17T08:00Z",
+    "2026-11-18T08:00Z",
+    "2026-11-19T08:00Z",
+    "2026-11-20T08:00Z",
+    "2026-11-21T08:00Z",
+    "2026-11-22T08:00Z",
+    "2026-11-23T08:00Z",
+    "2026-11-24T08:00Z",
+    "2026-11-25T08:00Z",
+    "2026-11-26T08:00Z",
+    "2026-11-27T08:00Z",
+    "2026-11-28T08:00Z",
+    "2026-11-29T08:00Z",
+    "2026-11-30T08:00Z",
+    "2026-12-02T08:00Z",
+    "2026-12-03T08:00Z",
+    "2026-12-05T08:00Z",
+    "2026-12-06T08:00Z",
+    "2026-12-08T08:00Z",
+    "2026-12-12T08:00Z",
+    "2026-12-13T08:00Z",
+    "2026-12-14T08:00Z",
+    "2026-12-15T08:00Z",
+    "2026-12-16T08:00Z",
+    "2026-12-17T08:00Z",
+    "2026-12-18T08:00Z",
+    "2026-12-19T08:00Z",
+    "2026-12-20T08:00Z",
+    "2026-12-21T08:00Z",
+    "2026-12-22T08:00Z",
+    "2026-12-28T08:00Z",
+    "2026-12-29T08:00Z",
+    "2026-12-30T08:00Z",
+    "2027-01-02T08:00Z",
+    "2027-01-04T08:00Z",
+    "2027-01-08T08:00Z",
+    "2027-01-10T08:00Z",
+    "2027-01-14T08:00Z",
+    "2027-01-16T08:00Z",
+    "2027-01-21T08:00Z",
+    "2027-01-23T08:00Z",
+    "2027-01-28T08:00Z",
+    "2027-01-30T08:00Z",
+    "2027-02-04T08:00Z",
+    "2027-02-06T08:00Z",
+    "2027-02-11T08:00Z",
+    "2027-02-13T08:00Z",
+    "2027-02-18T08:00Z",
+    "2027-02-20T08:00Z",
+    "2027-02-25T08:00Z",
+    "2027-02-27T08:00Z",
+    "2027-03-04T08:00Z",
+    "2027-03-06T08:00Z"
+   ]
+  }
+ ],
+ "groups": [
+  "11"
+ ],
+ "events": [
+  {
+   "id": "401927991",
+   "uid": "s:40~l:54~e:401927991",
+   "date": "2026-12-02T16:00Z",
+   "name": "Jacksonville State Gamecocks at Mercer Bears",
+   "shortName": "JXST @ MER",
+   "season": {
+    "year": 2027,
+    "type": 2,
+    "slug": "regular-season"
+   },
+   "competitions": [
+    {
+     "id": "401927991",
+     "uid": "s:40~l:54~e:401927991~c:401927991",
+     "date": "2026-12-02T16:00Z",
+     "attendance": 1271,
+     "type": {
+      "id": "1",
+      "abbreviation": "STD"
+     },
+     "timeValid": true,
+     "neutralSite": false,
+     "conferenceCompetition": false,
+     "playByPlayAvailable": true,
+     "recent": false,
+     "venue": {
+      "id": "1974",
+      "fullName": "Hawkins Arena",
+      "address": {
+       "city": "Macon",
+       "state": "GA"
+      },
+      "indoor": true
+     },
+     "competitors": [
+      {
+       "id": "2382",
+       "uid": "s:40~l:54~t:2382",
+       "type": "team",
+       "order": 0,
+       "homeAway": "home",
+       "winner": true,
+       "team": {
+        "id": "2382",
+        "uid": "s:40~l:54~t:2382",
+        "location": "Mercer",
+        "name": "Bears",
+        "abbreviation": "MER",
+        "displayName": "Mercer Bears",
+        "shortDisplayName": "Mercer",
+        "color": "ff7f29",
+        "alternateColor": "080808",
+        "isActive": true,
+        "venue": {
+         "id": "1974"
+        },
+        "links": [
+         {
+          "rel": [
+           "clubhouse",
+           "desktop",
+           "team"
+          ],
+          "href": "https://www.espn.com/womens-college-basketball/team/_/id/2382/mercer-bears",
+          "text": "Clubhouse",
+          "isExternal": false,
+          "isPremium": false
+         },
+         {
+          "rel": [
+           "clubhouse",
+           "mobile",
+           "team"
+          ],
+          "href": "https://m.espn.com/ncw/clubhouse?teamId=2382",
+          "text": "Clubhouse",
+          "isExternal": false,
+          "isPremium": false
+         },
+         {
+          "rel": [
+           "roster",
+           "desktop",
+           "team"
+          ],
+          "href": "https://www.espn.com/womens-college-basketball/team/roster/_/id/2382",
+          "text": "Roster",
+          "isExternal": false,
+          "isPremium": false
+         },
+         {
+          "rel": [
+           "roster",
+           "sportscenter",
+           "app",
+           "team"
+          ],
+          "href": "sportscenter://x-callback-url/showClubhouse?uid=s:40~l:54~t:2382&section=roster",
+          "text": "Roster",
+          "isExternal": false,
+          "isPremium": false
+         },
+         {
+          "rel": [
+           "stats",
+           "desktop",
+           "team"
+          ],
+          "href": "https://www.espn.com/womens-college-basketball/team/stats/_/id/2382",
+          "text": "Statistics",
+          "isExternal": false,
+          "isPremium": false
+         },
+         {
+          "rel": [
+           "stats",
+           "sportscenter",
+           "app",
+           "team"
+          ],
+          "href": "sportscenter://x-callback-url/showClubhouse?uid=s:40~l:54~t:2382&section=stats",
+          "text": "Statistics",
+          "isExternal": false,
+          "isPremium": false
+         },
+         {
+          "rel": [
+           "schedule",
+           "desktop",
+           "team"
+          ],
+          "href": "https://www.espn.com/womens-college-basketball/team/schedule/_/id/2382",
+          "text": "Schedule",
+          "isExternal": false,
+          "isPremium": false
+         },
+         {
+          "rel": [
+           "schedule",
+           "sportscenter",
+           "app",
+           "team"
+          ],
+          "href": "sportscenter://x-callback-url/showClubhouse?uid=s:40~l:54~t:2382&section=scores",
+          "text": "Schedule",
+          "isExternal": false,
+          "isPremium": false
+         }
+        ],
+        "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2382.png",
+        "logoDark": "https://a.espncdn.com/i/teamlogos/ncaa/500-dark/2382.png",
+        "conferenceId": "24"
+       },
+       "score": "54",
+       "linescores": [
+        {
+         "value": 10,
+         "displayValue": "10",
+         "period": 1
+        },
+        {
+         "value": 9,
+         "displayValue": "9",
+         "period": 2
+        },
+        {
+         "value": 18,
+         "displayValue": "18",
+         "period": 3
+        },
+        {
+         "value": 17,
+         "displayValue": "17",
+         "period": 4
+        }
+       ],
+       "statistics": [
+        {
+         "name": "rebounds",
+         "abbreviation": "REB",
+         "displayValue": "30"
+        },
+        {
+         "name": "avgRebounds",
+         "abbreviation": "REB",
+         "displayValue": "30.0"
+        },
+        {
+         "name": "assists",
+         "abbreviation": "AST",
+         "displayValue": "11"
+        },
+        {
+         "name": "fieldGoalsAttempted",
+         "abbreviation": "FGA",
+         "displayValue": "42"
+        },
+        {
+         "name": "fieldGoalsMade",
+         "abbreviation": "FGM",
+         "displayValue": "20"
+        },
+        {
+         "name": "fieldGoalPct",
+         "abbreviation": "FG%",
+         "displayValue": "47.6"
+        },
+        {
+         "name": "freeThrowPct",
+         "abbreviation": "FT%",
+         "displayValue": "50.0"
+        },
+        {
+         "name": "freeThrowsAttempted",
+         "abbreviation": "FTA",
+         "displayValue": "14"
+        },
+        {
+         "name": "freeThrowsMade",
+         "abbreviation": "FTM",
+         "displayValue": "7"
+        },
+        {
+         "name": "points",
+         "abbreviation": "PTS",
+         "displayValue": "54"
+        },
+        {
+         "name": "threePointFieldGoalsAttempted",
+         "abbreviation": "3PA",
+         "displayValue": "18"
+        },
+        {
+         "name": "threePointFieldGoalsMade",
+         "abbreviation": "3PM",
+         "displayValue": "7"
+        },
+        {
+         "name": "avgPoints",
+         "abbreviation": "PTS",
+         "displayValue": "54.0"
+        },
+        {
+         "name": "avgAssists",
+         "abbreviation": "AST",
+         "displayValue": "11.0"
+        },
+        {
+         "name": "threePointFieldGoalPct",
+         "abbreviation": "3P%",
+         "displayValue": "38.9"
+        }
+       ],
+       "leaders": [
+        {
+         "name": "points",
+         "displayName": "Points",
+         "shortDisplayName": "Pts",
+         "abbreviation": "Pts",
+         "leaders": [
+          {
+           "displayValue": "20",
+           "value": 20,
+           "athlete": {
+            "id": "5175481",
+            "fullName": "Abigail Holtman",
+            "displayName": "Abigail Holtman",
+            "shortName": "A. Holtman",
+            "links": [
+             {
+              "rel": [
+               "playercard",
+               "desktop",
+               "athlete"
+              ],
+              "href": "https://www.espn.com/womens-college-basketball/player/_/id/5175481/abigail-holtman"
+             }
+            ],
+            "headshot": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/5175481.png",
+            "jersey": "11",
+            "position": {
+             "abbreviation": "G"
+            },
+            "team": {
+             "id": "2382"
+            },
+            "active": true
+           },
+           "team": {
+            "id": "2382"
+           }
+          }
+         ]
+        },
+        {
+         "name": "rebounds",
+         "displayName": "Rebounds",
+         "shortDisplayName": "Reb",
+         "abbreviation": "Reb",
+         "leaders": [
+          {
+           "displayValue": "8",
+           "value": 8,
+           "athlete": {
+            "id": "5175481",
+            "fullName": "Abigail Holtman",
+            "displayName": "Abigail Holtman",
+            "shortName": "A. Holtman",
+            "links": [
+             {
+              "rel": [
+               "playercard",
+               "desktop",
+               "athlete"
+              ],
+              "href": "https://www.espn.com/womens-college-basketball/player/_/id/5175481/abigail-holtman"
+             }
+            ],
+            "headshot": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/5175481.png",
+            "jersey": "11",
+            "position": {
+             "abbreviation": "G"
+            },
+            "team": {
+             "id": "2382"
+            },
+            "active": true
+           },
+           "team": {
+            "id": "2382"
+           }
+          }
+         ]
+        },
+        {
+         "name": "assists",
+         "displayName": "Assists",
+         "shortDisplayName": "Ast",
+         "abbreviation": "Ast",
+         "leaders": [
+          {
+           "displayValue": "4",
+           "value": 4,
+           "athlete": {
+            "id": "5108929",
+            "fullName": "Ada Anamekwe",
+            "displayName": "Ada Anamekwe",
+            "shortName": "A. Anamekwe",
+            "links": [
+             {
+              "rel": [
+               "playercard",
+               "desktop",
+               "athlete"
+              ],
+              "href": "https://www.espn.com/womens-college-basketball/player/_/id/5108929/ada-anamekwe"
+             }
+            ],
+            "headshot": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/5108929.png",
+            "jersey": "22",
+            "position": {
+             "abbreviation": "G"
+            },
+            "team": {
+             "id": "2382"
+            },
+            "active": true
+           },
+           "team": {
+            "id": "2382"
+           }
+          }
+         ]
+        },
+        {
+         "name": "rating",
+         "displayName": "Rating",
+         "shortDisplayName": "RAT",
+         "abbreviation": "RAT",
+         "leaders": [
+          {
+           "displayValue": "20 PTS, 8 REB",
+           "value": 35.29999923706055,
+           "athlete": {
+            "id": "5175481",
+            "fullName": "Abigail Holtman",
+            "displayName": "Abigail Holtman",
+            "shortName": "A. Holtman",
+            "links": [
+             {
+              "rel": [
+               "playercard",
+               "desktop",
+               "athlete"
+              ],
+              "href": "https://www.espn.com/womens-college-basketball/player/_/id/5175481/abigail-holtman"
+             }
+            ],
+            "headshot": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/5175481.png",
+            "jersey": "11",
+            "position": {
+             "abbreviation": "G"
+            },
+            "team": {
+             "id": "2382"
+            },
+            "active": true
+           },
+           "team": {
+            "id": "2382"
+           }
+          }
+         ]
+        }
+       ],
+       "curatedRank": {
+        "current": 99
+       },
+       "records": [
+        {
+         "name": "overall",
+         "abbreviation": "Game",
+         "type": "total",
+         "summary": "7-2"
+        },
+        {
+         "name": "Home",
+         "type": "home",
+         "summary": "6-0"
+        },
+        {
+         "name": "Road",
+         "type": "road",
+         "summary": "1-2"
+        },
+        {
+         "name": "vs. Conf.",
+         "type": "vsconf",
+         "summary": "0-0"
+        }
+       ]
+      },
+      {
+       "id": "55",
+       "uid": "s:40~l:54~t:55",
+       "type": "team",
+       "order": 1,
+       "homeAway": "away",
+       "winner": false,
+       "team": {
+        "id": "55",
+        "uid": "s:40~l:54~t:55",
+        "location": "Jacksonville State",
+        "name": "Gamecocks",
+        "abbreviation": "JXST",
+        "displayName": "Jacksonville State Gamecocks",
+        "shortDisplayName": "Jax State",
+        "color": "cc0000",
+        "alternateColor": "000000",
+        "isActive": true,
+        "venue": {
+         "id": "2130"
+        },
+        "links": [
+         {
+          "rel": [
+           "clubhouse",
+           "desktop",
+           "team"
+          ],
+          "href": "https://www.espn.com/womens-college-basketball/team/_/id/55/jacksonville-state-gamecocks",
+          "text": "Clubhouse",
+          "isExternal": false,
+          "isPremium": false
+         },
+         {
+          "rel": [
+           "clubhouse",
+           "mobile",
+           "team"
+          ],
+          "href": "https://m.espn.com/ncw/clubhouse?teamId=55",
+          "text": "Clubhouse",
+          "isExternal": false,
+          "isPremium": false
+         },
+         {
+          "rel": [
+           "roster",
+           "desktop",
+           "team"
+          ],
+          "href": "https://www.espn.com/womens-college-basketball/team/roster/_/id/55",
+          "text": "Roster",
+          "isExternal": false,
+          "isPremium": false
+         },
+         {
+          "rel": [
+           "roster",
+           "sportscenter",
+           "app",
+           "team"
+          ],
+          "href": "sportscenter://x-callback-url/showClubhouse?uid=s:40~l:54~t:55&section=roster",
+          "text": "Roster",
+          "isExternal": false,
+          "isPremium": false
+         },
+         {
+          "rel": [
+           "stats",
+           "desktop",
+           "team"
+          ],
+          "href": "https://www.espn.com/womens-college-basketball/team/stats/_/id/55",
+          "text": "Statistics",
+          "isExternal": false,
+          "isPremium": false
+         },
+         {
+          "rel": [
+           "stats",
+           "sportscenter",
+           "app",
+           "team"
+          ],
+          "href": "sportscenter://x-callback-url/showClubhouse?uid=s:40~l:54~t:55&section=stats",
+          "text": "Statistics",
+          "isExternal": false,
+          "isPremium": false
+         },
+         {
+          "rel": [
+           "schedule",
+           "desktop",
+           "team"
+          ],
+          "href": "https://www.espn.com/womens-college-basketball/team/schedule/_/id/55",
+          "text": "Schedule",
+          "isExternal": false,
+          "isPremium": false
+         },
+         {
+          "rel": [
+           "schedule",
+           "sportscenter",
+           "app",
+           "team"
+          ],
+          "href": "sportscenter://x-callback-url/showClubhouse?uid=s:40~l:54~t:55&section=scores",
+          "text": "Schedule",
+          "isExternal": false,
+          "isPremium": false
+         }
+        ],
+        "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/55.png",
+        "logoDark": "https://a.espncdn.com/i/teamlogos/ncaa/500-dark/55.png",
+        "conferenceId": "11"
+       },
+       "score": "46",
+       "linescores": [
+        {
+         "value": 8,
+         "displayValue": "8",
+         "period": 1
+        },
+        {
+         "value": 13,
+         "displayValue": "13",
+         "period": 2
+        },
+        {
+         "value": 9,
+         "displayValue": "9",
+         "period": 3
+        },
+        {
+         "value": 16,
+         "displayValue": "16",
+         "period": 4
+        }
+       ],
+       "statistics": [
+        {
+         "name": "rebounds",
+         "abbreviation": "REB",
+         "displayValue": "23"
+        },
+        {
+         "name": "avgRebounds",
+         "abbreviation": "REB",
+         "displayValue": "23.0"
+        },
+        {
+         "name": "assists",
+         "abbreviation": "AST",
+         "displayValue": "6"
+        },
+        {
+         "name": "fieldGoalsAttempted",
+         "abbreviation": "FGA",
+         "displayValue": "44"
+        },
+        {
+         "name": "fieldGoalsMade",
+         "abbreviation": "FGM",
+         "displayValue": "17"
+        },
+        {
+         "name": "fieldGoalPct",
+         "abbreviation": "FG%",
+         "displayValue": "38.6"
+        },
+        {
+         "name": "freeThrowPct",
+         "abbreviation": "FT%",
+         "displayValue": "75.0"
+        },
+        {
+         "name": "freeThrowsAttempted",
+         "abbreviation": "FTA",
+         "displayValue": "8"
+        },
+        {
+         "name": "freeThrowsMade",
+         "abbreviation": "FTM",
+         "displayValue": "6"
+        },
+        {
+         "name": "points",
+         "abbreviation": "PTS",
+         "displayValue": "46"
+        },
+        {
+         "name": "threePointFieldGoalsAttempted",
+         "abbreviation": "3PA",
+         "displayValue": "14"
+        },
+        {
+         "name": "threePointFieldGoalsMade",
+         "abbreviation": "3PM",
+         "displayValue": "6"
+        },
+        {
+         "name": "avgPoints",
+         "abbreviation": "PTS",
+         "displayValue": "46.0"
+        },
+        {
+         "name": "avgAssists",
+         "abbreviation": "AST",
+         "displayValue": "6.0"
+        },
+        {
+         "name": "threePointFieldGoalPct",
+         "abbreviation": "3P%",
+         "displayValue": "42.9"
+        }
+       ],
+       "leaders": [
+        {
+         "name": "points",
+         "displayName": "Points",
+         "shortDisplayName": "Pts",
+         "abbreviation": "Pts",
+         "leaders": [
+          {
+           "displayValue": "12",
+           "value": 12,
+           "athlete": {
+            "id": "5239915",
+            "fullName": "Kyera Thornsbury",
+            "displayName": "Kyera Thornsbury",
+            "shortName": "K. Thornsbury",
+            "links": [
+             {
+              "rel": [
+               "playercard",
+               "desktop",
+               "athlete"
+              ],
+              "href": "https://www.espn.com/womens-college-basketball/player/_/id/5239915/kyera-thornsbury"
+             }
+            ],
+            "headshot": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/5239915.png",
+            "jersey": "21",
+            "position": {
+             "abbreviation": "G"
+            },
+            "team": {
+             "id": "55"
+            },
+            "active": true
+           },
+           "team": {
+            "id": "55"
+           }
+          }
+         ]
+        },
+        {
+         "name": "rebounds",
+         "displayName": "Rebounds",
+         "shortDisplayName": "Reb",
+         "abbreviation": "Reb",
+         "leaders": [
+          {
+           "displayValue": "5",
+           "value": 5,
+           "athlete": {
+            "id": "5239915",
+            "fullName": "Kyera Thornsbury",
+            "displayName": "Kyera Thornsbury",
+            "shortName": "K. Thornsbury",
+            "links": [
+             {
+              "rel": [
+               "playercard",
+               "desktop",
+               "athlete"
+              ],
+              "href": "https://www.espn.com/womens-college-basketball/player/_/id/5239915/kyera-thornsbury"
+             }
+            ],
+            "headshot": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/5239915.png",
+            "jersey": "21",
+            "position": {
+             "abbreviation": "G"
+            },
+            "team": {
+             "id": "55"
+            },
+            "active": true
+           },
+           "team": {
+            "id": "55"
+           }
+          }
+         ]
+        },
+        {
+         "name": "assists",
+         "displayName": "Assists",
+         "shortDisplayName": "Ast",
+         "abbreviation": "Ast",
+         "leaders": [
+          {
+           "displayValue": "2",
+           "value": 2,
+           "athlete": {
+            "id": "5459327",
+            "fullName": "Kamryn Corporan",
+            "displayName": "Kamryn Corporan",
+            "shortName": "K. Corporan",
+            "links": [
+             {
+              "rel": [
+               "playercard",
+               "desktop",
+               "athlete"
+              ],
+              "href": "https://www.espn.com/womens-college-basketball/player/_/id/5459327/kamryn-corporan"
+             }
+            ],
+            "headshot": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/5459327.png",
+            "jersey": "1",
+            "position": {
+             "abbreviation": "G"
+            },
+            "team": {
+             "id": "55"
+            },
+            "active": true
+           },
+           "team": {
+            "id": "55"
+           }
+          }
+         ]
+        },
+        {
+         "name": "rating",
+         "displayName": "Rating",
+         "shortDisplayName": "RAT",
+         "abbreviation": "RAT",
+         "leaders": [
+          {
+           "displayValue": "12 PTS",
+           "value": 18.700000762939453,
+           "athlete": {
+            "id": "5239915",
+            "fullName": "Kyera Thornsbury",
+            "displayName": "Kyera Thornsbury",
+            "shortName": "K. Thornsbury",
+            "links": [
+             {
+              "rel": [
+               "playercard",
+               "desktop",
+               "athlete"
+              ],
+              "href": "https://www.espn.com/womens-college-basketball/player/_/id/5239915/kyera-thornsbury"
+             }
+            ],
+            "headshot": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/5239915.png",
+            "jersey": "21",
+            "position": {
+             "abbreviation": "G"
+            },
+            "team": {
+             "id": "55"
+            },
+            "active": true
+           },
+           "team": {
+            "id": "55"
+           }
+          }
+         ]
+        }
+       ],
+       "curatedRank": {
+        "current": 99
+       },
+       "records": [
+        {
+         "name": "overall",
+         "abbreviation": "Game",
+         "type": "total",
+         "summary": "3-5"
+        },
+        {
+         "name": "Home",
+         "type": "home",
+         "summary": "2-1"
+        },
+        {
+         "name": "Road",
+         "type": "road",
+         "summary": "1-3"
+        },
+        {
+         "name": "vs. Conf.",
+         "type": "vsconf",
+         "summary": "0-0"
+        }
+       ]
+      }
+     ],
+     "notes": [],
+     "status": {
+      "clock": 0,
+      "displayClock": "0:00",
+      "period": 4,
+      "type": {
+       "id": "3",
+       "name": "STATUS_FINAL",
+       "state": "post",
+       "completed": true,
+       "description": "Final",
+       "detail": "Final",
+       "shortDetail": "Final"
+      }
+     },
+     "broadcasts": [
+      {
+       "market": "national",
+       "names": [
+        "ESPN+"
+       ]
+      }
+     ],
+     "format": {
+      "regulation": {
+       "periods": 4
+      }
+     },
+     "startDate": "2026-12-02T16:00Z",
+     "broadcast": "ESPN+",
+     "geoBroadcasts": [
+      {
+       "type": {
+        "id": "4",
+        "shortName": "Streaming"
+       },
+       "market": {
+        "id": "1",
+        "type": "National"
+       },
+       "media": {
+        "shortName": "ESPN+",
+        "logo": "https://a.espncdn.com/guid/322a7e47-3cdb-3b5c-ab1b-678e1f2c27e5/logos/default.png",
+        "darkLogo": "https://a.espncdn.com/guid/322a7e47-3cdb-3b5c-ab1b-678e1f2c27e5/logos/default-dark.png"
+       },
+       "lang": "en",
+       "region": "us"
+      }
+     ],
+     "highlights": [
+      {
+       "id": 50665593,
+       "cerebroId": "6b105b87c740145206d199fd",
+       "source": "espn",
+       "headline": "Jacksonville State Gamecocks vs. Mercer Bears: Game Highlights",
+       "description": "Jacksonville State Gamecocks vs. Mercer Bears: Game Highlights",
+       "lastModified": "2026-12-02T17:55:25Z",
+       "originalPublishDate": "2026-12-02T17:55:20Z",
+       "duration": 79,
+       "timeRestrictions": {
+        "embargoDate": "2026-12-02T17:55:17Z",
+        "expirationDate": "2037-12-31T05:00:00Z"
+       },
+       "deviceRestrictions": {
+        "devices": [
+         "settop",
+         "tablet",
+         "handset",
+         "ipad",
+         "desktop"
+        ],
+        "type": "whitelist"
+       },
+       "thumbnail": "https://espnmedia-cdn.akamaized.net/espn/media/common/wsc/2026/1202/a3fab5e1-4768-4ed3-92ab-0c075982749e/a3fab5e1-4768-4ed3-92ab-0c075982749e.jpg",
+       "links": {
+        "api": {
+         "artwork": {
+          "href": "https://artwork.api.espn.com/artwork/collections/media/02af6ddd-b1f8-419f-95a8-12ac4c414cdd"
+         },
+         "self": {
+          "href": "https://content.core.api.espn.com/v1/video/clips/50665593"
+         }
+        },
+        "mobile": {
+         "href": "https://watch.auth.api.espn.com/video/auth/brightcove/02af6ddd-b1f8-419f-95a8-12ac4c414cdd/asset?UMADPARAMreferer=https://www.espn.com/video/clip/_/id/50665593/game-highlights",
+         "alert": {
+          "href": "https://m.espn.com/general/video/videoAlert?vid=50665593"
+         },
+         "progressiveDownload": {
+          "href": "https://watch.auth.api.espn.com/video/auth/brightcove/02af6ddd-b1f8-419f-95a8-12ac4c414cdd/asset?UMADPARAMreferer=https://www.espn.com/video/clip/_/id/50665593/game-highlights"
+         },
+         "source": {
+          "href": "https://espnmedia-cdn.akamaized.net/espn/media/16x9/wsc/2026/1202/a3fab5e1-4768-4ed3-92ab-0c075982749e/a3fab5e1-4768-4ed3-92ab-0c075982749e.mp4"
+         },
+         "streaming": {
+          "href": "https://watch.auth.api.espn.com/video/auth/brightcove/02af6ddd-b1f8-419f-95a8-12ac4c414cdd/asset?UMADPARAMreferer=https://www.espn.com/video/clip/_/id/50665593/game-highlights"
+         }
+        },
+        "source": {
+         "href": "https://espnmedia-cdn.akamaized.net/espn/media/16x9/wsc/2026/1202/a3fab5e1-4768-4ed3-92ab-0c075982749e/a3fab5e1-4768-4ed3-92ab-0c075982749e.mp4",
+         "HD": {
+          "href": "https://espnmedia-cdn.akamaized.net/espn/media/16x9/wsc/2026/1202/a3fab5e1-4768-4ed3-92ab-0c075982749e/a3fab5e1-4768-4ed3-92ab-0c075982749e.mp4"
+         },
+         "HLS": {
+          "href": "https://cmp-espn.media.dssott.com/opp/hls/espn/wsc/2026/1202/a3fab5e1-4768-4ed3-92ab-0c075982749e/a3fab5e1-4768-4ed3-92ab-0c075982749e/playlist.m3u8",
+          "9x16": {
+           "href": "https://cmp-espn.media.dssott.com/opp/hls/espn/9x16/wsc/2026/1202/a3fab5e1-4768-4ed3-92ab-0c075982749e/a3fab5e1-4768-4ed3-92ab-0c075982749e/playlist.m3u8"
+          },
+          "HD": {
+           "href": "https://cmp-espn.media.dssott.com/opp/hls/espn/wsc/2026/1202/a3fab5e1-4768-4ed3-92ab-0c075982749e/a3fab5e1-4768-4ed3-92ab-0c075982749e/playlist.m3u8"
+          },
+          "cmaf": {
+           "href": "https://cmp-espn.media.dssott.com/opp/cmaf/espn/wsc/2026/1202/a3fab5e1-4768-4ed3-92ab-0c075982749e/a3fab5e1-4768-4ed3-92ab-0c075982749e/playlist.m3u8",
+           "9x16": {
+            "href": "https://cmp-espn.media.dssott.com/opp/cmaf/espn/9x16/wsc/2026/1202/a3fab5e1-4768-4ed3-92ab-0c075982749e/a3fab5e1-4768-4ed3-92ab-0c075982749e/playlist.m3u8"
+           },
+           "cmb": {
+            "href": "https://cmp-espn.media.dssott.com/opp/cmaf/espn/cmb/wsc/2026/1202/a3fab5e1-4768-4ed3-92ab-0c075982749e/a3fab5e1-4768-4ed3-92ab-0c075982749e/playlist.m3u8"
+           }
+          },
+          "cmb": {
+           "href": "https://cmp-espn.media.dssott.com/opp/hls/espn/cmb/wsc/2026/1202/a3fab5e1-4768-4ed3-92ab-0c075982749e/a3fab5e1-4768-4ed3-92ab-0c075982749e/playlist.m3u8"
+          },
+          "shield": {
+           "href": "https://watch.auth.api.espn.com/video/auth/media/02af6ddd-b1f8-419f-95a8-12ac4c414cdd/asset"
+          }
+         },
+         "flash": {
+          "href": "https://espnmedia-cdn.akamaized.net/espn/media/16x9/wsc/2026/1202/a3fab5e1-4768-4ed3-92ab-0c075982749e/a3fab5e1-4768-4ed3-92ab-0c075982749e.mp4"
+         },
+         "full": {
+          "href": "https://espnmedia-cdn.akamaized.net/espn/media/16x9/wsc/2026/1202/a3fab5e1-4768-4ed3-92ab-0c075982749e/a3fab5e1-4768-4ed3-92ab-0c075982749e.mp4"
+         },
+         "mezzanine": {
+          "href": "https://espnmedia-cdn.akamaized.net/espn/media/16x9/wsc/2026/1202/a3fab5e1-4768-4ed3-92ab-0c075982749e/a3fab5e1-4768-4ed3-92ab-0c075982749e.mp4"
+         }
+        },
+        "sportscenter": {
+         "href": "sportscenter://x-callback-url/showVideo?videoID=50665593&videoDSI=c17c6184b78f0"
+        },
+        "web": {
+         "href": "https://www.espn.com/video/clip/_/id/50665593/game-highlights",
+         "self": {
+          "href": "https://www.espn.com/video/clip/_/id/50665593/game-highlights",
+          "dsi": {
+           "href": "https://www.espn.com/video/clip?id=c17c6184b78f0"
+          }
+         }
+        }
+       },
+       "ad": {
+        "bundle": "sportscenter",
+        "sport": "ncw"
+       },
+       "tracking": {
+        "coverageType": "Final Game Highlight",
+        "leagueName": "NCAA Women's Basketball",
+        "program": "NCAA Womens Basketball",
+        "sportName": "basketball",
+        "trackingId": "dm_20261202_NCW_jacksonville_state_gamecocks_vs_mercer_bears_game_highlights",
+        "trackingName": "NCW_One-Play (Jacksonville State Gamecocks vs. Mercer Bears: Game Highlights) 2026/12/02 ESHEET"
+       }
+      }
+     ]
+    }
+   ],
+   "links": [
+    {
+     "language": "en-US",
+     "rel": [
+      "summary",
+      "desktop",
+      "event"
+     ],
+     "href": "https://www.espn.com/womens-college-basketball/game/_/gameId/401927991/jax-state-mercer",
+     "text": "Gamecast",
+     "shortText": "Gamecast",
+     "isExternal": false,
+     "isPremium": false
+    },
+    {
+     "language": "en-US",
+     "rel": [
+      "boxscore",
+      "desktop",
+      "event"
+     ],
+     "href": "https://www.espn.com/womens-college-basketball/boxscore/_/gameId/401927991",
+     "text": "Box Score",
+     "shortText": "Box Score",
+     "isExternal": false,
+     "isPremium": false
+    },
+    {
+     "language": "en-US",
+     "rel": [
+      "highlights",
+      "desktop"
+     ],
+     "href": "https://www.espn.com/womens-college-basketball/video?gameId=401927991",
+     "text": "Highlights",
+     "shortText": "Highlights",
+     "isExternal": false,
+     "isPremium": false
+    },
+    {
+     "language": "en-US",
+     "rel": [
+      "pbp",
+      "desktop",
+      "event"
+     ],
+     "href": "https://www.espn.com/womens-college-basketball/playbyplay/_/gameId/401927991",
+     "text": "Play-by-Play",
+     "shortText": "Play-by-Play",
+     "isExternal": false,
+     "isPremium": false
+    }
+   ],
+   "status": {
+    "clock": 0,
+    "displayClock": "0:00",
+    "period": 4,
+    "type": {
+     "id": "3",
+     "name": "STATUS_FINAL",
+     "state": "post",
+     "completed": true,
+     "description": "Final",
+     "detail": "Final",
+     "shortDetail": "Final"
+    }
+   }
+  },
+  {
+   "id": "401926027",
+   "uid": "s:40~l:54~e:401926027",
+   "date": "2026-12-02T22:00Z",
+   "name": "Kennesaw State Owls at Charlotte 49ers",
+   "shortName": "KENN @ CLT",
+   "season": {
+    "year": 2027,
+    "type": 2,
+    "slug": "regular-season"
+   },
+   "competitions": [
+    {
+     "id": "401926027",
+     "uid": "s:40~l:54~e:401926027~c:401926027",
+     "date": "2026-12-02T22:00Z",
+     "attendance": 634,
+     "type": {
+      "id": "1",
+      "abbreviation": "STD"
+     },
+     "timeValid": true,
+     "neutralSite": false,
+     "conferenceCompetition": false,
+     "playByPlayAvailable": true,
+     "recent": false,
+     "venue": {
+      "id": "239",
+      "fullName": "Halton Arena",
+      "address": {
+       "city": "Charlotte",
+       "state": "NC"
+      },
+      "indoor": true
+     },
+     "competitors": [
+      {
+       "id": "2429",
+       "uid": "s:40~l:54~t:2429",
+       "type": "team",
+       "order": 0,
+       "homeAway": "home",
+       "winner": true,
+       "team": {
+        "id": "2429",
+        "uid": "s:40~l:54~t:2429",
+        "location": "Charlotte",
+        "name": "49ers",
+        "abbreviation": "CLT",
+        "displayName": "Charlotte 49ers",
+        "shortDisplayName": "Charlotte",
+        "color": "005035",
+        "alternateColor": "a49665",
+        "isActive": true,
+        "venue": {
+         "id": "239"
+        },
+        "links": [
+         {
+          "rel": [
+           "clubhouse",
+           "desktop",
+           "team"
+          ],
+          "href": "https://www.espn.com/womens-college-basketball/team/_/id/2429/charlotte-49ers",
+          "text": "Clubhouse",
+          "isExternal": false,
+          "isPremium": false
+         },
+         {
+          "rel": [
+           "clubhouse",
+           "mobile",
+           "team"
+          ],
+          "href": "https://m.espn.com/ncw/clubhouse?teamId=2429",
+          "text": "Clubhouse",
+          "isExternal": false,
+          "isPremium": false
+         },
+         {
+          "rel": [
+           "roster",
+           "desktop",
+           "team"
+          ],
+          "href": "https://www.espn.com/womens-college-basketball/team/roster/_/id/2429",
+          "text": "Roster",
+          "isExternal": false,
+          "isPremium": false
+         },
+         {
+          "rel": [
+           "roster",
+           "sportscenter",
+           "app",
+           "team"
+          ],
+          "href": "sportscenter://x-callback-url/showClubhouse?uid=s:40~l:54~t:2429&section=roster",
+          "text": "Roster",
+          "isExternal": false,
+          "isPremium": false
+         },
+         {
+          "rel": [
+           "stats",
+           "desktop",
+           "team"
+          ],
+          "href": "https://www.espn.com/womens-college-basketball/team/stats/_/id/2429",
+          "text": "Statistics",
+          "isExternal": false,
+          "isPremium": false
+         },
+         {
+          "rel": [
+           "stats",
+           "sportscenter",
+           "app",
+           "team"
+          ],
+          "href": "sportscenter://x-callback-url/showClubhouse?uid=s:40~l:54~t:2429&section=stats",
+          "text": "Statistics",
+          "isExternal": false,
+          "isPremium": false
+         },
+         {
+          "rel": [
+           "schedule",
+           "desktop",
+           "team"
+          ],
+          "href": "https://www.espn.com/womens-college-basketball/team/schedule/_/id/2429",
+          "text": "Schedule",
+          "isExternal": false,
+          "isPremium": false
+         },
+         {
+          "rel": [
+           "schedule",
+           "sportscenter",
+           "app",
+           "team"
+          ],
+          "href": "sportscenter://x-callback-url/showClubhouse?uid=s:40~l:54~t:2429&section=scores",
+          "text": "Schedule",
+          "isExternal": false,
+          "isPremium": false
+         }
+        ],
+        "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2429.png",
+        "logoDark": "https://a.espncdn.com/i/teamlogos/ncaa/500-dark/2429.png",
+        "conferenceId": "62"
+       },
+       "score": "59",
+       "linescores": [
+        {
+         "value": 15,
+         "displayValue": "15",
+         "period": 1
+        },
+        {
+         "value": 6,
+         "displayValue": "6",
+         "period": 2
+        },
+        {
+         "value": 15,
+         "displayValue": "15",
+         "period": 3
+        },
+        {
+         "value": 23,
+         "displayValue": "23",
+         "period": 4
+        }
+       ],
+       "statistics": [
+        {
+         "name": "rebounds",
+         "abbreviation": "REB",
+         "displayValue": "39"
+        },
+        {
+         "name": "avgRebounds",
+         "abbreviation": "REB",
+         "displayValue": "39.0"
+        },
+        {
+         "name": "assists",
+         "abbreviation": "AST",
+         "displayValue": "7"
+        },
+        {
+         "name": "fieldGoalsAttempted",
+         "abbreviation": "FGA",
+         "displayValue": "54"
+        },
+        {
+         "name": "fieldGoalsMade",
+         "abbreviation": "FGM",
+         "displayValue": "22"
+        },
+        {
+         "name": "fieldGoalPct",
+         "abbreviation": "FG%",
+         "displayValue": "40.7"
+        },
+        {
+         "name": "freeThrowPct",
+         "abbreviation": "FT%",
+         "displayValue": "55.0"
+        },
+        {
+         "name": "freeThrowsAttempted",
+         "abbreviation": "FTA",
+         "displayValue": "20"
+        },
+        {
+         "name": "freeThrowsMade",
+         "abbreviation": "FTM",
+         "displayValue": "11"
+        },
+        {
+         "name": "points",
+         "abbreviation": "PTS",
+         "displayValue": "59"
+        },
+        {
+         "name": "threePointFieldGoalsAttempted",
+         "abbreviation": "3PA",
+         "displayValue": "14"
+        },
+        {
+         "name": "threePointFieldGoalsMade",
+         "abbreviation": "3PM",
+         "displayValue": "4"
+        },
+        {
+         "name": "avgPoints",
+         "abbreviation": "PTS",
+         "displayValue": "59.0"
+        },
+        {
+         "name": "avgAssists",
+         "abbreviation": "AST",
+         "displayValue": "7.0"
+        },
+        {
+         "name": "threePointFieldGoalPct",
+         "abbreviation": "3P%",
+         "displayValue": "28.6"
+        }
+       ],
+       "leaders": [
+        {
+         "name": "points",
+         "displayName": "Points",
+         "shortDisplayName": "Pts",
+         "abbreviation": "Pts",
+         "leaders": [
+          {
+           "displayValue": "12",
+           "value": 12,
+           "athlete": {
+            "id": "5242673",
+            "fullName": "Zoe Best",
+            "displayName": "Zoe Best",
+            "shortName": "Z. Best",
+            "links": [
+             {
+              "rel": [
+               "playercard",
+               "desktop",
+               "athlete"
+              ],
+              "href": "https://www.espn.com/womens-college-basketball/player/_/id/5242673/zoe-best"
+             }
+            ],
+            "headshot": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/5242673.png",
+            "jersey": "0",
+            "position": {
+             "abbreviation": "G"
+            },
+            "team": {
+             "id": "2429"
+            },
+            "active": true
+           },
+           "team": {
+            "id": "2429"
+           }
+          }
+         ]
+        },
+        {
+         "name": "rebounds",
+         "displayName": "Rebounds",
+         "shortDisplayName": "Reb",
+         "abbreviation": "Reb",
+         "leaders": [
+          {
+           "displayValue": "6",
+           "value": 6,
+           "athlete": {
+            "id": "5242673",
+            "fullName": "Zoe Best",
+            "displayName": "Zoe Best",
+            "shortName": "Z. Best",
+            "links": [
+             {
+              "rel": [
+               "playercard",
+               "desktop",
+               "athlete"
+              ],
+              "href": "https://www.espn.com/womens-college-basketball/player/_/id/5242673/zoe-best"
+             }
+            ],
+            "headshot": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/5242673.png",
+            "jersey": "0",
+            "position": {
+             "abbreviation": "G"
+            },
+            "team": {
+             "id": "2429"
+            },
+            "active": true
+           },
+           "team": {
+            "id": "2429"
+           }
+          }
+         ]
+        },
+        {
+         "name": "assists",
+         "displayName": "Assists",
+         "shortDisplayName": "Ast",
+         "abbreviation": "Ast",
+         "leaders": [
+          {
+           "displayValue": "2",
+           "value": 2,
+           "athlete": {
+            "id": "5457762",
+            "fullName": "Mariah Sain",
+            "displayName": "Mariah Sain",
+            "shortName": "M. Sain",
+            "links": [
+             {
+              "rel": [
+               "playercard",
+               "desktop",
+               "athlete"
+              ],
+              "href": "https://www.espn.com/womens-college-basketball/player/_/id/5457762/mariah-sain"
+             }
+            ],
+            "headshot": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/5457762.png",
+            "jersey": "5",
+            "position": {
+             "abbreviation": "G"
+            },
+            "team": {
+             "id": "2429"
+            },
+            "active": true
+           },
+           "team": {
+            "id": "2429"
+           }
+          }
+         ]
+        },
+        {
+         "name": "rating",
+         "displayName": "Rating",
+         "shortDisplayName": "RAT",
+         "abbreviation": "RAT",
+         "leaders": [
+          {
+           "displayValue": "12 PTS, 6 REB, 3 STL",
+           "value": 23,
+           "athlete": {
+            "id": "5242673",
+            "fullName": "Zoe Best",
+            "displayName": "Zoe Best",
+            "shortName": "Z. Best",
+            "links": [
+             {
+              "rel": [
+               "playercard",
+               "desktop",
+               "athlete"
+              ],
+              "href": "https://www.espn.com/womens-college-basketball/player/_/id/5242673/zoe-best"
+             }
+            ],
+            "headshot": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/5242673.png",
+            "jersey": "0",
+            "position": {
+             "abbreviation": "G"
+            },
+            "team": {
+             "id": "2429"
+            },
+            "active": true
+           },
+           "team": {
+            "id": "2429"
+           }
+          }
+         ]
+        }
+       ],
+       "curatedRank": {
+        "current": 99
+       },
+       "records": [
+        {
+         "name": "overall",
+         "abbreviation": "Game",
+         "type": "total",
+         "summary": "3-5"
+        },
+        {
+         "name": "Home",
+         "type": "home",
+         "summary": "3-1"
+        },
+        {
+         "name": "Road",
+         "type": "road",
+         "summary": "0-2"
+        },
+        {
+         "name": "vs. Conf.",
+         "type": "vsconf",
+         "summary": "0-0"
+        }
+       ]
+      },
+      {
+       "id": "338",
+       "uid": "s:40~l:54~t:338",
+       "type": "team",
+       "order": 1,
+       "homeAway": "away",
+       "winner": false,
+       "team": {
+        "id": "338",
+        "uid": "s:40~l:54~t:338",
+        "location": "Kennesaw State",
+        "name": "Owls",
+        "abbreviation": "KENN",
+        "displayName": "Kennesaw State Owls",
+        "shortDisplayName": "Kennesaw St",
+        "color": "fdbb30",
+        "alternateColor": "0b1315",
+        "isActive": true,
+        "venue": {
+         "id": "2015"
+        },
+        "links": [
+         {
+          "rel": [
+           "clubhouse",
+           "desktop",
+           "team"
+          ],
+          "href": "https://www.espn.com/womens-college-basketball/team/_/id/338/kennesaw-state-owls",
+          "text": "Clubhouse",
+          "isExternal": false,
+          "isPremium": false
+         },
+         {
+          "rel": [
+           "clubhouse",
+           "mobile",
+           "team"
+          ],
+          "href": "https://m.espn.com/ncw/clubhouse?teamId=338",
+          "text": "Clubhouse",
+          "isExternal": false,
+          "isPremium": false
+         },
+         {
+          "rel": [
+           "roster",
+           "desktop",
+           "team"
+          ],
+          "href": "https://www.espn.com/womens-college-basketball/team/roster/_/id/338",
+          "text": "Roster",
+          "isExternal": false,
+          "isPremium": false
+         },
+         {
+          "rel": [
+           "roster",
+           "sportscenter",
+           "app",
+           "team"
+          ],
+          "href": "sportscenter://x-callback-url/showClubhouse?uid=s:40~l:54~t:338&section=roster",
+          "text": "Roster",
+          "isExternal": false,
+          "isPremium": false
+         },
+         {
+          "rel": [
+           "stats",
+           "desktop",
+           "team"
+          ],
+          "href": "https://www.espn.com/womens-college-basketball/team/stats/_/id/338",
+          "text": "Statistics",
+          "isExternal": false,
+          "isPremium": false
+         },
+         {
+          "rel": [
+           "stats",
+           "sportscenter",
+           "app",
+           "team"
+          ],
+          "href": "sportscenter://x-callback-url/showClubhouse?uid=s:40~l:54~t:338&section=stats",
+          "text": "Statistics",
+          "isExternal": false,
+          "isPremium": false
+         },
+         {
+          "rel": [
+           "schedule",
+           "desktop",
+           "team"
+          ],
+          "href": "https://www.espn.com/womens-college-basketball/team/schedule/_/id/338",
+          "text": "Schedule",
+          "isExternal": false,
+          "isPremium": false
+         },
+         {
+          "rel": [
+           "schedule",
+           "sportscenter",
+           "app",
+           "team"
+          ],
+          "href": "sportscenter://x-callback-url/showClubhouse?uid=s:40~l:54~t:338&section=scores",
+          "text": "Schedule",
+          "isExternal": false,
+          "isPremium": false
+         }
+        ],
+        "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/338.png",
+        "logoDark": "https://a.espncdn.com/i/teamlogos/ncaa/500-dark/338.png",
+        "conferenceId": "11"
+       },
+       "score": "43",
+       "linescores": [
+        {
+         "value": 6,
+         "displayValue": "6",
+         "period": 1
+        },
+        {
+         "value": 15,
+         "displayValue": "15",
+         "period": 2
+        },
+        {
+         "value": 9,
+         "displayValue": "9",
+         "period": 3
+        },
+        {
+         "value": 13,
+         "displayValue": "13",
+         "period": 4
+        }
+       ],
+       "statistics": [
+        {
+         "name": "rebounds",
+         "abbreviation": "REB",
+         "displayValue": "38"
+        },
+        {
+         "name": "avgRebounds",
+         "abbreviation": "REB",
+         "displayValue": "38.0"
+        },
+        {
+         "name": "assists",
+         "abbreviation": "AST",
+         "displayValue": "10"
+        },
+        {
+         "name": "fieldGoalsAttempted",
+         "abbreviation": "FGA",
+         "displayValue": "58"
+        },
+        {
+         "name": "fieldGoalsMade",
+         "abbreviation": "FGM",
+         "displayValue": "17"
+        },
+        {
+         "name": "fieldGoalPct",
+         "abbreviation": "FG%",
+         "displayValue": "29.3"
+        },
+        {
+         "name": "freeThrowPct",
+         "abbreviation": "FT%",
+         "displayValue": "57.1"
+        },
+        {
+         "name": "freeThrowsAttempted",
+         "abbreviation": "FTA",
+         "displayValue": "7"
+        },
+        {
+         "name": "freeThrowsMade",
+         "abbreviation": "FTM",
+         "displayValue": "4"
+        },
+        {
+         "name": "points",
+         "abbreviation": "PTS",
+         "displayValue": "43"
+        },
+        {
+         "name": "threePointFieldGoalsAttempted",
+         "abbreviation": "3PA",
+         "displayValue": "19"
+        },
+        {
+         "name": "threePointFieldGoalsMade",
+         "abbreviation": "3PM",
+         "displayValue": "5"
+        },
+        {
+         "name": "avgPoints",
+         "abbreviation": "PTS",
+         "displayValue": "43.0"
+        },
+        {
+         "name": "avgAssists",
+         "abbreviation": "AST",
+         "displayValue": "10.0"
+        },
+        {
+         "name": "threePointFieldGoalPct",
+         "abbreviation": "3P%",
+         "displayValue": "26.3"
+        }
+       ],
+       "leaders": [
+        {
+         "name": "points",
+         "displayName": "Points",
+         "shortDisplayName": "Pts",
+         "abbreviation": "Pts",
+         "leaders": [
+          {
+           "displayValue": "11",
+           "value": 11,
+           "athlete": {
+            "id": "4898426",
+            "fullName": "Tracey Bershers",
+            "displayName": "Tracey Bershers",
+            "shortName": "T. Bershers",
+            "links": [
+             {
+              "rel": [
+               "playercard",
+               "desktop",
+               "athlete"
+              ],
+              "href": "https://www.espn.com/womens-college-basketball/player/_/id/4898426/tracey-bershers"
+             }
+            ],
+            "headshot": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/4898426.png",
+            "jersey": "24",
+            "position": {
+             "abbreviation": "F"
+            },
+            "team": {
+             "id": "338"
+            },
+            "active": true
+           },
+           "team": {
+            "id": "338"
+           }
+          }
+         ]
+        },
+        {
+         "name": "rebounds",
+         "displayName": "Rebounds",
+         "shortDisplayName": "Reb",
+         "abbreviation": "Reb",
+         "leaders": [
+          {
+           "displayValue": "12",
+           "value": 12,
+           "athlete": {
+            "id": "5312246",
+            "fullName": "Madyson Elliott",
+            "displayName": "Madyson Elliott",
+            "shortName": "M. Elliott",
+            "links": [
+             {
+              "rel": [
+               "playercard",
+               "desktop",
+               "athlete"
+              ],
+              "href": "https://www.espn.com/womens-college-basketball/player/_/id/5312246/madyson-elliott"
+             }
+            ],
+            "headshot": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/5312246.png",
+            "jersey": "0",
+            "position": {
+             "abbreviation": "G"
+            },
+            "team": {
+             "id": "338"
+            },
+            "active": true
+           },
+           "team": {
+            "id": "338"
+           }
+          }
+         ]
+        },
+        {
+         "name": "assists",
+         "displayName": "Assists",
+         "shortDisplayName": "Ast",
+         "abbreviation": "Ast",
+         "leaders": [
+          {
+           "displayValue": "4",
+           "value": 4,
+           "athlete": {
+            "id": "5240602",
+            "fullName": "Kaelyn Flowers",
+            "displayName": "Kaelyn Flowers",
+            "shortName": "K. Flowers",
+            "links": [
+             {
+              "rel": [
+               "playercard",
+               "desktop",
+               "athlete"
+              ],
+              "href": "https://www.espn.com/womens-college-basketball/player/_/id/5240602/kaelyn-flowers"
+             }
+            ],
+            "headshot": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/5240602.png",
+            "jersey": "12",
+            "position": {
+             "abbreviation": "G"
+            },
+            "team": {
+             "id": "338"
+            },
+            "active": true
+           },
+           "team": {
+            "id": "338"
+           }
+          }
+         ]
+        },
+        {
+         "name": "rating",
+         "displayName": "Rating",
+         "shortDisplayName": "RAT",
+         "abbreviation": "RAT",
+         "leaders": [
+          {
+           "displayValue": "11 PTS, 9 REB",
+           "value": 25.600000381469727,
+           "athlete": {
+            "id": "4898426",
+            "fullName": "Tracey Bershers",
+            "displayName": "Tracey Bershers",
+            "shortName": "T. Bershers",
+            "links": [
+             {
+              "rel": [
+               "playercard",
+               "desktop",
+               "athlete"
+              ],
+              "href": "https://www.espn.com/womens-college-basketball/player/_/id/4898426/tracey-bershers"
+             }
+            ],
+            "headshot": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/4898426.png",
+            "jersey": "24",
+            "position": {
+             "abbreviation": "F"
+            },
+            "team": {
+             "id": "338"
+            },
+            "active": true
+           },
+           "team": {
+            "id": "338"
+           }
+          }
+         ]
+        }
+       ],
+       "curatedRank": {
+        "current": 99
+       },
+       "records": [
+        {
+         "name": "overall",
+         "abbreviation": "Game",
+         "type": "total",
+         "summary": "4-5"
+        },
+        {
+         "name": "Home",
+         "type": "home",
+         "summary": "4-1"
+        },
+        {
+         "name": "Road",
+         "type": "road",
+         "summary": "0-4"
+        },
+        {
+         "name": "vs. Conf.",
+         "type": "vsconf",
+         "summary": "0-0"
+        }
+       ]
+      }
+     ],
+     "notes": [],
+     "status": {
+      "clock": 0,
+      "displayClock": "0:00",
+      "period": 4,
+      "type": {
+       "id": "3",
+       "name": "STATUS_FINAL",
+       "state": "post",
+       "completed": true,
+       "description": "Final",
+       "detail": "Final",
+       "shortDetail": "Final"
+      }
+     },
+     "broadcasts": [
+      {
+       "market": "national",
+       "names": [
+        "ESPN+"
+       ]
+      }
+     ],
+     "format": {
+      "regulation": {
+       "periods": 4
+      }
+     },
+     "startDate": "2026-12-02T22:00Z",
+     "broadcast": "ESPN+",
+     "geoBroadcasts": [
+      {
+       "type": {
+        "id": "4",
+        "shortName": "Streaming"
+       },
+       "market": {
+        "id": "1",
+        "type": "National"
+       },
+       "media": {
+        "shortName": "ESPN+",
+        "logo": "https://a.espncdn.com/guid/322a7e47-3cdb-3b5c-ab1b-678e1f2c27e5/logos/default.png",
+        "darkLogo": "https://a.espncdn.com/guid/322a7e47-3cdb-3b5c-ab1b-678e1f2c27e5/logos/default-dark.png"
+       },
+       "lang": "en",
+       "region": "us"
+      }
+     ],
+     "highlights": [
+      {
+       "id": 50669054,
+       "cerebroId": "6b10b375f1aa9419d0a752e2",
+       "source": "espn",
+       "headline": "Kennesaw State Owls vs. Charlotte 49ers: Game Highlights",
+       "description": "Kennesaw State Owls vs. Charlotte 49ers: Game Highlights",
+       "lastModified": "2026-12-03T00:10:35Z",
+       "originalPublishDate": "2026-12-03T00:10:30Z",
+       "duration": 79,
+       "timeRestrictions": {
+        "embargoDate": "2026-12-03T00:10:27Z",
+        "expirationDate": "2037-12-31T05:00:00Z"
+       },
+       "deviceRestrictions": {
+        "devices": [
+         "settop",
+         "tablet",
+         "handset",
+         "ipad",
+         "desktop"
+        ],
+        "type": "whitelist"
+       },
+       "thumbnail": "https://espnmedia-cdn.akamaized.net/espn/media/common/wsc/2026/1203/0fc6c3ba-15b3-4197-bcc2-13131cc9f0b2/0fc6c3ba-15b3-4197-bcc2-13131cc9f0b2.jpg",
+       "links": {
+        "api": {
+         "artwork": {
+          "href": "https://artwork.api.espn.com/artwork/collections/media/bb3f96ab-409d-4bf5-b05c-4f545555b9c1"
+         },
+         "self": {
+          "href": "https://content.core.api.espn.com/v1/video/clips/50669054"
+         }
+        },
+        "mobile": {
+         "href": "https://watch.auth.api.espn.com/video/auth/brightcove/bb3f96ab-409d-4bf5-b05c-4f545555b9c1/asset?UMADPARAMreferer=https://www.espn.com/video/clip/_/id/50669054/game-highlights",
+         "alert": {
+          "href": "https://m.espn.com/general/video/videoAlert?vid=50669054"
+         },
+         "progressiveDownload": {
+          "href": "https://watch.auth.api.espn.com/video/auth/brightcove/bb3f96ab-409d-4bf5-b05c-4f545555b9c1/asset?UMADPARAMreferer=https://www.espn.com/video/clip/_/id/50669054/game-highlights"
+         },
+         "source": {
+          "href": "https://espnmedia-cdn.akamaized.net/espn/media/16x9/wsc/2026/1203/0fc6c3ba-15b3-4197-bcc2-13131cc9f0b2/0fc6c3ba-15b3-4197-bcc2-13131cc9f0b2.mp4"
+         },
+         "streaming": {
+          "href": "https://watch.auth.api.espn.com/video/auth/brightcove/bb3f96ab-409d-4bf5-b05c-4f545555b9c1/asset?UMADPARAMreferer=https://www.espn.com/video/clip/_/id/50669054/game-highlights"
+         }
+        },
+        "source": {
+         "href": "https://espnmedia-cdn.akamaized.net/espn/media/16x9/wsc/2026/1203/0fc6c3ba-15b3-4197-bcc2-13131cc9f0b2/0fc6c3ba-15b3-4197-bcc2-13131cc9f0b2.mp4",
+         "HD": {
+          "href": "https://espnmedia-cdn.akamaized.net/espn/media/16x9/wsc/2026/1203/0fc6c3ba-15b3-4197-bcc2-13131cc9f0b2/0fc6c3ba-15b3-4197-bcc2-13131cc9f0b2.mp4"
+         },
+         "HLS": {
+          "href": "https://cmp-espn.media.dssott.com/opp/hls/espn/wsc/2026/1203/0fc6c3ba-15b3-4197-bcc2-13131cc9f0b2/0fc6c3ba-15b3-4197-bcc2-13131cc9f0b2/playlist.m3u8",
+          "9x16": {
+           "href": "https://cmp-espn.media.dssott.com/opp/hls/espn/9x16/wsc/2026/1203/0fc6c3ba-15b3-4197-bcc2-13131cc9f0b2/0fc6c3ba-15b3-4197-bcc2-13131cc9f0b2/playlist.m3u8"
+          },
+          "HD": {
+           "href": "https://cmp-espn.media.dssott.com/opp/hls/espn/wsc/2026/1203/0fc6c3ba-15b3-4197-bcc2-13131cc9f0b2/0fc6c3ba-15b3-4197-bcc2-13131cc9f0b2/playlist.m3u8"
+          },
+          "cmaf": {
+           "href": "https://cmp-espn.media.dssott.com/opp/cmaf/espn/wsc/2026/1203/0fc6c3ba-15b3-4197-bcc2-13131cc9f0b2/0fc6c3ba-15b3-4197-bcc2-13131cc9f0b2/playlist.m3u8",
+           "9x16": {
+            "href": "https://cmp-espn.media.dssott.com/opp/cmaf/espn/9x16/wsc/2026/1203/0fc6c3ba-15b3-4197-bcc2-13131cc9f0b2/0fc6c3ba-15b3-4197-bcc2-13131cc9f0b2/playlist.m3u8"
+           },
+           "cmb": {
+            "href": "https://cmp-espn.media.dssott.com/opp/cmaf/espn/cmb/wsc/2026/1203/0fc6c3ba-15b3-4197-bcc2-13131cc9f0b2/0fc6c3ba-15b3-4197-bcc2-13131cc9f0b2/playlist.m3u8"
+           }
+          },
+          "cmb": {
+           "href": "https://cmp-espn.media.dssott.com/opp/hls/espn/cmb/wsc/2026/1203/0fc6c3ba-15b3-4197-bcc2-13131cc9f0b2/0fc6c3ba-15b3-4197-bcc2-13131cc9f0b2/playlist.m3u8"
+          },
+          "shield": {
+           "href": "https://watch.auth.api.espn.com/video/auth/media/bb3f96ab-409d-4bf5-b05c-4f545555b9c1/asset"
+          }
+         },
+         "flash": {
+          "href": "https://espnmedia-cdn.akamaized.net/espn/media/16x9/wsc/2026/1203/0fc6c3ba-15b3-4197-bcc2-13131cc9f0b2/0fc6c3ba-15b3-4197-bcc2-13131cc9f0b2.mp4"
+         },
+         "full": {
+          "href": "https://espnmedia-cdn.akamaized.net/espn/media/16x9/wsc/2026/1203/0fc6c3ba-15b3-4197-bcc2-13131cc9f0b2/0fc6c3ba-15b3-4197-bcc2-13131cc9f0b2.mp4"
+         },
+         "mezzanine": {
+          "href": "https://espnmedia-cdn.akamaized.net/espn/media/16x9/wsc/2026/1203/0fc6c3ba-15b3-4197-bcc2-13131cc9f0b2/0fc6c3ba-15b3-4197-bcc2-13131cc9f0b2.mp4"
+         }
+        },
+        "sportscenter": {
+         "href": "sportscenter://x-callback-url/showVideo?videoID=50669054&videoDSI=6f26b8a2193ab"
+        },
+        "web": {
+         "href": "https://www.espn.com/video/clip/_/id/50669054/game-highlights",
+         "self": {
+          "href": "https://www.espn.com/video/clip/_/id/50669054/game-highlights",
+          "dsi": {
+           "href": "https://www.espn.com/video/clip?id=6f26b8a2193ab"
+          }
+         }
+        }
+       },
+       "ad": {
+        "bundle": "sportscenter",
+        "sport": "ncw"
+       },
+       "tracking": {
+        "coverageType": "Final Game Highlight",
+        "leagueName": "NCAA Women's Basketball",
+        "program": "NCAA Womens Basketball",
+        "sportName": "basketball",
+        "trackingId": "dm_20261202_NCW_kennesaw_state_owls_vs_charlotte_49ers_game_highlights",
+        "trackingName": "NCW_One-Play (Kennesaw State Owls vs. Charlotte 49ers: Game Highlights) 2026/12/02 ESHEET"
+       }
+      }
+     ]
+    }
+   ],
+   "links": [
+    {
+     "language": "en-US",
+     "rel": [
+      "summary",
+      "desktop",
+      "event"
+     ],
+     "href": "https://www.espn.com/womens-college-basketball/game/_/gameId/401926027/kennesaw-st-charlotte",
+     "text": "Gamecast",
+     "shortText": "Gamecast",
+     "isExternal": false,
+     "isPremium": false
+    },
+    {
+     "language": "en-US",
+     "rel": [
+      "boxscore",
+      "desktop",
+      "event"
+     ],
+     "href": "https://www.espn.com/womens-college-basketball/boxscore/_/gameId/401926027",
+     "text": "Box Score",
+     "shortText": "Box Score",
+     "isExternal": false,
+     "isPremium": false
+    },
+    {
+     "language": "en-US",
+     "rel": [
+      "highlights",
+      "desktop"
+     ],
+     "href": "https://www.espn.com/womens-college-basketball/video?gameId=401926027",
+     "text": "Highlights",
+     "shortText": "Highlights",
+     "isExternal": false,
+     "isPremium": false
+    },
+    {
+     "language": "en-US",
+     "rel": [
+      "pbp",
+      "desktop",
+      "event"
+     ],
+     "href": "https://www.espn.com/womens-college-basketball/playbyplay/_/gameId/401926027",
+     "text": "Play-by-Play",
+     "shortText": "Play-by-Play",
+     "isExternal": false,
+     "isPremium": false
+    }
+   ],
+   "status": {
+    "clock": 0,
+    "displayClock": "0:00",
+    "period": 4,
+    "type": {
+     "id": "3",
+     "name": "STATUS_FINAL",
+     "state": "post",
+     "completed": true,
+     "description": "Final",
+     "detail": "Final",
+     "shortDetail": "Final"
+    }
+   }
+  },
+  {
+   "id": "401929016",
+   "uid": "s:40~l:54~e:401929016",
+   "date": "2026-12-02T23:00Z",
+   "name": "Western Kentucky Lady Toppers at Campbell Fighting Camels",
+   "shortName": "WKU @ CAM",
+   "season": {
+    "year": 2027,
+    "type": 2,
+    "slug": "regular-season"
+   },
+   "competitions": [
+    {
+     "id": "401929016",
+     "uid": "s:40~l:54~e:401929016~c:401929016",
+     "date": "2026-12-02T23:00Z",
+     "attendance": 645,
+     "type": {
+      "id": "1",
+      "abbreviation": "STD"
+     },
+     "timeValid": true,
+     "neutralSite": false,
+     "conferenceCompetition": false,
+     "playByPlayAvailable": true,
+     "recent": false,
+     "venue": {
+      "id": "1906",
+      "fullName": "John W. Pope Jr. Convocation Center",
+      "address": {
+       "city": "Buies Creek",
+       "state": "NC"
+      },
+      "indoor": true
+     },
+     "competitors": [
+      {
+       "id": "2097",
+       "uid": "s:40~l:54~t:2097",
+       "type": "team",
+       "order": 0,
+       "homeAway": "home",
+       "winner": true,
+       "team": {
+        "id": "2097",
+        "uid": "s:40~l:54~t:2097",
+        "location": "Campbell",
+        "name": "Fighting Camels",
+        "abbreviation": "CAM",
+        "displayName": "Campbell Fighting Camels",
+        "shortDisplayName": "Campbell",
+        "color": "000000",
+        "isActive": true,
+        "venue": {
+         "id": "1906"
+        },
+        "links": [
+         {
+          "rel": [
+           "clubhouse",
+           "desktop",
+           "team"
+          ],
+          "href": "https://www.espn.com/womens-college-basketball/team/_/id/2097/campbell-fighting-camels",
+          "text": "Clubhouse",
+          "isExternal": false,
+          "isPremium": false
+         },
+         {
+          "rel": [
+           "clubhouse",
+           "mobile",
+           "team"
+          ],
+          "href": "https://m.espn.com/ncw/clubhouse?teamId=2097",
+          "text": "Clubhouse",
+          "isExternal": false,
+          "isPremium": false
+         },
+         {
+          "rel": [
+           "roster",
+           "desktop",
+           "team"
+          ],
+          "href": "https://www.espn.com/womens-college-basketball/team/roster/_/id/2097",
+          "text": "Roster",
+          "isExternal": false,
+          "isPremium": false
+         },
+         {
+          "rel": [
+           "roster",
+           "sportscenter",
+           "app",
+           "team"
+          ],
+          "href": "sportscenter://x-callback-url/showClubhouse?uid=s:40~l:54~t:2097&section=roster",
+          "text": "Roster",
+          "isExternal": false,
+          "isPremium": false
+         },
+         {
+          "rel": [
+           "stats",
+           "desktop",
+           "team"
+          ],
+          "href": "https://www.espn.com/womens-college-basketball/team/stats/_/id/2097",
+          "text": "Statistics",
+          "isExternal": false,
+          "isPremium": false
+         },
+         {
+          "rel": [
+           "stats",
+           "sportscenter",
+           "app",
+           "team"
+          ],
+          "href": "sportscenter://x-callback-url/showClubhouse?uid=s:40~l:54~t:2097&section=stats",
+          "text": "Statistics",
+          "isExternal": false,
+          "isPremium": false
+         },
+         {
+          "rel": [
+           "schedule",
+           "desktop",
+           "team"
+          ],
+          "href": "https://www.espn.com/womens-college-basketball/team/schedule/_/id/2097",
+          "text": "Schedule",
+          "isExternal": false,
+          "isPremium": false
+         },
+         {
+          "rel": [
+           "schedule",
+           "sportscenter",
+           "app",
+           "team"
+          ],
+          "href": "sportscenter://x-callback-url/showClubhouse?uid=s:40~l:54~t:2097&section=scores",
+          "text": "Schedule",
+          "isExternal": false,
+          "isPremium": false
+         }
+        ],
+        "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2097.png",
+        "logoDark": "https://a.espncdn.com/i/teamlogos/ncaa/500-dark/2097.png",
+        "conferenceId": "10"
+       },
+       "score": "82",
+       "linescores": [
+        {
+         "value": 14,
+         "displayValue": "14",
+         "period": 1
+        },
+        {
+         "value": 15,
+         "displayValue": "15",
+         "period": 2
+        },
+        {
+         "value": 20,
+         "displayValue": "20",
+         "period": 3
+        },
+        {
+         "value": 16,
+         "displayValue": "16",
+         "period": 4
+        },
+        {
+         "value": 17,
+         "displayValue": "17",
+         "period": 5
+        }
+       ],
+       "statistics": [
+        {
+         "name": "rebounds",
+         "abbreviation": "REB",
+         "displayValue": "43"
+        },
+        {
+         "name": "avgRebounds",
+         "abbreviation": "REB",
+         "displayValue": "43.0"
+        },
+        {
+         "name": "assists",
+         "abbreviation": "AST",
+         "displayValue": "15"
+        },
+        {
+         "name": "fieldGoalsAttempted",
+         "abbreviation": "FGA",
+         "displayValue": "64"
+        },
+        {
+         "name": "fieldGoalsMade",
+         "abbreviation": "FGM",
+         "displayValue": "31"
+        },
+        {
+         "name": "fieldGoalPct",
+         "abbreviation": "FG%",
+         "displayValue": "48.4"
+        },
+        {
+         "name": "freeThrowPct",
+         "abbreviation": "FT%",
+         "displayValue": "84.2"
+        },
+        {
+         "name": "freeThrowsAttempted",
+         "abbreviation": "FTA",
+         "displayValue": "19"
+        },
+        {
+         "name": "freeThrowsMade",
+         "abbreviation": "FTM",
+         "displayValue": "16"
+        },
+        {
+         "name": "points",
+         "abbreviation": "PTS",
+         "displayValue": "82"
+        },
+        {
+         "name": "threePointFieldGoalsAttempted",
+         "abbreviation": "3PA",
+         "displayValue": "16"
+        },
+        {
+         "name": "threePointFieldGoalsMade",
+         "abbreviation": "3PM",
+         "displayValue": "4"
+        },
+        {
+         "name": "avgPoints",
+         "abbreviation": "PTS",
+         "displayValue": "82.0"
+        },
+        {
+         "name": "avgAssists",
+         "abbreviation": "AST",
+         "displayValue": "15.0"
+        },
+        {
+         "name": "threePointFieldGoalPct",
+         "abbreviation": "3P%",
+         "displayValue": "25.0"
+        }
+       ],
+       "leaders": [
+        {
+         "name": "points",
+         "displayName": "Points",
+         "shortDisplayName": "Pts",
+         "abbreviation": "Pts",
+         "leaders": [
+          {
+           "displayValue": "20",
+           "value": 20,
+           "athlete": {
+            "id": "5239386",
+            "fullName": "Jasmine Felton",
+            "displayName": "Jasmine Felton",
+            "shortName": "J. Felton",
+            "links": [
+             {
+              "rel": [
+               "playercard",
+               "desktop",
+               "athlete"
+              ],
+              "href": "https://www.espn.com/womens-college-basketball/player/_/id/5239386/jasmine-felton"
+             }
+            ],
+            "headshot": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/5239386.png",
+            "jersey": "23",
+            "position": {
+             "abbreviation": "G"
+            },
+            "team": {
+             "id": "2097"
+            },
+            "active": true
+           },
+           "team": {
+            "id": "2097"
+           }
+          }
+         ]
+        },
+        {
+         "name": "rebounds",
+         "displayName": "Rebounds",
+         "shortDisplayName": "Reb",
+         "abbreviation": "Reb",
+         "leaders": [
+          {
+           "displayValue": "8",
+           "value": 8,
+           "athlete": {
+            "id": "5239386",
+            "fullName": "Jasmine Felton",
+            "displayName": "Jasmine Felton",
+            "shortName": "J. Felton",
+            "links": [
+             {
+              "rel": [
+               "playercard",
+               "desktop",
+               "athlete"
+              ],
+              "href": "https://www.espn.com/womens-college-basketball/player/_/id/5239386/jasmine-felton"
+             }
+            ],
+            "headshot": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/5239386.png",
+            "jersey": "23",
+            "position": {
+             "abbreviation": "G"
+            },
+            "team": {
+             "id": "2097"
+            },
+            "active": true
+           },
+           "team": {
+            "id": "2097"
+           }
+          }
+         ]
+        },
+        {
+         "name": "assists",
+         "displayName": "Assists",
+         "shortDisplayName": "Ast",
+         "abbreviation": "Ast",
+         "leaders": [
+          {
+           "displayValue": "3",
+           "value": 3,
+           "athlete": {
+            "id": "5239386",
+            "fullName": "Jasmine Felton",
+            "displayName": "Jasmine Felton",
+            "shortName": "J. Felton",
+            "links": [
+             {
+              "rel": [
+               "playercard",
+               "desktop",
+               "athlete"
+              ],
+              "href": "https://www.espn.com/womens-college-basketball/player/_/id/5239386/jasmine-felton"
+             }
+            ],
+            "headshot": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/5239386.png",
+            "jersey": "23",
+            "position": {
+             "abbreviation": "G"
+            },
+            "team": {
+             "id": "2097"
+            },
+            "active": true
+           },
+           "team": {
+            "id": "2097"
+           }
+          }
+         ]
+        },
+        {
+         "name": "rating",
+         "displayName": "Rating",
+         "shortDisplayName": "RAT",
+         "abbreviation": "RAT",
+         "leaders": [
+          {
+           "displayValue": "20 PTS, 6 REB",
+           "value": 35.29999923706055,
+           "athlete": {
+            "id": "5458378",
+            "fullName": "Hana Predojevic",
+            "displayName": "Hana Predojevic",
+            "shortName": "H. Predojevic",
+            "links": [
+             {
+              "rel": [
+               "playercard",
+               "desktop",
+               "athlete"
+              ],
+              "href": "https://www.espn.com/womens-college-basketball/player/_/id/5458378/hana-predojevic"
+             }
+            ],
+            "headshot": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/5458378.png",
+            "jersey": "11",
+            "position": {
+             "abbreviation": "F"
+            },
+            "team": {
+             "id": "2097"
+            },
+            "active": true
+           },
+           "team": {
+            "id": "2097"
+           }
+          }
+         ]
+        }
+       ],
+       "curatedRank": {
+        "current": 99
+       },
+       "records": [
+        {
+         "name": "overall",
+         "abbreviation": "Game",
+         "type": "total",
+         "summary": "2-8"
+        },
+        {
+         "name": "Home",
+         "type": "home",
+         "summary": "2-4"
+        },
+        {
+         "name": "Road",
+         "type": "road",
+         "summary": "0-4"
+        },
+        {
+         "name": "vs. Conf.",
+         "type": "vsconf",
+         "summary": "0-0"
+        }
+       ]
+      },
+      {
+       "id": "98",
+       "uid": "s:40~l:54~t:98",
+       "type": "team",
+       "order": 1,
+       "homeAway": "away",
+       "winner": false,
+       "team": {
+        "id": "98",
+        "uid": "s:40~l:54~t:98",
+        "location": "Western Kentucky",
+        "name": "Lady Toppers",
+        "abbreviation": "WKU",
+        "displayName": "Western Kentucky Lady Toppers",
+        "shortDisplayName": "Western KY",
+        "color": "e13a3e",
+        "alternateColor": "ffffff",
+        "isActive": true,
+        "venue": {
+         "id": "1971"
+        },
+        "links": [
+         {
+          "rel": [
+           "clubhouse",
+           "desktop",
+           "team"
+          ],
+          "href": "https://www.espn.com/womens-college-basketball/team/_/id/98/western-kentucky-lady-toppers",
+          "text": "Clubhouse",
+          "isExternal": false,
+          "isPremium": false
+         },
+         {
+          "rel": [
+           "clubhouse",
+           "mobile",
+           "team"
+          ],
+          "href": "https://m.espn.com/ncw/clubhouse?teamId=98",
+          "text": "Clubhouse",
+          "isExternal": false,
+          "isPremium": false
+         },
+         {
+          "rel": [
+           "roster",
+           "desktop",
+           "team"
+          ],
+          "href": "https://www.espn.com/womens-college-basketball/team/roster/_/id/98",
+          "text": "Roster",
+          "isExternal": false,
+          "isPremium": false
+         },
+         {
+          "rel": [
+           "roster",
+           "sportscenter",
+           "app",
+           "team"
+          ],
+          "href": "sportscenter://x-callback-url/showClubhouse?uid=s:40~l:54~t:98&section=roster",
+          "text": "Roster",
+          "isExternal": false,
+          "isPremium": false
+         },
+         {
+          "rel": [
+           "stats",
+           "desktop",
+           "team"
+          ],
+          "href": "https://www.espn.com/womens-college-basketball/team/stats/_/id/98",
+          "text": "Statistics",
+          "isExternal": false,
+          "isPremium": false
+         },
+         {
+          "rel": [
+           "stats",
+           "sportscenter",
+           "app",
+           "team"
+          ],
+          "href": "sportscenter://x-callback-url/showClubhouse?uid=s:40~l:54~t:98&section=stats",
+          "text": "Statistics",
+          "isExternal": false,
+          "isPremium": false
+         },
+         {
+          "rel": [
+           "schedule",
+           "desktop",
+           "team"
+          ],
+          "href": "https://www.espn.com/womens-college-basketball/team/schedule/_/id/98",
+          "text": "Schedule",
+          "isExternal": false,
+          "isPremium": false
+         },
+         {
+          "rel": [
+           "schedule",
+           "sportscenter",
+           "app",
+           "team"
+          ],
+          "href": "sportscenter://x-callback-url/showClubhouse?uid=s:40~l:54~t:98&section=scores",
+          "text": "Schedule",
+          "isExternal": false,
+          "isPremium": false
+         }
+        ],
+        "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/98.png",
+        "logoDark": "https://a.espncdn.com/i/teamlogos/ncaa/500-dark/98.png",
+        "conferenceId": "11"
+       },
+       "score": "79",
+       "linescores": [
+        {
+         "value": 14,
+         "displayValue": "14",
+         "period": 1
+        },
+        {
+         "value": 17,
+         "displayValue": "17",
+         "period": 2
+        },
+        {
+         "value": 17,
+         "displayValue": "17",
+         "period": 3
+        },
+        {
+         "value": 17,
+         "displayValue": "17",
+         "period": 4
+        },
+        {
+         "value": 14,
+         "displayValue": "14",
+         "period": 5
+        }
+       ],
+       "statistics": [
+        {
+         "name": "rebounds",
+         "abbreviation": "REB",
+         "displayValue": "45"
+        },
+        {
+         "name": "avgRebounds",
+         "abbreviation": "REB",
+         "displayValue": "45.0"
+        },
+        {
+         "name": "assists",
+         "abbreviation": "AST",
+         "displayValue": "15"
+        },
+        {
+         "name": "fieldGoalsAttempted",
+         "abbreviation": "FGA",
+         "displayValue": "77"
+        },
+        {
+         "name": "fieldGoalsMade",
+         "abbreviation": "FGM",
+         "displayValue": "30"
+        },
+        {
+         "name": "fieldGoalPct",
+         "abbreviation": "FG%",
+         "displayValue": "39.0"
+        },
+        {
+         "name": "freeThrowPct",
+         "abbreviation": "FT%",
+         "displayValue": "52.4"
+        },
+        {
+         "name": "freeThrowsAttempted",
+         "abbreviation": "FTA",
+         "displayValue": "21"
+        },
+        {
+         "name": "freeThrowsMade",
+         "abbreviation": "FTM",
+         "displayValue": "11"
+        },
+        {
+         "name": "points",
+         "abbreviation": "PTS",
+         "displayValue": "79"
+        },
+        {
+         "name": "threePointFieldGoalsAttempted",
+         "abbreviation": "3PA",
+         "displayValue": "22"
+        },
+        {
+         "name": "threePointFieldGoalsMade",
+         "abbreviation": "3PM",
+         "displayValue": "8"
+        },
+        {
+         "name": "avgPoints",
+         "abbreviation": "PTS",
+         "displayValue": "79.0"
+        },
+        {
+         "name": "avgAssists",
+         "abbreviation": "AST",
+         "displayValue": "15.0"
+        },
+        {
+         "name": "threePointFieldGoalPct",
+         "abbreviation": "3P%",
+         "displayValue": "36.4"
+        }
+       ],
+       "leaders": [
+        {
+         "name": "points",
+         "displayName": "Points",
+         "shortDisplayName": "Pts",
+         "abbreviation": "Pts",
+         "leaders": [
+          {
+           "displayValue": "14",
+           "value": 14,
+           "athlete": {
+            "id": "5240170",
+            "fullName": "Hayven Smith",
+            "displayName": "Hayven Smith",
+            "shortName": "H. Smith",
+            "links": [
+             {
+              "rel": [
+               "playercard",
+               "desktop",
+               "athlete"
+              ],
+              "href": "https://www.espn.com/womens-college-basketball/player/_/id/5240170/hayven-smith"
+             }
+            ],
+            "headshot": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/5240170.png",
+            "jersey": "14",
+            "position": {
+             "abbreviation": "F"
+            },
+            "team": {
+             "id": "98"
+            },
+            "active": true
+           },
+           "team": {
+            "id": "98"
+           }
+          }
+         ]
+        },
+        {
+         "name": "rebounds",
+         "displayName": "Rebounds",
+         "shortDisplayName": "Reb",
+         "abbreviation": "Reb",
+         "leaders": [
+          {
+           "displayValue": "15",
+           "value": 15,
+           "athlete": {
+            "id": "5108355",
+            "fullName": "Josie Gilvin",
+            "displayName": "Josie Gilvin",
+            "shortName": "J. Gilvin",
+            "links": [
+             {
+              "rel": [
+               "playercard",
+               "desktop",
+               "athlete"
+              ],
+              "href": "https://www.espn.com/womens-college-basketball/player/_/id/5108355/josie-gilvin"
+             }
+            ],
+            "headshot": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/5108355.png",
+            "jersey": "6",
+            "position": {
+             "abbreviation": "G"
+            },
+            "team": {
+             "id": "98"
+            },
+            "active": true
+           },
+           "team": {
+            "id": "98"
+           }
+          }
+         ]
+        },
+        {
+         "name": "assists",
+         "displayName": "Assists",
+         "shortDisplayName": "Ast",
+         "abbreviation": "Ast",
+         "leaders": [
+          {
+           "displayValue": "5",
+           "value": 5,
+           "athlete": {
+            "id": "5241101",
+            "fullName": "Trinity Rowe",
+            "displayName": "Trinity Rowe",
+            "shortName": "T. Rowe",
+            "links": [
+             {
+              "rel": [
+               "playercard",
+               "desktop",
+               "athlete"
+              ],
+              "href": "https://www.espn.com/womens-college-basketball/player/_/id/5241101/trinity-rowe"
+             }
+            ],
+            "headshot": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/5241101.png",
+            "jersey": "11",
+            "position": {
+             "abbreviation": "G"
+            },
+            "team": {
+             "id": "98"
+            },
+            "active": true
+           },
+           "team": {
+            "id": "98"
+           }
+          }
+         ]
+        },
+        {
+         "name": "rating",
+         "displayName": "Rating",
+         "shortDisplayName": "RAT",
+         "abbreviation": "RAT",
+         "leaders": [
+          {
+           "displayValue": "14 PTS, 9 REB",
+           "value": 27,
+           "athlete": {
+            "id": "5240170",
+            "fullName": "Hayven Smith",
+            "displayName": "Hayven Smith",
+            "shortName": "H. Smith",
+            "links": [
+             {
+              "rel": [
+               "playercard",
+               "desktop",
+               "athlete"
+              ],
+              "href": "https://www.espn.com/womens-college-basketball/player/_/id/5240170/hayven-smith"
+             }
+            ],
+            "headshot": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/5240170.png",
+            "jersey": "14",
+            "position": {
+             "abbreviation": "F"
+            },
+            "team": {
+             "id": "98"
+            },
+            "active": true
+           },
+           "team": {
+            "id": "98"
+           }
+          }
+         ]
+        }
+       ],
+       "curatedRank": {
+        "current": 99
+       },
+       "records": [
+        {
+         "name": "overall",
+         "abbreviation": "Game",
+         "type": "total",
+         "summary": "5-3"
+        },
+        {
+         "name": "Home",
+         "type": "home",
+         "summary": "3-1"
+        },
+        {
+         "name": "Road",
+         "type": "road",
+         "summary": "1-2"
+        },
+        {
+         "name": "vs. Conf.",
+         "type": "vsconf",
+         "summary": "0-0"
+        }
+       ]
+      }
+     ],
+     "notes": [],
+     "status": {
+      "clock": 0,
+      "displayClock": "0:00",
+      "period": 5,
+      "type": {
+       "id": "3",
+       "name": "STATUS_FINAL",
+       "state": "post",
+       "completed": true,
+       "description": "Final",
+       "detail": "Final/OT",
+       "shortDetail": "Final/OT",
+       "altDetail": "OT"
+      }
+     },
+     "broadcasts": [
+      {
+       "market": "home",
+       "names": [
+        "FloSports"
+       ]
+      }
+     ],
+     "format": {
+      "regulation": {
+       "periods": 4
+      }
+     },
+     "startDate": "2026-12-02T23:00Z",
+     "broadcast": "",
+     "geoBroadcasts": [
+      {
+       "type": {
+        "id": "4",
+        "shortName": "Streaming"
+       },
+       "market": {
+        "id": "2",
+        "type": "Home"
+       },
+       "media": {
+        "shortName": "FloSports"
+       },
+       "lang": "en",
+       "region": "us"
+      }
+     ],
+     "highlights": []
+    }
+   ],
+   "links": [
+    {
+     "language": "en-US",
+     "rel": [
+      "summary",
+      "desktop",
+      "event"
+     ],
+     "href": "https://www.espn.com/womens-college-basketball/game/_/gameId/401929016/western-ky-campbell",
+     "text": "Gamecast",
+     "shortText": "Gamecast",
+     "isExternal": false,
+     "isPremium": false
+    },
+    {
+     "language": "en-US",
+     "rel": [
+      "boxscore",
+      "desktop",
+      "event"
+     ],
+     "href": "https://www.espn.com/womens-college-basketball/boxscore/_/gameId/401929016",
+     "text": "Box Score",
+     "shortText": "Box Score",
+     "isExternal": false,
+     "isPremium": false
+    },
+    {
+     "language": "en-US",
+     "rel": [
+      "pbp",
+      "desktop",
+      "event"
+     ],
+     "href": "https://www.espn.com/womens-college-basketball/playbyplay/_/gameId/401929016",
+     "text": "Play-by-Play",
+     "shortText": "Play-by-Play",
+     "isExternal": false,
+     "isPremium": false
+    }
+   ],
+   "status": {
+    "clock": 0,
+    "displayClock": "0:00",
+    "period": 5,
+    "type": {
+     "id": "3",
+     "name": "STATUS_FINAL",
+     "state": "post",
+     "completed": true,
+     "description": "Final",
+     "detail": "Final/OT",
+     "shortDetail": "Final/OT",
+     "altDetail": "OT"
+    }
+   }
+  },
+  {
+   "id": "401917732",
+   "uid": "s:40~l:54~e:401917732",
+   "date": "2026-12-03T01:00Z",
+   "name": "Saint Mary's Gaels at New Mexico State Aggies",
+   "shortName": "SMC @ NMSU",
+   "season": {
+    "year": 2027,
+    "type": 2,
+    "slug": "regular-season"
+   },
+   "competitions": [
+    {
+     "id": "401917732",
+     "uid": "s:40~l:54~e:401917732~c:401917732",
+     "date": "2026-12-03T01:00Z",
+     "attendance": 805,
+     "type": {
+      "id": "1",
+      "abbreviation": "STD"
+     },
+     "timeValid": true,
+     "neutralSite": false,
+     "conferenceCompetition": false,
+     "playByPlayAvailable": true,
+     "recent": false,
+     "venue": {
+      "id": "1937",
+      "fullName": "Pan American Center",
+      "address": {
+       "city": "Las Cruces",
+       "state": "NM"
+      },
+      "indoor": true
+     },
+     "competitors": [
+      {
+       "id": "166",
+       "uid": "s:40~l:54~t:166",
+       "type": "team",
+       "order": 0,
+       "homeAway": "home",
+       "winner": true,
+       "team": {
+        "id": "166",
+        "uid": "s:40~l:54~t:166",
+        "location": "New Mexico State",
+        "name": "Aggies",
+        "abbreviation": "NMSU",
+        "displayName": "New Mexico State Aggies",
+        "shortDisplayName": "New Mexico St",
+        "color": "7e141b",
+        "alternateColor": "231f20",
+        "isActive": true,
+        "venue": {
+         "id": "1937"
+        },
+        "links": [
+         {
+          "rel": [
+           "clubhouse",
+           "desktop",
+           "team"
+          ],
+          "href": "https://www.espn.com/womens-college-basketball/team/_/id/166/new-mexico-state-aggies",
+          "text": "Clubhouse",
+          "isExternal": false,
+          "isPremium": false
+         },
+         {
+          "rel": [
+           "clubhouse",
+           "mobile",
+           "team"
+          ],
+          "href": "https://m.espn.com/ncw/clubhouse?teamId=166",
+          "text": "Clubhouse",
+          "isExternal": false,
+          "isPremium": false
+         },
+         {
+          "rel": [
+           "roster",
+           "desktop",
+           "team"
+          ],
+          "href": "https://www.espn.com/womens-college-basketball/team/roster/_/id/166",
+          "text": "Roster",
+          "isExternal": false,
+          "isPremium": false
+         },
+         {
+          "rel": [
+           "roster",
+           "sportscenter",
+           "app",
+           "team"
+          ],
+          "href": "sportscenter://x-callback-url/showClubhouse?uid=s:40~l:54~t:166&section=roster",
+          "text": "Roster",
+          "isExternal": false,
+          "isPremium": false
+         },
+         {
+          "rel": [
+           "stats",
+           "desktop",
+           "team"
+          ],
+          "href": "https://www.espn.com/womens-college-basketball/team/stats/_/id/166",
+          "text": "Statistics",
+          "isExternal": false,
+          "isPremium": false
+         },
+         {
+          "rel": [
+           "stats",
+           "sportscenter",
+           "app",
+           "team"
+          ],
+          "href": "sportscenter://x-callback-url/showClubhouse?uid=s:40~l:54~t:166&section=stats",
+          "text": "Statistics",
+          "isExternal": false,
+          "isPremium": false
+         },
+         {
+          "rel": [
+           "schedule",
+           "desktop",
+           "team"
+          ],
+          "href": "https://www.espn.com/womens-college-basketball/team/schedule/_/id/166",
+          "text": "Schedule",
+          "isExternal": false,
+          "isPremium": false
+         },
+         {
+          "rel": [
+           "schedule",
+           "sportscenter",
+           "app",
+           "team"
+          ],
+          "href": "sportscenter://x-callback-url/showClubhouse?uid=s:40~l:54~t:166&section=scores",
+          "text": "Schedule",
+          "isExternal": false,
+          "isPremium": false
+         }
+        ],
+        "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/166.png",
+        "logoDark": "https://a.espncdn.com/i/teamlogos/ncaa/500-dark/166.png",
+        "conferenceId": "11"
+       },
+       "score": "60",
+       "linescores": [
+        {
+         "value": 11,
+         "displayValue": "11",
+         "period": 1
+        },
+        {
+         "value": 9,
+         "displayValue": "9",
+         "period": 2
+        },
+        {
+         "value": 22,
+         "displayValue": "22",
+         "period": 3
+        },
+        {
+         "value": 18,
+         "displayValue": "18",
+         "period": 4
+        }
+       ],
+       "statistics": [
+        {
+         "name": "rebounds",
+         "abbreviation": "REB",
+         "displayValue": "34"
+        },
+        {
+         "name": "avgRebounds",
+         "abbreviation": "REB",
+         "displayValue": "34.0"
+        },
+        {
+         "name": "assists",
+         "abbreviation": "AST",
+         "displayValue": "13"
+        },
+        {
+         "name": "fieldGoalsAttempted",
+         "abbreviation": "FGA",
+         "displayValue": "41"
+        },
+        {
+         "name": "fieldGoalsMade",
+         "abbreviation": "FGM",
+         "displayValue": "19"
+        },
+        {
+         "name": "fieldGoalPct",
+         "abbreviation": "FG%",
+         "displayValue": "46.3"
+        },
+        {
+         "name": "freeThrowPct",
+         "abbreviation": "FT%",
+         "displayValue": "75.0"
+        },
+        {
+         "name": "freeThrowsAttempted",
+         "abbreviation": "FTA",
+         "displayValue": "16"
+        },
+        {
+         "name": "freeThrowsMade",
+         "abbreviation": "FTM",
+         "displayValue": "12"
+        },
+        {
+         "name": "points",
+         "abbreviation": "PTS",
+         "displayValue": "60"
+        },
+        {
+         "name": "threePointFieldGoalsAttempted",
+         "abbreviation": "3PA",
+         "displayValue": "23"
+        },
+        {
+         "name": "threePointFieldGoalsMade",
+         "abbreviation": "3PM",
+         "displayValue": "10"
+        },
+        {
+         "name": "avgPoints",
+         "abbreviation": "PTS",
+         "displayValue": "60.0"
+        },
+        {
+         "name": "avgAssists",
+         "abbreviation": "AST",
+         "displayValue": "13.0"
+        },
+        {
+         "name": "threePointFieldGoalPct",
+         "abbreviation": "3P%",
+         "displayValue": "43.5"
+        }
+       ],
+       "leaders": [
+        {
+         "name": "points",
+         "displayName": "Points",
+         "shortDisplayName": "Pts",
+         "abbreviation": "Pts",
+         "leaders": [
+          {
+           "displayValue": "23",
+           "value": 23,
+           "athlete": {
+            "id": "5240927",
+            "fullName": "Raina Tomasicka",
+            "displayName": "Raina Tomasicka",
+            "shortName": "R. Tomasicka",
+            "links": [
+             {
+              "rel": [
+               "playercard",
+               "desktop",
+               "athlete"
+              ],
+              "href": "https://www.espn.com/womens-college-basketball/player/_/id/5240927/raina-tomasicka"
+             }
+            ],
+            "headshot": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/5240927.png",
+            "jersey": "24",
+            "position": {
+             "abbreviation": "G"
+            },
+            "team": {
+             "id": "166"
+            },
+            "active": true
+           },
+           "team": {
+            "id": "166"
+           }
+          }
+         ]
+        },
+        {
+         "name": "rebounds",
+         "displayName": "Rebounds",
+         "shortDisplayName": "Reb",
+         "abbreviation": "Reb",
+         "leaders": [
+          {
+           "displayValue": "7",
+           "value": 7,
+           "athlete": {
+            "id": "5459395",
+            "fullName": "Stacy Chovino",
+            "displayName": "Stacy Chovino",
+            "shortName": "S. Chovino",
+            "links": [
+             {
+              "rel": [
+               "playercard",
+               "desktop",
+               "athlete"
+              ],
+              "href": "https://www.espn.com/womens-college-basketball/player/_/id/5459395/stacy-chovino"
+             }
+            ],
+            "headshot": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/5459395.png",
+            "jersey": "97",
+            "position": {
+             "abbreviation": "F"
+            },
+            "team": {
+             "id": "166"
+            },
+            "active": true
+           },
+           "team": {
+            "id": "166"
+           }
+          }
+         ]
+        },
+        {
+         "name": "assists",
+         "displayName": "Assists",
+         "shortDisplayName": "Ast",
+         "abbreviation": "Ast",
+         "leaders": [
+          {
+           "displayValue": "3",
+           "value": 3,
+           "athlete": {
+            "id": "5314905",
+            "fullName": "Jana Vesic",
+            "displayName": "Jana Vesic",
+            "shortName": "J. Vesic",
+            "links": [
+             {
+              "rel": [
+               "playercard",
+               "desktop",
+               "athlete"
+              ],
+              "href": "https://www.espn.com/womens-college-basketball/player/_/id/5314905/jana-vesic"
+             }
+            ],
+            "headshot": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/5314905.png",
+            "jersey": "0",
+            "position": {
+             "abbreviation": "G"
+            },
+            "team": {
+             "id": "166"
+            },
+            "active": true
+           },
+           "team": {
+            "id": "166"
+           }
+          }
+         ]
+        },
+        {
+         "name": "rating",
+         "displayName": "Rating",
+         "shortDisplayName": "RAT",
+         "abbreviation": "RAT",
+         "leaders": [
+          {
+           "displayValue": "23 PTS",
+           "value": 34.04999923706055,
+           "athlete": {
+            "id": "5240927",
+            "fullName": "Raina Tomasicka",
+            "displayName": "Raina Tomasicka",
+            "shortName": "R. Tomasicka",
+            "links": [
+             {
+              "rel": [
+               "playercard",
+               "desktop",
+               "athlete"
+              ],
+              "href": "https://www.espn.com/womens-college-basketball/player/_/id/5240927/raina-tomasicka"
+             }
+            ],
+            "headshot": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/5240927.png",
+            "jersey": "24",
+            "position": {
+             "abbreviation": "G"
+            },
+            "team": {
+             "id": "166"
+            },
+            "active": true
+           },
+           "team": {
+            "id": "166"
+           }
+          }
+         ]
+        }
+       ],
+       "curatedRank": {
+        "current": 99
+       },
+       "records": [
+        {
+         "name": "overall",
+         "abbreviation": "Game",
+         "type": "total",
+         "summary": "5-4"
+        },
+        {
+         "name": "Home",
+         "type": "home",
+         "summary": "3-1"
+        },
+        {
+         "name": "Road",
+         "type": "road",
+         "summary": "2-2"
+        },
+        {
+         "name": "vs. Conf.",
+         "type": "vsconf",
+         "summary": "0-0"
+        }
+       ]
+      },
+      {
+       "id": "2608",
+       "uid": "s:40~l:54~t:2608",
+       "type": "team",
+       "order": 1,
+       "homeAway": "away",
+       "winner": false,
+       "team": {
+        "id": "2608",
+        "uid": "s:40~l:54~t:2608",
+        "location": "Saint Mary's",
+        "name": "Gaels",
+        "abbreviation": "SMC",
+        "displayName": "Saint Mary's Gaels",
+        "shortDisplayName": "Saint Mary's",
+        "color": "d80024",
+        "alternateColor": "003057",
+        "isActive": true,
+        "venue": {
+         "id": "488"
+        },
+        "links": [
+         {
+          "rel": [
+           "clubhouse",
+           "desktop",
+           "team"
+          ],
+          "href": "https://www.espn.com/womens-college-basketball/team/_/id/2608/saint-marys-gaels",
+          "text": "Clubhouse",
+          "isExternal": false,
+          "isPremium": false
+         },
+         {
+          "rel": [
+           "clubhouse",
+           "mobile",
+           "team"
+          ],
+          "href": "https://m.espn.com/ncw/clubhouse?teamId=2608",
+          "text": "Clubhouse",
+          "isExternal": false,
+          "isPremium": false
+         },
+         {
+          "rel": [
+           "roster",
+           "desktop",
+           "team"
+          ],
+          "href": "https://www.espn.com/womens-college-basketball/team/roster/_/id/2608",
+          "text": "Roster",
+          "isExternal": false,
+          "isPremium": false
+         },
+         {
+          "rel": [
+           "roster",
+           "sportscenter",
+           "app",
+           "team"
+          ],
+          "href": "sportscenter://x-callback-url/showClubhouse?uid=s:40~l:54~t:2608&section=roster",
+          "text": "Roster",
+          "isExternal": false,
+          "isPremium": false
+         },
+         {
+          "rel": [
+           "stats",
+           "desktop",
+           "team"
+          ],
+          "href": "https://www.espn.com/womens-college-basketball/team/stats/_/id/2608",
+          "text": "Statistics",
+          "isExternal": false,
+          "isPremium": false
+         },
+         {
+          "rel": [
+           "stats",
+           "sportscenter",
+           "app",
+           "team"
+          ],
+          "href": "sportscenter://x-callback-url/showClubhouse?uid=s:40~l:54~t:2608&section=stats",
+          "text": "Statistics",
+          "isExternal": false,
+          "isPremium": false
+         },
+         {
+          "rel": [
+           "schedule",
+           "desktop",
+           "team"
+          ],
+          "href": "https://www.espn.com/womens-college-basketball/team/schedule/_/id/2608",
+          "text": "Schedule",
+          "isExternal": false,
+          "isPremium": false
+         },
+         {
+          "rel": [
+           "schedule",
+           "sportscenter",
+           "app",
+           "team"
+          ],
+          "href": "sportscenter://x-callback-url/showClubhouse?uid=s:40~l:54~t:2608&section=scores",
+          "text": "Schedule",
+          "isExternal": false,
+          "isPremium": false
+         }
+        ],
+        "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2608.png",
+        "logoDark": "https://a.espncdn.com/i/teamlogos/ncaa/500-dark/2608.png",
+        "conferenceId": "29"
+       },
+       "score": "48",
+       "linescores": [
+        {
+         "value": 8,
+         "displayValue": "8",
+         "period": 1
+        },
+        {
+         "value": 13,
+         "displayValue": "13",
+         "period": 2
+        },
+        {
+         "value": 10,
+         "displayValue": "10",
+         "period": 3
+        },
+        {
+         "value": 17,
+         "displayValue": "17",
+         "period": 4
+        }
+       ],
+       "statistics": [
+        {
+         "name": "rebounds",
+         "abbreviation": "REB",
+         "displayValue": "25"
+        },
+        {
+         "name": "avgRebounds",
+         "abbreviation": "REB",
+         "displayValue": "25.0"
+        },
+        {
+         "name": "assists",
+         "abbreviation": "AST",
+         "displayValue": "11"
+        },
+        {
+         "name": "fieldGoalsAttempted",
+         "abbreviation": "FGA",
+         "displayValue": "47"
+        },
+        {
+         "name": "fieldGoalsMade",
+         "abbreviation": "FGM",
+         "displayValue": "17"
+        },
+        {
+         "name": "fieldGoalPct",
+         "abbreviation": "FG%",
+         "displayValue": "36.2"
+        },
+        {
+         "name": "freeThrowPct",
+         "abbreviation": "FT%",
+         "displayValue": "53.3"
+        },
+        {
+         "name": "freeThrowsAttempted",
+         "abbreviation": "FTA",
+         "displayValue": "15"
+        },
+        {
+         "name": "freeThrowsMade",
+         "abbreviation": "FTM",
+         "displayValue": "8"
+        },
+        {
+         "name": "points",
+         "abbreviation": "PTS",
+         "displayValue": "48"
+        },
+        {
+         "name": "threePointFieldGoalsAttempted",
+         "abbreviation": "3PA",
+         "displayValue": "22"
+        },
+        {
+         "name": "threePointFieldGoalsMade",
+         "abbreviation": "3PM",
+         "displayValue": "6"
+        },
+        {
+         "name": "avgPoints",
+         "abbreviation": "PTS",
+         "displayValue": "48.0"
+        },
+        {
+         "name": "avgAssists",
+         "abbreviation": "AST",
+         "displayValue": "11.0"
+        },
+        {
+         "name": "threePointFieldGoalPct",
+         "abbreviation": "3P%",
+         "displayValue": "27.3"
+        }
+       ],
+       "leaders": [
+        {
+         "name": "points",
+         "displayName": "Points",
+         "shortDisplayName": "Pts",
+         "abbreviation": "Pts",
+         "leaders": [
+          {
+           "displayValue": "15",
+           "value": 15,
+           "athlete": {
+            "id": "5108736",
+            "fullName": "Abigail Shoff",
+            "displayName": "Abigail Shoff",
+            "shortName": "A. Shoff",
+            "links": [
+             {
+              "rel": [
+               "playercard",
+               "desktop",
+               "athlete"
+              ],
+              "href": "https://www.espn.com/womens-college-basketball/player/_/id/5108736/abigail-shoff"
+             }
+            ],
+            "headshot": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/5108736.png",
+            "jersey": "5",
+            "position": {
+             "abbreviation": "F"
+            },
+            "team": {
+             "id": "2608"
+            },
+            "active": true
+           },
+           "team": {
+            "id": "2608"
+           }
+          }
+         ]
+        },
+        {
+         "name": "rebounds",
+         "displayName": "Rebounds",
+         "shortDisplayName": "Reb",
+         "abbreviation": "Reb",
+         "leaders": [
+          {
+           "displayValue": "6",
+           "value": 6,
+           "athlete": {
+            "id": "5462120",
+            "fullName": "Evelyn Tounkara",
+            "displayName": "Evelyn Tounkara",
+            "shortName": "E. Tounkara",
+            "links": [
+             {
+              "rel": [
+               "playercard",
+               "desktop",
+               "athlete"
+              ],
+              "href": "https://www.espn.com/womens-college-basketball/player/_/id/5462120/evelyn-tounkara"
+             }
+            ],
+            "headshot": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/5462120.png",
+            "jersey": "6",
+            "position": {
+             "abbreviation": "F"
+            },
+            "team": {
+             "id": "2608"
+            },
+            "active": true
+           },
+           "team": {
+            "id": "2608"
+           }
+          }
+         ]
+        },
+        {
+         "name": "assists",
+         "displayName": "Assists",
+         "shortDisplayName": "Ast",
+         "abbreviation": "Ast",
+         "leaders": [
+          {
+           "displayValue": "5",
+           "value": 5,
+           "athlete": {
+            "id": "5462120",
+            "fullName": "Evelyn Tounkara",
+            "displayName": "Evelyn Tounkara",
+            "shortName": "E. Tounkara",
+            "links": [
+             {
+              "rel": [
+               "playercard",
+               "desktop",
+               "athlete"
+              ],
+              "href": "https://www.espn.com/womens-college-basketball/player/_/id/5462120/evelyn-tounkara"
+             }
+            ],
+            "headshot": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/5462120.png",
+            "jersey": "6",
+            "position": {
+             "abbreviation": "F"
+            },
+            "team": {
+             "id": "2608"
+            },
+            "active": true
+           },
+           "team": {
+            "id": "2608"
+           }
+          }
+         ]
+        },
+        {
+         "name": "rating",
+         "displayName": "Rating",
+         "shortDisplayName": "RAT",
+         "abbreviation": "RAT",
+         "leaders": [
+          {
+           "displayValue": "14 PTS, 6 REB",
+           "value": 26.75,
+           "athlete": {
+            "id": "5462120",
+            "fullName": "Evelyn Tounkara",
+            "displayName": "Evelyn Tounkara",
+            "shortName": "E. Tounkara",
+            "links": [
+             {
+              "rel": [
+               "playercard",
+               "desktop",
+               "athlete"
+              ],
+              "href": "https://www.espn.com/womens-college-basketball/player/_/id/5462120/evelyn-tounkara"
+             }
+            ],
+            "headshot": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/5462120.png",
+            "jersey": "6",
+            "position": {
+             "abbreviation": "F"
+            },
+            "team": {
+             "id": "2608"
+            },
+            "active": true
+           },
+           "team": {
+            "id": "2608"
+           }
+          }
+         ]
+        }
+       ],
+       "curatedRank": {
+        "current": 99
+       },
+       "records": [
+        {
+         "name": "overall",
+         "abbreviation": "Game",
+         "type": "total",
+         "summary": "2-7"
+        },
+        {
+         "name": "Home",
+         "type": "home",
+         "summary": "1-1"
+        },
+        {
+         "name": "Road",
+         "type": "road",
+         "summary": "0-4"
+        },
+        {
+         "name": "vs. Conf.",
+         "type": "vsconf",
+         "summary": "0-0"
+        }
+       ]
+      }
+     ],
+     "notes": [],
+     "status": {
+      "clock": 0,
+      "displayClock": "0:00",
+      "period": 4,
+      "type": {
+       "id": "3",
+       "name": "STATUS_FINAL",
+       "state": "post",
+       "completed": true,
+       "description": "Final",
+       "detail": "Final",
+       "shortDetail": "Final"
+      }
+     },
+     "broadcasts": [
+      {
+       "market": "national",
+       "names": [
+        "ESPN+"
+       ]
+      }
+     ],
+     "format": {
+      "regulation": {
+       "periods": 4
+      }
+     },
+     "startDate": "2026-12-03T01:00Z",
+     "broadcast": "ESPN+",
+     "geoBroadcasts": [
+      {
+       "type": {
+        "id": "4",
+        "shortName": "Streaming"
+       },
+       "market": {
+        "id": "1",
+        "type": "National"
+       },
+       "media": {
+        "shortName": "ESPN+",
+        "logo": "https://a.espncdn.com/guid/322a7e47-3cdb-3b5c-ab1b-678e1f2c27e5/logos/default.png",
+        "darkLogo": "https://a.espncdn.com/guid/322a7e47-3cdb-3b5c-ab1b-678e1f2c27e5/logos/default-dark.png"
+       },
+       "lang": "en",
+       "region": "us"
+      }
+     ],
+     "highlights": [
+      {
+       "id": 50671262,
+       "cerebroId": "6b10e0da7619c46f2ba1f7b4",
+       "source": "espn",
+       "headline": "Saint Mary's Gaels vs. New Mexico State Aggies: Game Highlights",
+       "description": "Saint Mary's Gaels vs. New Mexico State Aggies: Game Highlights",
+       "lastModified": "2026-12-03T03:24:16Z",
+       "originalPublishDate": "2026-12-03T03:24:10Z",
+       "duration": 74,
+       "timeRestrictions": {
+        "embargoDate": "2026-12-03T03:24:08Z",
+        "expirationDate": "2037-12-31T05:00:00Z"
+       },
+       "deviceRestrictions": {
+        "devices": [
+         "settop",
+         "tablet",
+         "handset",
+         "ipad",
+         "desktop"
+        ],
+        "type": "whitelist"
+       },
+       "thumbnail": "https://espnmedia-cdn.akamaized.net/espn/media/common/wsc/2026/1203/87b2d89b-870c-45a9-8633-e2b86f19ca41/87b2d89b-870c-45a9-8633-e2b86f19ca41.jpg",
+       "links": {
+        "api": {
+         "artwork": {
+          "href": "https://artwork.api.espn.com/artwork/collections/media/592caf1e-9fc3-421f-b92b-c5bf06712d08"
+         },
+         "self": {
+          "href": "https://content.core.api.espn.com/v1/video/clips/50671262"
+         }
+        },
+        "mobile": {
+         "href": "https://watch.auth.api.espn.com/video/auth/brightcove/592caf1e-9fc3-421f-b92b-c5bf06712d08/asset?UMADPARAMreferer=https://www.espn.com/video/clip/_/id/50671262/game-highlights",
+         "alert": {
+          "href": "https://m.espn.com/general/video/videoAlert?vid=50671262"
+         },
+         "progressiveDownload": {
+          "href": "https://watch.auth.api.espn.com/video/auth/brightcove/592caf1e-9fc3-421f-b92b-c5bf06712d08/asset?UMADPARAMreferer=https://www.espn.com/video/clip/_/id/50671262/game-highlights"
+         },
+         "source": {
+          "href": "https://espnmedia-cdn.akamaized.net/espn/media/16x9/wsc/2026/1203/87b2d89b-870c-45a9-8633-e2b86f19ca41/87b2d89b-870c-45a9-8633-e2b86f19ca41.mp4"
+         },
+         "streaming": {
+          "href": "https://watch.auth.api.espn.com/video/auth/brightcove/592caf1e-9fc3-421f-b92b-c5bf06712d08/asset?UMADPARAMreferer=https://www.espn.com/video/clip/_/id/50671262/game-highlights"
+         }
+        },
+        "source": {
+         "href": "https://espnmedia-cdn.akamaized.net/espn/media/16x9/wsc/2026/1203/87b2d89b-870c-45a9-8633-e2b86f19ca41/87b2d89b-870c-45a9-8633-e2b86f19ca41.mp4",
+         "HD": {
+          "href": "https://espnmedia-cdn.akamaized.net/espn/media/16x9/wsc/2026/1203/87b2d89b-870c-45a9-8633-e2b86f19ca41/87b2d89b-870c-45a9-8633-e2b86f19ca41.mp4"
+         },
+         "HLS": {
+          "href": "https://cmp-espn.media.dssott.com/opp/hls/espn/wsc/2026/1203/87b2d89b-870c-45a9-8633-e2b86f19ca41/87b2d89b-870c-45a9-8633-e2b86f19ca41/playlist.m3u8",
+          "9x16": {
+           "href": "https://cmp-espn.media.dssott.com/opp/hls/espn/9x16/wsc/2026/1203/87b2d89b-870c-45a9-8633-e2b86f19ca41/87b2d89b-870c-45a9-8633-e2b86f19ca41/playlist.m3u8"
+          },
+          "HD": {
+           "href": "https://cmp-espn.media.dssott.com/opp/hls/espn/wsc/2026/1203/87b2d89b-870c-45a9-8633-e2b86f19ca41/87b2d89b-870c-45a9-8633-e2b86f19ca41/playlist.m3u8"
+          },
+          "cmaf": {
+           "href": "https://cmp-espn.media.dssott.com/opp/cmaf/espn/wsc/2026/1203/87b2d89b-870c-45a9-8633-e2b86f19ca41/87b2d89b-870c-45a9-8633-e2b86f19ca41/playlist.m3u8",
+           "9x16": {
+            "href": "https://cmp-espn.media.dssott.com/opp/cmaf/espn/9x16/wsc/2026/1203/87b2d89b-870c-45a9-8633-e2b86f19ca41/87b2d89b-870c-45a9-8633-e2b86f19ca41/playlist.m3u8"
+           },
+           "cmb": {
+            "href": "https://cmp-espn.media.dssott.com/opp/cmaf/espn/cmb/wsc/2026/1203/87b2d89b-870c-45a9-8633-e2b86f19ca41/87b2d89b-870c-45a9-8633-e2b86f19ca41/playlist.m3u8"
+           }
+          },
+          "cmb": {
+           "href": "https://cmp-espn.media.dssott.com/opp/hls/espn/cmb/wsc/2026/1203/87b2d89b-870c-45a9-8633-e2b86f19ca41/87b2d89b-870c-45a9-8633-e2b86f19ca41/playlist.m3u8"
+          },
+          "shield": {
+           "href": "https://watch.auth.api.espn.com/video/auth/media/592caf1e-9fc3-421f-b92b-c5bf06712d08/asset"
+          }
+         },
+         "flash": {
+          "href": "https://espnmedia-cdn.akamaized.net/espn/media/16x9/wsc/2026/1203/87b2d89b-870c-45a9-8633-e2b86f19ca41/87b2d89b-870c-45a9-8633-e2b86f19ca41.mp4"
+         },
+         "full": {
+          "href": "https://espnmedia-cdn.akamaized.net/espn/media/16x9/wsc/2026/1203/87b2d89b-870c-45a9-8633-e2b86f19ca41/87b2d89b-870c-45a9-8633-e2b86f19ca41.mp4"
+         },
+         "mezzanine": {
+          "href": "https://espnmedia-cdn.akamaized.net/espn/media/16x9/wsc/2026/1203/87b2d89b-870c-45a9-8633-e2b86f19ca41/87b2d89b-870c-45a9-8633-e2b86f19ca41.mp4"
+         }
+        },
+        "sportscenter": {
+         "href": "sportscenter://x-callback-url/showVideo?videoID=50671262&videoDSI=20672548e8467"
+        },
+        "web": {
+         "href": "https://www.espn.com/video/clip/_/id/50671262/game-highlights",
+         "self": {
+          "href": "https://www.espn.com/video/clip/_/id/50671262/game-highlights",
+          "dsi": {
+           "href": "https://www.espn.com/video/clip?id=20672548e8467"
+          }
+         }
+        }
+       },
+       "ad": {
+        "bundle": "sportscenter",
+        "sport": "ncw"
+       },
+       "tracking": {
+        "coverageType": "Final Game Highlight",
+        "leagueName": "NCAA Women's Basketball",
+        "program": "NCAA Womens Basketball",
+        "sportName": "basketball",
+        "trackingId": "dm_20261203_NCW_saint_marys_gaels_vs_new_mexico_state_aggies_game_highlights",
+        "trackingName": "NCW_One-Play (Saint Mary's Gaels vs. New Mexico State Aggies: Game Highlights) 2026/12/03 ESHEET"
+       }
+      }
+     ]
+    }
+   ],
+   "links": [
+    {
+     "language": "en-US",
+     "rel": [
+      "summary",
+      "desktop",
+      "event"
+     ],
+     "href": "https://www.espn.com/womens-college-basketball/game/_/gameId/401917732/saint-marys-new-mexico-st",
+     "text": "Gamecast",
+     "shortText": "Gamecast",
+     "isExternal": false,
+     "isPremium": false
+    },
+    {
+     "language": "en-US",
+     "rel": [
+      "boxscore",
+      "desktop",
+      "event"
+     ],
+     "href": "https://www.espn.com/womens-college-basketball/boxscore/_/gameId/401917732",
+     "text": "Box Score",
+     "shortText": "Box Score",
+     "isExternal": false,
+     "isPremium": false
+    },
+    {
+     "language": "en-US",
+     "rel": [
+      "highlights",
+      "desktop"
+     ],
+     "href": "https://www.espn.com/womens-college-basketball/video?gameId=401917732",
+     "text": "Highlights",
+     "shortText": "Highlights",
+     "isExternal": false,
+     "isPremium": false
+    },
+    {
+     "language": "en-US",
+     "rel": [
+      "pbp",
+      "desktop",
+      "event"
+     ],
+     "href": "https://www.espn.com/womens-college-basketball/playbyplay/_/gameId/401917732",
+     "text": "Play-by-Play",
+     "shortText": "Play-by-Play",
+     "isExternal": false,
+     "isPremium": false
+    }
+   ],
+   "status": {
+    "clock": 0,
+    "displayClock": "0:00",
+    "period": 4,
+    "type": {
+     "id": "3",
+     "name": "STATUS_FINAL",
+     "state": "post",
+     "completed": true,
+     "description": "Final",
+     "detail": "Final",
+     "shortDetail": "Final"
+    }
+   }
+  }
+ ],
+ "provider": {
+  "id": "100",
+  "name": "Draft Kings",
+  "displayName": "Draft Kings",
+  "priority": 1
+ },
+ "eventsDate": {
+  "date": "2026-12-02T16:00Z",
+  "seasonType": 2
+ }
+}

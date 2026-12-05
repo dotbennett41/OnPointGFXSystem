@@ -1,8 +1,9 @@
 import type { ControlLink, LayerName, ProgramState, TransportStatus } from '@extra-point/messaging';
+import type { Sport } from '@extra-point/schema';
 import { useEffect, useState } from 'preact/hooks';
 import type { Controller } from './controller.ts';
 import type { LoadedData } from './data.ts';
-import { listGames, type GameRow } from './games.ts';
+import { SPORT_LABEL, listGames, type GameRow } from './games.ts';
 
 // The minimal control page: pick a game, take, update, clear, and see what is on air. It is the
 // walking skeleton for the Live screen, so it favors plain and obvious over polished.
@@ -60,6 +61,7 @@ export function App(props: AppProps) {
   const [outputSeen, setOutputSeen] = useState<number | null>(null);
   const [logs, setLogs] = useState<{ at: number; level: string; text: string }[]>([]);
   const [homeOnly, setHomeOnly] = useState(true);
+  const [sportFilter, setSportFilter] = useState<Sport | null>(null);
 
   useEffect(() => {
     // The connection may have changed between rendering and subscribing.
@@ -87,7 +89,11 @@ export function App(props: AppProps) {
 
   const state = controller.getState();
   const groups = data
-    ? listGames(data.snapshot, data.season, { timezone: data.timezone, homeTeamOnly: homeOnly })
+    ? listGames(data.snapshot, data.season, {
+        timezone: data.timezone,
+        homeTeamOnly: homeOnly,
+        sport: sportFilter,
+      })
     : null;
   const ageDays = data
     ? Math.floor((now() - Date.parse(data.snapshot.meta.generatedAt)) / 86_400_000)
@@ -157,6 +163,24 @@ export function App(props: AppProps) {
                 />{' '}
                 Only WKU games
               </label>
+              {groups && groups.sports.length > 1 && (
+                <label class="field">
+                  Sport
+                  <select
+                    value={sportFilter ?? ''}
+                    onChange={(e) =>
+                      setSportFilter((e.currentTarget.value || null) as Sport | null)
+                    }
+                  >
+                    <option value="">All sports</option>
+                    {groups.sports.map((sport) => (
+                      <option key={sport} value={sport}>
+                        {SPORT_LABEL[sport]}
+                      </option>
+                    ))}
+                  </select>
+                </label>
+              )}
               {groups && (
                 <>
                   <GameList
@@ -294,7 +318,7 @@ function GameList(props: {
   return (
     <fieldset class="games">
       <legend>{props.title}</legend>
-      {props.rows.map(({ game, title, detail }) => (
+      {props.rows.map(({ game, title, detail, sportLabel }) => (
         <label key={game.id} class={game.id === props.selected ? 'game on' : 'game'}>
           <input
             type="radio"
@@ -303,7 +327,9 @@ function GameList(props: {
             onChange={() => props.onPick(game.id)}
           />
           <span class="game-title">{title}</span>
-          <span class="game-detail">{detail}</span>
+          <span class="game-detail">
+            {sportLabel} · {detail}
+          </span>
         </label>
       ))}
     </fieldset>

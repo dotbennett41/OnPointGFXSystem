@@ -1,4 +1,8 @@
 {
-  "pins": { "mbb:98": "wku" },
-  "names": {}
+  "pins": {
+    "mbb:98": "wku",
+    "wbb:98": "wku"
+  },
+  "names": {},
+  "colors": {}
 }

@@ -123,6 +123,26 @@ describe('listGames', () => {
     expect(groups.played.map((r) => r.game.id)).toEqual(['mbb-2027-02-07-wku-lib']);
     expect(groups.upcoming.every((r) => r.involvesHome)).toBe(true);
   });
+  it('labels each game with its sport and lists the sports it has, so men’s and women’s are never mixed up', async () => {
+    const { snapshot: s, season: se } = await load();
+    const both = structuredClone(s);
+    const womens = structuredClone(both.games['mbb-2027-02-07-wku-lib']!);
+    womens.id = 'wbb-2027-02-07-wku-lib';
+    womens.sport = 'wbb';
+    both.games[womens.id] = womens;
+
+    const all = listGames(both, se, { timezone: 'UTC', homeTeamOnly: true });
+    expect(all.sports).toEqual(['mbb', 'wbb']);
+    const labels = all.played.map((r) => [r.game.sport, r.sportLabel]);
+    expect(labels).toContainEqual(['mbb', "Men's basketball"]);
+    expect(labels).toContainEqual(['wbb', "Women's basketball"]);
+
+    const only = listGames(both, se, { timezone: 'UTC', homeTeamOnly: true, sport: 'wbb' });
+    expect(only.played.map((r) => r.game.id)).toEqual(['wbb-2027-02-07-wku-lib']);
+    expect(only.upcoming).toEqual([]);
+    // The picker still offers both while one is chosen.
+    expect(only.sports).toEqual(['mbb', 'wbb']);
+  });
   it('skips, and counts, a game whose team is not in the season data', async () => {
     const { snapshot: s, season: se } = await load();
     const trimmed = structuredClone(se);

@@ -2,8 +2,16 @@
 const BASE = 'https://site.api.espn.com/apis/site/v2/sports';
 
 // League paths per sport. Team ids differ per sport, so a crosswalk entry is keyed by sport too.
+// Paths come from spike 2 (docs/spikes/spike-1-2-sources.md). A sport is only pulled once it is
+// in config/scope.json, so listing a path here costs nothing.
 export const LEAGUE_PATH = {
   mbb: 'basketball/mens-college-basketball',
+  wbb: 'basketball/womens-college-basketball',
+  football: 'football/college-football',
+  baseball: 'baseball/college-baseball',
+  softball: 'baseball/college-softball',
+  volleyball: 'volleyball/womens-college-volleyball',
+  wsoccer: 'soccer/usa.ncaa.w.1',
 } as const;
 
 export type EspnSport = keyof typeof LEAGUE_PATH;

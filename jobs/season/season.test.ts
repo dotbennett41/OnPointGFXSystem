@@ -89,6 +89,32 @@ describe('runSeason', () => {
     expect(messages.filter((m) => m.includes('override'))).toHaveLength(1);
   });
 
+  it('sets up a second sport on the same season file without disturbing the first', async () => {
+    await run();
+    const wbb = await runSeason({
+      client: fakeClient(),
+      scope,
+      teamConfig: config,
+      sport: 'wbb',
+      season: '2026-27',
+      dataDir: dir,
+      now: NOW,
+    });
+    const { data, report } = wbb;
+    expect(report.issues.filter((i) => i.severity === 'error')).toEqual([]);
+
+    // WKU is one team across sports: same id, and a source id for each.
+    expect(data.teams['wku']?.sourceIds.mbb?.espn).toBe('98');
+    expect(data.teams['wku']?.sourceIds.wbb?.espn).toBe('98');
+    // Both rosters are kept side by side.
+    const wku = Object.values(data.players).filter((p) => p.teamId === 'wku');
+    expect(wku.some((p) => p.sport === 'mbb')).toBe(true);
+    expect(wku.some((p) => p.sport === 'wbb')).toBe(true);
+    // The report is written per sport.
+    await stat(path.join(dir, 'season/2026-27-wbb.report.json'));
+    await stat(path.join(dir, 'season/2026-27-mbb.report.json'));
+  });
+
   it('is safe to rerun: same ids, same version, no logo downloads', async () => {
     const first = await run();
     const idsBefore = Object.keys(first.result.data.teams).sort();

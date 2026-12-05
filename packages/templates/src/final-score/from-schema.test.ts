@@ -44,6 +44,14 @@ describe('statusLabel', () => {
 });
 
 describe('formatWhen', () => {
+  it('shows Central time as CT, in both standard and daylight time', () => {
+    expect(formatWhen('2026-12-06T01:00:00.000Z', 'America/Chicago')).toEqual({
+      date: 'Sat, Dec 5',
+      time: '7:00 PM CT',
+    });
+    expect(formatWhen('2027-03-20T00:00:00.000Z', 'America/Chicago').time).toBe('7:00 PM CT');
+  });
+
   it('uses the requested zone and shortens it', () => {
     expect(formatWhen('2026-12-05T00:00:00.000Z', 'America/New_York')).toEqual({
       date: 'Fri, Dec 4',

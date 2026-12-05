@@ -1,5 +1,5 @@
 name: Weekly pull
-# Friday 10:00 UTC (6 am Eastern in summer, 5 am in winter), and by hand from the Actions page.
+# Friday 10:00 UTC (5 am Central in summer, 4 am in winter), and by hand from the Actions page.
 # Set the repository variable WEEKLY_PAUSED to true in the off-season to skip the schedule.
 on:
   schedule:
@@ -32,7 +32,7 @@ jobs:
         continue-on-error: true
         env:
           CONTACT_EMAIL: ${{ vars.CONTACT_EMAIL }}
-        run: node jobs/weekly/run-weekly.ts --sport mbb --data data
+        run: node jobs/weekly/run-weekly.ts --data data
       - name: Save to the data branch
         env:
           GITHUB_TOKEN: ${{ github.token }}

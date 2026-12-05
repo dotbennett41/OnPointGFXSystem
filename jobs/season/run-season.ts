@@ -1,5 +1,5 @@
 // Season setup, run by a student when a sport's roster posts:
-//   node jobs/season/run-season.ts --sport mbb --season 2026-27 [--data data]
+//   node jobs/season/run-season.ts --sport <mbb|wbb|...> --season 2026-27 [--data data]
 // Safe to rerun. Writes data/season/<season>.json, its report, and logos under data/assets.
 import path from 'node:path';
 import { Sport } from '@extra-point/schema';
@@ -16,8 +16,6 @@ const scope = await loadScope();
 const sport = Sport.parse(arg('sport'));
 const season = arg('season') ?? scope.season;
 const dataDir = path.resolve(arg('data') ?? 'data');
-
-if (sport !== 'mbb') throw new Error(`Season setup for ${sport} is not built yet`);
 
 const result = await runSeason({
   client: createClient({

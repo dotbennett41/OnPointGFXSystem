@@ -16,7 +16,7 @@ import { NOW, config, fakeClient, scope } from '../shared/fake-espn.ts';
 import { readJsonFile } from '../shared/files.ts';
 import { runSeason } from '../season/run.ts';
 import { buildStandings, trimGames } from './build.ts';
-import { runWeekly } from './run.ts';
+import { runWeekly, sportsInSeason } from './run.ts';
 import { needsAttention, summarize } from './summary.ts';
 import { validateWeekly } from './validate.ts';
 import { fileStamp, localDate, scoreboardDates, weekId } from './week.ts';
@@ -40,7 +40,7 @@ afterEach(async () => {
 });
 
 const weekly = (options: Parameters<typeof fakeClient>[0] = {}) =>
-  runWeekly({ client: fakeClient(options), scope, sport: 'mbb', dataDir: dir, now: NOW });
+  runWeekly({ client: fakeClient(options), scope, sports: ['mbb'], dataDir: dir, now: NOW });
 const read = async (file: string) =>
   JSON.parse(await readFile(path.join(dir, file), 'utf8')) as unknown;
 
@@ -84,12 +84,12 @@ describe('runWeekly', () => {
     const { status, report } = await runWeekly({
       client: fakeClient({ failScheduleFor: '98' }),
       scope,
-      sport: 'mbb',
+      sports: ['mbb'],
       dataDir: dir,
       now: later,
     });
     expect(status.ok).toBe(false);
-    expect(status.message).toContain('Weekly pull failed');
+    expect(status.message).toContain("Men's basketball failed: 503 for schedule");
     expect(report).toBeNull();
     expect(await readFile(path.join(dir, 'latest.json'), 'utf8')).toBe(before);
     const saved = RunStatus.parse(await read('last-run.json'));
@@ -115,10 +115,102 @@ describe('runWeekly', () => {
   it('does not write two snapshots for one run time, and a later run adds another', async () => {
     await weekly();
     const later = () => new Date('2026-12-12T15:00:00.000Z');
-    await runWeekly({ client: fakeClient(), scope, sport: 'mbb', dataDir: dir, now: later });
+    await runWeekly({ client: fakeClient(), scope, sports: ['mbb'], dataDir: dir, now: later });
     const latest = Manifest.parse(await read('latest.json'));
     expect(latest.week).toBe('2026-W50');
     await stat(path.join(dir, 'snapshots/2026-W49-20261205T150000Z.json'));
+  });
+});
+
+describe('runWeekly with more than one sport', () => {
+  const setup = (sport: 'mbb' | 'wbb') =>
+    runSeason({
+      client: fakeClient(),
+      scope,
+      teamConfig: config,
+      sport,
+      season: '2026-27',
+      dataDir: dir,
+      now: NOW,
+    });
+  const both = (options: Parameters<typeof fakeClient>[0] = {}) =>
+    runWeekly({
+      client: fakeClient(options),
+      scope,
+      sports: ['mbb', 'wbb'],
+      dataDir: dir,
+      now: NOW,
+    });
+
+  it('puts every sport in season in the one snapshot', async () => {
+    await setup('wbb');
+    const { status } = await both();
+    expect(status.ok).toBe(true);
+    const latest = Manifest.parse(await read('latest.json'));
+    const snapshot = Snapshot.parse(await read(latest.snapshot));
+
+    const games = Object.values(snapshot.games);
+    const count = (sport: string) => games.filter((g) => g.sport === sport).length;
+    expect(count('mbb')).toBeGreaterThan(5);
+    expect(count('wbb')).toBeGreaterThan(5);
+    // WKU is one team across sports, with a record for each.
+    const wkuRecords = snapshot.records.filter((r) => r.teamId === 'wku').map((r) => r.sport);
+    expect(wkuRecords.sort()).toEqual(['mbb', 'wbb']);
+    expect(snapshot.standings.map((s) => s.sport).sort()).toEqual(['mbb', 'wbb']);
+    // Game ids carry the sport, so the two schedules never collide.
+    expect(new Set(games.map((g) => g.id)).size).toBe(games.length);
+  });
+
+  it('carries the recorded women’s overtime game with its five-period line score', async () => {
+    await setup('wbb');
+    await both();
+    const latest = Manifest.parse(await read('latest.json'));
+    const snapshot = Snapshot.parse(await read(latest.snapshot));
+    // WKU lost 82-79 at Campbell in overtime on 2026-12-02. Basketball has four periods in
+    // women's play, so the fifth is the overtime.
+    const game = Object.values(snapshot.games).find(
+      (g) =>
+        g.sport === 'wbb' &&
+        g.status === 'final' &&
+        g.date.startsWith('2026-12-02') &&
+        (g.homeTeamId === 'wku' || g.awayTeamId === 'wku'),
+    );
+    expect(game?.periods?.length).toBe(5);
+    expect(Object.values(game?.score ?? {}).sort()).toEqual([79, 82]);
+  });
+
+  it('publishes nothing when one sport fails, and names the sport', async () => {
+    await setup('wbb');
+    await both();
+    const before = await readFile(path.join(dir, 'latest.json'), 'utf8');
+    const later = () => new Date('2026-12-12T15:00:00.000Z');
+    const { status } = await runWeekly({
+      client: fakeClient({ failSport: 'wbb' }),
+      scope,
+      sports: ['mbb', 'wbb'],
+      dataDir: dir,
+      now: later,
+    });
+    expect(status.ok).toBe(false);
+    expect(status.message).toContain("Women's basketball failed");
+    expect(await readFile(path.join(dir, 'latest.json'), 'utf8')).toBe(before);
+  });
+
+  it('says to run season setup when a sport has none', async () => {
+    // Only men's basketball was set up.
+    const { status } = await both();
+    expect(status.ok).toBe(false);
+    expect(status.message).toContain("Women's basketball failed");
+    expect(status.message).toContain('Run season setup');
+  });
+
+  it('pulls only the sports marked in season', () => {
+    expect(sportsInSeason(scope)).toEqual(['mbb', 'wbb']);
+    const off = {
+      ...scope,
+      sports: { ...scope.sports, wbb: { ...scope.sports.wbb!, inSeason: false } },
+    };
+    expect(sportsInSeason(off)).toEqual(['mbb']);
   });
 });
 
