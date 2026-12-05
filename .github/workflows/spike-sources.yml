@@ -1,0 +1,22 @@
+name: Spike - sources from a runner
+# Throwaway workflow for Phase 0 spike 1. Run by hand from the Actions page.
+# It reports the status code of one request to each source. Delete it after the result is recorded.
+on:
+  workflow_dispatch:
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Probe each source
+        run: |
+          UA="ExtraPointGraphicsSpike/0.1 (student sports graphics research)"
+          probe() { printf '%s | ' "$1"; curl -s -o /dev/null -m 25 -w '%{http_code}\n' -A "$UA" "$2"; sleep 0.6; }
+          E=https://site.api.espn.com/apis/site/v2/sports
+          probe espn-mbb      "$E/basketball/mens-college-basketball/teams/98/roster"
+          probe espn-softball "$E/baseball/college-softball/teams/496/schedule"
+          probe espn-core     "https://sports.core.api.espn.com/v2/sports/basketball/leagues/mens-college-basketball/seasons/2027/teams/98"
+          probe ncaa-api      "https://ncaa-api.henrygd.me/standings/basketball-men/d1"
+          probe ncaa-com      "https://www.ncaa.com/standings/basketball-men/d1"
+          probe stats-ncaa    "https://stats.ncaa.org/"
+          probe wku-roster    "https://wkusports.com/sports/mens-basketball/roster"
+          probe cusa-standings "https://conferenceusa.com/standings.aspx"
