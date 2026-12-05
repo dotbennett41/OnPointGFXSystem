@@ -588,5 +588,75 @@
     "url": "https://a.espncdn.com/i/teamlogos/ncaa/500-dark/2050.png",
     "version": null,
     "sha256": "764de9d0817395820e7d67701d05234fcf6d07340d0b7194056a38302f53614c"
+  },
+  "logos/oregon.png": {
+    "url": "https://a.espncdn.com/i/teamlogos/ncaa/500/2483.png",
+    "version": null,
+    "sha256": "57dca8a00b01bebcfb1e0c7ceafe0b046e175c47ec7225713b3930e7fcb7cd05"
+  },
+  "logos/oregon-dark.png": {
+    "url": "https://a.espncdn.com/i/teamlogos/ncaa/500-dark/2483.png",
+    "version": null,
+    "sha256": "9eb66f081f81155873b0324660d9f2b99ff0f08dd75c08aeab3c6bc9c603bcab"
+  },
+  "logos/wright-state.png": {
+    "url": "https://a.espncdn.com/i/teamlogos/ncaa/500/2750.png",
+    "version": null,
+    "sha256": "a0e87d892ccee9a3871048e62cf8856cfec820973afc20f5f26357756a268394"
+  },
+  "logos/wright-state-dark.png": {
+    "url": "https://a.espncdn.com/i/teamlogos/ncaa/500-dark/2750.png",
+    "version": null,
+    "sha256": "36134c186c62f4ead3da1d5f5ee09589b26c67fc0e1d358c890b945140a3db27"
+  },
+  "logos/dayton.png": {
+    "url": "https://a.espncdn.com/i/teamlogos/ncaa/500/2168.png",
+    "version": null,
+    "sha256": "ac22ea5eeed3dd880e992f854122a86b11e554f47b8fbac125eec542d46d8e5d"
+  },
+  "logos/dayton-dark.png": {
+    "url": "https://a.espncdn.com/i/teamlogos/ncaa/500-dark/2168.png",
+    "version": null,
+    "sha256": "ac22ea5eeed3dd880e992f854122a86b11e554f47b8fbac125eec542d46d8e5d"
+  },
+  "logos/pepperdine.png": {
+    "url": "https://a.espncdn.com/i/teamlogos/ncaa/500/2492.png",
+    "version": null,
+    "sha256": "f7b5c51d8605ec9d376a18d86b8a666b03e08b2572c7096c1f12fd737964d2ca"
+  },
+  "logos/pepperdine-dark.png": {
+    "url": "https://a.espncdn.com/i/teamlogos/ncaa/500-dark/2492.png",
+    "version": null,
+    "sha256": "f7b5c51d8605ec9d376a18d86b8a666b03e08b2572c7096c1f12fd737964d2ca"
+  },
+  "logos/james-madison.png": {
+    "url": "https://a.espncdn.com/i/teamlogos/ncaa/500/256.png",
+    "version": null,
+    "sha256": "585459126d87e56750ae902d78b198f63e44b8a6cac5c25b1a6c9483366229f5"
+  },
+  "logos/james-madison-dark.png": {
+    "url": "https://a.espncdn.com/i/teamlogos/ncaa/500-dark/256.png",
+    "version": null,
+    "sha256": "2cc17e8684c4b073524f513b56ca8d6d20dea89bcf887817233525c43ad8f1a1"
+  },
+  "logos/oklahoma.png": {
+    "url": "https://a.espncdn.com/i/teamlogos/ncaa/500/201.png",
+    "version": null,
+    "sha256": "19f8f9a3254b9c85ffacf42de7b4d00e1186fbb0b55effdabe9c6d0a3f487ddf"
+  },
+  "logos/oklahoma-dark.png": {
+    "url": "https://a.espncdn.com/i/teamlogos/ncaa/500-dark/201.png",
+    "version": null,
+    "sha256": "e6c9befb427cb5b23b564ed3843219d10b622836b43a5498934e1758ef1f3c59"
+  },
+  "logos/east-tennessee-state.png": {
+    "url": "https://a.espncdn.com/i/teamlogos/ncaa/500/2193.png",
+    "version": null,
+    "sha256": "57b9ce10573e6772658c3682139f309d37558b7c13348ee42c57d6c4fbc80da2"
+  },
+  "logos/east-tennessee-state-dark.png": {
+    "url": "https://a.espncdn.com/i/teamlogos/ncaa/500-dark/2193.png",
+    "version": null,
+    "sha256": "57b9ce10573e6772658c3682139f309d37558b7c13348ee42c57d6c4fbc80da2"
   }
 }

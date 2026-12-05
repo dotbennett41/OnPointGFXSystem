@@ -1,0 +1,26 @@
+{
+  "kind": "season",
+  "generatedAt": "2026-12-05T18:13:21.321Z",
+  "week": null,
+  "season": "2026-27",
+  "issues": [
+    {
+      "severity": "warning",
+      "code": "team_no_colors",
+      "message": "Kennesaw State has no team color",
+      "sport": "volleyball",
+      "entity": "teams.kennesaw-state"
+    },
+    {
+      "severity": "warning",
+      "code": "roster_manual",
+      "message": "No Western Kentucky roster yet. ESPN has none for this sport, so it comes from WKU Athletics or a CSV file",
+      "sport": "volleyball",
+      "entity": "teams.wku"
+    }
+  ],
+  "notes": [
+    "Added 7 teams: oregon (Oregon Ducks), wright-state (Wright State Raiders), dayton (Dayton Flyers), pepperdine (Pepperdine Waves), james-madison (James Madison Dukes), oklahoma (Oklahoma Sooners), east-tennessee-state (East Tennessee State Buccaneers)",
+    "Logos: 14 downloaded, 30 unchanged"
+  ]
+}

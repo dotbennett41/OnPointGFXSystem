@@ -2,8 +2,8 @@
   "meta": {
     "schemaVersion": 1,
     "season": "2026-27",
-    "version": "2026-27-r5",
-    "generatedAt": "2026-12-05T18:10:39.882Z",
+    "version": "2026-27-r6",
+    "generatedAt": "2026-12-05T18:13:21.321Z",
     "homeTeamId": "wku"
   },
   "teams": {
@@ -16,7 +16,7 @@
       "conference": "Conference USA",
       "colors": {
         "primary": "000000",
-        "secondary": null
+        "secondary": "b3b5b8"
       },
       "logos": {
         "primary": "assets/logos/wku.png",
@@ -48,11 +48,16 @@
           "espn": "496",
           "ncaa": null,
           "sidearm": null
+        },
+        "volleyball": {
+          "espn": "98",
+          "ncaa": null,
+          "sidearm": null
         }
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-05T18:10:39.882Z"
+        "fetchedAt": "2026-12-05T18:13:21.321Z"
       }
     },
     "middle-tennessee": {
@@ -64,7 +69,7 @@
       "conference": "Conference USA",
       "colors": {
         "primary": "1842d6",
-        "secondary": null
+        "secondary": "ffffff"
       },
       "logos": {
         "primary": "assets/logos/middle-tennessee.png",
@@ -96,11 +101,16 @@
           "espn": "589",
           "ncaa": null,
           "sidearm": null
+        },
+        "volleyball": {
+          "espn": "2393",
+          "ncaa": null,
+          "sidearm": null
         }
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-05T18:10:39.882Z"
+        "fetchedAt": "2026-12-05T18:13:21.321Z"
       }
     },
     "kennesaw-state": {
@@ -112,7 +122,7 @@
       "conference": "Conference USA",
       "colors": {
         "primary": null,
-        "secondary": null
+        "secondary": "000000"
       },
       "logos": {
         "primary": "assets/logos/kennesaw-state.png",
@@ -144,11 +154,16 @@
           "espn": "661",
           "ncaa": null,
           "sidearm": null
+        },
+        "volleyball": {
+          "espn": "338",
+          "ncaa": null,
+          "sidearm": null
         }
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-05T18:10:39.882Z"
+        "fetchedAt": "2026-12-05T18:13:21.321Z"
       }
     },
     "florida-international": {
@@ -160,7 +175,7 @@
       "conference": "Conference USA",
       "colors": {
         "primary": "091731",
-        "secondary": null
+        "secondary": "c5960c"
       },
       "logos": {
         "primary": "assets/logos/florida-international.png",
@@ -192,11 +207,16 @@
           "espn": "576",
           "ncaa": null,
           "sidearm": null
+        },
+        "volleyball": {
+          "espn": "2229",
+          "ncaa": null,
+          "sidearm": null
         }
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-05T18:10:39.882Z"
+        "fetchedAt": "2026-12-05T18:13:21.321Z"
       }
     },
     "missouri-state": {
@@ -208,7 +228,7 @@
       "conference": "Conference USA",
       "colors": {
         "primary": "4a0010",
-        "secondary": null
+        "secondary": "e8e8e8"
       },
       "logos": {
         "primary": "assets/logos/missouri-state.png",
@@ -240,11 +260,16 @@
           "espn": "609",
           "ncaa": null,
           "sidearm": null
+        },
+        "volleyball": {
+          "espn": "2623",
+          "ncaa": null,
+          "sidearm": null
         }
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-05T18:10:39.882Z"
+        "fetchedAt": "2026-12-05T18:13:21.321Z"
       }
     },
     "delaware": {
@@ -256,7 +281,7 @@
       "conference": "Conference USA",
       "colors": {
         "primary": "285998",
-        "secondary": null
+        "secondary": "e8ce31"
       },
       "logos": {
         "primary": "assets/logos/delaware.png",
@@ -288,11 +313,16 @@
           "espn": "693",
           "ncaa": null,
           "sidearm": null
+        },
+        "volleyball": {
+          "espn": "48",
+          "ncaa": null,
+          "sidearm": null
         }
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-05T18:10:39.882Z"
+        "fetchedAt": "2026-12-05T18:13:21.321Z"
       }
     },
     "liberty": {
@@ -304,7 +334,7 @@
       "conference": "Conference USA",
       "colors": {
         "primary": "000073",
-        "secondary": null
+        "secondary": "a61f21"
       },
       "logos": {
         "primary": "assets/logos/liberty.png",
@@ -336,11 +366,16 @@
           "espn": "584",
           "ncaa": null,
           "sidearm": null
+        },
+        "volleyball": {
+          "espn": "2335",
+          "ncaa": null,
+          "sidearm": null
         }
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-05T18:10:39.882Z"
+        "fetchedAt": "2026-12-05T18:13:21.321Z"
       }
     },
     "jacksonville-state": {
@@ -352,7 +387,7 @@
       "conference": "Conference USA",
       "colors": {
         "primary": "c61018",
-        "secondary": null
+        "secondary": "b5b7ba"
       },
       "logos": {
         "primary": "assets/logos/jacksonville-state.png",
@@ -384,11 +419,16 @@
           "espn": "485",
           "ncaa": null,
           "sidearm": null
+        },
+        "volleyball": {
+          "espn": "55",
+          "ncaa": null,
+          "sidearm": null
         }
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-05T18:10:39.882Z"
+        "fetchedAt": "2026-12-05T18:13:21.321Z"
       }
     },
     "sam-houston": {
@@ -400,7 +440,7 @@
       "conference": "Conference USA",
       "colors": {
         "primary": "ff7800",
-        "secondary": null
+        "secondary": "000000"
       },
       "logos": {
         "primary": "assets/logos/sam-houston.png",
@@ -432,11 +472,16 @@
           "espn": "602",
           "ncaa": null,
           "sidearm": null
+        },
+        "volleyball": {
+          "espn": "2534",
+          "ncaa": null,
+          "sidearm": null
         }
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-05T18:10:39.882Z"
+        "fetchedAt": "2026-12-05T18:13:21.321Z"
       }
     },
     "new-mexico-state": {
@@ -448,7 +493,7 @@
       "conference": "Conference USA",
       "colors": {
         "primary": "730000",
-        "secondary": null
+        "secondary": "000000"
       },
       "logos": {
         "primary": "assets/logos/new-mexico-state.png",
@@ -480,11 +525,16 @@
           "espn": "515",
           "ncaa": null,
           "sidearm": null
+        },
+        "volleyball": {
+          "espn": "166",
+          "ncaa": null,
+          "sidearm": null
         }
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-05T18:10:39.882Z"
+        "fetchedAt": "2026-12-05T18:13:21.321Z"
       }
     },
     "morehead-state": {
@@ -1187,11 +1237,16 @@
           "espn": "43",
           "ncaa": null,
           "sidearm": null
+        },
+        "volleyball": {
+          "espn": "43",
+          "ncaa": null,
+          "sidearm": null
         }
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-05T17:22:18.765Z"
+        "fetchedAt": "2026-12-05T18:13:21.321Z"
       }
     },
     "arkansas-tech": {
@@ -1437,7 +1492,7 @@
       "conference": null,
       "colors": {
         "primary": "cc0000",
-        "secondary": null
+        "secondary": "000000"
       },
       "logos": {
         "primary": "assets/logos/southeast-missouri-state.png",
@@ -1449,11 +1504,16 @@
           "espn": "191",
           "ncaa": null,
           "sidearm": null
+        },
+        "volleyball": {
+          "espn": "2546",
+          "ncaa": null,
+          "sidearm": null
         }
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-05T18:04:48.816Z"
+        "fetchedAt": "2026-12-05T18:13:21.321Z"
       }
     },
     "kentucky": {
@@ -1549,7 +1609,7 @@
       "conference": null,
       "colors": {
         "primary": "800000",
-        "secondary": null
+        "secondary": "f0f0f0"
       },
       "logos": {
         "primary": "assets/logos/eastern-kentucky.png",
@@ -1566,11 +1626,16 @@
           "espn": "702",
           "ncaa": null,
           "sidearm": null
+        },
+        "volleyball": {
+          "espn": "2198",
+          "ncaa": null,
+          "sidearm": null
         }
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-05T18:10:39.882Z"
+        "fetchedAt": "2026-12-05T18:13:21.321Z"
       }
     },
     "louisville": {
@@ -1582,7 +1647,7 @@
       "conference": null,
       "colors": {
         "primary": "de0018",
-        "secondary": null
+        "secondary": "000000"
       },
       "logos": {
         "primary": "assets/logos/louisville.png",
@@ -1599,11 +1664,16 @@
           "espn": "495",
           "ncaa": null,
           "sidearm": null
+        },
+        "volleyball": {
+          "espn": "97",
+          "ncaa": null,
+          "sidearm": null
         }
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-05T18:10:39.882Z"
+        "fetchedAt": "2026-12-05T18:13:21.321Z"
       }
     },
     "austin-peay": {
@@ -1951,7 +2021,7 @@
       "conference": null,
       "colors": {
         "primary": "de0000",
-        "secondary": null
+        "secondary": "ffffff"
       },
       "logos": {
         "primary": "assets/logos/ball-state.png",
@@ -1963,11 +2033,212 @@
           "espn": "569",
           "ncaa": null,
           "sidearm": null
+        },
+        "volleyball": {
+          "espn": "2050",
+          "ncaa": null,
+          "sidearm": null
         }
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-05T18:10:39.882Z"
+        "fetchedAt": "2026-12-05T18:13:21.321Z"
+      }
+    },
+    "oregon": {
+      "id": "oregon",
+      "school": "Oregon",
+      "shortName": "Oregon",
+      "abbrev": "ORE",
+      "mascot": "Ducks",
+      "conference": null,
+      "colors": {
+        "primary": "044520",
+        "secondary": "fee11a"
+      },
+      "logos": {
+        "primary": "assets/logos/oregon.png",
+        "onDark": "assets/logos/oregon-dark.png",
+        "onLight": null
+      },
+      "sourceIds": {
+        "volleyball": {
+          "espn": "2483",
+          "ncaa": null,
+          "sidearm": null
+        }
+      },
+      "prov": {
+        "source": "espn",
+        "fetchedAt": "2026-12-05T18:13:21.321Z"
+      }
+    },
+    "wright-state": {
+      "id": "wright-state",
+      "school": "Wright State",
+      "shortName": "Wright St",
+      "abbrev": "WRST",
+      "mascot": "Raiders",
+      "conference": null,
+      "colors": {
+        "primary": "a36209",
+        "secondary": "cba052"
+      },
+      "logos": {
+        "primary": "assets/logos/wright-state.png",
+        "onDark": "assets/logos/wright-state-dark.png",
+        "onLight": null
+      },
+      "sourceIds": {
+        "volleyball": {
+          "espn": "2750",
+          "ncaa": null,
+          "sidearm": null
+        }
+      },
+      "prov": {
+        "source": "espn",
+        "fetchedAt": "2026-12-05T18:13:21.321Z"
+      }
+    },
+    "dayton": {
+      "id": "dayton",
+      "school": "Dayton",
+      "shortName": "Dayton",
+      "abbrev": "DAY",
+      "mascot": "Flyers",
+      "conference": null,
+      "colors": {
+        "primary": "e50b0d",
+        "secondary": "ffffff"
+      },
+      "logos": {
+        "primary": "assets/logos/dayton.png",
+        "onDark": "assets/logos/dayton-dark.png",
+        "onLight": null
+      },
+      "sourceIds": {
+        "volleyball": {
+          "espn": "2168",
+          "ncaa": null,
+          "sidearm": null
+        }
+      },
+      "prov": {
+        "source": "espn",
+        "fetchedAt": "2026-12-05T18:13:21.321Z"
+      }
+    },
+    "pepperdine": {
+      "id": "pepperdine",
+      "school": "Pepperdine",
+      "shortName": "Pepperdine",
+      "abbrev": "PEPP",
+      "mascot": "Waves",
+      "conference": null,
+      "colors": {
+        "primary": "009c98",
+        "secondary": "dc762f"
+      },
+      "logos": {
+        "primary": "assets/logos/pepperdine.png",
+        "onDark": "assets/logos/pepperdine-dark.png",
+        "onLight": null
+      },
+      "sourceIds": {
+        "volleyball": {
+          "espn": "2492",
+          "ncaa": null,
+          "sidearm": null
+        }
+      },
+      "prov": {
+        "source": "espn",
+        "fetchedAt": "2026-12-05T18:13:21.321Z"
+      }
+    },
+    "james-madison": {
+      "id": "james-madison",
+      "school": "James Madison",
+      "shortName": "James Madison",
+      "abbrev": "JMU",
+      "mascot": "Dukes",
+      "conference": null,
+      "colors": {
+        "primary": "0f1358",
+        "secondary": "b5a068"
+      },
+      "logos": {
+        "primary": "assets/logos/james-madison.png",
+        "onDark": "assets/logos/james-madison-dark.png",
+        "onLight": null
+      },
+      "sourceIds": {
+        "volleyball": {
+          "espn": "256",
+          "ncaa": null,
+          "sidearm": null
+        }
+      },
+      "prov": {
+        "source": "espn",
+        "fetchedAt": "2026-12-05T18:13:21.321Z"
+      }
+    },
+    "oklahoma": {
+      "id": "oklahoma",
+      "school": "Oklahoma",
+      "shortName": "Oklahoma",
+      "abbrev": "OU",
+      "mascot": "Sooners",
+      "conference": null,
+      "colors": {
+        "primary": "7b0000",
+        "secondary": "ffffff"
+      },
+      "logos": {
+        "primary": "assets/logos/oklahoma.png",
+        "onDark": "assets/logos/oklahoma-dark.png",
+        "onLight": null
+      },
+      "sourceIds": {
+        "volleyball": {
+          "espn": "201",
+          "ncaa": null,
+          "sidearm": null
+        }
+      },
+      "prov": {
+        "source": "espn",
+        "fetchedAt": "2026-12-05T18:13:21.321Z"
+      }
+    },
+    "east-tennessee-state": {
+      "id": "east-tennessee-state",
+      "school": "East Tennessee State",
+      "shortName": "ETSU",
+      "abbrev": "ETSU",
+      "mascot": "Buccaneers",
+      "conference": null,
+      "colors": {
+        "primary": "070674",
+        "secondary": "ffc423"
+      },
+      "logos": {
+        "primary": "assets/logos/east-tennessee-state.png",
+        "onDark": "assets/logos/east-tennessee-state-dark.png",
+        "onLight": null
+      },
+      "sourceIds": {
+        "volleyball": {
+          "espn": "2193",
+          "ncaa": null,
+          "sidearm": null
+        }
+      },
+      "prov": {
+        "source": "espn",
+        "fetchedAt": "2026-12-05T18:13:21.321Z"
       }
     }
   },
