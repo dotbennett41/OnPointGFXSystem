@@ -328,5 +328,45 @@
     "url": "https://a.espncdn.com/i/teamlogos/ncaa/500-dark/2033.png",
     "version": null,
     "sha256": "1c50343f3acbf4618493ff259ddc7fbb4442f02a3ed1bdec155b931809068639"
+  },
+  "logos/nevada.png": {
+    "url": "https://a.espncdn.com/i/teamlogos/ncaa/500/2440.png",
+    "version": null,
+    "sha256": "3b6335aec4a77d221c64d9b1ddf01c06f2847704ee6e6d3d930517e1b9665433"
+  },
+  "logos/nevada-dark.png": {
+    "url": "https://a.espncdn.com/i/teamlogos/ncaa/500-dark/2440.png",
+    "version": null,
+    "sha256": "43650ef5424e224b467d16358c7e60d35449a91faacab7272f4096c8bc30a8aa"
+  },
+  "logos/georgia.png": {
+    "url": "https://a.espncdn.com/i/teamlogos/ncaa/500/61.png",
+    "version": null,
+    "sha256": "fa5c7fb14d5ffa38eaddfeb80161835e60a3d496b57db5e0ebda5e6475226d8a"
+  },
+  "logos/georgia-dark.png": {
+    "url": "https://a.espncdn.com/i/teamlogos/ncaa/500-dark/61.png",
+    "version": null,
+    "sha256": "6d0cf5e1f54d7dcdab8bbd3f215cbb0e3d511d208657a2ef8b5f7be26d4c455d"
+  },
+  "logos/indiana.png": {
+    "url": "https://a.espncdn.com/i/teamlogos/ncaa/500/84.png",
+    "version": null,
+    "sha256": "0dfc3e06f6e158d96df2b9729de6b1cd6a5a5756ec365cd0b998aa6ecb45aa66"
+  },
+  "logos/indiana-dark.png": {
+    "url": "https://a.espncdn.com/i/teamlogos/ncaa/500-dark/84.png",
+    "version": null,
+    "sha256": "7cfa5d71a54ea0ca7e7f8faeff8a9eb6164ee0217c4ef3db65df0fb85ab19dac"
+  },
+  "logos/mercyhurst.png": {
+    "url": "https://a.espncdn.com/i/teamlogos/ncaa/500/2385.png",
+    "version": null,
+    "sha256": "4012419ebceecc2d19813038e331a1bb3b97c6976b4f48d1a670cf38e53b60e4"
+  },
+  "logos/mercyhurst-dark.png": {
+    "url": "https://a.espncdn.com/i/teamlogos/ncaa/500-dark/2385.png",
+    "version": null,
+    "sha256": "4012419ebceecc2d19813038e331a1bb3b97c6976b4f48d1a670cf38e53b60e4"
   }
 }
