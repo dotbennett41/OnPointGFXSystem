@@ -468,5 +468,125 @@
     "url": "https://a.espncdn.com/i/teamlogos/ncaa/500-dark/2046.png",
     "version": null,
     "sha256": "cff68efc792f9f87312946a231b63f07f549100cc1a1e8f18531ee9911c6eb37"
+  },
+  "logos/utep.png": {
+    "url": "https://a.espncdn.com/i/teamlogos/ncaa/500/2638.png",
+    "version": null,
+    "sha256": "28406bdc850b40361bdaf2be3b0337b7a538368abc61e81d70ebe0d79434c5cd"
+  },
+  "logos/utep-dark.png": {
+    "url": "https://a.espncdn.com/i/teamlogos/ncaa/500-dark/2638.png",
+    "version": null,
+    "sha256": "c0bb03c8df5d15076e016b9a63de891ac6ec79090612479b29694369ed438c33"
+  },
+  "logos/unc-greensboro.png": {
+    "url": "https://a.espncdn.com/i/teamlogos/ncaa/500/2430.png",
+    "version": null,
+    "sha256": "588f71abed45457ee30155088e60cfaf715405657535cd1b051af4ae6a5c8a20"
+  },
+  "logos/unc-greensboro-dark.png": {
+    "url": "https://a.espncdn.com/i/teamlogos/ncaa/500-dark/2430.png",
+    "version": null,
+    "sha256": "588f71abed45457ee30155088e60cfaf715405657535cd1b051af4ae6a5c8a20"
+  },
+  "logos/eastern-illinois.png": {
+    "url": "https://a.espncdn.com/i/teamlogos/ncaa/500/2197.png",
+    "version": null,
+    "sha256": "94ab7f4add1330cc308f08cbc1c9fd0e3a3e6e4ec6e4d4fee89ccbd3a1081d82"
+  },
+  "logos/eastern-illinois-dark.png": {
+    "url": "https://a.espncdn.com/i/teamlogos/ncaa/500-dark/2197.png",
+    "version": null,
+    "sha256": "94ab7f4add1330cc308f08cbc1c9fd0e3a3e6e4ec6e4d4fee89ccbd3a1081d82"
+  },
+  "logos/georgia-southern.png": {
+    "url": "https://a.espncdn.com/i/teamlogos/ncaa/500/290.png",
+    "version": null,
+    "sha256": "70309e48c4248f1eafe5cb07f266fe8210f46f6dfcd58590febd7f9b2f616eb9"
+  },
+  "logos/georgia-southern-dark.png": {
+    "url": "https://a.espncdn.com/i/teamlogos/ncaa/500-dark/290.png",
+    "version": null,
+    "sha256": "1ea725cc11ad388f21b67e391b2c22d63c89c98428665c5394352a3f19844e0f"
+  },
+  "logos/army.png": {
+    "url": "https://a.espncdn.com/i/teamlogos/ncaa/500/349.png",
+    "version": null,
+    "sha256": "bbe36252ce70f54489fbd0a0c0ec27bfdbd4f84d2789fc9906bda5ccd93c7aab"
+  },
+  "logos/army-dark.png": {
+    "url": "https://a.espncdn.com/i/teamlogos/ncaa/500-dark/349.png",
+    "version": null,
+    "sha256": "1e25e17ed044105f8f6160e5a468852cc75e3c1214c07640186ac8b4e1981c64"
+  },
+  "logos/mercer.png": {
+    "url": "https://a.espncdn.com/i/teamlogos/ncaa/500/2382.png",
+    "version": null,
+    "sha256": "63f3261ef6e17ebfaffddad1ae274f0c0d08d5c9ce9f6499112798a147914dbf"
+  },
+  "logos/mercer-dark.png": {
+    "url": "https://a.espncdn.com/i/teamlogos/ncaa/500-dark/2382.png",
+    "version": null,
+    "sha256": "e05fa8ea3fd090fcacfcd88f28c6c5514c6ad83de24150d6871c5597b61f0dc9"
+  },
+  "logos/iowa.png": {
+    "url": "https://a.espncdn.com/i/teamlogos/ncaa/500/2294.png",
+    "version": null,
+    "sha256": "865b23c1e68385b0c0f2bbdd69a662382db1e9aa66310d3af5110b246b2ec472"
+  },
+  "logos/iowa-dark.png": {
+    "url": "https://a.espncdn.com/i/teamlogos/ncaa/500-dark/2294.png",
+    "version": null,
+    "sha256": "652a8d197933425c8329f126e8dbbcba4677e1df625391c143ebc824904af328"
+  },
+  "logos/butler.png": {
+    "url": "https://a.espncdn.com/i/teamlogos/ncaa/500/2086.png",
+    "version": null,
+    "sha256": "1edb35518df7859303ecf1506cee70aa8770fd45870a188c7a00cc44812f8405"
+  },
+  "logos/butler-dark.png": {
+    "url": "https://a.espncdn.com/i/teamlogos/ncaa/500-dark/2086.png",
+    "version": null,
+    "sha256": "1edb35518df7859303ecf1506cee70aa8770fd45870a188c7a00cc44812f8405"
+  },
+  "logos/western-michigan.png": {
+    "url": "https://a.espncdn.com/i/teamlogos/ncaa/500/2711.png",
+    "version": null,
+    "sha256": "ef109dce0c75f0e11715f9f08bc2b3bd8b5b60fce7d15b5bc19a1c8702f4ed2e"
+  },
+  "logos/western-michigan-dark.png": {
+    "url": "https://a.espncdn.com/i/teamlogos/ncaa/500-dark/2711.png",
+    "version": null,
+    "sha256": "ba9730e850e04c72cacbbd74c84b53cde7cc1134be55a05e050c2fcc62beebd9"
+  },
+  "logos/detroit-mercy.png": {
+    "url": "https://a.espncdn.com/i/teamlogos/ncaa/500/2174.png",
+    "version": null,
+    "sha256": "340315182e0921301b74201004830cc6fe3cbaf6f33364234595988ff931d88c"
+  },
+  "logos/detroit-mercy-dark.png": {
+    "url": "https://a.espncdn.com/i/teamlogos/ncaa/500-dark/2174.png",
+    "version": null,
+    "sha256": "340315182e0921301b74201004830cc6fe3cbaf6f33364234595988ff931d88c"
+  },
+  "logos/iu-indianapolis.png": {
+    "url": "https://a.espncdn.com/i/teamlogos/ncaa/500/85.png",
+    "version": null,
+    "sha256": "c19caf4f490a27ac009d30ef125d121bc536477594756d89c1a26da16ff332b1"
+  },
+  "logos/iu-indianapolis-dark.png": {
+    "url": "https://a.espncdn.com/i/teamlogos/ncaa/500-dark/85.png",
+    "version": null,
+    "sha256": "c19caf4f490a27ac009d30ef125d121bc536477594756d89c1a26da16ff332b1"
+  },
+  "logos/ball-state.png": {
+    "url": "https://a.espncdn.com/i/teamlogos/ncaa/500/2050.png",
+    "version": null,
+    "sha256": "543e3498d12ae3bcda1cf108af528755c3720dd730a32999ed48ad836d2996cb"
+  },
+  "logos/ball-state-dark.png": {
+    "url": "https://a.espncdn.com/i/teamlogos/ncaa/500-dark/2050.png",
+    "version": null,
+    "sha256": "764de9d0817395820e7d67701d05234fcf6d07340d0b7194056a38302f53614c"
   }
 }

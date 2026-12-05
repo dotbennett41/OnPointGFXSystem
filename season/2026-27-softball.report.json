@@ -1,0 +1,33 @@
+{
+  "kind": "season",
+  "generatedAt": "2026-12-05T18:10:39.882Z",
+  "week": null,
+  "season": "2026-27",
+  "issues": [
+    {
+      "severity": "warning",
+      "code": "team_no_colors",
+      "message": "Kennesaw State has no team color",
+      "sport": "softball",
+      "entity": "teams.kennesaw-state"
+    },
+    {
+      "severity": "warning",
+      "code": "roster_empty",
+      "message": "Delaware has no roster",
+      "sport": "softball",
+      "entity": "teams.delaware"
+    },
+    {
+      "severity": "warning",
+      "code": "source_warning",
+      "message": "ESPN has no 2027 conference list yet for softball, so 2026's 12 teams are used",
+      "sport": "softball",
+      "entity": null
+    }
+  ],
+  "notes": [
+    "Added 12 teams: utep (UTEP Miners), unc-greensboro (UNC Greensboro Spartans), eastern-illinois (Eastern Illinois Panthers), georgia-southern (Georgia Southern Eagles), army (Army Black Knights), mercer (Mercer Bears), iowa (Iowa Hawkeyes), butler (Butler Bulldogs), western-michigan (Western Michigan Broncos), detroit-mercy (Detroit Mercy Titans), iu-indianapolis (IU Indianapolis Jaguars), ball-state (Ball State Cardinals)",
+    "Logos: 24 downloaded, 32 unchanged"
+  ]
+}
