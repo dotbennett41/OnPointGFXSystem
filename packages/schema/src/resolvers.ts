@@ -1,7 +1,7 @@
 import { z } from 'zod';
-import { Id, Sport, Text } from './common.js';
-import type { Game, Leaders, Standings } from './entities.js';
-import type { SeasonData, Snapshot } from './snapshot.js';
+import { Id, Sport, Text } from './common.ts';
+import type { Game, Leaders, Standings } from './entities.ts';
+import type { SeasonData, Snapshot } from './snapshot.ts';
 
 // A rundown item's subject is a concrete id or a resolver evaluated against the current snapshot,
 // so the show template fills itself each week.

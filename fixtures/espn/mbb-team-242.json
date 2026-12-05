@@ -1,0 +1,1067 @@
+{
+ "team": {
+  "abbreviation": "RICE",
+  "alternateColor": "c1c6c8",
+  "color": "00205b",
+  "displayName": "Rice Owls",
+  "groups": {
+   "id": "50",
+   "isConference": false,
+   "parent": {
+    "id": "52"
+   }
+  },
+  "id": "242",
+  "isActive": true,
+  "links": [
+   {
+    "href": "https://www.espn.com/mens-college-basketball/team/_/id/242/rice-owls",
+    "isExternal": false,
+    "isPremium": false,
+    "language": "en-US",
+    "rel": [
+     "clubhouse",
+     "desktop",
+     "team"
+    ],
+    "shortText": "Clubhouse",
+    "text": "Clubhouse"
+   },
+   {
+    "href": "https://www.espn.com/mens-college-basketball/team/roster/_/id/242",
+    "isExternal": false,
+    "isPremium": false,
+    "language": "en-US",
+    "rel": [
+     "roster",
+     "desktop",
+     "team"
+    ],
+    "shortText": "Roster",
+    "text": "Roster"
+   },
+   {
+    "href": "sportscenter://x-callback-url/showClubhouse?uid=s:40~l:41~t:242&section=roster",
+    "isExternal": false,
+    "isPremium": false,
+    "language": "en-US",
+    "rel": [
+     "roster",
+     "sportscenter",
+     "app",
+     "team"
+    ],
+    "shortText": "Roster",
+    "text": "Roster"
+   },
+   {
+    "href": "https://www.espn.com/mens-college-basketball/team/stats/_/id/242",
+    "isExternal": false,
+    "isPremium": false,
+    "language": "en-US",
+    "rel": [
+     "stats",
+     "desktop",
+     "team"
+    ],
+    "shortText": "Statistics",
+    "text": "Statistics"
+   },
+   {
+    "href": "sportscenter://x-callback-url/showClubhouse?uid=s:40~l:41~t:242&section=stats",
+    "isExternal": false,
+    "isPremium": false,
+    "language": "en-US",
+    "rel": [
+     "stats",
+     "sportscenter",
+     "app",
+     "team"
+    ],
+    "shortText": "Statistics",
+    "text": "Statistics"
+   },
+   {
+    "href": "https://www.espn.com/mens-college-basketball/team/schedule/_/id/242",
+    "isExternal": false,
+    "isPremium": false,
+    "language": "en-US",
+    "rel": [
+     "schedule",
+     "desktop",
+     "team"
+    ],
+    "shortText": "Schedule",
+    "text": "Schedule"
+   },
+   {
+    "href": "sportscenter://x-callback-url/showClubhouse?uid=s:40~l:41~t:242&section=scores",
+    "isExternal": false,
+    "isPremium": false,
+    "language": "en-US",
+    "rel": [
+     "schedule",
+     "sportscenter",
+     "app",
+     "team"
+    ],
+    "shortText": "Schedule",
+    "text": "Schedule"
+   },
+   {
+    "href": "https://www.espn.com/mens-college-basketball/team/photos/_/id/242",
+    "isExternal": false,
+    "isPremium": false,
+    "language": "en-US",
+    "rel": [
+     "photos",
+     "desktop",
+     "team"
+    ],
+    "shortText": "photos",
+    "text": "photos"
+   },
+   {
+    "href": "https://www.vividseats.com/rice-owls-mens-basketball-tickets--sports-ncaa-basketball/performer/3699?wsUser=717",
+    "isExternal": true,
+    "isPremium": false,
+    "language": "en-US",
+    "rel": [
+     "tickets",
+     "desktop",
+     "team"
+    ],
+    "shortText": "Tickets",
+    "text": "Tickets"
+   }
+  ],
+  "location": "Rice",
+  "logos": [
+   {
+    "alt": "",
+    "height": 500,
+    "href": "https://a.espncdn.com/i/teamlogos/ncaa/500/242.png",
+    "rel": [
+     "full",
+     "default"
+    ],
+    "width": 500
+   },
+   {
+    "alt": "",
+    "height": 500,
+    "href": "https://a.espncdn.com/i/teamlogos/ncaa/500-dark/242.png",
+    "rel": [
+     "full",
+     "dark"
+    ],
+    "width": 500
+   },
+   {
+    "alt": "",
+    "height": 4096,
+    "href": "https://a.espncdn.com/guid/716677eb-cc9f-6c6a-928b-784ed13867b0/logos/primary_logo_on_white_color.png",
+    "rel": [
+     "full",
+     "primary_logo_on_white_color"
+    ],
+    "width": 4096
+   },
+   {
+    "alt": "",
+    "height": 4096,
+    "href": "https://a.espncdn.com/guid/716677eb-cc9f-6c6a-928b-784ed13867b0/logos/primary_logo_on_black_color.png",
+    "rel": [
+     "full",
+     "primary_logo_on_black_color"
+    ],
+    "width": 4096
+   },
+   {
+    "alt": "",
+    "height": 4096,
+    "href": "https://a.espncdn.com/guid/716677eb-cc9f-6c6a-928b-784ed13867b0/logos/primary_logo_on_primary_color.png",
+    "rel": [
+     "full",
+     "primary_logo_on_primary_color"
+    ],
+    "width": 4096
+   },
+   {
+    "alt": "",
+    "height": 4096,
+    "href": "https://a.espncdn.com/guid/716677eb-cc9f-6c6a-928b-784ed13867b0/logos/primary_logo_on_secondary_color.png",
+    "rel": [
+     "full",
+     "primary_logo_on_secondary_color"
+    ],
+    "width": 4096
+   },
+   {
+    "alt": "",
+    "height": 4096,
+    "href": "https://a.espncdn.com/guid/716677eb-cc9f-6c6a-928b-784ed13867b0/logos/primary_logo_black.png",
+    "rel": [
+     "full",
+     "primary_logo_black"
+    ],
+    "width": 4096
+   },
+   {
+    "alt": "",
+    "height": 4096,
+    "href": "https://a.espncdn.com/guid/716677eb-cc9f-6c6a-928b-784ed13867b0/logos/primary_logo_white.png",
+    "rel": [
+     "full",
+     "primary_logo_white"
+    ],
+    "width": 4096
+   },
+   {
+    "alt": "",
+    "height": 4096,
+    "href": "https://a.espncdn.com/guid/716677eb-cc9f-6c6a-928b-784ed13867b0/logos/secondary_logo_on_white_color.png",
+    "rel": [
+     "full",
+     "secondary_logo_on_white_color"
+    ],
+    "width": 4096
+   },
+   {
+    "alt": "",
+    "height": 4096,
+    "href": "https://a.espncdn.com/guid/716677eb-cc9f-6c6a-928b-784ed13867b0/logos/secondary_logo_on_black_color.png",
+    "rel": [
+     "full",
+     "secondary_logo_on_black_color"
+    ],
+    "width": 4096
+   },
+   {
+    "alt": "",
+    "height": 4096,
+    "href": "https://a.espncdn.com/guid/716677eb-cc9f-6c6a-928b-784ed13867b0/logos/secondary_logo_on_primary_color.png",
+    "rel": [
+     "full",
+     "secondary_logo_on_primary_color"
+    ],
+    "width": 4096
+   },
+   {
+    "alt": "",
+    "height": 4096,
+    "href": "https://a.espncdn.com/guid/716677eb-cc9f-6c6a-928b-784ed13867b0/logos/secondary_logo_on_secondary_color.png",
+    "rel": [
+     "full",
+     "secondary_logo_on_secondary_color"
+    ],
+    "width": 4096
+   },
+   {
+    "alt": "",
+    "height": 4096,
+    "href": "https://a.espncdn.com/guid/716677eb-cc9f-6c6a-928b-784ed13867b0/logos/secondary_logo_black.png",
+    "rel": [
+     "full",
+     "secondary_logo_black"
+    ],
+    "width": 4096
+   },
+   {
+    "alt": "",
+    "height": 4096,
+    "href": "https://a.espncdn.com/guid/716677eb-cc9f-6c6a-928b-784ed13867b0/logos/secondary_logo_white.png",
+    "rel": [
+     "full",
+     "secondary_logo_white"
+    ],
+    "width": 4096
+   }
+  ],
+  "name": "Owls",
+  "nextEvent": [
+   {
+    "competitions": [
+     {
+      "attendance": 0,
+      "boxscoreAvailable": false,
+      "broadcasts": [
+       {
+        "lang": "en",
+        "market": {
+         "id": "1",
+         "type": "National"
+        },
+        "media": {
+         "darkLogo": "https://a.espncdn.com/guid/322a7e47-3cdb-3b5c-ab1b-678e1f2c27e5/logos/default-dark.png",
+         "logo": "https://a.espncdn.com/guid/322a7e47-3cdb-3b5c-ab1b-678e1f2c27e5/logos/default.png",
+         "shortName": "ESPN+"
+        },
+        "partnered": false,
+        "region": "us",
+        "type": {
+         "id": "4",
+         "shortName": "Streaming"
+        }
+       }
+      ],
+      "competitors": [
+       {
+        "homeAway": "home",
+        "id": "242",
+        "order": 0,
+        "team": {
+         "abbreviation": "RICE",
+         "displayName": "Rice Owls",
+         "id": "242",
+         "links": [
+          {
+           "href": "https://www.espn.com/mens-college-basketball/team/_/id/242/rice-owls",
+           "rel": [
+            "clubhouse",
+            "desktop",
+            "team"
+           ],
+           "text": "Clubhouse"
+          },
+          {
+           "href": "https://www.espn.com/mens-college-basketball/team/roster/_/id/242",
+           "rel": [
+            "roster",
+            "desktop",
+            "team"
+           ],
+           "text": "Roster"
+          },
+          {
+           "href": "sportscenter://x-callback-url/showClubhouse?uid=s:40~l:41~t:242&section=roster",
+           "rel": [
+            "roster",
+            "sportscenter",
+            "app",
+            "team"
+           ],
+           "text": "Roster"
+          },
+          {
+           "href": "https://www.espn.com/mens-college-basketball/team/stats/_/id/242",
+           "rel": [
+            "stats",
+            "desktop",
+            "team"
+           ],
+           "text": "Statistics"
+          },
+          {
+           "href": "sportscenter://x-callback-url/showClubhouse?uid=s:40~l:41~t:242&section=stats",
+           "rel": [
+            "stats",
+            "sportscenter",
+            "app",
+            "team"
+           ],
+           "text": "Statistics"
+          },
+          {
+           "href": "https://www.espn.com/mens-college-basketball/team/schedule/_/id/242",
+           "rel": [
+            "schedule",
+            "desktop",
+            "team"
+           ],
+           "text": "Schedule"
+          },
+          {
+           "href": "sportscenter://x-callback-url/showClubhouse?uid=s:40~l:41~t:242&section=scores",
+           "rel": [
+            "schedule",
+            "sportscenter",
+            "app",
+            "team"
+           ],
+           "text": "Schedule"
+          },
+          {
+           "href": "https://www.espn.com/mens-college-basketball/team/photos/_/id/242",
+           "rel": [
+            "photos",
+            "desktop",
+            "team"
+           ],
+           "text": "photos"
+          },
+          {
+           "href": "https://www.vividseats.com/rice-owls-mens-basketball-tickets--sports-ncaa-basketball/performer/3699?wsUser=717",
+           "rel": [
+            "tickets",
+            "desktop",
+            "team"
+           ],
+           "text": "Tickets"
+          }
+         ],
+         "location": "Rice",
+         "logos": [
+          {
+           "alt": "",
+           "height": 500,
+           "href": "https://a.espncdn.com/i/teamlogos/ncaa/500/242.png",
+           "rel": [
+            "full",
+            "default"
+           ],
+           "width": 500
+          },
+          {
+           "alt": "",
+           "height": 500,
+           "href": "https://a.espncdn.com/i/teamlogos/ncaa/500-dark/242.png",
+           "rel": [
+            "full",
+            "dark"
+           ],
+           "width": 500
+          },
+          {
+           "alt": "",
+           "height": 4096,
+           "href": "https://a.espncdn.com/guid/716677eb-cc9f-6c6a-928b-784ed13867b0/logos/primary_logo_on_white_color.png",
+           "rel": [
+            "full",
+            "primary_logo_on_white_color"
+           ],
+           "width": 4096
+          },
+          {
+           "alt": "",
+           "height": 4096,
+           "href": "https://a.espncdn.com/guid/716677eb-cc9f-6c6a-928b-784ed13867b0/logos/primary_logo_on_black_color.png",
+           "rel": [
+            "full",
+            "primary_logo_on_black_color"
+           ],
+           "width": 4096
+          },
+          {
+           "alt": "",
+           "height": 4096,
+           "href": "https://a.espncdn.com/guid/716677eb-cc9f-6c6a-928b-784ed13867b0/logos/primary_logo_on_primary_color.png",
+           "rel": [
+            "full",
+            "primary_logo_on_primary_color"
+           ],
+           "width": 4096
+          },
+          {
+           "alt": "",
+           "height": 4096,
+           "href": "https://a.espncdn.com/guid/716677eb-cc9f-6c6a-928b-784ed13867b0/logos/primary_logo_on_secondary_color.png",
+           "rel": [
+            "full",
+            "primary_logo_on_secondary_color"
+           ],
+           "width": 4096
+          },
+          {
+           "alt": "",
+           "height": 4096,
+           "href": "https://a.espncdn.com/guid/716677eb-cc9f-6c6a-928b-784ed13867b0/logos/primary_logo_black.png",
+           "rel": [
+            "full",
+            "primary_logo_black"
+           ],
+           "width": 4096
+          },
+          {
+           "alt": "",
+           "height": 4096,
+           "href": "https://a.espncdn.com/guid/716677eb-cc9f-6c6a-928b-784ed13867b0/logos/primary_logo_white.png",
+           "rel": [
+            "full",
+            "primary_logo_white"
+           ],
+           "width": 4096
+          },
+          {
+           "alt": "",
+           "height": 4096,
+           "href": "https://a.espncdn.com/guid/716677eb-cc9f-6c6a-928b-784ed13867b0/logos/secondary_logo_on_white_color.png",
+           "rel": [
+            "full",
+            "secondary_logo_on_white_color"
+           ],
+           "width": 4096
+          },
+          {
+           "alt": "",
+           "height": 4096,
+           "href": "https://a.espncdn.com/guid/716677eb-cc9f-6c6a-928b-784ed13867b0/logos/secondary_logo_on_black_color.png",
+           "rel": [
+            "full",
+            "secondary_logo_on_black_color"
+           ],
+           "width": 4096
+          },
+          {
+           "alt": "",
+           "height": 4096,
+           "href": "https://a.espncdn.com/guid/716677eb-cc9f-6c6a-928b-784ed13867b0/logos/secondary_logo_on_primary_color.png",
+           "rel": [
+            "full",
+            "secondary_logo_on_primary_color"
+           ],
+           "width": 4096
+          },
+          {
+           "alt": "",
+           "height": 4096,
+           "href": "https://a.espncdn.com/guid/716677eb-cc9f-6c6a-928b-784ed13867b0/logos/secondary_logo_on_secondary_color.png",
+           "rel": [
+            "full",
+            "secondary_logo_on_secondary_color"
+           ],
+           "width": 4096
+          },
+          {
+           "alt": "",
+           "height": 4096,
+           "href": "https://a.espncdn.com/guid/716677eb-cc9f-6c6a-928b-784ed13867b0/logos/secondary_logo_black.png",
+           "rel": [
+            "full",
+            "secondary_logo_black"
+           ],
+           "width": 4096
+          },
+          {
+           "alt": "",
+           "height": 4096,
+           "href": "https://a.espncdn.com/guid/716677eb-cc9f-6c6a-928b-784ed13867b0/logos/secondary_logo_white.png",
+           "rel": [
+            "full",
+            "secondary_logo_white"
+           ],
+           "width": 4096
+          }
+         ],
+         "nickname": "Rice",
+         "shortDisplayName": "Rice"
+        },
+        "type": "team"
+       },
+       {
+        "homeAway": "away",
+        "id": "2447",
+        "order": 1,
+        "team": {
+         "abbreviation": "NICH",
+         "displayName": "Nicholls Colonels",
+         "id": "2447",
+         "links": [
+          {
+           "href": "https://www.espn.com/mens-college-basketball/team/_/id/2447/nicholls-colonels",
+           "rel": [
+            "clubhouse",
+            "desktop",
+            "team"
+           ],
+           "text": "Clubhouse"
+          },
+          {
+           "href": "https://www.espn.com/mens-college-basketball/team/roster/_/id/2447",
+           "rel": [
+            "roster",
+            "desktop",
+            "team"
+           ],
+           "text": "Roster"
+          },
+          {
+           "href": "sportscenter://x-callback-url/showClubhouse?uid=s:40~l:41~t:2447&section=roster",
+           "rel": [
+            "roster",
+            "sportscenter",
+            "app",
+            "team"
+           ],
+           "text": "Roster"
+          },
+          {
+           "href": "https://www.espn.com/mens-college-basketball/team/stats/_/id/2447",
+           "rel": [
+            "stats",
+            "desktop",
+            "team"
+           ],
+           "text": "Statistics"
+          },
+          {
+           "href": "sportscenter://x-callback-url/showClubhouse?uid=s:40~l:41~t:2447&section=stats",
+           "rel": [
+            "stats",
+            "sportscenter",
+            "app",
+            "team"
+           ],
+           "text": "Statistics"
+          },
+          {
+           "href": "https://www.espn.com/mens-college-basketball/team/schedule/_/id/2447",
+           "rel": [
+            "schedule",
+            "desktop",
+            "team"
+           ],
+           "text": "Schedule"
+          },
+          {
+           "href": "sportscenter://x-callback-url/showClubhouse?uid=s:40~l:41~t:2447&section=scores",
+           "rel": [
+            "schedule",
+            "sportscenter",
+            "app",
+            "team"
+           ],
+           "text": "Schedule"
+          },
+          {
+           "href": "https://www.espn.com/mens-college-basketball/team/photos/_/id/2447",
+           "rel": [
+            "photos",
+            "desktop",
+            "team"
+           ],
+           "text": "photos"
+          },
+          {
+           "href": "https://www.vividseats.com/nicholls-state-colonels-mens-basketball-tickets--sports-ncaa-basketball/performer/6002?wsUser=717",
+           "rel": [
+            "tickets",
+            "desktop",
+            "team"
+           ],
+           "text": "Tickets"
+          }
+         ],
+         "location": "Nicholls",
+         "logos": [
+          {
+           "alt": "",
+           "height": 500,
+           "href": "https://a.espncdn.com/i/teamlogos/ncaa/500/2447.png",
+           "rel": [
+            "full",
+            "default"
+           ],
+           "width": 500
+          },
+          {
+           "alt": "",
+           "height": 500,
+           "href": "https://a.espncdn.com/i/teamlogos/ncaa/500-dark/2447.png",
+           "rel": [
+            "full",
+            "dark"
+           ],
+           "width": 500
+          },
+          {
+           "alt": "",
+           "height": 4096,
+           "href": "https://a.espncdn.com/guid/39694362-538d-365b-8e15-eaa3f3d681b1/logos/primary_logo_on_white_color.png",
+           "rel": [
+            "full",
+            "primary_logo_on_white_color"
+           ],
+           "width": 4096
+          },
+          {
+           "alt": "",
+           "height": 4096,
+           "href": "https://a.espncdn.com/guid/39694362-538d-365b-8e15-eaa3f3d681b1/logos/primary_logo_on_black_color.png",
+           "rel": [
+            "full",
+            "primary_logo_on_black_color"
+           ],
+           "width": 4096
+          },
+          {
+           "alt": "",
+           "height": 4096,
+           "href": "https://a.espncdn.com/guid/39694362-538d-365b-8e15-eaa3f3d681b1/logos/primary_logo_on_primary_color.png",
+           "rel": [
+            "full",
+            "primary_logo_on_primary_color"
+           ],
+           "width": 4096
+          },
+          {
+           "alt": "",
+           "height": 4096,
+           "href": "https://a.espncdn.com/guid/39694362-538d-365b-8e15-eaa3f3d681b1/logos/primary_logo_on_secondary_color.png",
+           "rel": [
+            "full",
+            "primary_logo_on_secondary_color"
+           ],
+           "width": 4096
+          },
+          {
+           "alt": "",
+           "height": 4096,
+           "href": "https://a.espncdn.com/guid/39694362-538d-365b-8e15-eaa3f3d681b1/logos/primary_logo_black.png",
+           "rel": [
+            "full",
+            "primary_logo_black"
+           ],
+           "width": 4096
+          },
+          {
+           "alt": "",
+           "height": 4096,
+           "href": "https://a.espncdn.com/guid/39694362-538d-365b-8e15-eaa3f3d681b1/logos/primary_logo_white.png",
+           "rel": [
+            "full",
+            "primary_logo_white"
+           ],
+           "width": 4096
+          },
+          {
+           "alt": "",
+           "height": 4096,
+           "href": "https://a.espncdn.com/guid/39694362-538d-365b-8e15-eaa3f3d681b1/logos/secondary_logo_on_white_color.png",
+           "rel": [
+            "full",
+            "secondary_logo_on_white_color"
+           ],
+           "width": 4096
+          },
+          {
+           "alt": "",
+           "height": 4096,
+           "href": "https://a.espncdn.com/guid/39694362-538d-365b-8e15-eaa3f3d681b1/logos/secondary_logo_on_black_color.png",
+           "rel": [
+            "full",
+            "secondary_logo_on_black_color"
+           ],
+           "width": 4096
+          },
+          {
+           "alt": "",
+           "height": 4096,
+           "href": "https://a.espncdn.com/guid/39694362-538d-365b-8e15-eaa3f3d681b1/logos/secondary_logo_on_primary_color.png",
+           "rel": [
+            "full",
+            "secondary_logo_on_primary_color"
+           ],
+           "width": 4096
+          },
+          {
+           "alt": "",
+           "height": 4096,
+           "href": "https://a.espncdn.com/guid/39694362-538d-365b-8e15-eaa3f3d681b1/logos/secondary_logo_on_secondary_color.png",
+           "rel": [
+            "full",
+            "secondary_logo_on_secondary_color"
+           ],
+           "width": 4096
+          },
+          {
+           "alt": "",
+           "height": 4096,
+           "href": "https://a.espncdn.com/guid/39694362-538d-365b-8e15-eaa3f3d681b1/logos/secondary_logo_black.png",
+           "rel": [
+            "full",
+            "secondary_logo_black"
+           ],
+           "width": 4096
+          },
+          {
+           "alt": "",
+           "height": 4096,
+           "href": "https://a.espncdn.com/guid/39694362-538d-365b-8e15-eaa3f3d681b1/logos/secondary_logo_white.png",
+           "rel": [
+            "full",
+            "secondary_logo_white"
+           ],
+           "width": 4096
+          }
+         ],
+         "nickname": "Nicholls",
+         "shortDisplayName": "Nicholls"
+        },
+        "type": "team"
+       }
+      ],
+      "date": "2026-12-11T01:00Z",
+      "id": "401921100",
+      "neutralSite": false,
+      "notes": [],
+      "status": {
+       "clock": 0,
+       "displayClock": "0:00",
+       "period": 0,
+       "type": {
+        "completed": false,
+        "description": "Scheduled",
+        "detail": "Thu, December 10th at 8:00 PM EST",
+        "id": "1",
+        "name": "STATUS_SCHEDULED",
+        "shortDetail": "12/10 - 8:00 PM EST",
+        "state": "pre"
+       }
+      },
+      "tickets": [
+       {
+        "description": "Nicholls State Colonels at Rice Owls Mens Basketball",
+        "id": "7663533",
+        "links": [
+         {
+          "href": "https://www.vividseats.com/rice-owls-mens-basketball-tickets-tudor-fieldhouse-12-10-2026--sports-ncaa-basketball/production/7663533?wsUser=717",
+          "rel": [
+           "tickets",
+           "desktop",
+           "event"
+          ]
+         },
+         {
+          "href": "https://www.vividseats.com/venues/tudor-fieldhouse-tickets.html?wsUser=717",
+          "rel": [
+           "tickets",
+           "desktop",
+           "venue"
+          ]
+         }
+        ],
+        "maxPrice": 53,
+        "numberAvailable": 46,
+        "startingPrice": 25,
+        "summary": "Tickets as low as $25",
+        "totalPostings": 6
+       }
+      ],
+      "ticketsAvailable": true,
+      "timeValid": true,
+      "type": {
+       "abbreviation": "STD",
+       "id": "1",
+       "slug": "standard",
+       "text": "Standard",
+       "type": "standard"
+      },
+      "venue": {
+       "address": {
+        "city": "Houston",
+        "state": "TX"
+       },
+       "fullName": "Tudor Fieldhouse"
+      }
+     }
+    ],
+    "date": "2026-12-11T01:00Z",
+    "id": "401921100",
+    "links": [
+     {
+      "href": "https://www.espn.com/mens-college-basketball/game/_/gameId/401921100/nicholls-rice",
+      "isExternal": false,
+      "isPremium": false,
+      "language": "en-US",
+      "rel": [
+       "summary",
+       "desktop",
+       "event"
+      ],
+      "shortText": "Summary",
+      "text": "Gamecast"
+     },
+     {
+      "href": "sportscenter://x-callback-url/showGame?sportName=basketball&leagueAbbrev=mens-college-basketball&gameId=401921100",
+      "isExternal": false,
+      "isPremium": false,
+      "language": "en-US",
+      "rel": [
+       "summary",
+       "sportscenter",
+       "app",
+       "event"
+      ],
+      "shortText": "Summary",
+      "text": "Gamecast"
+     },
+     {
+      "href": "https://www.espn.com/watchespn/index?gameId=401921100&sourceLang=en",
+      "isExternal": false,
+      "isPremium": false,
+      "language": "en-US",
+      "rel": [
+       "watchespn",
+       "desktop",
+       "event"
+      ],
+      "shortText": "WatchESPN",
+      "text": "WatchESPN"
+     },
+     {
+      "href": "watchespn://showEvent?gameId=401921100&sourceLang=en",
+      "isExternal": false,
+      "isPremium": false,
+      "language": "en-US",
+      "rel": [
+       "watchespn",
+       "app",
+       "event"
+      ],
+      "shortText": "WatchESPN",
+      "text": "WatchESPN"
+     }
+    ],
+    "name": "Nicholls Colonels at Rice Owls",
+    "season": {
+     "displayName": "2026-27",
+     "year": 2027
+    },
+    "seasonType": {
+     "abbreviation": "reg",
+     "id": "2",
+     "name": "Regular Season",
+     "type": 2
+    },
+    "shortName": "NICH @ RICE",
+    "timeValid": true
+   }
+  ],
+  "nickname": "Rice",
+  "record": {
+   "items": [
+    {
+     "description": "Overall Record",
+     "stats": [
+      {
+       "name": "wins",
+       "value": 7
+      },
+      {
+       "name": "losses",
+       "value": 3
+      },
+      {
+       "name": "ties",
+       "value": 0
+      },
+      {
+       "name": "OTWins",
+       "value": 1
+      },
+      {
+       "name": "OTLosses",
+       "value": 1
+      },
+      {
+       "name": "points",
+       "value": 2
+      },
+      {
+       "name": "pointsFor",
+       "value": 835
+      },
+      {
+       "name": "pointsAgainst",
+       "value": 781
+      },
+      {
+       "name": "avgPointsFor",
+       "value": 83.5
+      },
+      {
+       "name": "avgPointsAgainst",
+       "value": 78.1
+      },
+      {
+       "name": "gamesPlayed",
+       "value": 10
+      },
+      {
+       "name": "winPercent",
+       "value": 0.7
+      },
+      {
+       "name": "leagueWinPercent",
+       "value": 0
+      },
+      {
+       "name": "divisionWins",
+       "value": 0
+      },
+      {
+       "name": "divisionLosses",
+       "value": 0
+      },
+      {
+       "name": "divisionTies",
+       "value": 0
+      },
+      {
+       "name": "divisionWinPercent",
+       "value": 0
+      },
+      {
+       "name": "streak",
+       "value": 1
+      },
+      {
+       "name": "playoffSeed",
+       "value": 5
+      },
+      {
+       "name": "gamesBehind",
+       "value": 0
+      },
+      {
+       "name": "conferenceWins",
+       "value": 0
+      },
+      {
+       "name": "conferenceLosses",
+       "value": 0
+      },
+      {
+       "name": "conferenceTies",
+       "value": 0
+      },
+      {
+       "name": "homeWins",
+       "value": 3
+      },
+      {
+       "name": "homeLosses",
+       "value": 1
+      },
+      {
+       "name": "homeTies",
+       "value": 0
+      },
+      {
+       "name": "roadWins",
+       "value": 1
+      },
+      {
+       "name": "roadLosses",
+       "value": 2
+      },
+      {
+       "name": "roadTies",
+       "value": 0
+      },
+      {
+       "name": "gamesAhead",
+       "value": 0
+      }
+     ],
+     "summary": "7-3",
+     "type": "total"
+    }
+   ]
+  },
+  "shortDisplayName": "Rice",
+  "slug": "rice-owls",
+  "uid": "s:40~l:41~t:242"
+ }
+}

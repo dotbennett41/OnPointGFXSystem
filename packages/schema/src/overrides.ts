@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { SCHEMA_VERSION, Text } from './common.js';
+import { SCHEMA_VERSION, Text } from './common.ts';
 
 // One edit, keyed by entity id and field path, for example
 // "players.wku-mbb-0012.displayName". Applied on top of the data at load time.

@@ -2,5 +2,9 @@
   "name": "@extra-point/jobs",
   "private": true,
   "version": "0.0.0",
-  "type": "module"
+  "type": "module",
+  "dependencies": {
+    "@extra-point/schema": "*",
+    "zod": "^4.6.7"
+  }
 }

@@ -10,7 +10,10 @@
     "skipLibCheck": true,
     "isolatedModules": true,
     "noEmit": true,
-    "resolveJsonModule": true
+    "resolveJsonModule": true,
+    "allowImportingTsExtensions": true,
+    "erasableSyntaxOnly": true,
+    "verbatimModuleSyntax": true
   },
   "include": ["apps", "packages", "jobs", "config", "scripts", "*.ts"],
   "exclude": ["node_modules", "dist"]

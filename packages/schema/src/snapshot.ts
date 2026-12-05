@@ -1,6 +1,6 @@
 import { z } from 'zod';
-import { Game, Leaders, Player, Standings, StatLine, Team, TeamRecord } from './entities.js';
-import { Id, IsoDateTime, SCHEMA_VERSION, Text } from './common.js';
+import { Game, Leaders, Player, Standings, StatLine, Team, TeamRecord } from './entities.ts';
+import { Id, IsoDateTime, SCHEMA_VERSION, Text } from './common.ts';
 
 const SourceStatus = z.object({ name: Text, ok: z.boolean() });
 

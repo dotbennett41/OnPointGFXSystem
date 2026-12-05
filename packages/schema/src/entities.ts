@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { Id, IsoDateTime, NullableText, Provenance, Sport, Text } from './common.js';
+import { Id, IsoDateTime, NullableText, Provenance, Sport, Text } from './common.ts';
 
 const HexColor = z.string().regex(/^[0-9a-fA-F]{6}$/);
 

@@ -13,7 +13,7 @@ import {
   standingsFor,
   topPlayer,
   type ResolveContext,
-} from './index.js';
+} from './index.ts';
 
 // Fixtures are hand-built test data, not real results.
 const load = (name: string): unknown =>
