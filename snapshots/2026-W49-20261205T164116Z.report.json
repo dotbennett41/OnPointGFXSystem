@@ -1,0 +1,18 @@
+{
+  "kind": "weekly",
+  "generatedAt": "2026-12-05T16:41:16.918Z",
+  "week": "2026-W49",
+  "season": "2026-27",
+  "issues": [
+    {
+      "severity": "warning",
+      "code": "team_no_logo",
+      "message": "Campbellsville has no logo",
+      "sport": "mbb",
+      "entity": "teams.campbellsville"
+    }
+  ],
+  "notes": [
+    "No conference games played yet, so standings are ordered by overall record"
+  ]
+}
