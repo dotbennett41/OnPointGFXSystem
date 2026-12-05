@@ -228,5 +228,105 @@
     "url": "https://a.espncdn.com/i/teamlogos/ncaa/500-dark/2064.png",
     "version": null,
     "sha256": "d78a5763c1c7266133202fcedddf65f81bf10c19b17c6d93e46b7e6b25b99f23"
+  },
+  "logos/chattanooga.png": {
+    "url": "https://a.espncdn.com/i/teamlogos/ncaa/500/236.png",
+    "version": null,
+    "sha256": "afbecd3f9a308a966108334c7bf9878d495822519e7356cc8c80d9ca6a0052e3"
+  },
+  "logos/chattanooga-dark.png": {
+    "url": "https://a.espncdn.com/i/teamlogos/ncaa/500-dark/236.png",
+    "version": null,
+    "sha256": "afbecd3f9a308a966108334c7bf9878d495822519e7356cc8c80d9ca6a0052e3"
+  },
+  "logos/vanderbilt.png": {
+    "url": "https://a.espncdn.com/i/teamlogos/ncaa/500/238.png",
+    "version": null,
+    "sha256": "cdb3df344d224cae8b03a9f23f6e15424267095644cc211e0e0278c6e53986c4"
+  },
+  "logos/vanderbilt-dark.png": {
+    "url": "https://a.espncdn.com/i/teamlogos/ncaa/500-dark/238.png",
+    "version": null,
+    "sha256": "fc1df36cc5eb318182a3943548c021ee20de0e22bdee0aeb2329e5bb2b98eb7b"
+  },
+  "logos/kentucky-state.png": {
+    "url": "https://a.espncdn.com/i/teamlogos/ncaa/500/2310.png",
+    "version": null,
+    "sha256": "c733f3522f2ce071344629dc489896433661d0f412121478414b477a34ac0a11"
+  },
+  "logos/kentucky-state-dark.png": {
+    "url": "https://a.espncdn.com/i/teamlogos/ncaa/500-dark/2310.png",
+    "version": null,
+    "sha256": "cf35f1df82fc69b7866d3f3ec76cea8ad5583da8d3597aa05638e786d5ea2029"
+  },
+  "logos/southern-illinois.png": {
+    "url": "https://a.espncdn.com/i/teamlogos/ncaa/500/79.png",
+    "version": null,
+    "sha256": "b67e5afaad47a604f385ab3e7677568d9f282b8f49420c66719438898ea56ab2"
+  },
+  "logos/southern-illinois-dark.png": {
+    "url": "https://a.espncdn.com/i/teamlogos/ncaa/500-dark/79.png",
+    "version": null,
+    "sha256": "b67e5afaad47a604f385ab3e7677568d9f282b8f49420c66719438898ea56ab2"
+  },
+  "logos/florida-atlantic.png": {
+    "url": "https://a.espncdn.com/i/teamlogos/ncaa/500/2226.png",
+    "version": null,
+    "sha256": "2e799d7929cc276364cd90a4dc47903ec780b4f114c689a65d7e70a269316fc8"
+  },
+  "logos/florida-atlantic-dark.png": {
+    "url": "https://a.espncdn.com/i/teamlogos/ncaa/500-dark/2226.png",
+    "version": null,
+    "sha256": "a74940715d13a479377e174702045527a621465edf57c962274d91c7f13ba461"
+  },
+  "logos/campbell.png": {
+    "url": "https://a.espncdn.com/i/teamlogos/ncaa/500/2097.png",
+    "version": null,
+    "sha256": "e43f2825a58f41df2f8f3c27b5f13aeb16b3c41a1d1481d7a73d9bbe1227779d"
+  },
+  "logos/campbell-dark.png": {
+    "url": "https://a.espncdn.com/i/teamlogos/ncaa/500-dark/2097.png",
+    "version": null,
+    "sha256": "d4c69c109219dd66f7f1b9f4dac3f3aba13edfdf86c91495ed9d5d3b272b2f09"
+  },
+  "logos/miami-oh.png": {
+    "url": "https://a.espncdn.com/i/teamlogos/ncaa/500/193.png",
+    "version": null,
+    "sha256": "cbc0ca1a53c76c0944315867f07facfbb31bfaa29b738038f50668b8b229d33e"
+  },
+  "logos/miami-oh-dark.png": {
+    "url": "https://a.espncdn.com/i/teamlogos/ncaa/500-dark/193.png",
+    "version": null,
+    "sha256": "34189530de64ad02b71f20552b907b1f587f892010b2023d01b975e4c1fee534"
+  },
+  "logos/holy-cross.png": {
+    "url": "https://a.espncdn.com/i/teamlogos/ncaa/500/107.png",
+    "version": null,
+    "sha256": "027c38dcc223cca09181ac4b0e56e1a84573a6f121d080b3bac8eea614776d9a"
+  },
+  "logos/holy-cross-dark.png": {
+    "url": "https://a.espncdn.com/i/teamlogos/ncaa/500-dark/107.png",
+    "version": null,
+    "sha256": "027c38dcc223cca09181ac4b0e56e1a84573a6f121d080b3bac8eea614776d9a"
+  },
+  "logos/yale.png": {
+    "url": "https://a.espncdn.com/i/teamlogos/ncaa/500/43.png",
+    "version": null,
+    "sha256": "38a3a325babea1036d6849eb7c87d6d63dbed97aa1c0bd5a03aa2d4b9bf86b07"
+  },
+  "logos/yale-dark.png": {
+    "url": "https://a.espncdn.com/i/teamlogos/ncaa/500-dark/43.png",
+    "version": null,
+    "sha256": "38a3a325babea1036d6849eb7c87d6d63dbed97aa1c0bd5a03aa2d4b9bf86b07"
+  },
+  "logos/arkansas-tech.png": {
+    "url": "https://a.espncdn.com/i/teamlogos/ncaa/500/2033.png",
+    "version": null,
+    "sha256": "935b87523cd565affa1d95e58664c7ce3e1685c6320d5e854da1db20e0fda431"
+  },
+  "logos/arkansas-tech-dark.png": {
+    "url": "https://a.espncdn.com/i/teamlogos/ncaa/500-dark/2033.png",
+    "version": null,
+    "sha256": "1c50343f3acbf4618493ff259ddc7fbb4442f02a3ed1bdec155b931809068639"
   }
 }

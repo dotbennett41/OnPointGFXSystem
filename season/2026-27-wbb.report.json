@@ -1,0 +1,19 @@
+{
+  "kind": "season",
+  "generatedAt": "2026-12-05T17:22:18.765Z",
+  "week": null,
+  "season": "2026-27",
+  "issues": [
+    {
+      "severity": "warning",
+      "code": "team_no_logo",
+      "message": "Christian Brothers has no logo",
+      "sport": "wbb",
+      "entity": "teams.christian-brothers"
+    }
+  ],
+  "notes": [
+    "Added 11 teams: chattanooga (Chattanooga Mocs), christian-brothers (Christian Brothers Buccaneers), vanderbilt (Vanderbilt Commodores), kentucky-state (Kentucky State Thorobreds), southern-illinois (Southern Illinois Salukis), florida-atlantic (Florida Atlantic Owls), campbell (Campbell Fighting Camels), miami-oh (Miami (OH) RedHawks), holy-cross (Holy Cross Crusaders), yale (Yale Bulldogs), arkansas-tech (Arkansas Tech Wonder Boys)",
+    "Logos: 20 downloaded, 24 unchanged"
+  ]
+}

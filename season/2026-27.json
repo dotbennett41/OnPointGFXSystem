@@ -2,8 +2,8 @@
   "meta": {
     "schemaVersion": 1,
     "season": "2026-27",
-    "version": "2026-27-r1",
-    "generatedAt": "2026-12-05T17:18:47.424Z",
+    "version": "2026-27-r2",
+    "generatedAt": "2026-12-05T17:22:18.765Z",
     "homeTeamId": "wku"
   },
   "teams": {
@@ -28,11 +28,16 @@
           "espn": "98",
           "ncaa": null,
           "sidearm": null
+        },
+        "wbb": {
+          "espn": "98",
+          "ncaa": null,
+          "sidearm": null
         }
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-05T17:18:47.424Z"
+        "fetchedAt": "2026-12-05T17:22:18.765Z"
       }
     },
     "middle-tennessee": {
@@ -56,11 +61,16 @@
           "espn": "2393",
           "ncaa": null,
           "sidearm": null
+        },
+        "wbb": {
+          "espn": "2393",
+          "ncaa": null,
+          "sidearm": null
         }
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-05T17:18:47.424Z"
+        "fetchedAt": "2026-12-05T17:22:18.765Z"
       }
     },
     "kennesaw-state": {
@@ -84,11 +94,16 @@
           "espn": "338",
           "ncaa": null,
           "sidearm": null
+        },
+        "wbb": {
+          "espn": "338",
+          "ncaa": null,
+          "sidearm": null
         }
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-05T17:18:47.424Z"
+        "fetchedAt": "2026-12-05T17:22:18.765Z"
       }
     },
     "florida-international": {
@@ -112,11 +127,16 @@
           "espn": "2229",
           "ncaa": null,
           "sidearm": null
+        },
+        "wbb": {
+          "espn": "2229",
+          "ncaa": null,
+          "sidearm": null
         }
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-05T17:18:47.424Z"
+        "fetchedAt": "2026-12-05T17:22:18.765Z"
       }
     },
     "missouri-state": {
@@ -140,11 +160,16 @@
           "espn": "2623",
           "ncaa": null,
           "sidearm": null
+        },
+        "wbb": {
+          "espn": "2623",
+          "ncaa": null,
+          "sidearm": null
         }
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-05T17:18:47.424Z"
+        "fetchedAt": "2026-12-05T17:22:18.765Z"
       }
     },
     "delaware": {
@@ -168,11 +193,16 @@
           "espn": "48",
           "ncaa": null,
           "sidearm": null
+        },
+        "wbb": {
+          "espn": "48",
+          "ncaa": null,
+          "sidearm": null
         }
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-05T17:18:47.424Z"
+        "fetchedAt": "2026-12-05T17:22:18.765Z"
       }
     },
     "liberty": {
@@ -196,11 +226,16 @@
           "espn": "2335",
           "ncaa": null,
           "sidearm": null
+        },
+        "wbb": {
+          "espn": "2335",
+          "ncaa": null,
+          "sidearm": null
         }
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-05T17:18:47.424Z"
+        "fetchedAt": "2026-12-05T17:22:18.765Z"
       }
     },
     "jacksonville-state": {
@@ -224,11 +259,16 @@
           "espn": "55",
           "ncaa": null,
           "sidearm": null
+        },
+        "wbb": {
+          "espn": "55",
+          "ncaa": null,
+          "sidearm": null
         }
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-05T17:18:47.424Z"
+        "fetchedAt": "2026-12-05T17:22:18.765Z"
       }
     },
     "sam-houston": {
@@ -252,11 +292,16 @@
           "espn": "2534",
           "ncaa": null,
           "sidearm": null
+        },
+        "wbb": {
+          "espn": "2534",
+          "ncaa": null,
+          "sidearm": null
         }
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-05T17:18:47.424Z"
+        "fetchedAt": "2026-12-05T17:22:18.765Z"
       }
     },
     "new-mexico-state": {
@@ -280,11 +325,16 @@
           "espn": "166",
           "ncaa": null,
           "sidearm": null
+        },
+        "wbb": {
+          "espn": "166",
+          "ncaa": null,
+          "sidearm": null
         }
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-05T17:18:47.424Z"
+        "fetchedAt": "2026-12-05T17:22:18.765Z"
       }
     },
     "morehead-state": {
@@ -308,11 +358,16 @@
           "espn": "2413",
           "ncaa": null,
           "sidearm": null
+        },
+        "wbb": {
+          "espn": "2413",
+          "ncaa": null,
+          "sidearm": null
         }
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-05T17:18:47.424Z"
+        "fetchedAt": "2026-12-05T17:22:18.765Z"
       }
     },
     "kentucky-wesleyan": {
@@ -560,11 +615,16 @@
           "espn": "339",
           "ncaa": null,
           "sidearm": null
+        },
+        "wbb": {
+          "espn": "339",
+          "ncaa": null,
+          "sidearm": null
         }
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-05T17:18:47.424Z"
+        "fetchedAt": "2026-12-05T17:22:18.765Z"
       }
     },
     "uab": {
@@ -677,6 +737,314 @@
       "prov": {
         "source": "espn",
         "fetchedAt": "2026-12-05T17:18:47.424Z"
+      }
+    },
+    "chattanooga": {
+      "id": "chattanooga",
+      "school": "Chattanooga",
+      "shortName": "Chattanooga",
+      "abbrev": "UTC",
+      "mascot": "Mocs",
+      "conference": null,
+      "colors": {
+        "primary": "00386b",
+        "secondary": "dca71d"
+      },
+      "logos": {
+        "primary": "assets/logos/chattanooga.png",
+        "onDark": "assets/logos/chattanooga-dark.png",
+        "onLight": null
+      },
+      "sourceIds": {
+        "wbb": {
+          "espn": "236",
+          "ncaa": null,
+          "sidearm": null
+        }
+      },
+      "prov": {
+        "source": "espn",
+        "fetchedAt": "2026-12-05T17:22:18.765Z"
+      }
+    },
+    "christian-brothers": {
+      "id": "christian-brothers",
+      "school": "Christian Brothers",
+      "shortName": "Christian Bros",
+      "abbrev": "CTBR",
+      "mascot": "Buccaneers",
+      "conference": null,
+      "colors": {
+        "primary": "000000",
+        "secondary": null
+      },
+      "logos": {
+        "primary": null,
+        "onDark": null,
+        "onLight": null
+      },
+      "sourceIds": {
+        "wbb": {
+          "espn": "2131",
+          "ncaa": null,
+          "sidearm": null
+        }
+      },
+      "prov": {
+        "source": "espn",
+        "fetchedAt": "2026-12-05T17:22:18.765Z"
+      }
+    },
+    "vanderbilt": {
+      "id": "vanderbilt",
+      "school": "Vanderbilt",
+      "shortName": "Vanderbilt",
+      "abbrev": "VAN",
+      "mascot": "Commodores",
+      "conference": null,
+      "colors": {
+        "primary": "000000",
+        "secondary": "cfae70"
+      },
+      "logos": {
+        "primary": "assets/logos/vanderbilt.png",
+        "onDark": "assets/logos/vanderbilt-dark.png",
+        "onLight": null
+      },
+      "sourceIds": {
+        "wbb": {
+          "espn": "238",
+          "ncaa": null,
+          "sidearm": null
+        }
+      },
+      "prov": {
+        "source": "espn",
+        "fetchedAt": "2026-12-05T17:22:18.765Z"
+      }
+    },
+    "kentucky-state": {
+      "id": "kentucky-state",
+      "school": "Kentucky State",
+      "shortName": "Kentucky St",
+      "abbrev": "KYSU",
+      "mascot": "Thorobreds",
+      "conference": null,
+      "colors": {
+        "primary": "000000",
+        "secondary": null
+      },
+      "logos": {
+        "primary": "assets/logos/kentucky-state.png",
+        "onDark": "assets/logos/kentucky-state-dark.png",
+        "onLight": null
+      },
+      "sourceIds": {
+        "wbb": {
+          "espn": "2310",
+          "ncaa": null,
+          "sidearm": null
+        }
+      },
+      "prov": {
+        "source": "espn",
+        "fetchedAt": "2026-12-05T17:22:18.765Z"
+      }
+    },
+    "southern-illinois": {
+      "id": "southern-illinois",
+      "school": "Southern Illinois",
+      "shortName": "S Illinois",
+      "abbrev": "SIU",
+      "mascot": "Salukis",
+      "conference": null,
+      "colors": {
+        "primary": "85283d",
+        "secondary": "c2c3c0"
+      },
+      "logos": {
+        "primary": "assets/logos/southern-illinois.png",
+        "onDark": "assets/logos/southern-illinois-dark.png",
+        "onLight": null
+      },
+      "sourceIds": {
+        "wbb": {
+          "espn": "79",
+          "ncaa": null,
+          "sidearm": null
+        }
+      },
+      "prov": {
+        "source": "espn",
+        "fetchedAt": "2026-12-05T17:22:18.765Z"
+      }
+    },
+    "florida-atlantic": {
+      "id": "florida-atlantic",
+      "school": "Florida Atlantic",
+      "shortName": "FAU",
+      "abbrev": "FAU",
+      "mascot": "Owls",
+      "conference": null,
+      "colors": {
+        "primary": "003366",
+        "secondary": "cc0000"
+      },
+      "logos": {
+        "primary": "assets/logos/florida-atlantic.png",
+        "onDark": "assets/logos/florida-atlantic-dark.png",
+        "onLight": null
+      },
+      "sourceIds": {
+        "wbb": {
+          "espn": "2226",
+          "ncaa": null,
+          "sidearm": null
+        }
+      },
+      "prov": {
+        "source": "espn",
+        "fetchedAt": "2026-12-05T17:22:18.765Z"
+      }
+    },
+    "campbell": {
+      "id": "campbell",
+      "school": "Campbell",
+      "shortName": "Campbell",
+      "abbrev": "CAM",
+      "mascot": "Fighting Camels",
+      "conference": null,
+      "colors": {
+        "primary": "000000",
+        "secondary": null
+      },
+      "logos": {
+        "primary": "assets/logos/campbell.png",
+        "onDark": "assets/logos/campbell-dark.png",
+        "onLight": null
+      },
+      "sourceIds": {
+        "wbb": {
+          "espn": "2097",
+          "ncaa": null,
+          "sidearm": null
+        }
+      },
+      "prov": {
+        "source": "espn",
+        "fetchedAt": "2026-12-05T17:22:18.765Z"
+      }
+    },
+    "miami-oh": {
+      "id": "miami-oh",
+      "school": "Miami (OH)",
+      "shortName": "Miami OH",
+      "abbrev": "M-OH",
+      "mascot": "RedHawks",
+      "conference": null,
+      "colors": {
+        "primary": "c41230",
+        "secondary": "ffffff"
+      },
+      "logos": {
+        "primary": "assets/logos/miami-oh.png",
+        "onDark": "assets/logos/miami-oh-dark.png",
+        "onLight": null
+      },
+      "sourceIds": {
+        "wbb": {
+          "espn": "193",
+          "ncaa": null,
+          "sidearm": null
+        }
+      },
+      "prov": {
+        "source": "espn",
+        "fetchedAt": "2026-12-05T17:22:18.765Z"
+      }
+    },
+    "holy-cross": {
+      "id": "holy-cross",
+      "school": "Holy Cross",
+      "shortName": "Holy Cross",
+      "abbrev": "HC",
+      "mascot": "Crusaders",
+      "conference": null,
+      "colors": {
+        "primary": "582c83",
+        "secondary": "ffffff"
+      },
+      "logos": {
+        "primary": "assets/logos/holy-cross.png",
+        "onDark": "assets/logos/holy-cross-dark.png",
+        "onLight": null
+      },
+      "sourceIds": {
+        "wbb": {
+          "espn": "107",
+          "ncaa": null,
+          "sidearm": null
+        }
+      },
+      "prov": {
+        "source": "espn",
+        "fetchedAt": "2026-12-05T17:22:18.765Z"
+      }
+    },
+    "yale": {
+      "id": "yale",
+      "school": "Yale",
+      "shortName": "Yale",
+      "abbrev": "YALE",
+      "mascot": "Bulldogs",
+      "conference": null,
+      "colors": {
+        "primary": "004a81",
+        "secondary": "286dc0"
+      },
+      "logos": {
+        "primary": "assets/logos/yale.png",
+        "onDark": "assets/logos/yale-dark.png",
+        "onLight": null
+      },
+      "sourceIds": {
+        "wbb": {
+          "espn": "43",
+          "ncaa": null,
+          "sidearm": null
+        }
+      },
+      "prov": {
+        "source": "espn",
+        "fetchedAt": "2026-12-05T17:22:18.765Z"
+      }
+    },
+    "arkansas-tech": {
+      "id": "arkansas-tech",
+      "school": "Arkansas Tech",
+      "shortName": "Arkansas Tech",
+      "abbrev": "ARTE",
+      "mascot": "Wonder Boys",
+      "conference": null,
+      "colors": {
+        "primary": "000000",
+        "secondary": null
+      },
+      "logos": {
+        "primary": "assets/logos/arkansas-tech.png",
+        "onDark": "assets/logos/arkansas-tech-dark.png",
+        "onLight": null
+      },
+      "sourceIds": {
+        "wbb": {
+          "espn": "2033",
+          "ncaa": null,
+          "sidearm": null
+        }
+      },
+      "prov": {
+        "source": "espn",
+        "fetchedAt": "2026-12-05T17:22:18.765Z"
       }
     }
   },
@@ -4083,6 +4451,3318 @@
       "prov": {
         "source": "espn",
         "fetchedAt": "2026-12-05T17:18:47.424Z"
+      }
+    },
+    "wku-wbb-5313020": {
+      "id": "wku-wbb-5313020",
+      "teamId": "wku",
+      "sport": "wbb",
+      "season": "2026-27",
+      "firstName": "Enni",
+      "lastName": "Ahervuo",
+      "displayName": "Enni Ahervuo",
+      "jersey": "21",
+      "position": "G",
+      "classYear": "SO",
+      "hometown": "Espoo, Finland",
+      "height": "5' 11\"",
+      "headshot": {
+        "cutout": null,
+        "original": null,
+        "source": null
+      },
+      "prov": {
+        "source": "espn",
+        "fetchedAt": "2026-12-05T17:22:18.765Z"
+      }
+    },
+    "wku-wbb-5239999": {
+      "id": "wku-wbb-5239999",
+      "teamId": "wku",
+      "sport": "wbb",
+      "season": "2026-27",
+      "firstName": "Tatum",
+      "lastName": "Boettjer",
+      "displayName": "Tatum Boettjer",
+      "jersey": "33",
+      "position": "F",
+      "classYear": "SR",
+      "hometown": "Derby, KS",
+      "height": "6' 3\"",
+      "headshot": {
+        "cutout": null,
+        "original": null,
+        "source": null
+      },
+      "prov": {
+        "source": "espn",
+        "fetchedAt": "2026-12-05T17:22:18.765Z"
+      }
+    },
+    "wku-wbb-5313018": {
+      "id": "wku-wbb-5313018",
+      "teamId": "wku",
+      "sport": "wbb",
+      "season": "2026-27",
+      "firstName": "Lola",
+      "lastName": "Bond",
+      "displayName": "Lola Bond",
+      "jersey": "0",
+      "position": "G",
+      "classYear": "SO",
+      "hometown": "Pewaukee, WI",
+      "height": "5' 5\"",
+      "headshot": {
+        "cutout": null,
+        "original": null,
+        "source": null
+      },
+      "prov": {
+        "source": "espn",
+        "fetchedAt": "2026-12-05T17:22:18.765Z"
+      }
+    },
+    "wku-wbb-5315235": {
+      "id": "wku-wbb-5315235",
+      "teamId": "wku",
+      "sport": "wbb",
+      "season": "2026-27",
+      "firstName": "Kamille",
+      "lastName": "Brown",
+      "displayName": "Kamille Brown",
+      "jersey": "7",
+      "position": "G",
+      "classYear": "SR",
+      "hometown": "Conway, AR",
+      "height": "5' 8\"",
+      "headshot": {
+        "cutout": null,
+        "original": null,
+        "source": null
+      },
+      "prov": {
+        "source": "espn",
+        "fetchedAt": "2026-12-05T17:22:18.765Z"
+      }
+    },
+    "wku-wbb-5459415": {
+      "id": "wku-wbb-5459415",
+      "teamId": "wku",
+      "sport": "wbb",
+      "season": "2026-27",
+      "firstName": "Elise",
+      "lastName": "Coleman",
+      "displayName": "Elise Coleman",
+      "jersey": "23",
+      "position": "G",
+      "classYear": "FR",
+      "hometown": "Georgetown, IN",
+      "height": "6' 0\"",
+      "headshot": {
+        "cutout": null,
+        "original": null,
+        "source": null
+      },
+      "prov": {
+        "source": "espn",
+        "fetchedAt": "2026-12-05T17:22:18.765Z"
+      }
+    },
+    "wku-wbb-5459414": {
+      "id": "wku-wbb-5459414",
+      "teamId": "wku",
+      "sport": "wbb",
+      "season": "2026-27",
+      "firstName": "Mafalda",
+      "lastName": "Fontan",
+      "displayName": "Mafalda Fontan",
+      "jersey": "10",
+      "position": "G",
+      "classYear": "FR",
+      "hometown": "Pontevedra, Spain",
+      "height": "5' 10\"",
+      "headshot": {
+        "cutout": null,
+        "original": null,
+        "source": null
+      },
+      "prov": {
+        "source": "espn",
+        "fetchedAt": "2026-12-05T17:22:18.765Z"
+      }
+    },
+    "wku-wbb-5108355": {
+      "id": "wku-wbb-5108355",
+      "teamId": "wku",
+      "sport": "wbb",
+      "season": "2026-27",
+      "firstName": "Josie",
+      "lastName": "Gilvin",
+      "displayName": "Josie Gilvin",
+      "jersey": "6",
+      "position": "G",
+      "classYear": "SR",
+      "hometown": "Louisville, KY",
+      "height": "6' 0\"",
+      "headshot": {
+        "cutout": null,
+        "original": null,
+        "source": null
+      },
+      "prov": {
+        "source": "espn",
+        "fetchedAt": "2026-12-05T17:22:18.765Z"
+      }
+    },
+    "wku-wbb-5239998": {
+      "id": "wku-wbb-5239998",
+      "teamId": "wku",
+      "sport": "wbb",
+      "season": "2026-27",
+      "firstName": "Torri",
+      "lastName": "James",
+      "displayName": "Torri James",
+      "jersey": "2",
+      "position": "F",
+      "classYear": "JR",
+      "hometown": "Clarksville, TN",
+      "height": "6' 0\"",
+      "headshot": {
+        "cutout": null,
+        "original": null,
+        "source": null
+      },
+      "prov": {
+        "source": "espn",
+        "fetchedAt": "2026-12-05T17:22:18.765Z"
+      }
+    },
+    "wku-wbb-5240225": {
+      "id": "wku-wbb-5240225",
+      "teamId": "wku",
+      "sport": "wbb",
+      "season": "2026-27",
+      "firstName": "Ellery",
+      "lastName": "Minch",
+      "displayName": "Ellery Minch",
+      "jersey": "12",
+      "position": "F",
+      "classYear": "JR",
+      "hometown": "McCordsville, IN",
+      "height": "6' 3\"",
+      "headshot": {
+        "cutout": null,
+        "original": null,
+        "source": null
+      },
+      "prov": {
+        "source": "espn",
+        "fetchedAt": "2026-12-05T17:22:18.765Z"
+      }
+    },
+    "wku-wbb-5459413": {
+      "id": "wku-wbb-5459413",
+      "teamId": "wku",
+      "sport": "wbb",
+      "season": "2026-27",
+      "firstName": "Ava",
+      "lastName": "Moore",
+      "displayName": "Ava Moore",
+      "jersey": "5",
+      "position": "G",
+      "classYear": "FR",
+      "hometown": "Louisville, KY",
+      "height": "5' 10\"",
+      "headshot": {
+        "cutout": null,
+        "original": null,
+        "source": null
+      },
+      "prov": {
+        "source": "espn",
+        "fetchedAt": "2026-12-05T17:22:18.765Z"
+      }
+    },
+    "wku-wbb-5313019": {
+      "id": "wku-wbb-5313019",
+      "teamId": "wku",
+      "sport": "wbb",
+      "season": "2026-27",
+      "firstName": "Elif",
+      "lastName": "Naz Dal",
+      "displayName": "Elif Naz Dal",
+      "jersey": "20",
+      "position": "F",
+      "classYear": "FR",
+      "hometown": "Adana, Türkiye",
+      "height": "6' 1\"",
+      "headshot": {
+        "cutout": null,
+        "original": null,
+        "source": null
+      },
+      "prov": {
+        "source": "espn",
+        "fetchedAt": "2026-12-05T17:22:18.765Z"
+      }
+    },
+    "wku-wbb-5459412": {
+      "id": "wku-wbb-5459412",
+      "teamId": "wku",
+      "sport": "wbb",
+      "season": "2026-27",
+      "firstName": "Jamila",
+      "lastName": "Ray",
+      "displayName": "Jamila Ray",
+      "jersey": "1",
+      "position": "G",
+      "classYear": "FR",
+      "hometown": "Orlando, FL",
+      "height": "5' 10\"",
+      "headshot": {
+        "cutout": null,
+        "original": null,
+        "source": null
+      },
+      "prov": {
+        "source": "espn",
+        "fetchedAt": "2026-12-05T17:22:18.765Z"
+      }
+    },
+    "wku-wbb-5241101": {
+      "id": "wku-wbb-5241101",
+      "teamId": "wku",
+      "sport": "wbb",
+      "season": "2026-27",
+      "firstName": "Trinity",
+      "lastName": "Rowe",
+      "displayName": "Trinity Rowe",
+      "jersey": "11",
+      "position": "G",
+      "classYear": "JR",
+      "hometown": "Pikeville, KY",
+      "height": "5' 6\"",
+      "headshot": {
+        "cutout": null,
+        "original": null,
+        "source": null
+      },
+      "prov": {
+        "source": "espn",
+        "fetchedAt": "2026-12-05T17:22:18.765Z"
+      }
+    },
+    "wku-wbb-5240170": {
+      "id": "wku-wbb-5240170",
+      "teamId": "wku",
+      "sport": "wbb",
+      "season": "2026-27",
+      "firstName": "Hayven",
+      "lastName": "Smith",
+      "displayName": "Hayven Smith",
+      "jersey": "14",
+      "position": "F",
+      "classYear": "JR",
+      "hometown": "Frankfort, IL",
+      "height": "6' 6\"",
+      "headshot": {
+        "cutout": null,
+        "original": null,
+        "source": null
+      },
+      "prov": {
+        "source": "espn",
+        "fetchedAt": "2026-12-05T17:22:18.765Z"
+      }
+    },
+    "sam-houston-wbb-5459410": {
+      "id": "sam-houston-wbb-5459410",
+      "teamId": "sam-houston",
+      "sport": "wbb",
+      "season": "2026-27",
+      "firstName": "Amyah",
+      "lastName": "Hall",
+      "displayName": "Amyah Hall",
+      "jersey": "12",
+      "position": "F",
+      "classYear": "FR",
+      "hometown": "Houston, TX",
+      "height": "6' 3\"",
+      "headshot": {
+        "cutout": null,
+        "original": null,
+        "source": null
+      },
+      "prov": {
+        "source": "espn",
+        "fetchedAt": "2026-12-05T17:22:18.765Z"
+      }
+    },
+    "sam-houston-wbb-5241948": {
+      "id": "sam-houston-wbb-5241948",
+      "teamId": "sam-houston",
+      "sport": "wbb",
+      "season": "2026-27",
+      "firstName": "Laila",
+      "lastName": "Harrison",
+      "displayName": "Laila Harrison",
+      "jersey": "30",
+      "position": "G",
+      "classYear": "JR",
+      "hometown": "Cincinnati, OH",
+      "height": "6' 1\"",
+      "headshot": {
+        "cutout": null,
+        "original": null,
+        "source": null
+      },
+      "prov": {
+        "source": "espn",
+        "fetchedAt": "2026-12-05T17:22:18.765Z"
+      }
+    },
+    "sam-houston-wbb-5459411": {
+      "id": "sam-houston-wbb-5459411",
+      "teamId": "sam-houston",
+      "sport": "wbb",
+      "season": "2026-27",
+      "firstName": "Lanaijha",
+      "lastName": "Johnson",
+      "displayName": "Lanaijha Johnson",
+      "jersey": "32",
+      "position": "F",
+      "classYear": "JR",
+      "hometown": "Center, TX",
+      "height": "6' 0\"",
+      "headshot": {
+        "cutout": null,
+        "original": null,
+        "source": null
+      },
+      "prov": {
+        "source": "espn",
+        "fetchedAt": "2026-12-05T17:22:18.765Z"
+      }
+    },
+    "sam-houston-wbb-5239982": {
+      "id": "sam-houston-wbb-5239982",
+      "teamId": "sam-houston",
+      "sport": "wbb",
+      "season": "2026-27",
+      "firstName": "Fanta",
+      "lastName": "Kone",
+      "displayName": "Fanta Kone",
+      "jersey": "4",
+      "position": "G",
+      "classYear": "SR",
+      "hometown": "Bamako, Mali",
+      "height": "5' 7\"",
+      "headshot": {
+        "cutout": null,
+        "original": null,
+        "source": null
+      },
+      "prov": {
+        "source": "espn",
+        "fetchedAt": "2026-12-05T17:22:18.765Z"
+      }
+    },
+    "sam-houston-wbb-5243532": {
+      "id": "sam-houston-wbb-5243532",
+      "teamId": "sam-houston",
+      "sport": "wbb",
+      "season": "2026-27",
+      "firstName": "Tianna",
+      "lastName": "Mathis",
+      "displayName": "Tianna Mathis",
+      "jersey": "2",
+      "position": "G",
+      "classYear": "SR",
+      "hometown": "Bryan, TX",
+      "height": "5' 6\"",
+      "headshot": {
+        "cutout": null,
+        "original": null,
+        "source": null
+      },
+      "prov": {
+        "source": "espn",
+        "fetchedAt": "2026-12-05T17:22:18.765Z"
+      }
+    },
+    "sam-houston-wbb-5243448": {
+      "id": "sam-houston-wbb-5243448",
+      "teamId": "sam-houston",
+      "sport": "wbb",
+      "season": "2026-27",
+      "firstName": "Kylah",
+      "lastName": "McCullers",
+      "displayName": "Kylah McCullers",
+      "jersey": "6",
+      "position": "G",
+      "classYear": "SR",
+      "hometown": "Madison, WI",
+      "height": "5' 7\"",
+      "headshot": {
+        "cutout": null,
+        "original": null,
+        "source": null
+      },
+      "prov": {
+        "source": "espn",
+        "fetchedAt": "2026-12-05T17:22:18.765Z"
+      }
+    },
+    "sam-houston-wbb-5108133": {
+      "id": "sam-houston-wbb-5108133",
+      "teamId": "sam-houston",
+      "sport": "wbb",
+      "season": "2026-27",
+      "firstName": "Deborah",
+      "lastName": "Ogayemi",
+      "displayName": "Deborah Ogayemi",
+      "jersey": "8",
+      "position": "F",
+      "classYear": "SR",
+      "hometown": "Waterford, Ireland",
+      "height": "6' 0\"",
+      "headshot": {
+        "cutout": null,
+        "original": null,
+        "source": null
+      },
+      "prov": {
+        "source": "espn",
+        "fetchedAt": "2026-12-05T17:22:18.765Z"
+      }
+    },
+    "sam-houston-wbb-5313313": {
+      "id": "sam-houston-wbb-5313313",
+      "teamId": "sam-houston",
+      "sport": "wbb",
+      "season": "2026-27",
+      "firstName": "Ruke",
+      "lastName": "Ogbevire",
+      "displayName": "Ruke Ogbevire",
+      "jersey": "3",
+      "position": "G",
+      "classYear": "SO",
+      "hometown": "Houston, TX",
+      "height": "5' 7\"",
+      "headshot": {
+        "cutout": null,
+        "original": null,
+        "source": null
+      },
+      "prov": {
+        "source": "espn",
+        "fetchedAt": "2026-12-05T17:22:18.765Z"
+      }
+    },
+    "sam-houston-wbb-5317674": {
+      "id": "sam-houston-wbb-5317674",
+      "teamId": "sam-houston",
+      "sport": "wbb",
+      "season": "2026-27",
+      "firstName": "Alani",
+      "lastName": "Owens",
+      "displayName": "Alani Owens",
+      "jersey": "21",
+      "position": "G",
+      "classYear": "JR",
+      "hometown": "Conroe, TX",
+      "height": "5' 8\"",
+      "headshot": {
+        "cutout": null,
+        "original": null,
+        "source": null
+      },
+      "prov": {
+        "source": "espn",
+        "fetchedAt": "2026-12-05T17:22:18.765Z"
+      }
+    },
+    "sam-houston-wbb-5459409": {
+      "id": "sam-houston-wbb-5459409",
+      "teamId": "sam-houston",
+      "sport": "wbb",
+      "season": "2026-27",
+      "firstName": "Leanna",
+      "lastName": "Pabst",
+      "displayName": "Leanna Pabst",
+      "jersey": "7",
+      "position": "G",
+      "classYear": "JR",
+      "hometown": "Ocala, FL",
+      "height": "5' 7\"",
+      "headshot": {
+        "cutout": null,
+        "original": null,
+        "source": null
+      },
+      "prov": {
+        "source": "espn",
+        "fetchedAt": "2026-12-05T17:22:18.765Z"
+      }
+    },
+    "sam-houston-wbb-5175549": {
+      "id": "sam-houston-wbb-5175549",
+      "teamId": "sam-houston",
+      "sport": "wbb",
+      "season": "2026-27",
+      "firstName": "Maci",
+      "lastName": "Quiller",
+      "displayName": "Maci Quiller",
+      "jersey": "10",
+      "position": "G",
+      "classYear": "SR",
+      "hometown": "Pflugerville, TX",
+      "height": "5' 11\"",
+      "headshot": {
+        "cutout": null,
+        "original": null,
+        "source": null
+      },
+      "prov": {
+        "source": "espn",
+        "fetchedAt": "2026-12-05T17:22:18.765Z"
+      }
+    },
+    "sam-houston-wbb-5178135": {
+      "id": "sam-houston-wbb-5178135",
+      "teamId": "sam-houston",
+      "sport": "wbb",
+      "season": "2026-27",
+      "firstName": "Esther",
+      "lastName": "Rodellar",
+      "displayName": "Esther Rodellar",
+      "jersey": "11",
+      "position": "G",
+      "classYear": "SR",
+      "hometown": "Barcelona, Spain",
+      "height": "5' 9\"",
+      "headshot": {
+        "cutout": null,
+        "original": null,
+        "source": null
+      },
+      "prov": {
+        "source": "espn",
+        "fetchedAt": "2026-12-05T17:22:18.765Z"
+      }
+    },
+    "sam-houston-wbb-5459408": {
+      "id": "sam-houston-wbb-5459408",
+      "teamId": "sam-houston",
+      "sport": "wbb",
+      "season": "2026-27",
+      "firstName": "Taylor",
+      "lastName": "Spencer",
+      "displayName": "Taylor Spencer",
+      "jersey": "0",
+      "position": "G",
+      "classYear": "JR",
+      "hometown": "Cleveland, TX",
+      "height": "5' 7\"",
+      "headshot": {
+        "cutout": null,
+        "original": null,
+        "source": null
+      },
+      "prov": {
+        "source": "espn",
+        "fetchedAt": "2026-12-05T17:22:18.765Z"
+      }
+    },
+    "sam-houston-wbb-5240398": {
+      "id": "sam-houston-wbb-5240398",
+      "teamId": "sam-houston",
+      "sport": "wbb",
+      "season": "2026-27",
+      "firstName": "Hannah",
+      "lastName": "Wallace",
+      "displayName": "Hannah Wallace",
+      "jersey": "5",
+      "position": "G",
+      "classYear": "JR",
+      "hometown": "St. Louis, MO",
+      "height": "6' 1\"",
+      "headshot": {
+        "cutout": null,
+        "original": null,
+        "source": null
+      },
+      "prov": {
+        "source": "espn",
+        "fetchedAt": "2026-12-05T17:22:18.765Z"
+      }
+    },
+    "sam-houston-wbb-5241794": {
+      "id": "sam-houston-wbb-5241794",
+      "teamId": "sam-houston",
+      "sport": "wbb",
+      "season": "2026-27",
+      "firstName": "Mar'Cyah",
+      "lastName": "Willis",
+      "displayName": "Mar'Cyah Willis",
+      "jersey": "1",
+      "position": "G",
+      "classYear": "JR",
+      "hometown": "Waco, TX",
+      "height": "5' 7\"",
+      "headshot": {
+        "cutout": null,
+        "original": null,
+        "source": null
+      },
+      "prov": {
+        "source": "espn",
+        "fetchedAt": "2026-12-05T17:22:18.765Z"
+      }
+    },
+    "middle-tennessee-wbb-5312938": {
+      "id": "middle-tennessee-wbb-5312938",
+      "teamId": "middle-tennessee",
+      "sport": "wbb",
+      "season": "2026-27",
+      "firstName": "Nora",
+      "lastName": "Ahamadi",
+      "displayName": "Nora Ahamadi",
+      "jersey": "29",
+      "position": "G",
+      "classYear": "FR",
+      "hometown": "Salon-de-Provence, France",
+      "height": "5' 10\"",
+      "headshot": {
+        "cutout": null,
+        "original": null,
+        "source": null
+      },
+      "prov": {
+        "source": "espn",
+        "fetchedAt": "2026-12-05T17:22:18.765Z"
+      }
+    },
+    "middle-tennessee-wbb-5312934": {
+      "id": "middle-tennessee-wbb-5312934",
+      "teamId": "middle-tennessee",
+      "sport": "wbb",
+      "season": "2026-27",
+      "firstName": "Blair",
+      "lastName": "Baugus",
+      "displayName": "Blair Baugus",
+      "jersey": "12",
+      "position": "G",
+      "classYear": "SO",
+      "hometown": "Waynesboro, TN",
+      "height": "6' 1\"",
+      "headshot": {
+        "cutout": null,
+        "original": null,
+        "source": null
+      },
+      "prov": {
+        "source": "espn",
+        "fetchedAt": "2026-12-05T17:22:18.765Z"
+      }
+    },
+    "middle-tennessee-wbb-5459363": {
+      "id": "middle-tennessee-wbb-5459363",
+      "teamId": "middle-tennessee",
+      "sport": "wbb",
+      "season": "2026-27",
+      "firstName": "Aaliyah",
+      "lastName": "Blanchard",
+      "displayName": "Aaliyah Blanchard",
+      "jersey": "14",
+      "position": "G",
+      "classYear": "FR",
+      "hometown": "Hoover, AL",
+      "height": "5' 11\"",
+      "headshot": {
+        "cutout": null,
+        "original": null,
+        "source": null
+      },
+      "prov": {
+        "source": "espn",
+        "fetchedAt": "2026-12-05T17:22:18.765Z"
+      }
+    },
+    "middle-tennessee-wbb-5459362": {
+      "id": "middle-tennessee-wbb-5459362",
+      "teamId": "middle-tennessee",
+      "sport": "wbb",
+      "season": "2026-27",
+      "firstName": "McLayne",
+      "lastName": "Bobo",
+      "displayName": "McLayne Bobo",
+      "jersey": "4",
+      "position": "G",
+      "classYear": "FR",
+      "hometown": "Tullahoma, TN",
+      "height": "5' 10\"",
+      "headshot": {
+        "cutout": null,
+        "original": null,
+        "source": null
+      },
+      "prov": {
+        "source": "espn",
+        "fetchedAt": "2026-12-05T17:22:18.765Z"
+      }
+    },
+    "middle-tennessee-wbb-5459360": {
+      "id": "middle-tennessee-wbb-5459360",
+      "teamId": "middle-tennessee",
+      "sport": "wbb",
+      "season": "2026-27",
+      "firstName": "Maayan",
+      "lastName": "Cohen",
+      "displayName": "Maayan Cohen",
+      "jersey": "2",
+      "position": "G",
+      "classYear": "FR",
+      "hometown": "Holon, Israel",
+      "height": "5' 6\"",
+      "headshot": {
+        "cutout": null,
+        "original": null,
+        "source": null
+      },
+      "prov": {
+        "source": "espn",
+        "fetchedAt": "2026-12-05T17:22:18.765Z"
+      }
+    },
+    "middle-tennessee-wbb-5312936": {
+      "id": "middle-tennessee-wbb-5312936",
+      "teamId": "middle-tennessee",
+      "sport": "wbb",
+      "season": "2026-27",
+      "firstName": "Nicole",
+      "lastName": "Dominguez",
+      "displayName": "Nicole Dominguez",
+      "jersey": "15",
+      "position": "C",
+      "classYear": "SO",
+      "hometown": "Santa Cruz de Tenerife, Spain",
+      "height": "6' 10\"",
+      "headshot": {
+        "cutout": null,
+        "original": null,
+        "source": null
+      },
+      "prov": {
+        "source": "espn",
+        "fetchedAt": "2026-12-05T17:22:18.765Z"
+      }
+    },
+    "middle-tennessee-wbb-5107339": {
+      "id": "middle-tennessee-wbb-5107339",
+      "teamId": "middle-tennessee",
+      "sport": "wbb",
+      "season": "2026-27",
+      "firstName": "Gracie",
+      "lastName": "Hamby",
+      "displayName": "Gracie Hamby",
+      "jersey": "0",
+      "position": "G",
+      "classYear": "SR",
+      "hometown": "Murfreesboro, TN",
+      "height": "5' 8\"",
+      "headshot": {
+        "cutout": null,
+        "original": null,
+        "source": null
+      },
+      "prov": {
+        "source": "espn",
+        "fetchedAt": "2026-12-05T17:22:18.765Z"
+      }
+    },
+    "middle-tennessee-wbb-5177811": {
+      "id": "middle-tennessee-wbb-5177811",
+      "teamId": "middle-tennessee",
+      "sport": "wbb",
+      "season": "2026-27",
+      "firstName": "Stanislava",
+      "lastName": "Kabernick",
+      "displayName": "Stanislava Kabernick",
+      "jersey": "24",
+      "position": "F",
+      "classYear": "JR",
+      "hometown": "St Petersburg, Russia",
+      "height": "6' 1\"",
+      "headshot": {
+        "cutout": null,
+        "original": null,
+        "source": null
+      },
+      "prov": {
+        "source": "espn",
+        "fetchedAt": "2026-12-05T17:22:18.765Z"
+      }
+    },
+    "middle-tennessee-wbb-5108034": {
+      "id": "middle-tennessee-wbb-5108034",
+      "teamId": "middle-tennessee",
+      "sport": "wbb",
+      "season": "2026-27",
+      "firstName": "Mya",
+      "lastName": "Kone",
+      "displayName": "Mya Kone",
+      "jersey": "8",
+      "position": "G",
+      "classYear": "SR",
+      "hometown": "Pompano Beach, FL",
+      "height": "6' 2\"",
+      "headshot": {
+        "cutout": null,
+        "original": null,
+        "source": null
+      },
+      "prov": {
+        "source": "espn",
+        "fetchedAt": "2026-12-05T17:22:18.765Z"
+      }
+    },
+    "middle-tennessee-wbb-5312935": {
+      "id": "middle-tennessee-wbb-5312935",
+      "teamId": "middle-tennessee",
+      "sport": "wbb",
+      "season": "2026-27",
+      "firstName": "Jenna",
+      "lastName": "McClendon",
+      "displayName": "Jenna McClendon",
+      "jersey": "13",
+      "position": "F",
+      "classYear": "SO",
+      "hometown": "Deatsville, AL",
+      "height": "6' 4\"",
+      "headshot": {
+        "cutout": null,
+        "original": null,
+        "source": null
+      },
+      "prov": {
+        "source": "espn",
+        "fetchedAt": "2026-12-05T17:22:18.765Z"
+      }
+    },
+    "middle-tennessee-wbb-5240795": {
+      "id": "middle-tennessee-wbb-5240795",
+      "teamId": "middle-tennessee",
+      "sport": "wbb",
+      "season": "2026-27",
+      "firstName": "Elisa",
+      "lastName": "Mehyar",
+      "displayName": "Elisa Mehyar",
+      "jersey": "16",
+      "position": "F",
+      "classYear": "JR",
+      "hometown": "Copenhagen, Denmark",
+      "height": "6' 5\"",
+      "headshot": {
+        "cutout": null,
+        "original": null,
+        "source": null
+      },
+      "prov": {
+        "source": "espn",
+        "fetchedAt": "2026-12-05T17:22:18.765Z"
+      }
+    },
+    "middle-tennessee-wbb-5459361": {
+      "id": "middle-tennessee-wbb-5459361",
+      "teamId": "middle-tennessee",
+      "sport": "wbb",
+      "season": "2026-27",
+      "firstName": "Kennedi",
+      "lastName": "Neale",
+      "displayName": "Kennedi Neale",
+      "jersey": "3",
+      "position": "G",
+      "classYear": "SO",
+      "hometown": "Strongsville, OH",
+      "height": "5' 10\"",
+      "headshot": {
+        "cutout": null,
+        "original": null,
+        "source": null
+      },
+      "prov": {
+        "source": "espn",
+        "fetchedAt": "2026-12-05T17:22:18.765Z"
+      }
+    },
+    "middle-tennessee-wbb-5312932": {
+      "id": "middle-tennessee-wbb-5312932",
+      "teamId": "middle-tennessee",
+      "sport": "wbb",
+      "season": "2026-27",
+      "firstName": "Carsyn",
+      "lastName": "Swaney",
+      "displayName": "Carsyn Swaney",
+      "jersey": "11",
+      "position": "G",
+      "classYear": "SO",
+      "hometown": "Maryville, TN",
+      "height": "6' 0\"",
+      "headshot": {
+        "cutout": null,
+        "original": null,
+        "source": null
+      },
+      "prov": {
+        "source": "espn",
+        "fetchedAt": "2026-12-05T17:22:18.765Z"
+      }
+    },
+    "middle-tennessee-wbb-5312933": {
+      "id": "middle-tennessee-wbb-5312933",
+      "teamId": "middle-tennessee",
+      "sport": "wbb",
+      "season": "2026-27",
+      "firstName": "Kirston",
+      "lastName": "Verhulst",
+      "displayName": "Kirston Verhulst",
+      "jersey": "10",
+      "position": "G",
+      "classYear": "SO",
+      "hometown": "De Soto, KS",
+      "height": "5' 8\"",
+      "headshot": {
+        "cutout": null,
+        "original": null,
+        "source": null
+      },
+      "prov": {
+        "source": "espn",
+        "fetchedAt": "2026-12-05T17:22:18.765Z"
+      }
+    },
+    "middle-tennessee-wbb-5242686": {
+      "id": "middle-tennessee-wbb-5242686",
+      "teamId": "middle-tennessee",
+      "sport": "wbb",
+      "season": "2026-27",
+      "firstName": "Xai",
+      "lastName": "Whitfield",
+      "displayName": "Xai Whitfield",
+      "jersey": "1",
+      "position": "G",
+      "classYear": "JR",
+      "hometown": "Oxford, AL",
+      "height": "5' 9\"",
+      "headshot": {
+        "cutout": null,
+        "original": null,
+        "source": null
+      },
+      "prov": {
+        "source": "espn",
+        "fetchedAt": "2026-12-05T17:22:18.765Z"
+      }
+    },
+    "missouri-state-wbb-5178529": {
+      "id": "missouri-state-wbb-5178529",
+      "teamId": "missouri-state",
+      "sport": "wbb",
+      "season": "2026-27",
+      "firstName": "Kaemyn",
+      "lastName": "Bekemeier",
+      "displayName": "Kaemyn Bekemeier",
+      "jersey": "24",
+      "position": "G",
+      "classYear": "SR",
+      "hometown": "Republic, MO",
+      "height": "5' 9\"",
+      "headshot": {
+        "cutout": null,
+        "original": null,
+        "source": null
+      },
+      "prov": {
+        "source": "espn",
+        "fetchedAt": "2026-12-05T17:22:18.765Z"
+      }
+    },
+    "missouri-state-wbb-5312939": {
+      "id": "missouri-state-wbb-5312939",
+      "teamId": "missouri-state",
+      "sport": "wbb",
+      "season": "2026-27",
+      "firstName": "Kendal",
+      "lastName": "Brueggen",
+      "displayName": "Kendal Brueggen",
+      "jersey": "3",
+      "position": "G",
+      "classYear": "SO",
+      "hometown": "Hesston, KS",
+      "height": "5' 10\"",
+      "headshot": {
+        "cutout": null,
+        "original": null,
+        "source": null
+      },
+      "prov": {
+        "source": "espn",
+        "fetchedAt": "2026-12-05T17:22:18.765Z"
+      }
+    },
+    "missouri-state-wbb-5242176": {
+      "id": "missouri-state-wbb-5242176",
+      "teamId": "missouri-state",
+      "sport": "wbb",
+      "season": "2026-27",
+      "firstName": "JaNyla",
+      "lastName": "Bush",
+      "displayName": "JaNyla Bush",
+      "jersey": "1",
+      "position": "G",
+      "classYear": "JR",
+      "hometown": "St. Louis, MO",
+      "height": "5' 3\"",
+      "headshot": {
+        "cutout": null,
+        "original": null,
+        "source": null
+      },
+      "prov": {
+        "source": "espn",
+        "fetchedAt": "2026-12-05T17:22:18.765Z"
+      }
+    },
+    "missouri-state-wbb-5242177": {
+      "id": "missouri-state-wbb-5242177",
+      "teamId": "missouri-state",
+      "sport": "wbb",
+      "season": "2026-27",
+      "firstName": "Lainie",
+      "lastName": "Douglas",
+      "displayName": "Lainie Douglas",
+      "jersey": "2",
+      "position": "F",
+      "classYear": "JR",
+      "hometown": "Overland Park, KS",
+      "height": "6' 3\"",
+      "headshot": {
+        "cutout": null,
+        "original": null,
+        "source": null
+      },
+      "prov": {
+        "source": "espn",
+        "fetchedAt": "2026-12-05T17:22:18.765Z"
+      }
+    },
+    "missouri-state-wbb-5315562": {
+      "id": "missouri-state-wbb-5315562",
+      "teamId": "missouri-state",
+      "sport": "wbb",
+      "season": "2026-27",
+      "firstName": "Landon",
+      "lastName": "Forbes",
+      "displayName": "Landon Forbes",
+      "jersey": "5",
+      "position": "G",
+      "classYear": "SR",
+      "hometown": "Wichita, KS",
+      "height": "5' 6\"",
+      "headshot": {
+        "cutout": null,
+        "original": null,
+        "source": null
+      },
+      "prov": {
+        "source": "espn",
+        "fetchedAt": "2026-12-05T17:22:18.765Z"
+      }
+    },
+    "missouri-state-wbb-5459366": {
+      "id": "missouri-state-wbb-5459366",
+      "teamId": "missouri-state",
+      "sport": "wbb",
+      "season": "2026-27",
+      "firstName": "Zha",
+      "lastName": "Harris",
+      "displayName": "Zha Harris",
+      "jersey": "8",
+      "position": "G",
+      "classYear": "FR",
+      "hometown": "St. Louis, MO",
+      "height": "5' 6\"",
+      "headshot": {
+        "cutout": null,
+        "original": null,
+        "source": null
+      },
+      "prov": {
+        "source": "espn",
+        "fetchedAt": "2026-12-05T17:22:18.765Z"
+      }
+    },
+    "missouri-state-wbb-5312942": {
+      "id": "missouri-state-wbb-5312942",
+      "teamId": "missouri-state",
+      "sport": "wbb",
+      "season": "2026-27",
+      "firstName": "Audrey",
+      "lastName": "Hopkins",
+      "displayName": "Audrey Hopkins",
+      "jersey": "31",
+      "position": "G",
+      "classYear": "SO",
+      "hometown": "Tulsa, OK",
+      "height": "5' 11\"",
+      "headshot": {
+        "cutout": null,
+        "original": null,
+        "source": null
+      },
+      "prov": {
+        "source": "espn",
+        "fetchedAt": "2026-12-05T17:22:18.765Z"
+      }
+    },
+    "missouri-state-wbb-5459365": {
+      "id": "missouri-state-wbb-5459365",
+      "teamId": "missouri-state",
+      "sport": "wbb",
+      "season": "2026-27",
+      "firstName": "Chloe",
+      "lastName": "Howe",
+      "displayName": "Chloe Howe",
+      "jersey": "4",
+      "position": "G",
+      "classYear": "FR",
+      "hometown": "Canton, TX",
+      "height": "6' 1\"",
+      "headshot": {
+        "cutout": null,
+        "original": null,
+        "source": null
+      },
+      "prov": {
+        "source": "espn",
+        "fetchedAt": "2026-12-05T17:22:18.765Z"
+      }
+    },
+    "missouri-state-wbb-5174278": {
+      "id": "missouri-state-wbb-5174278",
+      "teamId": "missouri-state",
+      "sport": "wbb",
+      "season": "2026-27",
+      "firstName": "Hannah",
+      "lastName": "Linthacum",
+      "displayName": "Hannah Linthacum",
+      "jersey": "34",
+      "position": "F",
+      "classYear": "SR",
+      "hometown": "Jefferson City, MO",
+      "height": "6' 4\"",
+      "headshot": {
+        "cutout": null,
+        "original": null,
+        "source": null
+      },
+      "prov": {
+        "source": "espn",
+        "fetchedAt": "2026-12-05T17:22:18.765Z"
+      }
+    },
+    "missouri-state-wbb-5459368": {
+      "id": "missouri-state-wbb-5459368",
+      "teamId": "missouri-state",
+      "sport": "wbb",
+      "season": "2026-27",
+      "firstName": "Nevaeh",
+      "lastName": "Lucious",
+      "displayName": "Nevaeh Lucious",
+      "jersey": "21",
+      "position": "F",
+      "classYear": "FR",
+      "hometown": "St. Louis, MO",
+      "height": "6' 3\"",
+      "headshot": {
+        "cutout": null,
+        "original": null,
+        "source": null
+      },
+      "prov": {
+        "source": "espn",
+        "fetchedAt": "2026-12-05T17:22:18.765Z"
+      }
+    },
+    "missouri-state-wbb-5459367": {
+      "id": "missouri-state-wbb-5459367",
+      "teamId": "missouri-state",
+      "sport": "wbb",
+      "season": "2026-27",
+      "firstName": "Macie",
+      "lastName": "Mays",
+      "displayName": "Macie Mays",
+      "jersey": "13",
+      "position": "G",
+      "classYear": "SR",
+      "hometown": "El Dorado Springs, MO",
+      "height": "5' 11\"",
+      "headshot": {
+        "cutout": null,
+        "original": null,
+        "source": null
+      },
+      "prov": {
+        "source": "espn",
+        "fetchedAt": "2026-12-05T17:22:18.765Z"
+      }
+    },
+    "missouri-state-wbb-5178531": {
+      "id": "missouri-state-wbb-5178531",
+      "teamId": "missouri-state",
+      "sport": "wbb",
+      "season": "2026-27",
+      "firstName": "Blake",
+      "lastName": "O'Grady",
+      "displayName": "Blake O'Grady",
+      "jersey": "33",
+      "position": "F",
+      "classYear": "SR",
+      "hometown": "Brookline, MA",
+      "height": "6' 0\"",
+      "headshot": {
+        "cutout": null,
+        "original": null,
+        "source": null
+      },
+      "prov": {
+        "source": "espn",
+        "fetchedAt": "2026-12-05T17:22:18.765Z"
+      }
+    },
+    "missouri-state-wbb-5459364": {
+      "id": "missouri-state-wbb-5459364",
+      "teamId": "missouri-state",
+      "sport": "wbb",
+      "season": "2026-27",
+      "firstName": "Antil",
+      "lastName": "Snoddy",
+      "displayName": "Antil Snoddy",
+      "jersey": "0",
+      "position": "G",
+      "classYear": "FR",
+      "hometown": "Kansas City, MO",
+      "height": "5' 6\"",
+      "headshot": {
+        "cutout": null,
+        "original": null,
+        "source": null
+      },
+      "prov": {
+        "source": "espn",
+        "fetchedAt": "2026-12-05T17:22:18.765Z"
+      }
+    },
+    "missouri-state-wbb-5312941": {
+      "id": "missouri-state-wbb-5312941",
+      "teamId": "missouri-state",
+      "sport": "wbb",
+      "season": "2026-27",
+      "firstName": "Maiesha",
+      "lastName": "Washington",
+      "displayName": "Maiesha Washington",
+      "jersey": "15",
+      "position": "F",
+      "classYear": "SO",
+      "hometown": "Fayetteville, AR",
+      "height": "6' 0\"",
+      "headshot": {
+        "cutout": null,
+        "original": null,
+        "source": null
+      },
+      "prov": {
+        "source": "espn",
+        "fetchedAt": "2026-12-05T17:22:18.765Z"
+      }
+    },
+    "liberty-wbb-5177064": {
+      "id": "liberty-wbb-5177064",
+      "teamId": "liberty",
+      "sport": "wbb",
+      "season": "2026-27",
+      "firstName": "Claudia",
+      "lastName": "Acin",
+      "displayName": "Claudia Acin",
+      "jersey": "4",
+      "position": "G",
+      "classYear": "SR",
+      "hometown": "Girona, Spain",
+      "height": "5' 8\"",
+      "headshot": {
+        "cutout": null,
+        "original": null,
+        "source": null
+      },
+      "prov": {
+        "source": "espn",
+        "fetchedAt": "2026-12-05T17:22:18.765Z"
+      }
+    },
+    "liberty-wbb-5177070": {
+      "id": "liberty-wbb-5177070",
+      "teamId": "liberty",
+      "sport": "wbb",
+      "season": "2026-27",
+      "firstName": "Elisabeth",
+      "lastName": "Aegisdottir",
+      "displayName": "Elisabeth Aegisdottir",
+      "jersey": "21",
+      "position": "F",
+      "classYear": "SR",
+      "hometown": "Grindavik, Iceland",
+      "height": "6' 2\"",
+      "headshot": {
+        "cutout": null,
+        "original": null,
+        "source": null
+      },
+      "prov": {
+        "source": "espn",
+        "fetchedAt": "2026-12-05T17:22:18.765Z"
+      }
+    },
+    "liberty-wbb-5239908": {
+      "id": "liberty-wbb-5239908",
+      "teamId": "liberty",
+      "sport": "wbb",
+      "season": "2026-27",
+      "firstName": "Maleah",
+      "lastName": "Alexander",
+      "displayName": "Maleah Alexander",
+      "jersey": "15",
+      "position": "G",
+      "classYear": "JR",
+      "hometown": "Burlington, KY",
+      "height": "5' 7\"",
+      "headshot": {
+        "cutout": null,
+        "original": null,
+        "source": null
+      },
+      "prov": {
+        "source": "espn",
+        "fetchedAt": "2026-12-05T17:22:18.765Z"
+      }
+    },
+    "liberty-wbb-5459347": {
+      "id": "liberty-wbb-5459347",
+      "teamId": "liberty",
+      "sport": "wbb",
+      "season": "2026-27",
+      "firstName": "Peace",
+      "lastName": "Ashina",
+      "displayName": "Peace Ashina",
+      "jersey": "12",
+      "position": "G",
+      "classYear": "FR",
+      "hometown": "Snellville, GA",
+      "height": "6' 0\"",
+      "headshot": {
+        "cutout": null,
+        "original": null,
+        "source": null
+      },
+      "prov": {
+        "source": "espn",
+        "fetchedAt": "2026-12-05T17:22:18.765Z"
+      }
+    },
+    "liberty-wbb-5312917": {
+      "id": "liberty-wbb-5312917",
+      "teamId": "liberty",
+      "sport": "wbb",
+      "season": "2026-27",
+      "firstName": "Zeynep",
+      "lastName": "Avci",
+      "displayName": "Zeynep Avci",
+      "jersey": "25",
+      "position": "G",
+      "classYear": "SO",
+      "hometown": "Ankara, Türkiye",
+      "height": "6' 0\"",
+      "headshot": {
+        "cutout": null,
+        "original": null,
+        "source": null
+      },
+      "prov": {
+        "source": "espn",
+        "fetchedAt": "2026-12-05T17:22:18.765Z"
+      }
+    },
+    "liberty-wbb-5241154": {
+      "id": "liberty-wbb-5241154",
+      "teamId": "liberty",
+      "sport": "wbb",
+      "season": "2026-27",
+      "firstName": "Sophia",
+      "lastName": "Gregory",
+      "displayName": "Sophia Gregory",
+      "jersey": "22",
+      "position": "F",
+      "classYear": "JR",
+      "hometown": "Alliance, OH",
+      "height": "6' 2\"",
+      "headshot": {
+        "cutout": null,
+        "original": null,
+        "source": null
+      },
+      "prov": {
+        "source": "espn",
+        "fetchedAt": "2026-12-05T17:22:18.765Z"
+      }
+    },
+    "liberty-wbb-5459346": {
+      "id": "liberty-wbb-5459346",
+      "teamId": "liberty",
+      "sport": "wbb",
+      "season": "2026-27",
+      "firstName": "Trinity",
+      "lastName": "Holsinger",
+      "displayName": "Trinity Holsinger",
+      "jersey": "11",
+      "position": "G",
+      "classYear": "FR",
+      "hometown": "Eagle, ID",
+      "height": "5' 7\"",
+      "headshot": {
+        "cutout": null,
+        "original": null,
+        "source": null
+      },
+      "prov": {
+        "source": "espn",
+        "fetchedAt": "2026-12-05T17:22:18.765Z"
+      }
+    },
+    "liberty-wbb-5312916": {
+      "id": "liberty-wbb-5312916",
+      "teamId": "liberty",
+      "sport": "wbb",
+      "season": "2026-27",
+      "firstName": "Emma",
+      "lastName": "Leon",
+      "displayName": "Emma Leon",
+      "jersey": "24",
+      "position": "G",
+      "classYear": "SO",
+      "hometown": "Barcelona, Spain",
+      "height": "5' 6\"",
+      "headshot": {
+        "cutout": null,
+        "original": null,
+        "source": null
+      },
+      "prov": {
+        "source": "espn",
+        "fetchedAt": "2026-12-05T17:22:18.765Z"
+      }
+    },
+    "liberty-wbb-5239907": {
+      "id": "liberty-wbb-5239907",
+      "teamId": "liberty",
+      "sport": "wbb",
+      "season": "2026-27",
+      "firstName": "Ify",
+      "lastName": "Nwaobi",
+      "displayName": "Ify Nwaobi",
+      "jersey": "6",
+      "position": "F",
+      "classYear": "JR",
+      "hometown": "Calgary, Canada",
+      "height": "6' 2\"",
+      "headshot": {
+        "cutout": null,
+        "original": null,
+        "source": null
+      },
+      "prov": {
+        "source": "espn",
+        "fetchedAt": "2026-12-05T17:22:18.765Z"
+      }
+    },
+    "liberty-wbb-5312918": {
+      "id": "liberty-wbb-5312918",
+      "teamId": "liberty",
+      "sport": "wbb",
+      "season": "2026-27",
+      "firstName": "Lynn",
+      "lastName": "Peters",
+      "displayName": "Lynn Peters",
+      "jersey": "33",
+      "position": "C",
+      "classYear": "SO",
+      "hometown": "Almelo, Netherlands",
+      "height": "6' 3\"",
+      "headshot": {
+        "cutout": null,
+        "original": null,
+        "source": null
+      },
+      "prov": {
+        "source": "espn",
+        "fetchedAt": "2026-12-05T17:22:18.765Z"
+      }
+    },
+    "liberty-wbb-5459345": {
+      "id": "liberty-wbb-5459345",
+      "teamId": "liberty",
+      "sport": "wbb",
+      "season": "2026-27",
+      "firstName": "Layla",
+      "lastName": "Scott",
+      "displayName": "Layla Scott",
+      "jersey": "10",
+      "position": "G",
+      "classYear": "JR",
+      "hometown": "Grain Valley, MO",
+      "height": "5' 6\"",
+      "headshot": {
+        "cutout": null,
+        "original": null,
+        "source": null
+      },
+      "prov": {
+        "source": "espn",
+        "fetchedAt": "2026-12-05T17:22:18.765Z"
+      }
+    },
+    "liberty-wbb-5459348": {
+      "id": "liberty-wbb-5459348",
+      "teamId": "liberty",
+      "sport": "wbb",
+      "season": "2026-27",
+      "firstName": "Kendyl",
+      "lastName": "Smith",
+      "displayName": "Kendyl Smith",
+      "jersey": "23",
+      "position": "G",
+      "classYear": "FR",
+      "hometown": "Flint, MI",
+      "height": "5' 8\"",
+      "headshot": {
+        "cutout": null,
+        "original": null,
+        "source": null
+      },
+      "prov": {
+        "source": "espn",
+        "fetchedAt": "2026-12-05T17:22:18.765Z"
+      }
+    },
+    "liberty-wbb-5239909": {
+      "id": "liberty-wbb-5239909",
+      "teamId": "liberty",
+      "sport": "wbb",
+      "season": "2026-27",
+      "firstName": "Emmy",
+      "lastName": "Stout",
+      "displayName": "Emmy Stout",
+      "jersey": "17",
+      "position": "C",
+      "classYear": "JR",
+      "hometown": "San Diego, CA",
+      "height": "6' 3\"",
+      "headshot": {
+        "cutout": null,
+        "original": null,
+        "source": null
+      },
+      "prov": {
+        "source": "espn",
+        "fetchedAt": "2026-12-05T17:22:18.765Z"
+      }
+    },
+    "liberty-wbb-5174338": {
+      "id": "liberty-wbb-5174338",
+      "teamId": "liberty",
+      "sport": "wbb",
+      "season": "2026-27",
+      "firstName": "JaKayla",
+      "lastName": "Thompson",
+      "displayName": "JaKayla Thompson",
+      "jersey": "3",
+      "position": "G",
+      "classYear": "SR",
+      "hometown": "Louisville, KY",
+      "height": "5' 8\"",
+      "headshot": {
+        "cutout": null,
+        "original": null,
+        "source": null
+      },
+      "prov": {
+        "source": "espn",
+        "fetchedAt": "2026-12-05T17:22:18.765Z"
+      }
+    },
+    "liberty-wbb-5459349": {
+      "id": "liberty-wbb-5459349",
+      "teamId": "liberty",
+      "sport": "wbb",
+      "season": "2026-27",
+      "firstName": "Amari",
+      "lastName": "Worsham",
+      "displayName": "Amari Worsham",
+      "jersey": "35",
+      "position": "G",
+      "classYear": "FR",
+      "hometown": "Roanoke, VA",
+      "height": "6' 0\"",
+      "headshot": {
+        "cutout": null,
+        "original": null,
+        "source": null
+      },
+      "prov": {
+        "source": "espn",
+        "fetchedAt": "2026-12-05T17:22:18.765Z"
+      }
+    },
+    "new-mexico-state-wbb-5263241": {
+      "id": "new-mexico-state-wbb-5263241",
+      "teamId": "new-mexico-state",
+      "sport": "wbb",
+      "season": "2026-27",
+      "firstName": "Eva",
+      "lastName": "Agba",
+      "displayName": "Eva Agba",
+      "jersey": "8",
+      "position": "G",
+      "classYear": "SO",
+      "hometown": "Miramas, France",
+      "height": "6' 0\"",
+      "headshot": {
+        "cutout": null,
+        "original": null,
+        "source": null
+      },
+      "prov": {
+        "source": "espn",
+        "fetchedAt": "2026-12-05T17:22:18.765Z"
+      }
+    },
+    "new-mexico-state-wbb-5459395": {
+      "id": "new-mexico-state-wbb-5459395",
+      "teamId": "new-mexico-state",
+      "sport": "wbb",
+      "season": "2026-27",
+      "firstName": "Stacy",
+      "lastName": "Chovino",
+      "displayName": "Stacy Chovino",
+      "jersey": "97",
+      "position": "F",
+      "classYear": "FR",
+      "hometown": "Paris, France",
+      "height": "5' 11\"",
+      "headshot": {
+        "cutout": null,
+        "original": null,
+        "source": null
+      },
+      "prov": {
+        "source": "espn",
+        "fetchedAt": "2026-12-05T17:22:18.765Z"
+      }
+    },
+    "new-mexico-state-wbb-5256587": {
+      "id": "new-mexico-state-wbb-5256587",
+      "teamId": "new-mexico-state",
+      "sport": "wbb",
+      "season": "2026-27",
+      "firstName": "Emma",
+      "lastName": "Christiano",
+      "displayName": "Emma Christiano",
+      "jersey": "22",
+      "position": "G",
+      "classYear": "SR",
+      "hometown": "Las Cruces, NM",
+      "height": "5' 3\"",
+      "headshot": {
+        "cutout": null,
+        "original": null,
+        "source": null
+      },
+      "prov": {
+        "source": "espn",
+        "fetchedAt": "2026-12-05T17:22:18.765Z"
+      }
+    },
+    "new-mexico-state-wbb-5312793": {
+      "id": "new-mexico-state-wbb-5312793",
+      "teamId": "new-mexico-state",
+      "sport": "wbb",
+      "season": "2026-27",
+      "firstName": "Lilyana",
+      "lastName": "Fontcha",
+      "displayName": "Lilyana Fontcha",
+      "jersey": "20",
+      "position": "C",
+      "classYear": "SO",
+      "hometown": "Strasbourg, France",
+      "height": "6' 4\"",
+      "headshot": {
+        "cutout": null,
+        "original": null,
+        "source": null
+      },
+      "prov": {
+        "source": "espn",
+        "fetchedAt": "2026-12-05T17:22:18.765Z"
+      }
+    },
+    "new-mexico-state-wbb-5459392": {
+      "id": "new-mexico-state-wbb-5459392",
+      "teamId": "new-mexico-state",
+      "sport": "wbb",
+      "season": "2026-27",
+      "firstName": "Eva",
+      "lastName": "Hamlil",
+      "displayName": "Eva Hamlil",
+      "jersey": "10",
+      "position": "G",
+      "classYear": "FR",
+      "hometown": "Paris, France",
+      "height": "5' 8\"",
+      "headshot": {
+        "cutout": null,
+        "original": null,
+        "source": null
+      },
+      "prov": {
+        "source": "espn",
+        "fetchedAt": "2026-12-05T17:22:18.765Z"
+      }
+    },
+    "new-mexico-state-wbb-5311559": {
+      "id": "new-mexico-state-wbb-5311559",
+      "teamId": "new-mexico-state",
+      "sport": "wbb",
+      "season": "2026-27",
+      "firstName": "Talia",
+      "lastName": "Kavoka",
+      "displayName": "Talia Kavoka",
+      "jersey": "5",
+      "position": "G",
+      "classYear": "FR",
+      "hometown": "Paris, France",
+      "height": "5' 6\"",
+      "headshot": {
+        "cutout": null,
+        "original": null,
+        "source": null
+      },
+      "prov": {
+        "source": "espn",
+        "fetchedAt": "2026-12-05T17:22:18.765Z"
+      }
+    },
+    "new-mexico-state-wbb-5459389": {
+      "id": "new-mexico-state-wbb-5459389",
+      "teamId": "new-mexico-state",
+      "sport": "wbb",
+      "season": "2026-27",
+      "firstName": "Fanta",
+      "lastName": "Keita",
+      "displayName": "Fanta Keita",
+      "jersey": "3",
+      "position": "C",
+      "classYear": "FR",
+      "hometown": "Saint-denis, France",
+      "height": "6' 5\"",
+      "headshot": {
+        "cutout": null,
+        "original": null,
+        "source": null
+      },
+      "prov": {
+        "source": "espn",
+        "fetchedAt": "2026-12-05T17:22:18.765Z"
+      }
+    },
+    "new-mexico-state-wbb-5459388": {
+      "id": "new-mexico-state-wbb-5459388",
+      "teamId": "new-mexico-state",
+      "sport": "wbb",
+      "season": "2026-27",
+      "firstName": "Aissatou",
+      "lastName": "Keita Cissoko",
+      "displayName": "Aissatou Keita Cissoko",
+      "jersey": "1",
+      "position": "C",
+      "classYear": "FR",
+      "hometown": "Paris, France",
+      "height": "6' 1\"",
+      "headshot": {
+        "cutout": null,
+        "original": null,
+        "source": null
+      },
+      "prov": {
+        "source": "espn",
+        "fetchedAt": "2026-12-05T17:22:18.765Z"
+      }
+    },
+    "new-mexico-state-wbb-5459391": {
+      "id": "new-mexico-state-wbb-5459391",
+      "teamId": "new-mexico-state",
+      "sport": "wbb",
+      "season": "2026-27",
+      "firstName": "Imane",
+      "lastName": "Loubibet",
+      "displayName": "Imane Loubibet",
+      "jersey": "9",
+      "position": "F",
+      "classYear": "FR",
+      "hometown": "Paris, France",
+      "height": "6' 0\"",
+      "headshot": {
+        "cutout": null,
+        "original": null,
+        "source": null
+      },
+      "prov": {
+        "source": "espn",
+        "fetchedAt": "2026-12-05T17:22:18.765Z"
+      }
+    },
+    "new-mexico-state-wbb-5312794": {
+      "id": "new-mexico-state-wbb-5312794",
+      "teamId": "new-mexico-state",
+      "sport": "wbb",
+      "season": "2026-27",
+      "firstName": "Aimée",
+      "lastName": "Michel",
+      "displayName": "Aimée Michel",
+      "jersey": "14",
+      "position": "F",
+      "classYear": "SO",
+      "hometown": "Albi, France",
+      "height": "6' 3\"",
+      "headshot": {
+        "cutout": null,
+        "original": null,
+        "source": null
+      },
+      "prov": {
+        "source": "espn",
+        "fetchedAt": "2026-12-05T17:22:18.765Z"
+      }
+    },
+    "new-mexico-state-wbb-5459390": {
+      "id": "new-mexico-state-wbb-5459390",
+      "teamId": "new-mexico-state",
+      "sport": "wbb",
+      "season": "2026-27",
+      "firstName": "Justine",
+      "lastName": "Mouyokolo",
+      "displayName": "Justine Mouyokolo",
+      "jersey": "6",
+      "position": "F",
+      "classYear": "FR",
+      "hometown": "Lorient, France",
+      "height": "6' 1\"",
+      "headshot": {
+        "cutout": null,
+        "original": null,
+        "source": null
+      },
+      "prov": {
+        "source": "espn",
+        "fetchedAt": "2026-12-05T17:22:18.765Z"
+      }
+    },
+    "new-mexico-state-wbb-5459394": {
+      "id": "new-mexico-state-wbb-5459394",
+      "teamId": "new-mexico-state",
+      "sport": "wbb",
+      "season": "2026-27",
+      "firstName": "Julia",
+      "lastName": "Saillard",
+      "displayName": "Julia Saillard",
+      "jersey": "55",
+      "position": "F",
+      "classYear": "FR",
+      "hometown": "Montpellier, France",
+      "height": "6' 2\"",
+      "headshot": {
+        "cutout": null,
+        "original": null,
+        "source": null
+      },
+      "prov": {
+        "source": "espn",
+        "fetchedAt": "2026-12-05T17:22:18.765Z"
+      }
+    },
+    "new-mexico-state-wbb-5459393": {
+      "id": "new-mexico-state-wbb-5459393",
+      "teamId": "new-mexico-state",
+      "sport": "wbb",
+      "season": "2026-27",
+      "firstName": "Sena",
+      "lastName": "Sert",
+      "displayName": "Sena Sert",
+      "jersey": "11",
+      "position": "G",
+      "classYear": "FR",
+      "hometown": "Firminy, France",
+      "height": "5' 8\"",
+      "headshot": {
+        "cutout": null,
+        "original": null,
+        "source": null
+      },
+      "prov": {
+        "source": "espn",
+        "fetchedAt": "2026-12-05T17:22:18.765Z"
+      }
+    },
+    "new-mexico-state-wbb-5240927": {
+      "id": "new-mexico-state-wbb-5240927",
+      "teamId": "new-mexico-state",
+      "sport": "wbb",
+      "season": "2026-27",
+      "firstName": "Raina",
+      "lastName": "Tomasicka",
+      "displayName": "Raina Tomasicka",
+      "jersey": "24",
+      "position": "G",
+      "classYear": "JR",
+      "hometown": "Jekabpils, Latvia",
+      "height": "5' 11\"",
+      "headshot": {
+        "cutout": null,
+        "original": null,
+        "source": null
+      },
+      "prov": {
+        "source": "espn",
+        "fetchedAt": "2026-12-05T17:22:18.765Z"
+      }
+    },
+    "new-mexico-state-wbb-5314905": {
+      "id": "new-mexico-state-wbb-5314905",
+      "teamId": "new-mexico-state",
+      "sport": "wbb",
+      "season": "2026-27",
+      "firstName": "Jana",
+      "lastName": "Vesic",
+      "displayName": "Jana Vesic",
+      "jersey": "0",
+      "position": "G",
+      "classYear": "SO",
+      "hometown": "Belgrade, Serbia",
+      "height": "5' 7\"",
+      "headshot": {
+        "cutout": null,
+        "original": null,
+        "source": null
+      },
+      "prov": {
+        "source": "espn",
+        "fetchedAt": "2026-12-05T17:22:18.765Z"
+      }
+    },
+    "kennesaw-state-wbb-4898426": {
+      "id": "kennesaw-state-wbb-4898426",
+      "teamId": "kennesaw-state",
+      "sport": "wbb",
+      "season": "2026-27",
+      "firstName": "Tracey",
+      "lastName": "Bershers",
+      "displayName": "Tracey Bershers",
+      "jersey": "24",
+      "position": "F",
+      "classYear": "SR",
+      "hometown": "Glenwood, AR",
+      "height": "6' 2\"",
+      "headshot": {
+        "cutout": null,
+        "original": null,
+        "source": null
+      },
+      "prov": {
+        "source": "espn",
+        "fetchedAt": "2026-12-05T17:22:18.765Z"
+      }
+    },
+    "kennesaw-state-wbb-5459333": {
+      "id": "kennesaw-state-wbb-5459333",
+      "teamId": "kennesaw-state",
+      "sport": "wbb",
+      "season": "2026-27",
+      "firstName": "Lamarah",
+      "lastName": "Cleaves",
+      "displayName": "Lamarah Cleaves",
+      "jersey": "7",
+      "position": "F",
+      "classYear": "JR",
+      "hometown": "Tupelo, MS",
+      "height": "6' 0\"",
+      "headshot": {
+        "cutout": null,
+        "original": null,
+        "source": null
+      },
+      "prov": {
+        "source": "espn",
+        "fetchedAt": "2026-12-05T17:22:18.765Z"
+      }
+    },
+    "kennesaw-state-wbb-5312246": {
+      "id": "kennesaw-state-wbb-5312246",
+      "teamId": "kennesaw-state",
+      "sport": "wbb",
+      "season": "2026-27",
+      "firstName": "Madyson",
+      "lastName": "Elliott",
+      "displayName": "Madyson Elliott",
+      "jersey": "0",
+      "position": "G",
+      "classYear": "SO",
+      "hometown": "Memphis, TN",
+      "height": "5' 10\"",
+      "headshot": {
+        "cutout": null,
+        "original": null,
+        "source": null
+      },
+      "prov": {
+        "source": "espn",
+        "fetchedAt": "2026-12-05T17:22:18.765Z"
+      }
+    },
+    "kennesaw-state-wbb-5240602": {
+      "id": "kennesaw-state-wbb-5240602",
+      "teamId": "kennesaw-state",
+      "sport": "wbb",
+      "season": "2026-27",
+      "firstName": "Kaelyn",
+      "lastName": "Flowers",
+      "displayName": "Kaelyn Flowers",
+      "jersey": "12",
+      "position": "G",
+      "classYear": "JR",
+      "hometown": "Murfreesboro, TN",
+      "height": "5' 6\"",
+      "headshot": {
+        "cutout": null,
+        "original": null,
+        "source": null
+      },
+      "prov": {
+        "source": "espn",
+        "fetchedAt": "2026-12-05T17:22:18.765Z"
+      }
+    },
+    "kennesaw-state-wbb-5459334": {
+      "id": "kennesaw-state-wbb-5459334",
+      "teamId": "kennesaw-state",
+      "sport": "wbb",
+      "season": "2026-27",
+      "firstName": "Arissa",
+      "lastName": "Jenkins",
+      "displayName": "Arissa Jenkins",
+      "jersey": "14",
+      "position": "G",
+      "classYear": "JR",
+      "hometown": "Haines City, FL",
+      "height": "5' 10\"",
+      "headshot": {
+        "cutout": null,
+        "original": null,
+        "source": null
+      },
+      "prov": {
+        "source": "espn",
+        "fetchedAt": "2026-12-05T17:22:18.765Z"
+      }
+    },
+    "kennesaw-state-wbb-5459335": {
+      "id": "kennesaw-state-wbb-5459335",
+      "teamId": "kennesaw-state",
+      "sport": "wbb",
+      "season": "2026-27",
+      "firstName": "Uliana",
+      "lastName": "Kolesnyk",
+      "displayName": "Uliana Kolesnyk",
+      "jersey": "21",
+      "position": "F",
+      "classYear": "FR",
+      "hometown": "Munich, Germany",
+      "height": "5' 11\"",
+      "headshot": {
+        "cutout": null,
+        "original": null,
+        "source": null
+      },
+      "prov": {
+        "source": "espn",
+        "fetchedAt": "2026-12-05T17:22:18.765Z"
+      }
+    },
+    "kennesaw-state-wbb-5240915": {
+      "id": "kennesaw-state-wbb-5240915",
+      "teamId": "kennesaw-state",
+      "sport": "wbb",
+      "season": "2026-27",
+      "firstName": "Emaya",
+      "lastName": "Lewis",
+      "displayName": "Emaya Lewis",
+      "jersey": "8",
+      "position": "F",
+      "classYear": "JR",
+      "hometown": "Loganville, GA",
+      "height": "6' 3\"",
+      "headshot": {
+        "cutout": null,
+        "original": null,
+        "source": null
+      },
+      "prov": {
+        "source": "espn",
+        "fetchedAt": "2026-12-05T17:22:18.765Z"
+      }
+    },
+    "kennesaw-state-wbb-5459332": {
+      "id": "kennesaw-state-wbb-5459332",
+      "teamId": "kennesaw-state",
+      "sport": "wbb",
+      "season": "2026-27",
+      "firstName": "Nyjae",
+      "lastName": "Malikali-El",
+      "displayName": "Nyjae Malikali-El",
+      "jersey": "2",
+      "position": "G",
+      "classYear": "FR",
+      "hometown": "Baltimore, MD",
+      "height": "5' 6\"",
+      "headshot": {
+        "cutout": null,
+        "original": null,
+        "source": null
+      },
+      "prov": {
+        "source": "espn",
+        "fetchedAt": "2026-12-05T17:22:18.765Z"
+      }
+    },
+    "kennesaw-state-wbb-5241118": {
+      "id": "kennesaw-state-wbb-5241118",
+      "teamId": "kennesaw-state",
+      "sport": "wbb",
+      "season": "2026-27",
+      "firstName": "Shania",
+      "lastName": "Nichols",
+      "displayName": "Shania Nichols",
+      "jersey": "13",
+      "position": "G",
+      "classYear": "SR",
+      "hometown": "Saint Paul, MN",
+      "height": "5' 7\"",
+      "headshot": {
+        "cutout": null,
+        "original": null,
+        "source": null
+      },
+      "prov": {
+        "source": "espn",
+        "fetchedAt": "2026-12-05T17:22:18.765Z"
+      }
+    },
+    "kennesaw-state-wbb-5315615": {
+      "id": "kennesaw-state-wbb-5315615",
+      "teamId": "kennesaw-state",
+      "sport": "wbb",
+      "season": "2026-27",
+      "firstName": "Camryn",
+      "lastName": "Register",
+      "displayName": "Camryn Register",
+      "jersey": "11",
+      "position": "G",
+      "classYear": "SO",
+      "hometown": "Lawrenceville, GA",
+      "height": "5' 7\"",
+      "headshot": {
+        "cutout": null,
+        "original": null,
+        "source": null
+      },
+      "prov": {
+        "source": "espn",
+        "fetchedAt": "2026-12-05T17:22:18.765Z"
+      }
+    },
+    "kennesaw-state-wbb-5314979": {
+      "id": "kennesaw-state-wbb-5314979",
+      "teamId": "kennesaw-state",
+      "sport": "wbb",
+      "season": "2026-27",
+      "firstName": "Kayla",
+      "lastName": "Sullivan",
+      "displayName": "Kayla Sullivan",
+      "jersey": "25",
+      "position": "F",
+      "classYear": "SR",
+      "hometown": "St. Louis, MO",
+      "height": "5' 11\"",
+      "headshot": {
+        "cutout": null,
+        "original": null,
+        "source": null
+      },
+      "prov": {
+        "source": "espn",
+        "fetchedAt": "2026-12-05T17:22:18.765Z"
+      }
+    },
+    "kennesaw-state-wbb-5240951": {
+      "id": "kennesaw-state-wbb-5240951",
+      "teamId": "kennesaw-state",
+      "sport": "wbb",
+      "season": "2026-27",
+      "firstName": "Riley",
+      "lastName": "Talbert",
+      "displayName": "Riley Talbert",
+      "jersey": "3",
+      "position": "G",
+      "classYear": "JR",
+      "hometown": "Amelia Island, FL",
+      "height": "5' 10\"",
+      "headshot": {
+        "cutout": null,
+        "original": null,
+        "source": null
+      },
+      "prov": {
+        "source": "espn",
+        "fetchedAt": "2026-12-05T17:22:18.765Z"
+      }
+    },
+    "kennesaw-state-wbb-5459336": {
+      "id": "kennesaw-state-wbb-5459336",
+      "teamId": "kennesaw-state",
+      "sport": "wbb",
+      "season": "2026-27",
+      "firstName": "Cameron",
+      "lastName": "Wade",
+      "displayName": "Cameron Wade",
+      "jersey": "22",
+      "position": "G",
+      "classYear": null,
+      "hometown": "Valdosta, GA",
+      "height": "5' 7\"",
+      "headshot": {
+        "cutout": null,
+        "original": null,
+        "source": null
+      },
+      "prov": {
+        "source": "espn",
+        "fetchedAt": "2026-12-05T17:22:18.765Z"
+      }
+    },
+    "kennesaw-state-wbb-5243519": {
+      "id": "kennesaw-state-wbb-5243519",
+      "teamId": "kennesaw-state",
+      "sport": "wbb",
+      "season": "2026-27",
+      "firstName": "Toni",
+      "lastName": "Warren",
+      "displayName": "Toni Warren",
+      "jersey": "10",
+      "position": "F",
+      "classYear": "JR",
+      "hometown": "Canton, GA",
+      "height": "5' 11\"",
+      "headshot": {
+        "cutout": null,
+        "original": null,
+        "source": null
+      },
+      "prov": {
+        "source": "espn",
+        "fetchedAt": "2026-12-05T17:22:18.765Z"
+      }
+    },
+    "jacksonville-state-wbb-5459330": {
+      "id": "jacksonville-state-wbb-5459330",
+      "teamId": "jacksonville-state",
+      "sport": "wbb",
+      "season": "2026-27",
+      "firstName": "Kayna",
+      "lastName": "Chnina",
+      "displayName": "Kayna Chnina",
+      "jersey": "9",
+      "position": "G",
+      "classYear": "FR",
+      "hometown": "Chanteloup, France",
+      "height": "5' 8\"",
+      "headshot": {
+        "cutout": null,
+        "original": null,
+        "source": null
+      },
+      "prov": {
+        "source": "espn",
+        "fetchedAt": "2026-12-05T17:22:18.765Z"
+      }
+    },
+    "jacksonville-state-wbb-5459327": {
+      "id": "jacksonville-state-wbb-5459327",
+      "teamId": "jacksonville-state",
+      "sport": "wbb",
+      "season": "2026-27",
+      "firstName": "Kamryn",
+      "lastName": "Corporan",
+      "displayName": "Kamryn Corporan",
+      "jersey": "1",
+      "position": "G",
+      "classYear": "JR",
+      "hometown": "Miami, FL",
+      "height": "5' 6\"",
+      "headshot": {
+        "cutout": null,
+        "original": null,
+        "source": null
+      },
+      "prov": {
+        "source": "espn",
+        "fetchedAt": "2026-12-05T17:22:18.765Z"
+      }
+    },
+    "jacksonville-state-wbb-5312241": {
+      "id": "jacksonville-state-wbb-5312241",
+      "teamId": "jacksonville-state",
+      "sport": "wbb",
+      "season": "2026-27",
+      "firstName": "Mina",
+      "lastName": "Djurdjevic",
+      "displayName": "Mina Djurdjevic",
+      "jersey": "14",
+      "position": "F",
+      "classYear": "SO",
+      "hometown": "Belgrade, Serbia",
+      "height": "6' 1\"",
+      "headshot": {
+        "cutout": null,
+        "original": null,
+        "source": null
+      },
+      "prov": {
+        "source": "espn",
+        "fetchedAt": "2026-12-05T17:22:18.765Z"
+      }
+    },
+    "jacksonville-state-wbb-5459328": {
+      "id": "jacksonville-state-wbb-5459328",
+      "teamId": "jacksonville-state",
+      "sport": "wbb",
+      "season": "2026-27",
+      "firstName": "Nahia",
+      "lastName": "Fernandez",
+      "displayName": "Nahia Fernandez",
+      "jersey": "5",
+      "position": "G",
+      "classYear": "FR",
+      "hometown": "Madrid, Spain",
+      "height": "5' 11\"",
+      "headshot": {
+        "cutout": null,
+        "original": null,
+        "source": null
+      },
+      "prov": {
+        "source": "espn",
+        "fetchedAt": "2026-12-05T17:22:18.765Z"
+      }
+    },
+    "jacksonville-state-wbb-5312746": {
+      "id": "jacksonville-state-wbb-5312746",
+      "teamId": "jacksonville-state",
+      "sport": "wbb",
+      "season": "2026-27",
+      "firstName": "Meja",
+      "lastName": "Hänsel",
+      "displayName": "Meja Hänsel",
+      "jersey": "33",
+      "position": "F",
+      "classYear": "SO",
+      "hometown": "Stockholm, Sweden",
+      "height": "6' 2\"",
+      "headshot": {
+        "cutout": null,
+        "original": null,
+        "source": null
+      },
+      "prov": {
+        "source": "espn",
+        "fetchedAt": "2026-12-05T17:22:18.765Z"
+      }
+    },
+    "jacksonville-state-wbb-5243431": {
+      "id": "jacksonville-state-wbb-5243431",
+      "teamId": "jacksonville-state",
+      "sport": "wbb",
+      "season": "2026-27",
+      "firstName": "Lillian",
+      "lastName": "Jackson",
+      "displayName": "Lillian Jackson",
+      "jersey": "7",
+      "position": "F",
+      "classYear": "SR",
+      "hometown": "Little Rock, AR",
+      "height": "5' 11\"",
+      "headshot": {
+        "cutout": null,
+        "original": null,
+        "source": null
+      },
+      "prov": {
+        "source": "espn",
+        "fetchedAt": "2026-12-05T17:22:18.765Z"
+      }
+    },
+    "jacksonville-state-wbb-5459329": {
+      "id": "jacksonville-state-wbb-5459329",
+      "teamId": "jacksonville-state",
+      "sport": "wbb",
+      "season": "2026-27",
+      "firstName": "Solene",
+      "lastName": "Jackson",
+      "displayName": "Solene Jackson",
+      "jersey": "6",
+      "position": "G",
+      "classYear": "FR",
+      "hometown": "Vancouver, Canada",
+      "height": "6' 0\"",
+      "headshot": {
+        "cutout": null,
+        "original": null,
+        "source": null
+      },
+      "prov": {
+        "source": "espn",
+        "fetchedAt": "2026-12-05T17:22:18.765Z"
+      }
+    },
+    "jacksonville-state-wbb-5196381": {
+      "id": "jacksonville-state-wbb-5196381",
+      "teamId": "jacksonville-state",
+      "sport": "wbb",
+      "season": "2026-27",
+      "firstName": "Rocio",
+      "lastName": "Jiménez",
+      "displayName": "Rocio Jiménez",
+      "jersey": "13",
+      "position": "C",
+      "classYear": "JR",
+      "hometown": "Elias Pina, Dominican Republic",
+      "height": "6' 7\"",
+      "headshot": {
+        "cutout": null,
+        "original": null,
+        "source": null
+      },
+      "prov": {
+        "source": "espn",
+        "fetchedAt": "2026-12-05T17:22:18.765Z"
+      }
+    },
+    "jacksonville-state-wbb-5175724": {
+      "id": "jacksonville-state-wbb-5175724",
+      "teamId": "jacksonville-state",
+      "sport": "wbb",
+      "season": "2026-27",
+      "firstName": "Emily",
+      "lastName": "Monson",
+      "displayName": "Emily Monson",
+      "jersey": "11",
+      "position": "G",
+      "classYear": "SR",
+      "hometown": "Murfreesboro, TN",
+      "height": "6' 1\"",
+      "headshot": {
+        "cutout": null,
+        "original": null,
+        "source": null
+      },
+      "prov": {
+        "source": "espn",
+        "fetchedAt": "2026-12-05T17:22:18.765Z"
+      }
+    },
+    "jacksonville-state-wbb-5459326": {
+      "id": "jacksonville-state-wbb-5459326",
+      "teamId": "jacksonville-state",
+      "sport": "wbb",
+      "season": "2026-27",
+      "firstName": "Gabby",
+      "lastName": "Morales",
+      "displayName": "Gabby Morales",
+      "jersey": "0",
+      "position": "G",
+      "classYear": "JR",
+      "hometown": "Lubbock, TX",
+      "height": "5' 9\"",
+      "headshot": {
+        "cutout": null,
+        "original": null,
+        "source": null
+      },
+      "prov": {
+        "source": "espn",
+        "fetchedAt": "2026-12-05T17:22:18.765Z"
+      }
+    },
+    "jacksonville-state-wbb-5459331": {
+      "id": "jacksonville-state-wbb-5459331",
+      "teamId": "jacksonville-state",
+      "sport": "wbb",
+      "season": "2026-27",
+      "firstName": "Anna",
+      "lastName": "Skog",
+      "displayName": "Anna Skog",
+      "jersey": "10",
+      "position": "F",
+      "classYear": "FR",
+      "hometown": "Stockholm, Sweden",
+      "height": "6' 2\"",
+      "headshot": {
+        "cutout": null,
+        "original": null,
+        "source": null
+      },
+      "prov": {
+        "source": "espn",
+        "fetchedAt": "2026-12-05T17:22:18.765Z"
+      }
+    },
+    "jacksonville-state-wbb-5239915": {
+      "id": "jacksonville-state-wbb-5239915",
+      "teamId": "jacksonville-state",
+      "sport": "wbb",
+      "season": "2026-27",
+      "firstName": "Kyera",
+      "lastName": "Thornsbury",
+      "displayName": "Kyera Thornsbury",
+      "jersey": "21",
+      "position": "G",
+      "classYear": "JR",
+      "hometown": "Belfry, KY",
+      "height": "5' 7\"",
+      "headshot": {
+        "cutout": null,
+        "original": null,
+        "source": null
+      },
+      "prov": {
+        "source": "espn",
+        "fetchedAt": "2026-12-05T17:22:18.765Z"
+      }
+    },
+    "jacksonville-state-wbb-5315641": {
+      "id": "jacksonville-state-wbb-5315641",
+      "teamId": "jacksonville-state",
+      "sport": "wbb",
+      "season": "2026-27",
+      "firstName": "Camden",
+      "lastName": "Ward",
+      "displayName": "Camden Ward",
+      "jersey": "34",
+      "position": "F",
+      "classYear": "SO",
+      "hometown": "Smyrna, TN",
+      "height": "6' 0\"",
+      "headshot": {
+        "cutout": null,
+        "original": null,
+        "source": null
+      },
+      "prov": {
+        "source": "espn",
+        "fetchedAt": "2026-12-05T17:22:18.765Z"
+      }
+    },
+    "delaware-wbb-5312232": {
+      "id": "delaware-wbb-5312232",
+      "teamId": "delaware",
+      "sport": "wbb",
+      "season": "2026-27",
+      "firstName": "Ava",
+      "lastName": "Andrews",
+      "displayName": "Ava Andrews",
+      "jersey": "15",
+      "position": "F",
+      "classYear": "SO",
+      "hometown": "Dallas, GA",
+      "height": "6' 1\"",
+      "headshot": {
+        "cutout": null,
+        "original": null,
+        "source": null
+      },
+      "prov": {
+        "source": "espn",
+        "fetchedAt": "2026-12-05T17:22:18.765Z"
+      }
+    },
+    "delaware-wbb-5459287": {
+      "id": "delaware-wbb-5459287",
+      "teamId": "delaware",
+      "sport": "wbb",
+      "season": "2026-27",
+      "firstName": "Milena",
+      "lastName": "Bigovic",
+      "displayName": "Milena Bigovic",
+      "jersey": "26",
+      "position": "F",
+      "classYear": "SR",
+      "hometown": "Cetinje, Montenegro",
+      "height": "6' 0\"",
+      "headshot": {
+        "cutout": null,
+        "original": null,
+        "source": null
+      },
+      "prov": {
+        "source": "espn",
+        "fetchedAt": "2026-12-05T17:22:18.765Z"
+      }
+    },
+    "delaware-wbb-5459284": {
+      "id": "delaware-wbb-5459284",
+      "teamId": "delaware",
+      "sport": "wbb",
+      "season": "2026-27",
+      "firstName": "London",
+      "lastName": "Caldwell",
+      "displayName": "London Caldwell",
+      "jersey": "4",
+      "position": "G",
+      "classYear": "FR",
+      "hometown": "East Orange, NJ",
+      "height": "5' 7\"",
+      "headshot": {
+        "cutout": null,
+        "original": null,
+        "source": null
+      },
+      "prov": {
+        "source": "espn",
+        "fetchedAt": "2026-12-05T17:22:18.765Z"
+      }
+    },
+    "delaware-wbb-5315743": {
+      "id": "delaware-wbb-5315743",
+      "teamId": "delaware",
+      "sport": "wbb",
+      "season": "2026-27",
+      "firstName": "Jordyn",
+      "lastName": "Coleman",
+      "displayName": "Jordyn Coleman",
+      "jersey": "23",
+      "position": "F",
+      "classYear": "SR",
+      "hometown": "Zionsville, IN",
+      "height": "6' 2\"",
+      "headshot": {
+        "cutout": null,
+        "original": null,
+        "source": null
+      },
+      "prov": {
+        "source": "espn",
+        "fetchedAt": "2026-12-05T17:22:18.765Z"
+      }
+    },
+    "delaware-wbb-5459283": {
+      "id": "delaware-wbb-5459283",
+      "teamId": "delaware",
+      "sport": "wbb",
+      "season": "2026-27",
+      "firstName": "Regina",
+      "lastName": "Donanu",
+      "displayName": "Regina Donanu",
+      "jersey": "2",
+      "position": "G",
+      "classYear": "SR",
+      "hometown": "Bayelsa State, Nigeria",
+      "height": "5' 5\"",
+      "headshot": {
+        "cutout": null,
+        "original": null,
+        "source": null
+      },
+      "prov": {
+        "source": "espn",
+        "fetchedAt": "2026-12-05T17:22:18.765Z"
+      }
+    },
+    "delaware-wbb-5459285": {
+      "id": "delaware-wbb-5459285",
+      "teamId": "delaware",
+      "sport": "wbb",
+      "season": "2026-27",
+      "firstName": "Amalia",
+      "lastName": "Fruchtman",
+      "displayName": "Amalia Fruchtman",
+      "jersey": "5",
+      "position": "F",
+      "classYear": "FR",
+      "hometown": "Lewes, DE",
+      "height": "6' 0\"",
+      "headshot": {
+        "cutout": null,
+        "original": null,
+        "source": null
+      },
+      "prov": {
+        "source": "espn",
+        "fetchedAt": "2026-12-05T17:22:18.765Z"
+      }
+    },
+    "delaware-wbb-5239401": {
+      "id": "delaware-wbb-5239401",
+      "teamId": "delaware",
+      "sport": "wbb",
+      "season": "2026-27",
+      "firstName": "Gianna",
+      "lastName": "Johnson",
+      "displayName": "Gianna Johnson",
+      "jersey": "55",
+      "position": "F",
+      "classYear": "JR",
+      "hometown": "Levittown, PA",
+      "height": "6' 5\"",
+      "headshot": {
+        "cutout": null,
+        "original": null,
+        "source": null
+      },
+      "prov": {
+        "source": "espn",
+        "fetchedAt": "2026-12-05T17:22:18.765Z"
+      }
+    },
+    "delaware-wbb-5175682": {
+      "id": "delaware-wbb-5175682",
+      "teamId": "delaware",
+      "sport": "wbb",
+      "season": "2026-27",
+      "firstName": "Kennise",
+      "lastName": "Johnson",
+      "displayName": "Kennise Johnson",
+      "jersey": "0",
+      "position": "G",
+      "classYear": "SR",
+      "hometown": "Joliet, IL",
+      "height": "5' 5\"",
+      "headshot": {
+        "cutout": null,
+        "original": null,
+        "source": null
+      },
+      "prov": {
+        "source": "espn",
+        "fetchedAt": "2026-12-05T17:22:18.765Z"
+      }
+    },
+    "delaware-wbb-5186462": {
+      "id": "delaware-wbb-5186462",
+      "teamId": "delaware",
+      "sport": "wbb",
+      "season": "2026-27",
+      "firstName": "Safi",
+      "lastName": "Kolliegbo",
+      "displayName": "Safi Kolliegbo",
+      "jersey": "1",
+      "position": "G",
+      "classYear": "SR",
+      "hometown": "Willingboro, NJ",
+      "height": "5' 9\"",
+      "headshot": {
+        "cutout": null,
+        "original": null,
+        "source": null
+      },
+      "prov": {
+        "source": "espn",
+        "fetchedAt": "2026-12-05T17:22:18.765Z"
+      }
+    },
+    "delaware-wbb-5312773": {
+      "id": "delaware-wbb-5312773",
+      "teamId": "delaware",
+      "sport": "wbb",
+      "season": "2026-27",
+      "firstName": "Sanyiah",
+      "lastName": "Littlejohn",
+      "displayName": "Sanyiah Littlejohn",
+      "jersey": "3",
+      "position": "G",
+      "classYear": "SO",
+      "hometown": "Philadelphia, PA",
+      "height": "5' 7\"",
+      "headshot": {
+        "cutout": null,
+        "original": null,
+        "source": null
+      },
+      "prov": {
+        "source": "espn",
+        "fetchedAt": "2026-12-05T17:22:18.765Z"
+      }
+    },
+    "delaware-wbb-5312791": {
+      "id": "delaware-wbb-5312791",
+      "teamId": "delaware",
+      "sport": "wbb",
+      "season": "2026-27",
+      "firstName": "Daniella",
+      "lastName": "Matus",
+      "displayName": "Daniella Matus",
+      "jersey": "20",
+      "position": "G",
+      "classYear": "SO",
+      "hometown": "Fairfield, NJ",
+      "height": "5' 9\"",
+      "headshot": {
+        "cutout": null,
+        "original": null,
+        "source": null
+      },
+      "prov": {
+        "source": "espn",
+        "fetchedAt": "2026-12-05T17:22:18.765Z"
+      }
+    },
+    "delaware-wbb-5459286": {
+      "id": "delaware-wbb-5459286",
+      "teamId": "delaware",
+      "sport": "wbb",
+      "season": "2026-27",
+      "firstName": "Ema",
+      "lastName": "Rychtecka",
+      "displayName": "Ema Rychtecka",
+      "jersey": "16",
+      "position": "F",
+      "classYear": "FR",
+      "hometown": "Brno, Czech Republic",
+      "height": "5' 9\"",
+      "headshot": {
+        "cutout": null,
+        "original": null,
+        "source": null
+      },
+      "prov": {
+        "source": "espn",
+        "fetchedAt": "2026-12-05T17:22:18.765Z"
+      }
+    },
+    "delaware-wbb-5241032": {
+      "id": "delaware-wbb-5241032",
+      "teamId": "delaware",
+      "sport": "wbb",
+      "season": "2026-27",
+      "firstName": "Kendall",
+      "lastName": "Scott",
+      "displayName": "Kendall Scott",
+      "jersey": "22",
+      "position": "G",
+      "classYear": "JR",
+      "hometown": "Fredericksburg, VA",
+      "height": "5' 7\"",
+      "headshot": {
+        "cutout": null,
+        "original": null,
+        "source": null
+      },
+      "prov": {
+        "source": "espn",
+        "fetchedAt": "2026-12-05T17:22:18.765Z"
+      }
+    },
+    "delaware-wbb-5312231": {
+      "id": "delaware-wbb-5312231",
+      "teamId": "delaware",
+      "sport": "wbb",
+      "season": "2026-27",
+      "firstName": "Elle",
+      "lastName": "Stone",
+      "displayName": "Elle Stone",
+      "jersey": "10",
+      "position": "G",
+      "classYear": "SO",
+      "hometown": "Charlotte, NC",
+      "height": "5' 11\"",
+      "headshot": {
+        "cutout": null,
+        "original": null,
+        "source": null
+      },
+      "prov": {
+        "source": "espn",
+        "fetchedAt": "2026-12-05T17:22:18.765Z"
+      }
+    },
+    "delaware-wbb-5175879": {
+      "id": "delaware-wbb-5175879",
+      "teamId": "delaware",
+      "sport": "wbb",
+      "season": "2026-27",
+      "firstName": "Frances",
+      "lastName": "Ulysse",
+      "displayName": "Frances Ulysse",
+      "jersey": "13",
+      "position": "F",
+      "classYear": "SR",
+      "hometown": "Montreal, Canada",
+      "height": "6' 1\"",
+      "headshot": {
+        "cutout": null,
+        "original": null,
+        "source": null
+      },
+      "prov": {
+        "source": "espn",
+        "fetchedAt": "2026-12-05T17:22:18.765Z"
+      }
+    },
+    "florida-international-wbb-5459302": {
+      "id": "florida-international-wbb-5459302",
+      "teamId": "florida-international",
+      "sport": "wbb",
+      "season": "2026-27",
+      "firstName": "Paula",
+      "lastName": "Acin",
+      "displayName": "Paula Acin",
+      "jersey": "10",
+      "position": "G",
+      "classYear": "FR",
+      "hometown": "Girona, Spain",
+      "height": "5' 5\"",
+      "headshot": {
+        "cutout": null,
+        "original": null,
+        "source": null
+      },
+      "prov": {
+        "source": "espn",
+        "fetchedAt": "2026-12-05T17:22:18.765Z"
+      }
+    },
+    "florida-international-wbb-5312238": {
+      "id": "florida-international-wbb-5312238",
+      "teamId": "florida-international",
+      "sport": "wbb",
+      "season": "2026-27",
+      "firstName": "Adama",
+      "lastName": "Badjie Coly",
+      "displayName": "Adama Badjie Coly",
+      "jersey": "2",
+      "position": "G",
+      "classYear": "SR",
+      "hometown": "Mataro, Spain",
+      "height": "5' 8\"",
+      "headshot": {
+        "cutout": null,
+        "original": null,
+        "source": null
+      },
+      "prov": {
+        "source": "espn",
+        "fetchedAt": "2026-12-05T17:22:18.765Z"
+      }
+    },
+    "florida-international-wbb-5459300": {
+      "id": "florida-international-wbb-5459300",
+      "teamId": "florida-international",
+      "sport": "wbb",
+      "season": "2026-27",
+      "firstName": "Madussou",
+      "lastName": "Bamba",
+      "displayName": "Madussou Bamba",
+      "jersey": "1",
+      "position": "G",
+      "classYear": "FR",
+      "hometown": "Paris, France",
+      "height": "5' 7\"",
+      "headshot": {
+        "cutout": null,
+        "original": null,
+        "source": null
+      },
+      "prov": {
+        "source": "espn",
+        "fetchedAt": "2026-12-05T17:22:18.765Z"
+      }
+    },
+    "florida-international-wbb-5312235": {
+      "id": "florida-international-wbb-5312235",
+      "teamId": "florida-international",
+      "sport": "wbb",
+      "season": "2026-27",
+      "firstName": "Riley",
+      "lastName": "Burd",
+      "displayName": "Riley Burd",
+      "jersey": "0",
+      "position": "G",
+      "classYear": "SR",
+      "hometown": "Perth, Australia",
+      "height": "6' 0\"",
+      "headshot": {
+        "cutout": null,
+        "original": null,
+        "source": null
+      },
+      "prov": {
+        "source": "espn",
+        "fetchedAt": "2026-12-05T17:22:18.765Z"
+      }
+    },
+    "florida-international-wbb-5459301": {
+      "id": "florida-international-wbb-5459301",
+      "teamId": "florida-international",
+      "sport": "wbb",
+      "season": "2026-27",
+      "firstName": "Mable",
+      "lastName": "Doumbia",
+      "displayName": "Mable Doumbia",
+      "jersey": "6",
+      "position": "G",
+      "classYear": "JR",
+      "hometown": "Bamako, Mali",
+      "height": "6' 0\"",
+      "headshot": {
+        "cutout": null,
+        "original": null,
+        "source": null
+      },
+      "prov": {
+        "source": "espn",
+        "fetchedAt": "2026-12-05T17:22:18.765Z"
+      }
+    },
+    "florida-international-wbb-5314904": {
+      "id": "florida-international-wbb-5314904",
+      "teamId": "florida-international",
+      "sport": "wbb",
+      "season": "2026-27",
+      "firstName": "Chloe",
+      "lastName": "Emanga",
+      "displayName": "Chloe Emanga",
+      "jersey": "8",
+      "position": "G",
+      "classYear": "SO",
+      "hometown": "Marback am Neckar, Germany",
+      "height": "5' 9\"",
+      "headshot": {
+        "cutout": null,
+        "original": null,
+        "source": null
+      },
+      "prov": {
+        "source": "espn",
+        "fetchedAt": "2026-12-05T17:22:18.765Z"
+      }
+    },
+    "florida-international-wbb-5312236": {
+      "id": "florida-international-wbb-5312236",
+      "teamId": "florida-international",
+      "sport": "wbb",
+      "season": "2026-27",
+      "firstName": "Grecia",
+      "lastName": "Ferrer Leal",
+      "displayName": "Grecia Ferrer Leal",
+      "jersey": "5",
+      "position": "G",
+      "classYear": "SO",
+      "hometown": "Badalona, Spain",
+      "height": "5' 6\"",
+      "headshot": {
+        "cutout": null,
+        "original": null,
+        "source": null
+      },
+      "prov": {
+        "source": "espn",
+        "fetchedAt": "2026-12-05T17:22:18.765Z"
+      }
+    },
+    "florida-international-wbb-5177057": {
+      "id": "florida-international-wbb-5177057",
+      "teamId": "florida-international",
+      "sport": "wbb",
+      "season": "2026-27",
+      "firstName": "Fantasia",
+      "lastName": "James",
+      "displayName": "Fantasia James",
+      "jersey": "15",
+      "position": "G",
+      "classYear": "JR",
+      "hometown": "Orange Park, FL",
+      "height": "5' 9\"",
+      "headshot": {
+        "cutout": null,
+        "original": null,
+        "source": null
+      },
+      "prov": {
+        "source": "espn",
+        "fetchedAt": "2026-12-05T17:22:18.765Z"
+      }
+    },
+    "florida-international-wbb-5459303": {
+      "id": "florida-international-wbb-5459303",
+      "teamId": "florida-international",
+      "sport": "wbb",
+      "season": "2026-27",
+      "firstName": "Mariss",
+      "lastName": "Miekountima",
+      "displayName": "Mariss Miekountima",
+      "jersey": "34",
+      "position": "F",
+      "classYear": "FR",
+      "hometown": "Argences, France",
+      "height": "6' 4\"",
+      "headshot": {
+        "cutout": null,
+        "original": null,
+        "source": null
+      },
+      "prov": {
+        "source": "espn",
+        "fetchedAt": "2026-12-05T17:22:18.765Z"
+      }
+    },
+    "florida-international-wbb-5315022": {
+      "id": "florida-international-wbb-5315022",
+      "teamId": "florida-international",
+      "sport": "wbb",
+      "season": "2026-27",
+      "firstName": "Shorna",
+      "lastName": "Preston",
+      "displayName": "Shorna Preston",
+      "jersey": "3",
+      "position": "F",
+      "classYear": "SR",
+      "hometown": "Gold Coast, Australia",
+      "height": "6' 1\"",
+      "headshot": {
+        "cutout": null,
+        "original": null,
+        "source": null
+      },
+      "prov": {
+        "source": "espn",
+        "fetchedAt": "2026-12-05T17:22:18.765Z"
+      }
+    },
+    "florida-international-wbb-5313760": {
+      "id": "florida-international-wbb-5313760",
+      "teamId": "florida-international",
+      "sport": "wbb",
+      "season": "2026-27",
+      "firstName": "Mio",
+      "lastName": "Sakano",
+      "displayName": "Mio Sakano",
+      "jersey": "30",
+      "position": "G",
+      "classYear": "SR",
+      "hometown": "Yamanashi, Japan",
+      "height": "5' 10\"",
+      "headshot": {
+        "cutout": null,
+        "original": null,
+        "source": null
+      },
+      "prov": {
+        "source": "espn",
+        "fetchedAt": "2026-12-05T17:22:18.765Z"
+      }
+    },
+    "florida-international-wbb-5174302": {
+      "id": "florida-international-wbb-5174302",
+      "teamId": "florida-international",
+      "sport": "wbb",
+      "season": "2026-27",
+      "firstName": "Malia",
+      "lastName": "Tharpe",
+      "displayName": "Malia Tharpe",
+      "jersey": "12",
+      "position": "F",
+      "classYear": "SR",
+      "hometown": "Cottesloe, Australia",
+      "height": "6' 0\"",
+      "headshot": {
+        "cutout": null,
+        "original": null,
+        "source": null
+      },
+      "prov": {
+        "source": "espn",
+        "fetchedAt": "2026-12-05T17:22:18.765Z"
+      }
+    },
+    "florida-international-wbb-5107909": {
+      "id": "florida-international-wbb-5107909",
+      "teamId": "florida-international",
+      "sport": "wbb",
+      "season": "2026-27",
+      "firstName": "Frode Flos",
+      "lastName": "van der Schans",
+      "displayName": "Frode Flos van der Schans",
+      "jersey": "24",
+      "position": "F",
+      "classYear": "SR",
+      "hometown": "Amsterdam, Netherlands",
+      "height": "6' 4\"",
+      "headshot": {
+        "cutout": null,
+        "original": null,
+        "source": null
+      },
+      "prov": {
+        "source": "espn",
+        "fetchedAt": "2026-12-05T17:22:18.765Z"
+      }
+    },
+    "florida-international-wbb-5314930": {
+      "id": "florida-international-wbb-5314930",
+      "teamId": "florida-international",
+      "sport": "wbb",
+      "season": "2026-27",
+      "firstName": "BreAunna",
+      "lastName": "Ward",
+      "displayName": "BreAunna Ward",
+      "jersey": "21",
+      "position": "G",
+      "classYear": "SO",
+      "hometown": "St. Louis, MO",
+      "height": "5' 10\"",
+      "headshot": {
+        "cutout": null,
+        "original": null,
+        "source": null
+      },
+      "prov": {
+        "source": "espn",
+        "fetchedAt": "2026-12-05T17:22:18.765Z"
       }
     }
   }
