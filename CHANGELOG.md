@@ -11,3 +11,4 @@
 - Phase 1 task 4: weekly pull (snapshot, report, latest pointer, last-run status, standings from records, email summary). Added the weekly, season and Pages workflows, the data-branch and email scripts, and docs/runbook-data.md.
 - ESPN adapter now reads conference, home and road splits, and counts out-of-scope scoreboard games instead of warning about them.
 - Phase 1 task 6: stage package (three layers, enter, exit and update transitions, transparent, green and key modes, title-safe guide, fit-text with shorter-form fallback, contrast and team color picking, theme loading). Checked in real Chromium as well as unit tests.
+- Phase 1 task 7: messaging package (one protocol, BroadcastChannel and WebSocket transports, shared program-state reducer, control and output links with sequence ordering, scheduled starts and state recovery) and the local bridge (relay, static server, saved program state, optional token and https).
