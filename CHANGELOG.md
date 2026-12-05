@@ -3,3 +3,5 @@
 ## Unreleased
 
 - Added the build plan, agent instructions and empty repository structure.
+- Phase 0 spikes 1 and 2 recorded in docs/spikes. Phase 1 plan added.
+- Phase 1 task 1: monorepo tooling (TypeScript, ESLint, Prettier, Vitest, CI).

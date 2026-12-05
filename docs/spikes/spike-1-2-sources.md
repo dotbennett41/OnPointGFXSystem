@@ -6,40 +6,40 @@ Run on 2026-12-05 from a cloud container, with a generic User-Agent, one request
 
 ## Reachability
 
-| Source | Result | Notes |
-| --- | --- | --- |
-| ESPN site API (site.api.espn.com) | Works | All seven sports answered 200 for team, schedule and scoreboard. |
-| ESPN core API (sports.core.api.espn.com) | Works | One team endpoint tested. |
+| Source                                         | Result                            | Notes                                                                      |
+| ---------------------------------------------- | --------------------------------- | -------------------------------------------------------------------------- |
+| ESPN site API (site.api.espn.com)              | Works                             | All seven sports answered 200 for team, schedule and scoreboard.           |
+| ESPN core API (sports.core.api.espn.com)       | Works                             | One team endpoint tested.                                                  |
 | ncaa-api public instance (ncaa-api.henrygd.me) | Works for basketball and football | Responses carry a 30 minute cache header. Self-host in the job as planned. |
-| ncaa.com (www.ncaa.com) | Works | Standings page returned 200. |
-| conferenceusa.com home page | Works | Returned 200. |
-| conferenceusa.com standings page | **Blocked** | 403 with an Imperva Incapsula bot challenge. |
-| wkusports.com | **Blocked** | 403 with an Imperva Incapsula bot challenge, home page and roster page. |
-| stats.ncaa.org | **Blocked** | 403 Access Denied from Akamai. |
+| ncaa.com (www.ncaa.com)                        | Works                             | Standings page returned 200.                                               |
+| conferenceusa.com home page                    | Works                             | Returned 200.                                                              |
+| conferenceusa.com standings page               | **Blocked**                       | 403 with an Imperva Incapsula bot challenge.                               |
+| wkusports.com                                  | **Blocked**                       | 403 with an Imperva Incapsula bot challenge, home page and roster page.    |
+| stats.ncaa.org                                 | **Blocked**                       | 403 Access Denied from Akamai.                                             |
 
 ## ESPN coverage for WKU
 
 Team ids are different per sport. Id 98 is WKU in men's and women's basketball, football and volleyball, but it is a different school in baseball, softball and women's soccer. The crosswalk in `config/teams.json` must be keyed by team and sport.
 
-| Sport | League path | WKU team id | Team | Schedule | Roster | ESPN headshots |
-| --- | --- | --- | --- | --- | --- | --- |
-| Men's basketball | basketball/mens-college-basketball | 98 | Yes | 32 games | 14 players | 14 of 14 |
-| Women's basketball | basketball/womens-college-basketball | 98 | Yes | Not checked | 14 players | 14 of 14 |
-| Football | football/college-football | 98 | Yes | 12 games | 103 players | 98 of 103 |
-| Baseball | baseball/college-baseball | 84 | Yes | 58 games | 100 players | 0 |
-| Softball | baseball/college-softball | 496 | Yes | 53 games | 54 players | 0 |
-| Volleyball | volleyball/womens-college-volleyball | 98 | Yes | 32 games | Empty | 0 |
-| Women's soccer | soccer/usa.ncaa.w.1 | 20324 | Yes | 21 games | Empty | 0 |
+| Sport              | League path                          | WKU team id | Team | Schedule    | Roster      | ESPN headshots |
+| ------------------ | ------------------------------------ | ----------- | ---- | ----------- | ----------- | -------------- |
+| Men's basketball   | basketball/mens-college-basketball   | 98          | Yes  | 32 games    | 14 players  | 14 of 14       |
+| Women's basketball | basketball/womens-college-basketball | 98          | Yes  | Not checked | 14 players  | 14 of 14       |
+| Football           | football/college-football            | 98          | Yes  | 12 games    | 103 players | 98 of 103      |
+| Baseball           | baseball/college-baseball            | 84          | Yes  | 58 games    | 100 players | 0              |
+| Softball           | baseball/college-softball            | 496         | Yes  | 53 games    | 54 players  | 0              |
+| Volleyball         | volleyball/womens-college-volleyball | 98          | Yes  | 32 games    | Empty       | 0              |
+| Women's soccer     | soccer/usa.ncaa.w.1                  | 20324       | Yes  | 21 games    | Empty       | 0              |
 
 Team records, 14 logos and colors came back for every sport.
 
 ## NCAA standings through ncaa-api
 
-| Sport | Result |
-| --- | --- |
-| Men's basketball, Division I | 200, 32 conferences, Conference USA present |
-| Women's basketball, Division I | 200, 32 conferences, Conference USA present |
-| Football, FBS | 200, 11 conferences, Conference USA present |
+| Sport                                          | Result                                                                                       |
+| ---------------------------------------------- | -------------------------------------------------------------------------------------------- |
+| Men's basketball, Division I                   | 200, 32 conferences, Conference USA present                                                  |
+| Women's basketball, Division I                 | 200, 32 conferences, Conference USA present                                                  |
+| Football, FBS                                  | 200, 11 conferences, Conference USA present                                                  |
 | Baseball, softball, volleyball, women's soccer | 500. Unknown whether that is out of season, a wrong path, or no standings. Retest in season. |
 
 ## What this changes in the plan

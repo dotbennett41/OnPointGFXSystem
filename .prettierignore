@@ -1,0 +1,5 @@
+node_modules
+dist
+docs/plan.md
+fixtures
+package-lock.json
