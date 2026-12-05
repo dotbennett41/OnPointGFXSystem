@@ -1,90 +1,14 @@
 import { mkdtemp, readFile, rm, stat } from 'node:fs/promises';
-import { readFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { SeasonData, type Team } from '@extra-point/schema';
-import type { Client } from '../adapters/shared/http.ts';
-import { rosterUrl, scheduleUrl, standingsUrl, teamUrl } from '../adapters/espn/endpoints.ts';
 import { EspnTeamResponse } from '../adapters/espn/types.ts';
-import type { Scope, TeamConfig } from '../shared/config.ts';
+import { NOW, config, fakeClient, fixture, scope, type FakeOptions } from '../shared/fake-espn.ts';
 import { downloadAsset, loadManifest, saveManifest } from './assets.ts';
 import { mapRoster } from './roster.ts';
 import { runSeason, validateSeason } from './run.ts';
 import { assignTeamId, buildTeam, pickLogos, slugify } from './teams.ts';
-
-const fixture = (name: string): unknown =>
-  JSON.parse(readFileSync(new URL(`../../fixtures/espn/${name}`, import.meta.url), 'utf8'));
-
-const scope: Scope = {
-  homeTeamId: 'wku',
-  season: '2026-27',
-  timezone: 'America/New_York',
-  scoreboardDaysBack: 7,
-  sports: {
-    mbb: {
-      label: "Men's basketball",
-      homeEspnId: '98',
-      conference: 'Conference USA',
-      conferenceGroupId: '11',
-      hasTies: false,
-      pastGames: 8,
-      upcomingGames: 8,
-      statCategories: [],
-    },
-  },
-};
-const config: TeamConfig = { pins: { 'mbb:98': 'wku' }, names: {} };
-const NOW = () => new Date('2026-12-05T15:00:00.000Z');
-
-// A page for a team we did not record: the WKU page with the names and ids changed.
-function syntheticTeam(id: string): unknown {
-  const page = structuredClone(fixture('mbb-team-98.json')) as {
-    team: Record<string, unknown> & { logos: { href: string }[] };
-  };
-  page.team['id'] = id;
-  page.team['displayName'] = `School ${id} Mascot${id}`;
-  page.team['location'] = `School ${id}`;
-  page.team['name'] = `Mascot${id}`;
-  page.team['abbreviation'] = `S${id}`;
-  for (const logo of page.team.logos) logo.href = logo.href.replace('/98.png', `/${id}.png`);
-  return page;
-}
-
-interface FakeOptions {
-  failRosterFor?: string;
-  roster?: unknown;
-}
-
-// Serves recorded ESPN responses by URL. Counts byte downloads so reruns can be checked.
-function fakeClient(options: FakeOptions = {}): Client & { byteRequests: string[] } {
-  const byteRequests: string[] = [];
-  return {
-    byteRequests,
-    getBytes(url) {
-      byteRequests.push(url);
-      return Promise.resolve(new TextEncoder().encode(`image:${url}`));
-    },
-    getJson(url) {
-      if (url === standingsUrl('mbb', '11'))
-        return Promise.resolve(fixture('mbb-standings-g11.json'));
-      if (url === scheduleUrl('mbb', '98')) return Promise.resolve(fixture('mbb-schedule-98.json'));
-      if (url === rosterUrl('mbb', '98') && options.roster) return Promise.resolve(options.roster);
-      if (url === rosterUrl('mbb', options.failRosterFor ?? '-')) {
-        return Promise.reject(new Error('503 for roster'));
-      }
-      if (url.includes('/roster'))
-        return Promise.resolve(options.roster ?? fixture('mbb-roster-98.json'));
-      for (const known of ['98', '242', '2534']) {
-        if (url === teamUrl('mbb', known))
-          return Promise.resolve(fixture(`mbb-team-${known}.json`));
-      }
-      const id = /teams\/(\d+)/.exec(url)?.[1];
-      if (id) return Promise.resolve(syntheticTeam(id));
-      return Promise.reject(new Error(`unexpected url ${url}`));
-    },
-  };
-}
 
 let dir: string;
 beforeEach(async () => {

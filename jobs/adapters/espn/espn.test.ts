@@ -134,13 +134,27 @@ describe('mapEvent on the recorded scoreboard', () => {
 });
 
 describe('mapRecord', () => {
-  it('reads overall record and streak, and leaves the splits null', () => {
+  it('reads overall record, streak and the conference, home and road splits', () => {
     const record = mapRecord(wkuTeam, 'wku', 'mbb', FETCHED_AT, false);
     expect(record).not.toBeNull();
     expect(TeamRecord.safeParse(record).success).toBe(true);
     expect(record?.overall).toEqual({ wins: 6, losses: 3, ties: null });
     expect(record?.streak).toBe('W1');
+    expect(record?.conference).toEqual({ wins: 0, losses: 0, ties: null });
+    expect(record?.home).toEqual({ wins: 4, losses: 0, ties: null });
+    expect(record?.away).toEqual({ wins: 0, losses: 3, ties: null });
+  });
+
+  it('leaves a split null when ESPN does not give it', () => {
+    const page = structuredClone(fixture('mbb-team-98.json')) as {
+      team: { record: { items: { stats: { name: string }[] }[] } };
+    };
+    const item = page.team.record.items[0];
+    if (!item) throw new Error('no record item');
+    item.stats = item.stats.filter((s) => !s.name.startsWith('conference'));
+    const record = mapRecord(EspnTeamResponse.parse(page), 'wku', 'mbb', FETCHED_AT, false);
     expect(record?.conference).toBeNull();
+    expect(record?.home).not.toBeNull();
   });
 
   it('includes ties only for sports that have them', () => {
@@ -212,6 +226,17 @@ describe('collect', () => {
     const result = await collect(fixtureClient(), { ...baseOptions, crosswalk: withoutWku });
     expect(Object.keys(result.games)).toHaveLength(1);
     expect(result.unmapped.some((t) => t.espnId === '98')).toBe(true);
+  });
+
+  it('counts, but does not warn about, scoreboard games outside the crosswalk', async () => {
+    const small = { '98': 'wku' };
+    const result = await collect(fixtureClient(), { ...baseOptions, crosswalk: small });
+    expect(result.outOfScope).toBeGreaterThan(0);
+    // The unmapped list holds only teams from WKU's own schedule.
+    const scheduled = new Set(
+      schedule.events.flatMap((e) => (e.competitions[0]?.competitors ?? []).map((c) => c.team.id)),
+    );
+    expect(result.unmapped.every((t) => scheduled.has(t.espnId))).toBe(true);
   });
 
   it('keeps going when a scoreboard day fails', async () => {

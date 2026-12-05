@@ -1,0 +1,163 @@
+import path from 'node:path';
+import {
+  Manifest,
+  RunStatus,
+  SeasonData,
+  Snapshot,
+  countIssues,
+  type Report,
+  type Sport,
+} from '@extra-point/schema';
+import { collect } from '../adapters/espn/collect.ts';
+import type { EspnSport } from '../adapters/espn/endpoints.ts';
+import type { Client } from '../adapters/shared/http.ts';
+import type { Scope } from '../shared/config.ts';
+import { readJsonFile, writeJsonFile } from '../shared/files.ts';
+import { buildStandings, trimGames } from './build.ts';
+import { validateWeekly } from './validate.ts';
+import { fileStamp, scoreboardDates, weekId } from './week.ts';
+
+export interface WeeklyRunOptions {
+  client: Client;
+  scope: Scope;
+  sport: Sport & EspnSport;
+  dataDir: string;
+  now: () => Date;
+}
+
+export interface WeeklyRunResult {
+  status: RunStatus;
+  report: Report | null;
+}
+
+// The Friday pull. Writes a new snapshot and points data/latest.json at it. If the pull fails,
+// data/latest.json is left alone, so the app keeps the previous week, and data/last-run.json
+// says what went wrong. Never throws: the result says whether the run worked.
+export async function runWeekly(options: WeeklyRunOptions): Promise<WeeklyRunResult> {
+  const { client, scope, sport, dataDir } = options;
+  const now = options.now();
+  const ranAt = now.toISOString();
+  const week = weekId(now, scope.timezone);
+  const failed = async (message: string): Promise<WeeklyRunResult> => {
+    const status = RunStatus.parse({ ranAt, ok: false, week, errors: 1, warnings: 0, message });
+    await writeJsonFile(path.join(dataDir, 'last-run.json'), status);
+    return { status, report: null };
+  };
+
+  try {
+    const sportScope = scope.sports[sport];
+    if (!sportScope) return failed(`Sport ${sport} is not in config/scope.json`);
+
+    const seasonPath = `season/${scope.season}.json`;
+    const raw = await readJsonFile(path.join(dataDir, seasonPath));
+    if (!raw) return failed(`No season data at ${seasonPath}. Run season setup first.`);
+    const season = SeasonData.parse(raw);
+
+    const crosswalk: Record<string, string> = {};
+    for (const team of Object.values(season.teams)) {
+      const espnId = team.sourceIds[sport]?.espn;
+      if (espnId) crosswalk[espnId] = team.id;
+    }
+    if (crosswalk[sportScope.homeEspnId] !== scope.homeTeamId) {
+      return failed(
+        `Season data does not map ESPN ${sportScope.homeEspnId} to ${scope.homeTeamId}`,
+      );
+    }
+
+    const collected = await collect(client, {
+      sport,
+      homeEspnId: sportScope.homeEspnId,
+      crosswalk,
+      conferenceGroupId: sportScope.conferenceGroupId,
+      scoreboardDates: scoreboardDates(now, scope.scoreboardDaysBack, scope.timezone),
+      fetchedAt: ranAt,
+      hasTies: sportScope.hasTies,
+    });
+
+    const games = trimGames(
+      collected.games,
+      scope.homeTeamId,
+      sportScope.pastGames,
+      sportScope.upcomingGames,
+    );
+    const standings = buildStandings({
+      sport,
+      conference: sportScope.conference,
+      season,
+      records: collected.records,
+      asOf: ranAt,
+    });
+
+    const { issues, notes } = validateWeekly({
+      sport,
+      homeTeamId: scope.homeTeamId,
+      season,
+      crosswalk,
+      games,
+      records: collected.records,
+      unmapped: collected.unmapped,
+      collectWarnings: collected.warnings,
+      now,
+    });
+    const counts = countIssues(issues);
+
+    const snapshot = Snapshot.parse({
+      meta: {
+        schemaVersion: 1,
+        week,
+        generatedAt: ranAt,
+        homeTeamId: scope.homeTeamId,
+        seasonDataVersion: season.meta.version,
+        sources: [{ name: 'espn', ok: true }],
+        errors: counts.errors,
+        warnings: counts.warnings,
+      },
+      games,
+      records: collected.records,
+      standings: standings ? [standings] : [],
+      stats: [],
+      leaders: [],
+    });
+    const report: Report = {
+      kind: 'weekly',
+      generatedAt: ranAt,
+      week,
+      season: scope.season,
+      issues,
+      notes,
+    };
+
+    const base = `snapshots/${week}-${fileStamp(now)}`;
+    await writeJsonFile(path.join(dataDir, `${base}.json`), snapshot);
+    await writeJsonFile(path.join(dataDir, `${base}.report.json`), report);
+    // The pointer moves last, so a half-written run never becomes the latest.
+    await writeJsonFile(
+      path.join(dataDir, 'latest.json'),
+      Manifest.parse({
+        schemaVersion: 1,
+        generatedAt: ranAt,
+        week,
+        snapshot: `${base}.json`,
+        report: `${base}.report.json`,
+        seasonData: seasonPath,
+        errors: counts.errors,
+        warnings: counts.warnings,
+      }),
+    );
+    const status = RunStatus.parse({
+      ranAt,
+      ok: true,
+      week,
+      errors: counts.errors,
+      warnings: counts.warnings,
+      message:
+        counts.errors > 0
+          ? `Published ${week} with ${counts.errors} errors to fix before air`
+          : `Published ${week}`,
+    });
+    await writeJsonFile(path.join(dataDir, 'last-run.json'), status);
+    return { status, report };
+  } catch (error) {
+    return failed(`Weekly pull failed: ${(error as Error).message}`.slice(0, 500));
+  }
+}

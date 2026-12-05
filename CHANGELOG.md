@@ -7,3 +7,6 @@
 - Phase 1 task 1: monorepo tooling (TypeScript, ESLint, Prettier, Vitest, CI).
 - Phase 1 task 2: schema package (zod entities, snapshot, season data, overrides, subject resolvers) with hand-built fixtures and tests.
 - Phase 1 task 3: ESPN adapter for men's basketball (polite HTTP client, response checks, mapper, collector), recorded fixtures and tests.
+- Phase 1 task 5: season setup for men's basketball (team id crosswalk, rosters, logos and colors, season report). Safe to rerun. Added `getBytes` to the HTTP client and the report, manifest and run-status schemas.
+- Phase 1 task 4: weekly pull (snapshot, report, latest pointer, last-run status, standings from records, email summary). Added the weekly, season and Pages workflows, the data-branch and email scripts, and docs/runbook-data.md.
+- ESPN adapter now reads conference, home and road splits, and counts out-of-scope scoreboard games instead of warning about them.

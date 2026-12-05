@@ -1,0 +1,64 @@
+name: Season setup
+# Run by hand when a sport's roster posts, and again after a change to config/teams.json.
+# Safe to rerun: ids never change and unchanged logos are not downloaded again.
+on:
+  workflow_dispatch:
+    inputs:
+      sport:
+        description: Sport to set up
+        type: choice
+        options: [mbb]
+        default: mbb
+      season:
+        description: Season, for example 2026-27. Leave empty to use config/scope.json.
+        type: string
+        required: false
+
+concurrency:
+  group: data-branch
+  cancel-in-progress: false
+
+jobs:
+  setup:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Fetch the data branch
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: .github/scripts/data-branch.sh checkout
+      - name: Set up the season
+        id: season
+        continue-on-error: true
+        env:
+          CONTACT_EMAIL: ${{ vars.CONTACT_EMAIL }}
+          SPORT: ${{ inputs.sport }}
+          SEASON: ${{ inputs.season }}
+        run: |
+          args=(--sport "$SPORT" --data data)
+          if [ -n "$SEASON" ]; then args+=(--season "$SEASON"); fi
+          node jobs/season/run-season.ts "${args[@]}" | tee "$GITHUB_STEP_SUMMARY"
+      - name: Save to the data branch
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: .github/scripts/data-branch.sh commit "Season setup ${{ github.run_id }}"
+      - name: Fail the run if setup failed
+        if: steps.season.outcome == 'failure'
+        run: exit 1
+
+  deploy:
+    # Deploy even after a failed pull, so the app can show the failure banner from last-run.json.
+    if: always() && needs.setup.result != 'skipped'
+    needs: setup
+    uses: ./.github/workflows/deploy-pages.yml
+    permissions:
+      contents: read
+      pages: write
+      id-token: write

@@ -44,8 +44,11 @@ export interface CollectOptions {
 export interface CollectResult {
   games: Record<string, Game>;
   records: TeamRecord[];
-  /** Teams ESPN showed us that are not in the crosswalk. Their games are left out. */
+  /** Teams in the home team's own schedule that are not in the crosswalk. Their games are left out. */
   unmapped: { espnId: string; name: string }[];
+  /** Conference scoreboard games left out because a team is outside the crosswalk, such as a
+   *  conference member's non-conference opponent. Expected, so it is a count, not a warning. */
+  outOfScope: number;
   warnings: string[];
 }
 
@@ -70,8 +73,8 @@ export async function collect(client: Client, options: CollectOptions): Promise<
         options.fetchedAt,
         options.hasTies ?? false,
       );
+      // A team with no record is left out. The weekly rules decide whether that matters.
       if (record) records.push(record);
-      else warnings.push(`No record for ${team.team.displayName} (${ourId})`);
     } catch (error) {
       warnings.push(`Team ${ourId} (ESPN ${espnId}) failed: ${(error as Error).message}`);
     }
@@ -85,26 +88,28 @@ export async function collect(client: Client, options: CollectOptions): Promise<
   };
   const games: Record<string, Game> = {};
   const unmapped = new Map<string, string>();
+  let outOfScope = 0;
 
-  function addEvents(raw: unknown, endpoint: string): void {
+  function addEvents(raw: unknown, endpoint: string, fromHomeSchedule: boolean): void {
     const list = parseOrThrow(EspnEventList, raw, endpoint);
     for (const event of list.events) {
       const result = mapEvent(event, ctx);
       if (result.kind === 'game') games[result.game.id] = result.game;
-      else for (const t of result.teams) unmapped.set(t.espnId, t.name);
+      else if (fromHomeSchedule) for (const t of result.teams) unmapped.set(t.espnId, t.name);
+      else outOfScope++;
     }
   }
 
   // 2. The home team's full schedule. Required.
   const scheduleEndpoint = scheduleUrl(options.sport, options.homeEspnId);
-  addEvents(await client.getJson(scheduleEndpoint), scheduleEndpoint);
+  addEvents(await client.getJson(scheduleEndpoint), scheduleEndpoint, true);
 
   // 3. The conference scoreboard, one request per day. It adds line scores and covers games
   //    that do not involve the home team. It replaces the schedule's copy of the same game.
   for (const date of options.scoreboardDates) {
     const endpoint = scoreboardUrl(options.sport, date, options.conferenceGroupId);
     try {
-      addEvents(await client.getJson(endpoint), endpoint);
+      addEvents(await client.getJson(endpoint), endpoint, false);
     } catch (error) {
       warnings.push(`Scoreboard ${date} failed: ${(error as Error).message}`);
     }
@@ -114,6 +119,7 @@ export async function collect(client: Client, options: CollectOptions): Promise<
     games,
     records,
     unmapped: [...unmapped].map(([espnId, name]) => ({ espnId, name })),
+    outOfScope,
     warnings,
   };
 }

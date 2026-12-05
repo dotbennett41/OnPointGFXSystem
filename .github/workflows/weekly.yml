@@ -1,0 +1,64 @@
+name: Weekly pull
+# Friday 10:00 UTC (6 am Eastern in summer, 5 am in winter), and by hand from the Actions page.
+# Set the repository variable WEEKLY_PAUSED to true in the off-season to skip the schedule.
+on:
+  schedule:
+    - cron: '0 10 * * 5'
+  workflow_dispatch:
+
+concurrency:
+  group: data-branch
+  cancel-in-progress: false
+
+jobs:
+  pull:
+    if: github.event_name == 'workflow_dispatch' || vars.WEEKLY_PAUSED != 'true'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Fetch the data branch
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: .github/scripts/data-branch.sh checkout
+      - name: Pull this week's data
+        id: pull
+        continue-on-error: true
+        env:
+          CONTACT_EMAIL: ${{ vars.CONTACT_EMAIL }}
+        run: node jobs/weekly/run-weekly.ts --sport mbb --data data
+      - name: Save to the data branch
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: .github/scripts/data-branch.sh commit "Weekly pull ${{ github.run_id }}"
+      - name: Email the producer
+        if: steps.pull.outputs.notify == 'true'
+        env:
+          SMTP_HOST: ${{ secrets.SMTP_HOST }}
+          SMTP_USER: ${{ secrets.SMTP_USER }}
+          SMTP_PASSWORD: ${{ secrets.SMTP_PASSWORD }}
+          MAIL_FROM: ${{ secrets.MAIL_FROM }}
+          MAIL_TO: ${{ secrets.MAIL_TO }}
+          SUBJECT: ${{ steps.pull.outputs.subject }}
+        run: .github/scripts/send-mail.sh
+      # The pull is allowed to fail above so the status and the email still go out. Fail the run
+      # here, so GitHub's own failed-run email is the backstop if our email did not arrive.
+      - name: Fail the run if the pull failed
+        if: steps.pull.outcome == 'failure'
+        run: exit 1
+
+  deploy:
+    # Deploy even after a failed pull, so the app can show the failure banner from last-run.json.
+    if: always() && needs.pull.result != 'skipped'
+    needs: pull
+    uses: ./.github/workflows/deploy-pages.yml
+    permissions:
+      contents: read
+      pages: write
+      id-token: write

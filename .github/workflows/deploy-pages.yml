@@ -1,0 +1,42 @@
+name: Deploy Pages
+# Publishes the app and the data branch as one site. Called by the weekly and season workflows,
+# and runnable by hand. Pages must be set to "GitHub Actions" under Settings > Pages.
+on:
+  workflow_call:
+  workflow_dispatch:
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch the data branch
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: .github/scripts/data-branch.sh checkout
+      - name: Assemble the site
+        run: |
+          mkdir -p _site
+          # The apps are copied in as they are built (Phase 1 tasks 7 to 9).
+          for app in apps/*/dist; do
+            [ -d "$app" ] && cp -r "$app" "_site/$(basename "$(dirname "$app")")"
+          done
+          rsync -a --exclude .git data/ _site/data/
+          [ -f _site/index.html ] || echo '<!doctype html><title>The Extra Point</title><p>The Extra Point graphics system.</p>' > _site/index.html
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - id: deployment
+        uses: actions/deploy-pages@v4

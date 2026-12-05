@@ -131,13 +131,22 @@ export function mapRecord(
   const streakText =
     streak === undefined || streak === 0 ? null : `${streak > 0 ? 'W' : 'L'}${Math.abs(streak)}`;
 
+  // ESPN folds the splits into the same item. Missing numbers stay null, never zero.
+  const split = (winKey: string, lossKey: string, tieKey: string) => {
+    const w = stat(winKey);
+    const l = stat(lossKey);
+    return w === undefined || l === undefined
+      ? null
+      : { wins: w, losses: l, ties: hasTies ? (stat(tieKey) ?? 0) : null };
+  };
+
   return {
     teamId: ourTeamId,
     sport,
     overall: { wins, losses, ties: hasTies ? (stat('ties') ?? 0) : null },
-    conference: null,
-    home: null,
-    away: null,
+    conference: split('conferenceWins', 'conferenceLosses', 'conferenceTies'),
+    home: split('homeWins', 'homeLosses', 'homeTies'),
+    away: split('roadWins', 'roadLosses', 'roadTies'),
     streak: streakText,
     prov: { source: SOURCE, fetchedAt },
   };
