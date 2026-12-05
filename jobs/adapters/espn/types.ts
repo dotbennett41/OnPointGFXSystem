@@ -47,10 +47,26 @@ export type EspnEvent = z.infer<typeof EspnEvent>;
 
 export const EspnEventList = z.object({ events: z.array(EspnEvent) });
 
+const EspnLogo = z.object({
+  href: z.string(),
+  width: z.number().optional(),
+  rel: z.array(z.string()).optional(),
+  lastUpdated: z.string().optional(),
+});
+export type EspnLogo = z.infer<typeof EspnLogo>;
+
 export const EspnTeamResponse = z.object({
   team: z.object({
     id: z.string(),
     displayName: z.string(),
+    location: z.string().optional(),
+    name: z.string().optional(),
+    shortDisplayName: z.string().optional(),
+    nickname: z.string().optional(),
+    abbreviation: z.string().optional(),
+    color: z.string().optional(),
+    alternateColor: z.string().optional(),
+    logos: z.array(EspnLogo).optional(),
     groups: z.object({ id: z.string() }).optional(),
     record: z
       .object({
@@ -65,3 +81,26 @@ export const EspnTeamResponse = z.object({
   }),
 });
 export type EspnTeamResponse = z.infer<typeof EspnTeamResponse>;
+
+// Conference membership: the teams ESPN lists in a conference's standings.
+export const EspnStandingsResponse = z.object({
+  name: z.string().optional(),
+  standings: z.object({ entries: z.array(z.object({ team: EspnTeamRef })) }),
+});
+
+// A roster is a flat list of athletes in basketball and groups of athletes in football.
+// Athletes are checked one at a time, so one odd player does not lose the whole roster.
+export const EspnRosterResponse = z.object({ athletes: z.array(z.unknown()) });
+
+export const EspnAthlete = z.object({
+  id: z.string(),
+  firstName: z.string(),
+  lastName: z.string(),
+  displayName: z.string(),
+  jersey: z.string().optional(),
+  displayHeight: z.string().optional(),
+  position: z.object({ abbreviation: z.string().optional() }).optional(),
+  experience: z.object({ abbreviation: z.string().optional() }).optional(),
+  birthPlace: z.object({ displayText: z.string().optional() }).optional(),
+});
+export type EspnAthlete = z.infer<typeof EspnAthlete>;

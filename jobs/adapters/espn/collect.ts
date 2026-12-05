@@ -13,7 +13,7 @@ export class AdapterError extends Error {
   }
 }
 
-function parseOrThrow<T>(
+export function parseOrThrow<T>(
   schema: { safeParse(v: unknown): { success: true; data: T } | { success: false; error: Error } },
   raw: unknown,
   endpoint: string,

@@ -20,3 +20,12 @@ export function scheduleUrl(sport: EspnSport, espnTeamId: string): string {
 export function scoreboardUrl(sport: EspnSport, yyyymmdd: string, groupId: string): string {
   return `${BASE}/${LEAGUE_PATH[sport]}/scoreboard?dates=${yyyymmdd}&groups=${groupId}`;
 }
+
+export function rosterUrl(sport: EspnSport, espnTeamId: string): string {
+  return `${teamUrl(sport, espnTeamId)}/roster`;
+}
+
+// Conference membership and standings. This one lives under /apis/v2, not /apis/site/v2.
+export function standingsUrl(sport: EspnSport, groupId: string): string {
+  return `https://site.api.espn.com/apis/v2/sports/${LEAGUE_PATH[sport]}/standings?group=${groupId}`;
+}

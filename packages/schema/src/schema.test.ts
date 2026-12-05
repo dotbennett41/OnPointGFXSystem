@@ -1,11 +1,15 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import {
+  Manifest,
   Overrides,
+  Report,
+  RunStatus,
   Resolver,
   SeasonData,
   Snapshot,
   applyOverrides,
+  countIssues,
   lastConferenceWeek,
   lastGame,
   nextGame,
@@ -123,5 +127,53 @@ describe('overrides', () => {
     expect(season.players['wku-mbb-0012']?.displayName).toBe('Marcus Hale');
     expect(skipped).toEqual(['players.nobody.displayName', '__proto__.polluted']);
     expect(({} as Record<string, unknown>)['polluted']).toBeUndefined();
+  });
+});
+
+describe('report, manifest and run status', () => {
+  const report = {
+    kind: 'weekly',
+    generatedAt: '2026-12-05T15:00:00.000Z',
+    week: '2026-W49',
+    season: '2026-27',
+    issues: [
+      { severity: 'error', code: 'a', message: 'bad', sport: 'mbb', entity: null },
+      { severity: 'warning', code: 'b', message: 'meh', sport: null, entity: 'teams.wku' },
+      { severity: 'warning', code: 'c', message: 'meh', sport: null, entity: null },
+    ],
+    notes: [],
+  };
+  it('parses a report and counts its issues', () => {
+    const parsed = Report.parse(report);
+    expect(countIssues(parsed.issues)).toEqual({ errors: 1, warnings: 2 });
+  });
+  it('rejects an empty message, because missing is explicit', () => {
+    expect(() =>
+      Report.parse({ ...report, issues: [{ ...report.issues[0], message: '' }] }),
+    ).toThrow();
+  });
+  it('parses a manifest and a run status', () => {
+    expect(
+      Manifest.parse({
+        schemaVersion: 1,
+        generatedAt: report.generatedAt,
+        week: '2026-W49',
+        snapshot: 'snapshots/a.json',
+        report: 'snapshots/a.report.json',
+        seasonData: 'season/2026-27.json',
+        errors: 0,
+        warnings: 2,
+      }).week,
+    ).toBe('2026-W49');
+    expect(
+      RunStatus.parse({
+        ranAt: report.generatedAt,
+        ok: false,
+        week: null,
+        errors: 1,
+        warnings: 0,
+        message: 'ESPN down',
+      }).ok,
+    ).toBe(false);
   });
 });

@@ -4,7 +4,7 @@
 // When ESPN changes shape, record again, fix the adapter, and keep the old files as regression tests.
 import { mkdir, writeFile } from 'node:fs/promises';
 import { buildUserAgent, createClient } from '../shared/http.ts';
-import { scheduleUrl, scoreboardUrl, teamUrl } from './endpoints.ts';
+import { rosterUrl, scheduleUrl, scoreboardUrl, standingsUrl, teamUrl } from './endpoints.ts';
 
 const OUT = new URL('../../../fixtures/espn/', import.meta.url);
 const client = createClient({
@@ -18,6 +18,8 @@ const files: [string, string][] = [
   ['mbb-team-242.json', teamUrl('mbb', '242')],
   ['mbb-team-2534.json', teamUrl('mbb', '2534')],
   ['mbb-schedule-98.json', scheduleUrl('mbb', '98')],
+  ['mbb-roster-98.json', rosterUrl('mbb', '98')],
+  ['mbb-standings-g11.json', standingsUrl('mbb', '11')],
   ['mbb-scoreboard-20261204-g11.json', scoreboardUrl('mbb', '20261204', '11')],
 ];
 

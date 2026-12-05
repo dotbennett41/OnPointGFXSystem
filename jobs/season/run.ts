@@ -1,0 +1,322 @@
+import path from 'node:path';
+import {
+  SeasonData,
+  countIssues,
+  type Issue,
+  type Player,
+  type Report,
+  type Sport,
+  type Team,
+} from '@extra-point/schema';
+import { parseOrThrow } from '../adapters/espn/collect.ts';
+import {
+  rosterUrl,
+  scheduleUrl,
+  standingsUrl,
+  teamUrl,
+  type EspnSport,
+} from '../adapters/espn/endpoints.ts';
+import {
+  EspnEventList,
+  EspnRosterResponse,
+  EspnStandingsResponse,
+  EspnTeamResponse,
+} from '../adapters/espn/types.ts';
+import type { Client } from '../adapters/shared/http.ts';
+import type { Scope, TeamConfig } from '../shared/config.ts';
+import { readJsonFile, writeJsonFile } from '../shared/files.ts';
+import { downloadAsset, loadManifest, saveManifest } from './assets.ts';
+import { mapRoster } from './roster.ts';
+import { assignTeamId, buildTeam, pickLogos } from './teams.ts';
+
+export interface SeasonRunOptions {
+  client: Client;
+  scope: Scope;
+  teamConfig: TeamConfig;
+  sport: Sport & EspnSport;
+  season: string;
+  dataDir: string;
+  now: () => Date;
+}
+
+export interface SeasonRunResult {
+  data: SeasonData;
+  report: Report;
+  downloaded: number;
+  unchanged: number;
+}
+
+const emptySeason = (scope: Scope, season: string, now: string): SeasonData => ({
+  meta: {
+    schemaVersion: 1,
+    season,
+    version: `${season}-r0`,
+    generatedAt: now,
+    homeTeamId: scope.homeTeamId,
+  },
+  teams: {},
+  players: {},
+});
+
+// Compares two season files while ignoring the fields that change on every run.
+const stable = (data: unknown) =>
+  JSON.stringify(data, (key, value: unknown) =>
+    key === 'prov' || key === 'generatedAt' ? undefined : value,
+  );
+
+// Season setup for one sport: the crosswalk, rosters, logos and colors. Run by a student when
+// a sport's roster posts. Safe to rerun: ids never change and unchanged files are not refetched.
+export async function runSeason(options: SeasonRunOptions): Promise<SeasonRunResult> {
+  const { client, scope, teamConfig, sport, season, dataDir } = options;
+  const sportScope = scope.sports[sport];
+  if (!sportScope) throw new Error(`Sport ${sport} is not in config/scope.json`);
+  const fetchedAt = options.now().toISOString();
+  const warnings: string[] = [];
+  const notes: string[] = [];
+
+  const seasonFile = path.join(dataDir, 'season', `${season}.json`);
+  const previous = await readJsonFile(seasonFile);
+  const before = previous ? SeasonData.parse(previous) : emptySeason(scope, season, fetchedAt);
+  const teams: Record<string, Team> = { ...before.teams };
+  let players: Record<string, Player> = { ...before.players };
+
+  // 1. Which teams matter: us, our conference, and everyone on our schedule.
+  const wanted = new Map<string, { isHome: boolean; isMember: boolean }>();
+  wanted.set(sportScope.homeEspnId, { isHome: true, isMember: true });
+
+  const standingsEndpoint = standingsUrl(sport, sportScope.conferenceGroupId);
+  try {
+    const standings = parseOrThrow(
+      EspnStandingsResponse,
+      await client.getJson(standingsEndpoint),
+      standingsEndpoint,
+    );
+    for (const entry of standings.standings.entries) {
+      wanted.set(entry.team.id, {
+        isHome: entry.team.id === sportScope.homeEspnId,
+        isMember: true,
+      });
+    }
+  } catch (error) {
+    warnings.push(`Conference membership failed: ${(error as Error).message}`);
+  }
+
+  const scheduleEndpoint = scheduleUrl(sport, sportScope.homeEspnId);
+  const schedule = parseOrThrow(
+    EspnEventList,
+    await client.getJson(scheduleEndpoint),
+    scheduleEndpoint,
+  );
+  for (const event of schedule.events) {
+    for (const competitor of event.competitions[0]?.competitors ?? []) {
+      if (!wanted.has(competitor.team.id))
+        wanted.set(competitor.team.id, { isHome: false, isMember: false });
+    }
+  }
+
+  // 2. Each team's page: name, colors, logos. Assign our id to each.
+  const assetRoot = path.join(dataDir, 'assets');
+  const manifest = await loadManifest(assetRoot);
+  let downloaded = 0;
+  let unchanged = 0;
+  const added: string[] = [];
+  const processed: { id: string; isHome: boolean; isMember: boolean }[] = [];
+
+  for (const [espnId, role] of wanted) {
+    const endpoint = teamUrl(sport, espnId);
+    let espn;
+    try {
+      espn = parseOrThrow(EspnTeamResponse, await client.getJson(endpoint), endpoint).team;
+    } catch (error) {
+      if (role.isHome) throw error;
+      warnings.push(`Team ESPN ${espnId} failed: ${(error as Error).message}`);
+      continue;
+    }
+
+    const { id, isNew } = assignTeamId(espn, sport, teams, teamConfig);
+    if (isNew) added.push(`${id} (${espn.displayName})`);
+
+    const logos = pickLogos(espn.logos);
+    const logoPaths: { primary: string | null; onDark: string | null } = {
+      primary: null,
+      onDark: null,
+    };
+    for (const [key, logo, suffix] of [
+      ['primary', logos.primary, ''],
+      ['onDark', logos.onDark, '-dark'],
+    ] as const) {
+      if (!logo) continue;
+      const relPath = `logos/${id}${suffix}.png`;
+      try {
+        const result = await downloadAsset({
+          client,
+          url: logo.href,
+          version: logo.lastUpdated ?? null,
+          relPath,
+          root: assetRoot,
+          manifest,
+        });
+        if (result === 'downloaded') downloaded++;
+        else unchanged++;
+        logoPaths[key] = `assets/${relPath}`;
+      } catch (error) {
+        warnings.push(`Logo for ${id} failed: ${(error as Error).message}`);
+      }
+    }
+
+    teams[id] = buildTeam({
+      espn,
+      id,
+      sport,
+      existing: teams[id],
+      conference: role.isMember ? sportScope.conference : null,
+      config: teamConfig,
+      fetchedAt,
+      logoPaths,
+    });
+    processed.push({ id, ...role });
+  }
+  await saveManifest(assetRoot, manifest);
+
+  // 3. Rosters for our team and our conference. This sport's old players for those teams are
+  //    replaced, so a player who left does not linger.
+  const rosterTeams = processed.filter((t) => t.isMember);
+  const replaced = new Set(rosterTeams.map((t) => t.id));
+  players = Object.fromEntries(
+    Object.entries(players).filter(([, p]) => !(p.sport === sport && replaced.has(p.teamId))),
+  );
+  let skippedPlayers = 0;
+  const rosterFailures: string[] = [];
+  for (const team of rosterTeams) {
+    const espnId = teams[team.id]?.sourceIds[sport]?.espn;
+    if (!espnId) continue;
+    const endpoint = rosterUrl(sport, espnId);
+    try {
+      const roster = parseOrThrow(EspnRosterResponse, await client.getJson(endpoint), endpoint);
+      const mapped = mapRoster({
+        athletes: roster.athletes,
+        teamId: team.id,
+        sport,
+        season,
+        fetchedAt,
+      });
+      skippedPlayers += mapped.skipped;
+      for (const player of mapped.players) players[player.id] = player;
+    } catch (error) {
+      rosterFailures.push(team.id);
+      warnings.push(`Roster for ${team.id} failed: ${(error as Error).message}`);
+    }
+  }
+
+  // 4. Check the result and write the report.
+  const issues = validateSeason({
+    sport,
+    homeTeamId: scope.homeTeamId,
+    teams,
+    players,
+    touched: processed.map((t) => t.id),
+    rosterTeams: rosterTeams.map((t) => t.id),
+    rosterFailures,
+    skippedPlayers,
+    warnings,
+  });
+  if (added.length > 0) notes.push(`Added ${added.length} teams: ${added.join(', ')}`);
+  notes.push(`Logos: ${downloaded} downloaded, ${unchanged} unchanged`);
+
+  const draft: SeasonData = {
+    meta: { ...before.meta, generatedAt: fetchedAt, homeTeamId: scope.homeTeamId },
+    teams,
+    players,
+  };
+  const revision = Number(/-r(\d+)$/.exec(before.meta.version)?.[1] ?? 0);
+  const changed =
+    stable({ teams: draft.teams, players: draft.players }) !==
+    stable({ teams: before.teams, players: before.players });
+  draft.meta.version = `${season}-r${changed ? revision + 1 : revision}`;
+  const data = SeasonData.parse(draft);
+
+  const report: Report = {
+    kind: 'season',
+    generatedAt: fetchedAt,
+    week: null,
+    season,
+    issues,
+    notes,
+  };
+  await writeJsonFile(seasonFile, data);
+  await writeJsonFile(path.join(dataDir, 'season', `${season}-${sport}.report.json`), report);
+  return { data, report, downloaded, unchanged };
+}
+
+export function validateSeason(input: {
+  sport: Sport;
+  homeTeamId: string;
+  teams: Readonly<Record<string, Team>>;
+  players: Readonly<Record<string, Player>>;
+  touched: readonly string[];
+  rosterTeams: readonly string[];
+  rosterFailures: readonly string[];
+  skippedPlayers: number;
+  warnings: readonly string[];
+}): Issue[] {
+  const { sport, homeTeamId } = input;
+  const issues: Issue[] = [];
+  const add = (severity: Issue['severity'], code: string, message: string, entity: string | null) =>
+    issues.push({ severity, code, message, sport, entity });
+
+  for (const id of input.touched) {
+    const team = input.teams[id];
+    if (!team) continue;
+    const severity = id === homeTeamId ? 'error' : 'warning';
+    if (!team.logos.primary)
+      add(severity, 'team_no_logo', `${team.school} has no logo`, `teams.${id}`);
+    if (!team.colors.primary)
+      add('warning', 'team_no_colors', `${team.school} has no team color`, `teams.${id}`);
+  }
+
+  for (const id of input.rosterTeams) {
+    const players = Object.values(input.players).filter(
+      (p) => p.teamId === id && p.sport === sport,
+    );
+    if (players.length === 0 && !input.rosterFailures.includes(id)) {
+      add(
+        id === homeTeamId ? 'error' : 'warning',
+        'roster_empty',
+        `${input.teams[id]?.school ?? id} has no roster`,
+        `teams.${id}`,
+      );
+    }
+  }
+  for (const id of input.rosterFailures) {
+    add(
+      id === homeTeamId ? 'error' : 'warning',
+      'roster_failed',
+      `Roster for ${id} could not be read`,
+      `teams.${id}`,
+    );
+  }
+  if (input.skippedPlayers > 0) {
+    add(
+      'warning',
+      'players_skipped',
+      `${input.skippedPlayers} players had unreadable data and were skipped`,
+      null,
+    );
+  }
+
+  // Every player on our own team needs a jersey number for the player card.
+  for (const player of Object.values(input.players)) {
+    if (player.teamId === homeTeamId && player.sport === sport && player.jersey === null) {
+      add(
+        'warning',
+        'player_no_jersey',
+        `${player.displayName} has no jersey number`,
+        `players.${player.id}`,
+      );
+    }
+  }
+  for (const message of input.warnings) add('warning', 'source_warning', message, null);
+  return issues;
+}
+
+export { countIssues };

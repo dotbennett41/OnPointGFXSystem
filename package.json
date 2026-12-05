@@ -18,7 +18,10 @@
     "format:check": "prettier --check .",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
-    "check": "npm run lint && npm run format:check && npm run typecheck && npm run test"
+    "check": "npm run lint && npm run format:check && npm run typecheck && npm run test",
+    "season": "node jobs/season/run-season.ts",
+    "weekly": "node jobs/weekly/run-weekly.ts",
+    "record:espn": "node jobs/adapters/espn/record.ts"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",

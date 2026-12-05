@@ -132,6 +132,23 @@ describe('createClient', () => {
   });
 });
 
+describe('getBytes', () => {
+  it('returns the raw bytes, retries a failure, and sends the User-Agent', async () => {
+    const responses = [new Response('', { status: 503 }), new Response(new Uint8Array([1, 2, 3]))];
+    const fetchImpl = vi.fn<typeof fetch>(async () => responses.shift() as Response);
+    const client = createClient({
+      userAgent: 'T/1',
+      fetchImpl,
+      cacheDir: null,
+      ...fakeClock(),
+      minIntervalMs: 0,
+    });
+    expect([...(await client.getBytes('https://example.com/a.png'))]).toEqual([1, 2, 3]);
+    expect(fetchImpl).toHaveBeenCalledTimes(2);
+    expect(new Headers(fetchImpl.mock.calls[0]?.[1]?.headers).get('user-agent')).toBe('T/1');
+  });
+});
+
 describe('buildUserAgent', () => {
   it('includes the contact when given and stays valid without one', () => {
     expect(buildUserAgent('crew@example.org')).toContain('contact: crew@example.org');

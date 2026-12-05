@@ -1,0 +1,18 @@
+{
+  "homeTeamId": "wku",
+  "season": "2026-27",
+  "timezone": "America/New_York",
+  "scoreboardDaysBack": 7,
+  "sports": {
+    "mbb": {
+      "label": "Men's basketball",
+      "homeEspnId": "98",
+      "conference": "Conference USA",
+      "conferenceGroupId": "11",
+      "hasTies": false,
+      "pastGames": 8,
+      "upcomingGames": 8,
+      "statCategories": []
+    }
+  }
+}

@@ -33,6 +33,7 @@ export class HttpError extends Error {
 
 export interface Client {
   getJson(url: string): Promise<unknown>;
+  getBytes(url: string): Promise<Uint8Array>;
 }
 
 export function buildUserAgent(contact: string | undefined): string {
@@ -87,46 +88,54 @@ export function createClient(options: ClientOptions): Client {
     await writeFile(file, text);
   }
 
-  async function fetchOnce(url: string): Promise<string> {
-    await throttle(new URL(url).host);
-    const response = await fetchImpl(url, {
-      headers: { 'User-Agent': options.userAgent, Accept: 'application/json' },
-    });
-    if (!response.ok) {
-      const error = new HttpError(response.status, url);
-      const retryAfter = Number(response.headers.get('retry-after'));
-      if (retryAfter > 0) (error as { retryAfterMs?: number }).retryAfterMs = retryAfter * 1000;
-      throw error;
-    }
-    return response.text();
-  }
-
   // Server errors, rate limits and network failures are worth retrying. Other 4xx are not.
   function retryable(error: unknown): boolean {
     if (error instanceof HttpError) return error.status === 429 || error.status >= 500;
     return true;
   }
 
+  async function withRetries<T>(
+    url: string,
+    accept: string,
+    read: (response: Response) => Promise<T>,
+  ): Promise<T> {
+    let lastError: unknown;
+    for (let attempt = 0; attempt <= retries; attempt++) {
+      try {
+        await throttle(new URL(url).host);
+        const response = await fetchImpl(url, {
+          headers: { 'User-Agent': options.userAgent, Accept: accept },
+        });
+        if (!response.ok) {
+          const error = new HttpError(response.status, url);
+          const retryAfter = Number(response.headers.get('retry-after'));
+          if (retryAfter > 0) (error as { retryAfterMs?: number }).retryAfterMs = retryAfter * 1000;
+          throw error;
+        }
+        return await read(response);
+      } catch (error) {
+        lastError = error;
+        if (!retryable(error) || attempt === retries) break;
+        const hinted = (error as { retryAfterMs?: number }).retryAfterMs;
+        await sleep(hinted ?? backoff * 2 ** attempt);
+      }
+    }
+    throw lastError;
+  }
+
   return {
     async getJson(url: string): Promise<unknown> {
       const cached = await readCache(url);
       if (cached !== undefined) return cached;
+      const text = await withRetries(url, 'application/json', (r) => r.text());
+      const parsed: unknown = JSON.parse(text);
+      await writeCache(url, text);
+      return parsed;
+    },
 
-      let lastError: unknown;
-      for (let attempt = 0; attempt <= retries; attempt++) {
-        try {
-          const text = await fetchOnce(url);
-          const parsed: unknown = JSON.parse(text);
-          await writeCache(url, text);
-          return parsed;
-        } catch (error) {
-          lastError = error;
-          if (!retryable(error) || attempt === retries) break;
-          const hinted = (error as { retryAfterMs?: number }).retryAfterMs;
-          await sleep(hinted ?? backoff * 2 ** attempt);
-        }
-      }
-      throw lastError;
+    // Binary downloads such as logos. Not cached here: the file on disk is the cache.
+    async getBytes(url: string): Promise<Uint8Array> {
+      return withRetries(url, '*/*', async (r) => new Uint8Array(await r.arrayBuffer()));
     },
   };
 }
