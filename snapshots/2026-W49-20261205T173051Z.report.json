@@ -1,0 +1,26 @@
+{
+  "kind": "weekly",
+  "generatedAt": "2026-12-05T17:30:51.271Z",
+  "week": "2026-W49",
+  "season": "2026-27",
+  "issues": [
+    {
+      "severity": "warning",
+      "code": "team_no_logo",
+      "message": "Campbellsville has no logo",
+      "sport": "mbb",
+      "entity": "teams.campbellsville"
+    },
+    {
+      "severity": "warning",
+      "code": "team_no_logo",
+      "message": "Christian Brothers has no logo",
+      "sport": "wbb",
+      "entity": "teams.christian-brothers"
+    }
+  ],
+  "notes": [
+    "Men's basketball: No conference games played yet, so standings are ordered by overall record",
+    "Women's basketball: No conference games played yet, so standings are ordered by overall record"
+  ]
+}

@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-05T16:41:16.918Z",
+  "generatedAt": "2026-12-05T17:30:51.271Z",
   "week": "2026-W49",
-  "snapshot": "snapshots/2026-W49-20261205T164116Z.json",
-  "report": "snapshots/2026-W49-20261205T164116Z.report.json",
+  "snapshot": "snapshots/2026-W49-20261205T173051Z.json",
+  "report": "snapshots/2026-W49-20261205T173051Z.report.json",
   "seasonData": "season/2026-27.json",
   "errors": 0,
-  "warnings": 1
+  "warnings": 2
 }
