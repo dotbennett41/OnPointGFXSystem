@@ -95,6 +95,7 @@ export function createController(link: ControlLink, data: LoadedData | null): Co
           teams: data.season.teams,
           records: data.snapshot.records,
           headline: state.headline,
+          featuredTeamId: data.snapshot.meta.homeTeamId,
           timezone: data.timezone,
           assetUrl,
         });

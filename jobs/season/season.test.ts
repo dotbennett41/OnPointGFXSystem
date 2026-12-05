@@ -5,6 +5,7 @@ import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { SeasonData, type Team } from '@extra-point/schema';
 import { EspnTeamResponse } from '../adapters/espn/types.ts';
 import { NOW, config, fakeClient, fixture, scope, type FakeOptions } from '../shared/fake-espn.ts';
+import { TeamConfig } from '../shared/config.ts';
 import { downloadAsset, loadManifest, saveManifest } from './assets.ts';
 import { mapRoster } from './roster.ts';
 import { runSeason, validateSeason } from './run.ts';
@@ -28,6 +29,17 @@ const run = (options: FakeOptions = {}, client = fakeClient(options)) =>
     dataDir: dir,
     now: NOW,
   }).then((result) => ({ result, client }));
+
+const runWithConfig = (colors: unknown) =>
+  runSeason({
+    client: fakeClient({}),
+    scope,
+    teamConfig: TeamConfig.parse({ pins: config.pins, names: {}, colors }),
+    sport: 'mbb',
+    season: '2026-27',
+    dataDir: dir,
+    now: NOW,
+  }).then((result) => ({ result }));
 
 describe('runSeason', () => {
   it('builds teams, rosters and logos for WKU and the conference', async () => {
@@ -64,6 +76,17 @@ describe('runSeason', () => {
       kind: string;
     };
     expect(report.kind).toBe('season');
+  });
+
+  it('applies a hand-set color and warns about an override for a team that does not exist', async () => {
+    const { result } = await runWithConfig({
+      wku: { primary: '#C60C30' },
+      nobody: { primary: '123456' },
+    });
+    expect(result.data.teams['wku']?.colors.primary).toBe('c60c30');
+    const messages = result.report.issues.map((i) => i.message);
+    expect(messages).toContain('config/teams.json has a color override for unknown team "nobody"');
+    expect(messages.filter((m) => m.includes('override'))).toHaveLength(1);
   });
 
   it('is safe to rerun: same ids, same version, no logo downloads', async () => {
@@ -169,13 +192,53 @@ describe('teams and rosters', () => {
       sport: 'mbb',
       existing: undefined,
       conference: null,
-      config: { pins: {}, names: { x: { abbrev: 'XX', mascot: 'Yaks' } } },
+      config: { pins: {}, names: { x: { abbrev: 'XX', mascot: 'Yaks' } }, colors: {} },
       fetchedAt: '2026-12-05T15:00:00.000Z',
       logoPaths: { primary: null, onDark: null },
     });
     expect(built.abbrev).toBe('XX');
     expect(built.mascot).toBe('Yaks');
     expect(built.colors).toEqual({ primary: null, secondary: 'ffffff' });
+  });
+
+  it('lets a hand-set color replace the feed color slot by slot', () => {
+    const espn = EspnTeamResponse.parse({
+      team: {
+        id: '1',
+        displayName: 'X Y',
+        location: 'X',
+        name: 'Y',
+        color: '182142',
+        alternateColor: 'c8102e',
+      },
+    }).team;
+    const config = TeamConfig.parse({
+      pins: {},
+      names: {},
+      colors: { x: { secondary: '#FFD100' } },
+    });
+    const built = buildTeam({
+      espn,
+      id: 'x',
+      sport: 'mbb',
+      existing: undefined,
+      conference: null,
+      config,
+      fetchedAt: '2026-12-05T15:00:00.000Z',
+      logoPaths: { primary: null, onDark: null },
+    });
+    // Only the slot that is set changes. The hash and case are normalized away.
+    expect(built.colors).toEqual({ primary: '182142', secondary: 'ffd100' });
+  });
+
+  it('rejects a color override that is not six hex digits', () => {
+    expect(() =>
+      TeamConfig.parse({ pins: {}, names: {}, colors: { x: { primary: 'red' } } }),
+    ).toThrow();
+  });
+
+  it('accepts a teams file with no colors section', () => {
+    expect(TeamConfig.parse({ pins: {}, names: {} }).colors).toEqual({});
   });
 
   it('skips an unreadable athlete and flattens football groups', () => {

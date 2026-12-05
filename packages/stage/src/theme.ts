@@ -1,5 +1,11 @@
 import { z } from 'zod';
-import { parseColor, pickTeamColor, pickTextColor } from './contrast.ts';
+import {
+  parseColor,
+  pickMatchupColors,
+  pickTeamColor,
+  pickTextColor,
+  type TeamColorChoice,
+} from './contrast.ts';
 import type { Stage } from './stage.ts';
 
 // theme.json: the few numbers a stylesheet cannot carry. Everything visual lives in theme.css.
@@ -114,8 +120,19 @@ export function teamVars(
    */
   minRatio = 3,
 ): { vars: Record<string, string>; warnings: string[] } {
+  return varsFromPick(
+    side,
+    colors,
+    pickTeamColor(panel, colors.primary, colors.secondary, minRatio),
+  );
+}
+
+function varsFromPick(
+  side: string,
+  colors: TeamColors,
+  pick: TeamColorChoice,
+): { vars: Record<string, string>; warnings: string[] } {
   const warnings: string[] = [];
-  const pick = pickTeamColor(panel, colors.primary, colors.secondary, minRatio);
   if (!pick.ok) {
     const none = parseColor(colors.primary) === null && parseColor(colors.secondary) === null;
     warnings.push(
@@ -134,4 +151,30 @@ export function teamVars(
     },
     warnings,
   };
+}
+
+/**
+ * teamVars for two teams in one graphic. When both would be drawn in nearly the same color, the
+ * team that is not `keep` (the featured team, normally WKU) changes to its other color, or to
+ * the neutral if that does not work either. Sets --away-color, --home-color and their on-colors.
+ */
+export function matchupVars(
+  teams: { away: TeamColors; home: TeamColors },
+  panel: string,
+  keep: 'away' | 'home',
+  minRatio = 3,
+): { vars: Record<string, string>; warnings: string[] } {
+  const picked = pickMatchupColors(panel, teams, keep, minRatio);
+  const away = varsFromPick('away', teams.away, picked.away);
+  const home = varsFromPick('home', teams.home, picked.home);
+  const warnings = [...away.warnings, ...home.warnings];
+  if (picked.clash) {
+    const { side, used } = picked.clash;
+    warnings.push(
+      `${side}: team color looks like the other team's, so ${
+        used === 'neutral' ? 'a neutral block is used' : `its ${used} color is used`
+      }`,
+    );
+  }
+  return { vars: { ...away.vars, ...home.vars }, warnings };
 }

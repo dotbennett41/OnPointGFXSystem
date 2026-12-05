@@ -178,6 +178,12 @@ export async function runSeason(options: SeasonRunOptions): Promise<SeasonRunRes
   }
   await saveManifest(assetRoot, manifest);
 
+  // A color override for a team that is not in this run is most likely a typo in the id.
+  for (const id of Object.keys(teamConfig.colors)) {
+    if (!teams[id])
+      warnings.push(`config/teams.json has a color override for unknown team "${id}"`);
+  }
+
   // 3. Rosters for our team and our conference. This sport's old players for those teams are
   //    replaced, so a player who left does not linger.
   const rosterTeams = processed.filter((t) => t.isMember);

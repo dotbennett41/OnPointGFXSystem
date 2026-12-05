@@ -14,6 +14,8 @@ const SAFE = { left: 96, top: 54, right: 1824, bottom: 1026 };
 const EXPECTED_LOGS: Record<string, string[]> = {
   'broken-logo': ['did not load'],
   'colors-match-panel': ['do not stand out from the panel'],
+  'same-color-featured-home': ['looks like the other team'],
+  'same-color-featured-away': ['looks like the other team'],
   'no-logo-no-record': ['do not stand out'].slice(0, 0),
 };
 

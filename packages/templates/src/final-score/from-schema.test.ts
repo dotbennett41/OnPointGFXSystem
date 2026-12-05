@@ -71,6 +71,21 @@ describe('finalScoreFromGame', () => {
     expect(data.detail).toBe('Fri, Dec 4 · E.A. Diddle Arena');
   });
 
+  it('marks which side is the featured team, and neither when it is not playing', () => {
+    const featured = (id: string | null, g: Partial<Game> = {}) =>
+      finalScoreFromGame({
+        game: game(g),
+        teams: caseTeams,
+        records: [],
+        featuredTeamId: id,
+        timezone: 'America/New_York',
+      }).featured;
+    expect(featured('wku')).toBe('home');
+    expect(featured('wku', { homeTeamId: 'liberty', awayTeamId: 'wku' })).toBe('away');
+    expect(featured('belmont')).toBeNull();
+    expect(featured(null)).toBeNull();
+  });
+
   it('leaves the record out when there is none, and the detail out when there is nothing to say', () => {
     expect(make(game({})).home.record).toBeNull();
   });

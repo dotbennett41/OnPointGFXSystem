@@ -87,3 +87,102 @@ export function pickTeamColor(
   }
   return { color: primary ?? secondary ?? null, swapped: false, ok: false };
 }
+
+/** CIE Lab for an sRGB color, D65. Used only to tell colors apart by eye. */
+function lab([r, g, b]: Rgb): [number, number, number] {
+  const lin = (v: number) => {
+    const s = v / 255;
+    return s <= 0.04045 ? s / 12.92 : ((s + 0.055) / 1.055) ** 2.4;
+  };
+  const [lr, lg, lb] = [lin(r), lin(g), lin(b)] as [number, number, number];
+  const x = (0.4124 * lr + 0.3576 * lg + 0.1805 * lb) / 0.95047;
+  const y = 0.2126 * lr + 0.7152 * lg + 0.0722 * lb;
+  const z = (0.0193 * lr + 0.1192 * lg + 0.9505 * lb) / 1.08883;
+  const f = (t: number) => (t > 0.008856 ? Math.cbrt(t) : 7.787 * t + 16 / 116);
+  return [116 * f(y) - 16, 500 * (f(x) - f(y)), 200 * (f(y) - f(z))];
+}
+
+/**
+ * How different two colors look, as CIE76 delta E. About 2 is the smallest difference an eye
+ * notices side by side, 20 or more reads as a different color, and red against navy is near 70.
+ * Null when either color cannot be read. Contrast ratio cannot do this job: two reds have a
+ * ratio near 1 and so do a red and a green of the same lightness.
+ */
+export function colorDistance(a: string | null | undefined, b: string | null | undefined) {
+  const first = parseColor(a);
+  const second = parseColor(b);
+  if (!first || !second) return null;
+  const [l1, a1, b1] = lab(first);
+  const [l2, a2, b2] = lab(second);
+  return Math.hypot(l1 - l2, a1 - a2, b1 - b2);
+}
+
+/** Two team colors closer than this read as the same color on screen. */
+export const SAME_COLOR_DISTANCE = 30;
+
+export interface MatchupSide {
+  primary: string | null | undefined;
+  secondary: string | null | undefined;
+}
+
+export interface MatchupColors {
+  away: TeamColorChoice;
+  home: TeamColorChoice;
+  /** Set when one side gave up its first choice so the two blocks differ. */
+  clash: { side: 'away' | 'home'; kept: string; used: 'secondary' | 'primary' | 'neutral' } | null;
+}
+
+/**
+ * Colors for both teams in one graphic. Each side is picked as pickTeamColor does. If the two
+ * picks look like the same color, the side that is not `keep` changes: first to its other
+ * color if that stands out from the panel and differs from the kept side, otherwise to the
+ * neutral (color: null, ok: false). The kept side never changes.
+ */
+export function pickMatchupColors(
+  panel: string,
+  sides: { away: MatchupSide; home: MatchupSide },
+  keep: 'away' | 'home',
+  minRatio = 3,
+): MatchupColors {
+  const away = pickTeamColor(panel, sides.away.primary, sides.away.secondary, minRatio);
+  const home = pickTeamColor(panel, sides.home.primary, sides.home.secondary, minRatio);
+  const kept = keep === 'away' ? away : home;
+  const other = keep === 'away' ? home : away;
+  const otherSide: 'away' | 'home' = keep === 'away' ? 'home' : 'away';
+  const distance = colorDistance(kept.color, other.color);
+  if (!kept.ok || !other.ok || distance === null || distance >= SAME_COLOR_DISTANCE) {
+    return { away, home, clash: null };
+  }
+
+  // Try the colors the other team has, in a fixed order: the one it is not using, then none.
+  const spec = sides[otherSide];
+  const alternates = [spec.primary, spec.secondary].filter(
+    (c): c is string => !!c && parseColor(c) !== null && c !== other.color,
+  );
+  for (const candidate of alternates) {
+    const ratio = contrastRatio(candidate, panel);
+    const apart = colorDistance(kept.color, candidate);
+    if (ratio !== null && ratio >= minRatio && apart !== null && apart >= SAME_COLOR_DISTANCE) {
+      const choice: TeamColorChoice = {
+        color: candidate,
+        swapped: candidate === spec.secondary,
+        ok: true,
+      };
+      const used = candidate === spec.secondary ? 'secondary' : 'primary';
+      return build(otherSide, choice, used);
+    }
+  }
+  return build(otherSide, { color: null, swapped: false, ok: false }, 'neutral');
+
+  function build(
+    side: 'away' | 'home',
+    choice: TeamColorChoice,
+    used: 'secondary' | 'primary' | 'neutral',
+  ): MatchupColors {
+    return {
+      away: side === 'away' ? choice : away,
+      home: side === 'home' ? choice : home,
+      clash: { side, kept: kept.color ?? '', used },
+    };
+  }
+}

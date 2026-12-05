@@ -67,6 +67,7 @@ export function buildTeam(options: {
   const { espn, id, sport, existing, config } = options;
   const school = espn.location ?? espn.displayName;
   const names = config.names[id];
+  const colors = config.colors[id];
   return {
     id,
     school,
@@ -75,7 +76,10 @@ export function buildTeam(options: {
       names?.abbrev ?? existing?.abbrev ?? espn.abbreviation ?? school.slice(0, 4).toUpperCase(),
     mascot: names?.mascot ?? existing?.mascot ?? espn.name ?? null,
     conference: options.conference ?? existing?.conference ?? null,
-    colors: { primary: color(espn.color), secondary: color(espn.alternateColor) },
+    colors: {
+      primary: colors?.primary ?? color(espn.color),
+      secondary: colors?.secondary ?? color(espn.alternateColor),
+    },
     logos: {
       primary: options.logoPaths.primary ?? existing?.logos.primary ?? null,
       onDark: options.logoPaths.onDark ?? existing?.logos.onDark ?? null,

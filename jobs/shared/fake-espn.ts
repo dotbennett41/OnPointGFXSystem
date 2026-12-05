@@ -31,7 +31,7 @@ export const scope: Scope = {
     },
   },
 };
-export const config: TeamConfig = { pins: { 'mbb:98': 'wku' }, names: {} };
+export const config: TeamConfig = { pins: { 'mbb:98': 'wku' }, names: {}, colors: {} };
 export const NOW = () => new Date('2026-12-05T15:00:00.000Z');
 
 // A page for a team we did not record: the WKU page with the names and ids changed.

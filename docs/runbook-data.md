@@ -18,6 +18,15 @@ Run when the sport's roster posts.
 2. Actions > Season setup > Run workflow. Pick the sport.
 3. Read the run summary and `season/<season>-<sport>.report.json` on the data branch. Errors need a fix, warnings are worth a look.
 4. To fix a name or abbreviation, add it to `config/teams.json` under `names`, then run again. To force a team id, add a pin (`"mbb:98": "wku"`).
+5. To fix a team color, add it under `colors` by team id, then run again. Set only the slot that is wrong; the other keeps the feed's value. A color set here replaces the feed's on every run, so it stays fixed:
+
+   ```json
+   "colors": { "belmont": { "primary": "182142", "secondary": "ffd100" } }
+   ```
+
+   Use six hex digits, with or without `#`. A team id that is not in the season data is reported as a warning, so a typo does not pass silently.
+
+**When two teams look alike.** If both teams in a graphic would be drawn in nearly the same color (a red against WKU's red), the graphic keeps WKU's color and gives the other team its other color. If that does not differ enough either, the block is neutral gray, and the control page's log says why. Setting a better secondary color for that team under `colors` is the usual fix.
 
 Ids never change once written. Logos are downloaded only when ESPN's version changes. Rosters for the home team and its conference are replaced each run, so a player who left does not linger.
 

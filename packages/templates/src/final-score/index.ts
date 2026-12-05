@@ -1,4 +1,4 @@
-import { applyVars, teamVars } from '@extra-point/stage';
+import { applyVars, matchupVars } from '@extra-point/stage';
 import type { Template, TemplateInstance } from '../contract.ts';
 import { fitSlot, fromHtml, setOptionalText, slot } from '../dom.ts';
 import { FinalScoreData, type Side } from './data.ts';
@@ -65,10 +65,21 @@ export const finalScore: Template<FinalScoreData> = {
         p.logo.removeAttribute('src');
         showMono();
       }
+    }
 
-      const { vars, warnings } = teamVars(side, team.colors, ctx.backdrop, BLOCK_MIN_RATIO);
+    // Colors are picked for both teams together, so two similar colors are told apart.
+    function drawColors(next: FinalScoreData) {
+      const { vars, warnings } = matchupVars(
+        { away: next.away.colors, home: next.home.colors },
+        ctx.backdrop,
+        next.featured ?? 'home',
+        BLOCK_MIN_RATIO,
+      );
       applyVars(root, vars);
-      for (const warning of warnings) ctx.log('warn', `${team.name}: ${warning}`);
+      for (const warning of warnings) {
+        const side = warning.slice(0, warning.indexOf(':')) as 'away' | 'home';
+        ctx.log('warn', `${next[side].name}: ${warning}`);
+      }
     }
 
     function drawLine(next: FinalScoreData, showScore: boolean) {
@@ -117,6 +128,7 @@ export const finalScore: Template<FinalScoreData> = {
       root.toggleAttribute('data-noscore', !showScore);
       drawSide('away', next.away, showScore, awayWins);
       drawSide('home', next.home, showScore, decided && !awayWins);
+      drawColors(next);
       statusEl.textContent = next.statusLabel;
       drawLine(next, showScore);
       const headline = setOptionalText(headlineEl, next.headline, headlineBand);
