@@ -368,5 +368,105 @@
     "url": "https://a.espncdn.com/i/teamlogos/ncaa/500-dark/2385.png",
     "version": null,
     "sha256": "4012419ebceecc2d19813038e331a1bb3b97c6976b4f48d1a670cf38e53b60e4"
+  },
+  "logos/louisiana-tech.png": {
+    "url": "https://a.espncdn.com/i/teamlogos/ncaa/500/2348.png",
+    "version": null,
+    "sha256": "7623ee59943d7b5bd86839cc947791b42b407690366c5ce6106992f2510a46c7"
+  },
+  "logos/louisiana-tech-dark.png": {
+    "url": "https://a.espncdn.com/i/teamlogos/ncaa/500-dark/2348.png",
+    "version": null,
+    "sha256": "7201eeb591e5073035f09577e484f17b477508c6ebfa09883f6bec4b5eae311d"
+  },
+  "logos/dallas-baptist.png": {
+    "url": "https://a.espncdn.com/i/teamlogos/ncaa/500/2164.png",
+    "version": null,
+    "sha256": "0ad9222a815276db9675596dbc784d30097028445deff0f4c413ba81827c0f42"
+  },
+  "logos/dallas-baptist-dark.png": {
+    "url": "https://a.espncdn.com/i/teamlogos/ncaa/500-dark/2164.png",
+    "version": null,
+    "sha256": "0ad9222a815276db9675596dbc784d30097028445deff0f4c413ba81827c0f42"
+  },
+  "logos/byu.png": {
+    "url": "https://a.espncdn.com/i/teamlogos/ncaa/500/252.png",
+    "version": null,
+    "sha256": "4c49b759151574b979556fb10f1e245ec8cb03b4b3b80d4d352b5f909293976d"
+  },
+  "logos/byu-dark.png": {
+    "url": "https://a.espncdn.com/i/teamlogos/ncaa/500-dark/252.png",
+    "version": null,
+    "sha256": "339721ae35cc53cb1a535d0a31564272c4d6d6f672df4dc6f882dd136ab042d4"
+  },
+  "logos/southeast-missouri-state.png": {
+    "url": "https://a.espncdn.com/i/teamlogos/ncaa/500/2546.png",
+    "version": null,
+    "sha256": "bfaba7f269cda5ea8606cb4adf8016405383d9b3ffc6c2b8deb427684c640cbc"
+  },
+  "logos/southeast-missouri-state-dark.png": {
+    "url": "https://a.espncdn.com/i/teamlogos/ncaa/500-dark/2546.png",
+    "version": null,
+    "sha256": "82a17a5c1b20115a9615f5148b56806f682195fd5e9cb576fa290a2a27900845"
+  },
+  "logos/kentucky.png": {
+    "url": "https://a.espncdn.com/i/teamlogos/ncaa/500/96.png",
+    "version": null,
+    "sha256": "6f5dec8dea23de372677085b6ecc0d8f49420e3d0a0a5336e7165c94160f5015"
+  },
+  "logos/kentucky-dark.png": {
+    "url": "https://a.espncdn.com/i/teamlogos/ncaa/500-dark/96.png",
+    "version": null,
+    "sha256": "72fccf2480d5a8bf2074627d820f5953ddc47e7c41d8b8c8f8fb8a34a3357b9d"
+  },
+  "logos/cincinnati.png": {
+    "url": "https://a.espncdn.com/i/teamlogos/ncaa/500/2132.png",
+    "version": null,
+    "sha256": "2fd50a6f605fb9c0976541ceea04a6dca78de56fed0ea0186473da9fc39c651c"
+  },
+  "logos/cincinnati-dark.png": {
+    "url": "https://a.espncdn.com/i/teamlogos/ncaa/500-dark/2132.png",
+    "version": null,
+    "sha256": "1c057c9a471f23e9ab30fee238816c453725a677275b195818bef4b1dc7bd280"
+  },
+  "logos/indiana-state.png": {
+    "url": "https://a.espncdn.com/i/teamlogos/ncaa/500/282.png",
+    "version": null,
+    "sha256": "89cbb62dedc9c6a745c55dce2129c869f96f87e497d84a49cca4265633c429e5"
+  },
+  "logos/indiana-state-dark.png": {
+    "url": "https://a.espncdn.com/i/teamlogos/ncaa/500-dark/282.png",
+    "version": null,
+    "sha256": "89cbb62dedc9c6a745c55dce2129c869f96f87e497d84a49cca4265633c429e5"
+  },
+  "logos/eastern-kentucky.png": {
+    "url": "https://a.espncdn.com/i/teamlogos/ncaa/500/2198.png",
+    "version": null,
+    "sha256": "72de1b1babcae4b633342489a0dbaca0105715eb85b3063fb49561e0d6e1a8da"
+  },
+  "logos/eastern-kentucky-dark.png": {
+    "url": "https://a.espncdn.com/i/teamlogos/ncaa/500-dark/2198.png",
+    "version": null,
+    "sha256": "53731b19eb458014762ae1a209f5b563e768b752b6b2df57d22fd1088b77aa69"
+  },
+  "logos/louisville.png": {
+    "url": "https://a.espncdn.com/i/teamlogos/ncaa/500/97.png",
+    "version": null,
+    "sha256": "7c5e06bfb990c80176ef56e171bfb2de264355db54c592462d5f8a02404412e8"
+  },
+  "logos/louisville-dark.png": {
+    "url": "https://a.espncdn.com/i/teamlogos/ncaa/500-dark/97.png",
+    "version": null,
+    "sha256": "2a67b646da24b1b160f0908488011a0eeb93776e12595df7bd7081499ce3e1bf"
+  },
+  "logos/austin-peay.png": {
+    "url": "https://a.espncdn.com/i/teamlogos/ncaa/500/2046.png",
+    "version": null,
+    "sha256": "cff68efc792f9f87312946a231b63f07f549100cc1a1e8f18531ee9911c6eb37"
+  },
+  "logos/austin-peay-dark.png": {
+    "url": "https://a.espncdn.com/i/teamlogos/ncaa/500-dark/2046.png",
+    "version": null,
+    "sha256": "cff68efc792f9f87312946a231b63f07f549100cc1a1e8f18531ee9911c6eb37"
   }
 }

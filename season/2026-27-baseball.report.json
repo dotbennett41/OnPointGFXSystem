@@ -1,0 +1,40 @@
+{
+  "kind": "season",
+  "generatedAt": "2026-12-05T18:04:48.816Z",
+  "week": null,
+  "season": "2026-27",
+  "issues": [
+    {
+      "severity": "warning",
+      "code": "team_no_colors",
+      "message": "Dallas Baptist has no team color",
+      "sport": "baseball",
+      "entity": "teams.dallas-baptist"
+    },
+    {
+      "severity": "warning",
+      "code": "team_no_colors",
+      "message": "Kennesaw State has no team color",
+      "sport": "baseball",
+      "entity": "teams.kennesaw-state"
+    },
+    {
+      "severity": "warning",
+      "code": "team_no_colors",
+      "message": "Indiana State has no team color",
+      "sport": "baseball",
+      "entity": "teams.indiana-state"
+    },
+    {
+      "severity": "warning",
+      "code": "source_warning",
+      "message": "ESPN has no 2027 conference list yet for baseball, so 2026's 12 teams are used",
+      "sport": "baseball",
+      "entity": null
+    }
+  ],
+  "notes": [
+    "Added 10 teams: louisiana-tech (Louisiana Tech Bulldogs), dallas-baptist (Dallas Baptist Patriots), byu (BYU Cougars), southeast-missouri-state (Southeast Missouri State Redhawks), kentucky (Kentucky Wildcats), cincinnati (Cincinnati Bearcats), indiana-state (Indiana State Sycamores), eastern-kentucky (Eastern Kentucky Colonels), louisville (Louisville Cardinals), austin-peay (Austin Peay Governors)",
+    "Logos: 20 downloaded, 26 unchanged"
+  ]
+}
