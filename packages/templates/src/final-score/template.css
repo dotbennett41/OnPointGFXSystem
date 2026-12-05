@@ -85,10 +85,6 @@
 .xp-t-final-score .fs-team[data-winner] {
   border-color: var(--highlight);
 }
-/* In a decided game the losing score steps back, so the winner reads at a glance. */
-.xp-t-final-score[data-decided] .fs-team:not([data-winner]) .fs-score {
-  opacity: 0.72;
-}
 /* No score: the status in the middle carries the message, and the tiles shrink to their logos. */
 
 .xp-t-final-score .fs-id {

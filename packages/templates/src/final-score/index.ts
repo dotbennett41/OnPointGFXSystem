@@ -115,7 +115,6 @@ export const finalScore: Template<FinalScoreData> = {
       const awayWins = decided && (next.away.score ?? 0) > (next.home.score ?? 0);
 
       root.toggleAttribute('data-noscore', !showScore);
-      root.toggleAttribute('data-decided', decided);
       drawSide('away', next.away, showScore, awayWins);
       drawSide('home', next.home, showScore, decided && !awayWins);
       statusEl.textContent = next.statusLabel;

@@ -100,10 +100,8 @@ describe('final score', () => {
     const win = mount('final-score', find('full')).element;
     expect(slotEl(win, 'home')?.hasAttribute('data-winner')).toBe(true);
     expect(slotEl(win, 'away')?.hasAttribute('data-winner')).toBe(false);
-    expect(win.hasAttribute('data-decided')).toBe(true);
     const draw = mount('final-score', find('scoreless-draw')).element;
     expect(draw.querySelector('[data-winner]')).toBeNull();
-    expect(draw.hasAttribute('data-decided')).toBe(false);
     // A score of 0 is a score, not a missing one.
     expect(text(draw, 'home-score')).toBe('0');
   });
