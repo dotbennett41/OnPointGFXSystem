@@ -1,11 +1,5 @@
 import { z } from 'zod';
-import {
-  parseColor,
-  pickMatchupColors,
-  pickTeamColor,
-  pickTextColor,
-  type TeamColorChoice,
-} from './contrast.ts';
+import { parseColor, pickTextColor } from './contrast.ts';
 import type { Stage } from './stage.ts';
 
 // theme.json: the few numbers a stylesheet cannot carry. Everything visual lives in theme.css.
@@ -104,44 +98,22 @@ export interface TeamColors {
 }
 
 /**
- * Custom properties for one team in a graphic, after the contrast checks:
- *   --{side}-color      a team color that stands out from the panel, or the neutral
+ * Custom properties for one team in a graphic:
+ *   --{side}-color      the team's own color
  *   --{side}-on-color   text that reads on that color
  * so a template writes background: var(--home-color); color: var(--home-on-color).
- * Colors that do not read fall back to the theme's neutral token, never to a guess.
+ * The team's primary color is used as it is, whatever the backdrop looks like. The secondary is
+ * used only when there is no primary, and the theme's neutral only when there is neither.
+ * Text color is the one thing that adapts, so the name and score always read on the block.
  */
 export function teamVars(
   side: string,
   colors: TeamColors,
-  panel: string,
-  /**
-   * How different a team color must be from what it sits on. The default of 3 suits thin marks.
-   * A large outlined block can use less: dark navy on a dark panel is still a navy block.
-   */
-  minRatio = 3,
-): { vars: Record<string, string>; warnings: string[] } {
-  return varsFromPick(
-    side,
-    colors,
-    pickTeamColor(panel, colors.primary, colors.secondary, minRatio),
-  );
-}
-
-function varsFromPick(
-  side: string,
-  colors: TeamColors,
-  pick: TeamColorChoice,
 ): { vars: Record<string, string>; warnings: string[] } {
   const warnings: string[] = [];
-  if (!pick.ok) {
-    const none = parseColor(colors.primary) === null && parseColor(colors.secondary) === null;
-    warnings.push(
-      none
-        ? `${side}: no team colors in the data, so a neutral block is used`
-        : `${side}: team colors do not stand out from the panel`,
-    );
-  }
-  const hex = pick.ok && pick.color ? `#${pick.color.replace(/^#/, '')}` : null;
+  const own = [colors.primary, colors.secondary].find((c) => parseColor(c) !== null);
+  if (!own) warnings.push(`${side}: no team colors in the data, so a neutral block is used`);
+  const hex = own ? `#${own.replace(/^#/, '')}` : null;
   const text = pickTextColor(hex);
   if (hex && !text.ok) warnings.push(`${side}: no text color reaches 4.5 to 1 on ${hex}`);
   return {
@@ -151,30 +123,4 @@ function varsFromPick(
     },
     warnings,
   };
-}
-
-/**
- * teamVars for two teams in one graphic. When both would be drawn in nearly the same color, the
- * team that is not `keep` (the featured team, normally WKU) changes to its other color, or to
- * the neutral if that does not work either. Sets --away-color, --home-color and their on-colors.
- */
-export function matchupVars(
-  teams: { away: TeamColors; home: TeamColors },
-  panel: string,
-  keep: 'away' | 'home',
-  minRatio = 3,
-): { vars: Record<string, string>; warnings: string[] } {
-  const picked = pickMatchupColors(panel, teams, keep, minRatio);
-  const away = varsFromPick('away', teams.away, picked.away);
-  const home = varsFromPick('home', teams.home, picked.home);
-  const warnings = [...away.warnings, ...home.warnings];
-  if (picked.clash) {
-    const { side, used } = picked.clash;
-    warnings.push(
-      `${side}: team color looks like the other team's, so ${
-        used === 'neutral' ? 'a neutral block is used' : `its ${used} color is used`
-      }`,
-    );
-  }
-  return { vars: { ...away.vars, ...home.vars }, warnings };
 }

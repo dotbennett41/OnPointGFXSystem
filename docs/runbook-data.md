@@ -26,9 +26,7 @@ Run when the sport's roster posts.
 
    Use six hex digits, with or without `#`. A team id that is not in the season data is reported as a warning, so a typo does not pass silently.
 
-**When two teams look alike.** If both teams in a graphic would be drawn in nearly the same color (a red against WKU's red), the graphic keeps WKU's color and gives the other team its other color. If that does not differ enough either, the block is neutral gray, and the control page's log says why. Setting a better secondary color for that team under `colors` is the usual fix.
-
-Ids never change once written. Logos are downloaded only when ESPN's version changes. Rosters for the home team and its conference are replaced each run, so a player who left does not linger.
+Graphics draw each team in its own primary color, as the data has it, even when it is dark or matches the other team. The secondary is used only if a team has no primary, and a gray block only if it has neither. Only the text on the block adapts, so it always reads.
 
 ## The weekly pull (automatic, Friday 10:00 UTC)
 

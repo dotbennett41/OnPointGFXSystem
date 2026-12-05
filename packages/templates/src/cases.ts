@@ -60,7 +60,6 @@ const teams: Record<string, Team> = Object.fromEntries(
       '/fixtures/logos/wide.svg',
       'FIU',
     ),
-    team('redrock', 'Red Rock', 'RR', 'c41230', 'ffffff', '/fixtures/logos/b.svg'),
     team('plain', 'Missouri State', 'MOST', null, null, null),
     team('blend', 'Panel Match', 'PM', '1f2328', '20252a', '/fixtures/logos/a.svg'),
     team('swap', 'Swap State', 'SWAP', '1d2227', 'ffcd00', '/fixtures/logos/b.svg'),
@@ -114,15 +113,8 @@ function game(over: Partial<Game> & Pick<Game, 'homeTeamId' | 'awayTeamId'>): Ga
   };
 }
 
-const score = (g: Game, headline: string | null = null, featuredTeamId: string | null = null) =>
-  finalScoreFromGame({
-    game: g,
-    teams,
-    records,
-    headline,
-    featuredTeamId,
-    timezone: 'America/New_York',
-  });
+const score = (g: Game, headline: string | null = null) =>
+  finalScoreFromGame({ game: g, teams, records, headline, timezone: 'America/New_York' });
 
 const innings = (runsHome: number[], runsAway: number[]) =>
   runsHome.map((h, i) => ({ home: h, away: runsAway[i] ?? 0 }));
@@ -181,18 +173,6 @@ export const finalScoreCases: TemplateCase[] = [
     id: 'colors-match-panel',
     template: 'final-score',
     data: score(game({ homeTeamId: 'blend', awayTeamId: 'swap' })),
-  },
-  {
-    // Both red. WKU is featured, so the visitor changes to white.
-    id: 'same-color-featured-home',
-    template: 'final-score',
-    data: score(game({ homeTeamId: 'wku', awayTeamId: 'redrock' }), null, 'wku'),
-  },
-  {
-    // The same two teams with WKU on the road. WKU still keeps its red.
-    id: 'same-color-featured-away',
-    template: 'final-score',
-    data: score(game({ homeTeamId: 'redrock', awayTeamId: 'wku' }), null, 'wku'),
   },
   {
     id: 'light-team-color',

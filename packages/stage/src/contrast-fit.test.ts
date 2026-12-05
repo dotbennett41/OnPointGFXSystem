@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { chooseText, searchFit } from './fit-text.ts';
-import { contrastRatio, luminance, parseColor, pickTeamColor, pickTextColor } from './contrast.ts';
+import { contrastRatio, luminance, parseColor, pickTextColor } from './contrast.ts';
 import { teamVars } from './theme.ts';
 
 describe('colors', () => {
@@ -38,34 +38,23 @@ describe('pickTextColor', () => {
   });
 });
 
-describe('pickTeamColor', () => {
-  const panel = '#1f2328';
-  it('keeps the primary when it stands out from the panel', () => {
-    expect(pickTeamColor(panel, 'e13a3e', 'ffffff')).toEqual({
-      color: 'e13a3e',
-      swapped: false,
-      ok: true,
-    });
-  });
-  it('swaps to the secondary when the primary blends into the panel', () => {
-    expect(pickTeamColor(panel, '14181d', 'ffcd00')).toEqual({
-      color: 'ffcd00',
-      swapped: true,
-      ok: true,
-    });
-  });
-  it('reports when nothing stands out, and when colors are missing', () => {
-    expect(pickTeamColor(panel, '14181d', '1a1e23').ok).toBe(false);
-    expect(pickTeamColor(panel, null, null)).toEqual({ color: null, swapped: false, ok: false });
-  });
-});
-
 describe('teamVars', () => {
-  it('gives a color and readable text, or the neutral with a warning', () => {
-    const good = teamVars('home', { primary: 'e13a3e', secondary: 'ffffff' }, '#1f2328');
+  it('uses the primary color as it is, with readable text', () => {
+    const good = teamVars('home', { primary: 'e13a3e', secondary: 'ffffff' });
     expect(good.vars['--home-color']).toBe('#e13a3e');
     expect(good.vars['--home-on-color']).toMatch(/^#(fff|000)/);
-    const none = teamVars('away', { primary: null, secondary: null }, '#1f2328');
+    expect(good.warnings).toEqual([]);
+  });
+  it('does not swap a dark primary for the secondary, however dark the backdrop is', () => {
+    const navy = teamVars('away', { primary: '182142', secondary: 'c8102e' });
+    expect(navy.vars['--away-color']).toBe('#182142');
+    expect(navy.warnings).toEqual([]);
+  });
+  it('uses the secondary only when there is no primary, and the neutral when there is neither', () => {
+    expect(teamVars('home', { primary: null, secondary: 'ffcd00' }).vars['--home-color']).toBe(
+      '#ffcd00',
+    );
+    const none = teamVars('away', { primary: null, secondary: null });
     expect(none.vars['--away-color']).toBe('var(--neutral)');
     expect(none.warnings).toHaveLength(1);
   });

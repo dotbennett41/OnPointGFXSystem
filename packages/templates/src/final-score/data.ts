@@ -46,10 +46,5 @@ export const FinalScoreData = z.object({
   detail: nullableText,
   /** Typed by the producer. Never pulled from data. */
   headline: nullableText,
-  /**
-   * The team this show is about, normally WKU. If both teams have nearly the same color the
-   * other team changes, so this team always keeps its own. Empty means the home team keeps.
-   */
-  featured: z.enum(['away', 'home']).nullable().default(null),
 });
 export type FinalScoreData = z.infer<typeof FinalScoreData>;

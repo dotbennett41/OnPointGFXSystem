@@ -10,8 +10,6 @@ export interface FinalScoreInput {
   records: readonly TeamRecord[];
   /** Typed by the producer. */
   headline?: string | null;
-  /** The team the show is about, such as WKU. It keeps its color if both teams look alike. */
-  featuredTeamId?: string | null;
   /** IANA zone for the date and time, for example America/New_York. */
   timezone: string;
   /** Turns a season-data path such as assets/logos/wku.png into a URL the output can load. */
@@ -128,11 +126,5 @@ export function finalScoreFromGame(input: FinalScoreInput): FinalScoreData {
     lineScore: lineScore(game),
     detail: detail.filter(Boolean).join(' · ') || null,
     headline: input.headline?.trim() || null,
-    featured:
-      input.featuredTeamId === game.homeTeamId
-        ? 'home'
-        : input.featuredTeamId === game.awayTeamId
-          ? 'away'
-          : null,
   };
 }

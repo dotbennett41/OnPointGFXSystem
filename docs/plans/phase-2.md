@@ -5,7 +5,7 @@ Plan source: Phase 2 in docs/plan.md. Phase 1 is done and its first live runs on
 ## Tasks, in order
 
 1. **First GitHub run and fixes.** Done. Season setup and the weekly pull ran green, Pages serves the control page with real data.
-2. **Team color override and same-color rule.** Done. `colors` in `config/teams.json`; the final score keeps WKU's color and changes the other team if both look alike.
+2. **Team color override.** Done. `colors` in `config/teams.json`. By the program lead's call, graphics use each team's own color as is, with no contrast swap and no same-color rule.
 3. **ESPN for every sport in scope.** Make the season and weekly jobs take any sport (they are men's basketball only today), starting with women's basketball. Recorded fixtures per sport, never live.
 4. **NCAA standings and stat leaders through ncaa-api.** Public instance first; self-host in the job if the plan's approach still holds. Retest baseball, softball, volleyball and soccer standings in season.
 5. **Manual CSV adapter, headshots, gap report.** CSV always wins for the fields it sets. Headshots, cutouts and crops with a gap list in the season report; crosswalk confirmation.

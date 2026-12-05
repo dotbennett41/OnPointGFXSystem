@@ -1,4 +1,4 @@
-import { applyVars, matchupVars } from '@extra-point/stage';
+import { applyVars, teamVars } from '@extra-point/stage';
 import type { Template, TemplateInstance } from '../contract.ts';
 import { fitSlot, fromHtml, setOptionalText, slot } from '../dom.ts';
 import { FinalScoreData, type Side } from './data.ts';
@@ -12,10 +12,6 @@ export { finalScoreFromGame } from './from-schema.ts';
 // Template 4: both teams, the score, the record, the final status and an optional line score.
 
 const MAX_PERIOD_COLUMNS = 14;
-// A team block has a border and sits on the backdrop, so a dark team color is fine there. Only a
-// color nearly the same as the backdrop is swapped for the secondary.
-const BLOCK_MIN_RATIO = 1.2;
-
 export const finalScore: Template<FinalScoreData> = {
   manifest: manifest as Template<FinalScoreData>['manifest'],
   schema: FinalScoreData as unknown as Template<FinalScoreData>['schema'],
@@ -65,21 +61,10 @@ export const finalScore: Template<FinalScoreData> = {
         p.logo.removeAttribute('src');
         showMono();
       }
-    }
 
-    // Colors are picked for both teams together, so two similar colors are told apart.
-    function drawColors(next: FinalScoreData) {
-      const { vars, warnings } = matchupVars(
-        { away: next.away.colors, home: next.home.colors },
-        ctx.backdrop,
-        next.featured ?? 'home',
-        BLOCK_MIN_RATIO,
-      );
+      const { vars, warnings } = teamVars(side, team.colors);
       applyVars(root, vars);
-      for (const warning of warnings) {
-        const side = warning.slice(0, warning.indexOf(':')) as 'away' | 'home';
-        ctx.log('warn', `${next[side].name}: ${warning}`);
-      }
+      for (const warning of warnings) ctx.log('warn', `${team.name}: ${warning}`);
     }
 
     function drawLine(next: FinalScoreData, showScore: boolean) {
@@ -128,7 +113,6 @@ export const finalScore: Template<FinalScoreData> = {
       root.toggleAttribute('data-noscore', !showScore);
       drawSide('away', next.away, showScore, awayWins);
       drawSide('home', next.home, showScore, decided && !awayWins);
-      drawColors(next);
       statusEl.textContent = next.statusLabel;
       drawLine(next, showScore);
       const headline = setOptionalText(headlineEl, next.headline, headlineBand);
