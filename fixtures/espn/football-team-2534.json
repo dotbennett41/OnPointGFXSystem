@@ -1,0 +1,408 @@
+{
+ "team": {
+  "abbreviation": "SHSU",
+  "alternateColor": "ffffff",
+  "color": "f56423",
+  "displayName": "Sam Houston Bearkats",
+  "groups": {
+   "id": "12",
+   "isConference": true,
+   "parent": {
+    "id": "80"
+   }
+  },
+  "id": "2534",
+  "isActive": true,
+  "links": [
+   {
+    "href": "https://www.espn.com/college-football/team/_/id/2534/sam-houston-bearkats",
+    "isExternal": false,
+    "isPremium": false,
+    "language": "en-US",
+    "rel": [
+     "clubhouse",
+     "desktop",
+     "team"
+    ],
+    "shortText": "Clubhouse",
+    "text": "Clubhouse"
+   },
+   {
+    "href": "https://www.espn.com/college-football/team/_/id/2534/sam-houston-bearkats",
+    "isExternal": false,
+    "isPremium": false,
+    "language": "en-US",
+    "rel": [
+     "clubhouse",
+     "mobile",
+     "team"
+    ],
+    "shortText": "Clubhouse",
+    "text": "Clubhouse"
+   },
+   {
+    "href": "https://www.espn.com/college-football/team/roster/_/id/2534",
+    "isExternal": false,
+    "isPremium": false,
+    "language": "en-US",
+    "rel": [
+     "roster",
+     "desktop",
+     "team"
+    ],
+    "shortText": "Roster",
+    "text": "Roster"
+   },
+   {
+    "href": "sportscenter://x-callback-url/showClubhouse?uid=s:20~l:23~t:2534&section=roster",
+    "isExternal": false,
+    "isPremium": false,
+    "language": "en-US",
+    "rel": [
+     "roster",
+     "sportscenter",
+     "app",
+     "team"
+    ],
+    "shortText": "Roster",
+    "text": "Roster"
+   },
+   {
+    "href": "https://www.espn.com/college-football/team/stats/_/id/2534",
+    "isExternal": false,
+    "isPremium": false,
+    "language": "en-US",
+    "rel": [
+     "stats",
+     "desktop",
+     "team"
+    ],
+    "shortText": "Statistics",
+    "text": "Statistics"
+   },
+   {
+    "href": "sportscenter://x-callback-url/showClubhouse?uid=s:20~l:23~t:2534&section=stats",
+    "isExternal": false,
+    "isPremium": false,
+    "language": "en-US",
+    "rel": [
+     "stats",
+     "sportscenter",
+     "app",
+     "team"
+    ],
+    "shortText": "Statistics",
+    "text": "Statistics"
+   },
+   {
+    "href": "https://www.espn.com/college-football/team/schedule/_/id/2534",
+    "isExternal": false,
+    "isPremium": false,
+    "language": "en-US",
+    "rel": [
+     "schedule",
+     "desktop",
+     "team"
+    ],
+    "shortText": "Schedule",
+    "text": "Schedule"
+   },
+   {
+    "href": "sportscenter://x-callback-url/showClubhouse?uid=s:20~l:23~t:2534&section=scores",
+    "isExternal": false,
+    "isPremium": false,
+    "language": "en-US",
+    "rel": [
+     "schedule",
+     "sportscenter",
+     "app",
+     "team"
+    ],
+    "shortText": "Schedule",
+    "text": "Schedule"
+   },
+   {
+    "href": "https://www.vividseats.com/sam-houston-state-bearkats-football-tickets--sports-ncaa-football/performer/13565?wsUser=717",
+    "isExternal": true,
+    "isPremium": false,
+    "language": "en-US",
+    "rel": [
+     "tickets",
+     "desktop",
+     "team"
+    ],
+    "shortText": "Tickets",
+    "text": "Tickets"
+   },
+   {
+    "href": "https://www.espn.com/college-football/awards/_/team/2534",
+    "isExternal": false,
+    "isPremium": false,
+    "language": "en-US",
+    "rel": [
+     "awards",
+     "desktop",
+     "team"
+    ],
+    "shortText": "Awards",
+    "text": "Awards"
+   }
+  ],
+  "location": "Sam Houston",
+  "logos": [
+   {
+    "alt": "",
+    "height": 500,
+    "href": "https://a.espncdn.com/i/teamlogos/ncaa/500/2534.png",
+    "rel": [
+     "full",
+     "default"
+    ],
+    "width": 500
+   },
+   {
+    "alt": "",
+    "height": 500,
+    "href": "https://a.espncdn.com/i/teamlogos/ncaa/500-dark/2534.png",
+    "rel": [
+     "full",
+     "dark"
+    ],
+    "width": 500
+   },
+   {
+    "alt": "",
+    "height": 4096,
+    "href": "https://a.espncdn.com/guid/a0a4a10c-110e-d1f6-219c-d73de4944378/logos/primary_logo_on_white_color.png",
+    "rel": [
+     "full",
+     "primary_logo_on_white_color"
+    ],
+    "width": 4096
+   },
+   {
+    "alt": "",
+    "height": 4096,
+    "href": "https://a.espncdn.com/guid/a0a4a10c-110e-d1f6-219c-d73de4944378/logos/primary_logo_on_black_color.png",
+    "rel": [
+     "full",
+     "primary_logo_on_black_color"
+    ],
+    "width": 4096
+   },
+   {
+    "alt": "",
+    "height": 4096,
+    "href": "https://a.espncdn.com/guid/a0a4a10c-110e-d1f6-219c-d73de4944378/logos/primary_logo_on_primary_color.png",
+    "rel": [
+     "full",
+     "primary_logo_on_primary_color"
+    ],
+    "width": 4096
+   },
+   {
+    "alt": "",
+    "height": 4096,
+    "href": "https://a.espncdn.com/guid/a0a4a10c-110e-d1f6-219c-d73de4944378/logos/primary_logo_on_secondary_color.png",
+    "rel": [
+     "full",
+     "primary_logo_on_secondary_color"
+    ],
+    "width": 4096
+   },
+   {
+    "alt": "",
+    "height": 4096,
+    "href": "https://a.espncdn.com/guid/a0a4a10c-110e-d1f6-219c-d73de4944378/logos/primary_logo_black.png",
+    "rel": [
+     "full",
+     "primary_logo_black"
+    ],
+    "width": 4096
+   },
+   {
+    "alt": "",
+    "height": 4096,
+    "href": "https://a.espncdn.com/guid/a0a4a10c-110e-d1f6-219c-d73de4944378/logos/primary_logo_white.png",
+    "rel": [
+     "full",
+     "primary_logo_white"
+    ],
+    "width": 4096
+   },
+   {
+    "alt": "",
+    "height": 4096,
+    "href": "https://a.espncdn.com/guid/a0a4a10c-110e-d1f6-219c-d73de4944378/logos/secondary_logo_on_white_color.png",
+    "rel": [
+     "full",
+     "secondary_logo_on_white_color"
+    ],
+    "width": 4096
+   },
+   {
+    "alt": "",
+    "height": 4096,
+    "href": "https://a.espncdn.com/guid/a0a4a10c-110e-d1f6-219c-d73de4944378/logos/secondary_logo_on_black_color.png",
+    "rel": [
+     "full",
+     "secondary_logo_on_black_color"
+    ],
+    "width": 4096
+   },
+   {
+    "alt": "",
+    "height": 4096,
+    "href": "https://a.espncdn.com/guid/a0a4a10c-110e-d1f6-219c-d73de4944378/logos/secondary_logo_on_primary_color.png",
+    "rel": [
+     "full",
+     "secondary_logo_on_primary_color"
+    ],
+    "width": 4096
+   },
+   {
+    "alt": "",
+    "height": 4096,
+    "href": "https://a.espncdn.com/guid/a0a4a10c-110e-d1f6-219c-d73de4944378/logos/secondary_logo_on_secondary_color.png",
+    "rel": [
+     "full",
+     "secondary_logo_on_secondary_color"
+    ],
+    "width": 4096
+   },
+   {
+    "alt": "",
+    "height": 4096,
+    "href": "https://a.espncdn.com/guid/a0a4a10c-110e-d1f6-219c-d73de4944378/logos/secondary_logo_black.png",
+    "rel": [
+     "full",
+     "secondary_logo_black"
+    ],
+    "width": 4096
+   },
+   {
+    "alt": "",
+    "height": 4096,
+    "href": "https://a.espncdn.com/guid/a0a4a10c-110e-d1f6-219c-d73de4944378/logos/secondary_logo_white.png",
+    "rel": [
+     "full",
+     "secondary_logo_white"
+    ],
+    "width": 4096
+   }
+  ],
+  "name": "Bearkats",
+  "nickname": "Sam Houston",
+  "record": {
+   "items": [
+    {
+     "description": "Overall Record",
+     "stats": [
+      {
+       "name": "OTLosses",
+       "value": 0
+      },
+      {
+       "name": "OTWins",
+       "value": 0
+      },
+      {
+       "name": "avgPointsAgainst",
+       "value": 27.75
+      },
+      {
+       "name": "avgPointsFor",
+       "value": 17.416666
+      },
+      {
+       "name": "differential",
+       "value": -124
+      },
+      {
+       "name": "divisionWinPercent",
+       "value": 0
+      },
+      {
+       "name": "gamesBehind",
+       "value": 0
+      },
+      {
+       "name": "gamesPlayed",
+       "value": 12
+      },
+      {
+       "name": "leagueWinPercent",
+       "value": 0
+      },
+      {
+       "name": "losses",
+       "value": 11
+      },
+      {
+       "name": "playoffSeed",
+       "value": 10
+      },
+      {
+       "name": "pointDifferential",
+       "value": -124
+      },
+      {
+       "name": "points",
+       "value": -5
+      },
+      {
+       "name": "pointsAgainst",
+       "value": 333
+      },
+      {
+       "name": "pointsFor",
+       "value": 209
+      },
+      {
+       "name": "streak",
+       "value": -9
+      },
+      {
+       "name": "ties",
+       "value": 0
+      },
+      {
+       "name": "winPercent",
+       "value": 0.083333336
+      },
+      {
+       "name": "wins",
+       "value": 1
+      },
+      {
+       "name": "divisionLosses",
+       "value": 0
+      },
+      {
+       "name": "divisionRecord",
+       "value": 0
+      },
+      {
+       "name": "divisionTies",
+       "value": 0
+      },
+      {
+       "name": "divisionWins",
+       "value": 0
+      },
+      {
+       "name": "lockedDivRank",
+       "value": 0
+      }
+     ],
+     "summary": "1-11",
+     "type": "total"
+    }
+   ]
+  },
+  "shortDisplayName": "Sam Houston",
+  "slug": "sam-houston-bearkats",
+  "standingSummary": "10th in CUSA",
+  "uid": "s:20~l:23~t:2534"
+ }
+}

@@ -10,6 +10,8 @@ import {
 } from '@extra-point/schema';
 import { parseOrThrow } from '../adapters/espn/collect.ts';
 import {
+  espnSeasonYear,
+  groupTeamsUrl,
   rosterUrl,
   scheduleUrl,
   standingsUrl,
@@ -18,6 +20,7 @@ import {
 } from '../adapters/espn/endpoints.ts';
 import {
   EspnEventList,
+  EspnGroupTeams,
   EspnRosterResponse,
   EspnStandingsResponse,
   EspnTeamResponse,
@@ -84,21 +87,9 @@ export async function runSeason(options: SeasonRunOptions): Promise<SeasonRunRes
   const wanted = new Map<string, { isHome: boolean; isMember: boolean }>();
   wanted.set(sportScope.homeEspnId, { isHome: true, isMember: true });
 
-  const standingsEndpoint = standingsUrl(sport, sportScope.conferenceGroupId);
-  try {
-    const standings = parseOrThrow(
-      EspnStandingsResponse,
-      await client.getJson(standingsEndpoint),
-      standingsEndpoint,
-    );
-    for (const entry of standings.standings.entries) {
-      wanted.set(entry.team.id, {
-        isHome: entry.team.id === sportScope.homeEspnId,
-        isMember: true,
-      });
-    }
-  } catch (error) {
-    warnings.push(`Conference membership failed: ${(error as Error).message}`);
+  const members = await findMembers(client, sport, sportScope.conferenceGroupId, season, warnings);
+  for (const espnId of members) {
+    wanted.set(espnId, { isHome: espnId === sportScope.homeEspnId, isMember: true });
   }
 
   const scheduleEndpoint = scheduleUrl(sport, sportScope.homeEspnId);
@@ -164,17 +155,19 @@ export async function runSeason(options: SeasonRunOptions): Promise<SeasonRunRes
       }
     }
 
+    // A team's own page names its conference, which finds members the standings missed.
+    const member = role.isMember || espn.groups?.id === sportScope.conferenceGroupId;
     teams[id] = buildTeam({
       espn,
       id,
       sport,
       existing: teams[id],
-      conference: role.isMember ? sportScope.conference : null,
+      conference: member ? sportScope.conference : null,
       config: teamConfig,
       fetchedAt,
       logoPaths,
     });
-    processed.push({ id, ...role });
+    processed.push({ id, ...role, isMember: member });
   }
   await saveManifest(assetRoot, manifest);
 
@@ -187,13 +180,14 @@ export async function runSeason(options: SeasonRunOptions): Promise<SeasonRunRes
   // 3. Rosters for our team and our conference. This sport's old players for those teams are
   //    replaced, so a player who left does not linger.
   const rosterTeams = processed.filter((t) => t.isMember);
+  const espnRosters = sportScope.rosters === 'espn';
   const replaced = new Set(rosterTeams.map((t) => t.id));
   players = Object.fromEntries(
     Object.entries(players).filter(([, p]) => !(p.sport === sport && replaced.has(p.teamId))),
   );
   let skippedPlayers = 0;
   const rosterFailures: string[] = [];
-  for (const team of rosterTeams) {
+  for (const team of espnRosters ? rosterTeams : []) {
     const espnId = teams[team.id]?.sourceIds[sport]?.espn;
     if (!espnId) continue;
     const endpoint = rosterUrl(sport, espnId);
@@ -222,6 +216,7 @@ export async function runSeason(options: SeasonRunOptions): Promise<SeasonRunRes
     players,
     touched: processed.map((t) => t.id),
     rosterTeams: rosterTeams.map((t) => t.id),
+    rostersFromEspn: espnRosters,
     rosterFailures,
     skippedPlayers,
     warnings,
@@ -261,6 +256,8 @@ export function validateSeason(input: {
   players: Readonly<Record<string, Player>>;
   touched: readonly string[];
   rosterTeams: readonly string[];
+  /** False for a sport ESPN has no rosters for. A missing roster is then expected, not an error. */
+  rostersFromEspn?: boolean;
   rosterFailures: readonly string[];
   skippedPlayers: number;
   warnings: readonly string[];
@@ -284,7 +281,20 @@ export function validateSeason(input: {
     const players = Object.values(input.players).filter(
       (p) => p.teamId === id && p.sport === sport,
     );
-    if (players.length === 0 && !input.rosterFailures.includes(id)) {
+    if (
+      players.length === 0 &&
+      !input.rosterFailures.includes(id) &&
+      input.rostersFromEspn === false
+    ) {
+      // Only our own team's roster is worth flagging when it comes from somewhere else.
+      if (id === homeTeamId)
+        add(
+          'warning',
+          'roster_manual',
+          `No ${input.teams[id]?.school ?? id} roster yet. ESPN has none for this sport, so it comes from WKU Athletics or a CSV file`,
+          `teams.${id}`,
+        );
+    } else if (players.length === 0 && !input.rosterFailures.includes(id)) {
       add(
         id === homeTeamId ? 'error' : 'warning',
         'roster_empty',
@@ -323,6 +333,56 @@ export function validateSeason(input: {
   }
   for (const message of input.warnings) add('warning', 'source_warning', message, null);
   return issues;
+}
+
+// The ESPN ids of the conference's teams. Tries the standings first, then the core API's list
+// for this season and the one before it (a spring sport's new season is not listed until ESPN
+// publishes it, and last year's members are the best guess until then). Failures are warnings:
+// a team's own page can still name its conference later.
+async function findMembers(
+  client: Client,
+  sport: Sport & EspnSport,
+  groupId: string,
+  season: string,
+  warnings: string[],
+): Promise<string[]> {
+  // What went wrong is only reported if no source finds any members.
+  const problems: string[] = [];
+  const standingsEndpoint = standingsUrl(sport, groupId);
+  try {
+    const standings = EspnStandingsResponse.safeParse(await client.getJson(standingsEndpoint));
+    if (standings.success && standings.data.standings.entries.length > 0) {
+      return standings.data.standings.entries.map((e) => e.team.id);
+    }
+  } catch (error) {
+    problems.push(`Conference standings failed: ${(error as Error).message}`);
+  }
+
+  const year = espnSeasonYear(sport, season);
+  for (const tryYear of [year, year - 1]) {
+    const endpoint = groupTeamsUrl(sport, tryYear, groupId);
+    try {
+      const list = parseOrThrow(EspnGroupTeams, await client.getJson(endpoint), endpoint);
+      const ids = list.items
+        .map((item) => /\/teams\/(\d+)/.exec(item.$ref)?.[1])
+        .filter((id): id is string => id !== undefined);
+      if (ids.length > 0) {
+        if (tryYear !== year) {
+          warnings.push(
+            `ESPN has no ${year} conference list yet for ${sport}, so ${tryYear}'s ${ids.length} teams are used`,
+          );
+        }
+        return ids;
+      }
+    } catch (error) {
+      problems.push(`Conference list for ${tryYear} failed: ${(error as Error).message}`);
+    }
+  }
+  warnings.push(...problems);
+  warnings.push(
+    `No conference members found for ${sport}. Teams on WKU's schedule that name the conference are used`,
+  );
+  return [];
 }
 
 export { countIssues };

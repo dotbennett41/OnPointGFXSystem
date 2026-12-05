@@ -1,0 +1,44 @@
+{
+ "count": 12,
+ "pageIndex": 1,
+ "pageSize": 50,
+ "pageCount": 1,
+ "items": [
+  {
+   "$ref": "http://sports.core.api.espn.com/v2/sports/baseball/leagues/college-baseball/seasons/2026/teams/73?lang=en&region=us"
+  },
+  {
+   "$ref": "http://sports.core.api.espn.com/v2/sports/baseball/leagues/college-baseball/seasons/2026/teams/84?lang=en&region=us"
+  },
+  {
+   "$ref": "http://sports.core.api.espn.com/v2/sports/baseball/leagues/college-baseball/seasons/2026/teams/103?lang=en&region=us"
+  },
+  {
+   "$ref": "http://sports.core.api.espn.com/v2/sports/baseball/leagues/college-baseball/seasons/2026/teams/164?lang=en&region=us"
+  },
+  {
+   "$ref": "http://sports.core.api.espn.com/v2/sports/baseball/leagues/college-baseball/seasons/2026/teams/172?lang=en&region=us"
+  },
+  {
+   "$ref": "http://sports.core.api.espn.com/v2/sports/baseball/leagues/college-baseball/seasons/2026/teams/173?lang=en&region=us"
+  },
+  {
+   "$ref": "http://sports.core.api.espn.com/v2/sports/baseball/leagues/college-baseball/seasons/2026/teams/177?lang=en&region=us"
+  },
+  {
+   "$ref": "http://sports.core.api.espn.com/v2/sports/baseball/leagues/college-baseball/seasons/2026/teams/190?lang=en&region=us"
+  },
+  {
+   "$ref": "http://sports.core.api.espn.com/v2/sports/baseball/leagues/college-baseball/seasons/2026/teams/197?lang=en&region=us"
+  },
+  {
+   "$ref": "http://sports.core.api.espn.com/v2/sports/baseball/leagues/college-baseball/seasons/2026/teams/263?lang=en&region=us"
+  },
+  {
+   "$ref": "http://sports.core.api.espn.com/v2/sports/baseball/leagues/college-baseball/seasons/2026/teams/307?lang=en&region=us"
+  },
+  {
+   "$ref": "http://sports.core.api.espn.com/v2/sports/baseball/leagues/college-baseball/seasons/2026/teams/339?lang=en&region=us"
+  }
+ ]
+}

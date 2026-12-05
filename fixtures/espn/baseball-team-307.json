@@ -1,0 +1,565 @@
+{
+ "team": {
+  "abbreviation": "KENN",
+  "displayName": "Kennesaw State Owls",
+  "id": "307",
+  "isActive": true,
+  "location": "Kennesaw State",
+  "logos": [
+   {
+    "alt": "",
+    "height": 500,
+    "href": "https://a.espncdn.com/i/teamlogos/ncaa/500/338.png",
+    "rel": [
+     "full",
+     "default"
+    ],
+    "width": 500
+   },
+   {
+    "alt": "",
+    "height": 500,
+    "href": "https://a.espncdn.com/i/teamlogos/ncaa/500-dark/338.png",
+    "rel": [
+     "full",
+     "dark"
+    ],
+    "width": 500
+   },
+   {
+    "alt": "",
+    "height": 4096,
+    "href": "https://a.espncdn.com/guid/35b574a9-1489-3e84-8a59-f16d0a8dada1/logos/primary_logo_on_white_color.png",
+    "rel": [
+     "full",
+     "primary_logo_on_white_color"
+    ],
+    "width": 4096
+   },
+   {
+    "alt": "",
+    "height": 4096,
+    "href": "https://a.espncdn.com/guid/35b574a9-1489-3e84-8a59-f16d0a8dada1/logos/primary_logo_on_black_color.png",
+    "rel": [
+     "full",
+     "primary_logo_on_black_color"
+    ],
+    "width": 4096
+   },
+   {
+    "alt": "",
+    "height": 4096,
+    "href": "https://a.espncdn.com/guid/35b574a9-1489-3e84-8a59-f16d0a8dada1/logos/primary_logo_on_primary_color.png",
+    "rel": [
+     "full",
+     "primary_logo_on_primary_color"
+    ],
+    "width": 4096
+   },
+   {
+    "alt": "",
+    "height": 4096,
+    "href": "https://a.espncdn.com/guid/35b574a9-1489-3e84-8a59-f16d0a8dada1/logos/primary_logo_on_secondary_color.png",
+    "rel": [
+     "full",
+     "primary_logo_on_secondary_color"
+    ],
+    "width": 4096
+   },
+   {
+    "alt": "",
+    "height": 4096,
+    "href": "https://a.espncdn.com/guid/35b574a9-1489-3e84-8a59-f16d0a8dada1/logos/primary_logo_black.png",
+    "rel": [
+     "full",
+     "primary_logo_black"
+    ],
+    "width": 4096
+   },
+   {
+    "alt": "",
+    "height": 4096,
+    "href": "https://a.espncdn.com/guid/35b574a9-1489-3e84-8a59-f16d0a8dada1/logos/primary_logo_white.png",
+    "rel": [
+     "full",
+     "primary_logo_white"
+    ],
+    "width": 4096
+   },
+   {
+    "alt": "",
+    "height": 4096,
+    "href": "https://a.espncdn.com/guid/35b574a9-1489-3e84-8a59-f16d0a8dada1/logos/secondary_logo_on_white_color.png",
+    "rel": [
+     "full",
+     "secondary_logo_on_white_color"
+    ],
+    "width": 4096
+   },
+   {
+    "alt": "",
+    "height": 4096,
+    "href": "https://a.espncdn.com/guid/35b574a9-1489-3e84-8a59-f16d0a8dada1/logos/secondary_logo_on_black_color.png",
+    "rel": [
+     "full",
+     "secondary_logo_on_black_color"
+    ],
+    "width": 4096
+   },
+   {
+    "alt": "",
+    "height": 4096,
+    "href": "https://a.espncdn.com/guid/35b574a9-1489-3e84-8a59-f16d0a8dada1/logos/secondary_logo_on_primary_color.png",
+    "rel": [
+     "full",
+     "secondary_logo_on_primary_color"
+    ],
+    "width": 4096
+   },
+   {
+    "alt": "",
+    "height": 4096,
+    "href": "https://a.espncdn.com/guid/35b574a9-1489-3e84-8a59-f16d0a8dada1/logos/secondary_logo_on_secondary_color.png",
+    "rel": [
+     "full",
+     "secondary_logo_on_secondary_color"
+    ],
+    "width": 4096
+   },
+   {
+    "alt": "",
+    "height": 4096,
+    "href": "https://a.espncdn.com/guid/35b574a9-1489-3e84-8a59-f16d0a8dada1/logos/secondary_logo_black.png",
+    "rel": [
+     "full",
+     "secondary_logo_black"
+    ],
+    "width": 4096
+   },
+   {
+    "alt": "",
+    "height": 4096,
+    "href": "https://a.espncdn.com/guid/35b574a9-1489-3e84-8a59-f16d0a8dada1/logos/secondary_logo_white.png",
+    "rel": [
+     "full",
+     "secondary_logo_white"
+    ],
+    "width": 4096
+   }
+  ],
+  "name": "Owls",
+  "nickname": "Kennesaw St",
+  "record": {
+   "items": [
+    {
+     "description": "Overall Record",
+     "stats": [
+      {
+       "name": "OTWins",
+       "value": 0
+      },
+      {
+       "name": "losses",
+       "value": 28
+      },
+      {
+       "name": "points",
+       "value": 0
+      },
+      {
+       "name": "homeWins",
+       "value": 16
+      },
+      {
+       "name": "pointDifferential",
+       "value": -35
+      },
+      {
+       "name": "gamesPlayed",
+       "value": 53
+      },
+      {
+       "name": "leagueWinPercent",
+       "value": 0.43333334
+      },
+      {
+       "name": "roadWins",
+       "value": 9
+      },
+      {
+       "name": "wins",
+       "value": 25
+      },
+      {
+       "name": "divisionPercent",
+       "value": 0
+      },
+      {
+       "name": "pointsFor",
+       "value": 306
+      },
+      {
+       "name": "magicNumberDivision",
+       "value": 0
+      },
+      {
+       "name": "streak",
+       "value": -2
+      },
+      {
+       "name": "divisionLosses",
+       "value": 0
+      },
+      {
+       "name": "divisionWins",
+       "value": 0
+      },
+      {
+       "name": "magicNumberWildcard",
+       "value": 0
+      },
+      {
+       "name": "avgPointsFor",
+       "value": 0
+      },
+      {
+       "name": "clincher",
+       "value": 0
+      },
+      {
+       "name": "playoffSeed",
+       "value": 7
+      },
+      {
+       "name": "divisionWinPercent",
+       "value": 0
+      },
+      {
+       "name": "pointsAgainst",
+       "value": 341
+      },
+      {
+       "name": "gamesBehind",
+       "value": 0
+      },
+      {
+       "name": "playoffPercent",
+       "value": 0
+      },
+      {
+       "name": "avgPointsAgainst",
+       "value": 0
+      },
+      {
+       "name": "ties",
+       "value": 0
+      },
+      {
+       "name": "OTLosses",
+       "value": 0
+      },
+      {
+       "name": "divisionTies",
+       "value": 0
+      },
+      {
+       "name": "homeTies",
+       "value": 0
+      },
+      {
+       "name": "homeLosses",
+       "value": 12
+      },
+      {
+       "name": "roadTies",
+       "value": 0
+      },
+      {
+       "name": "roadLosses",
+       "value": 14
+      },
+      {
+       "name": "winPercent",
+       "value": 0.4716981
+      }
+     ],
+     "summary": "25-28",
+     "type": "total"
+    },
+    {
+     "description": "Home Record",
+     "stats": [
+      {
+       "name": "OTWins",
+       "value": 0
+      },
+      {
+       "name": "losses",
+       "value": 12
+      },
+      {
+       "name": "points",
+       "value": 0
+      },
+      {
+       "name": "homeWins",
+       "value": 16
+      },
+      {
+       "name": "pointDifferential",
+       "value": 5
+      },
+      {
+       "name": "gamesPlayed",
+       "value": 28
+      },
+      {
+       "name": "leagueWinPercent",
+       "value": 0.46666667
+      },
+      {
+       "name": "roadWins",
+       "value": 0
+      },
+      {
+       "name": "wins",
+       "value": 16
+      },
+      {
+       "name": "divisionPercent",
+       "value": 0
+      },
+      {
+       "name": "pointsFor",
+       "value": 184
+      },
+      {
+       "name": "magicNumberDivision",
+       "value": 0
+      },
+      {
+       "name": "streak",
+       "value": -2
+      },
+      {
+       "name": "divisionLosses",
+       "value": 0
+      },
+      {
+       "name": "divisionWins",
+       "value": 0
+      },
+      {
+       "name": "magicNumberWildcard",
+       "value": 0
+      },
+      {
+       "name": "avgPointsFor",
+       "value": 0
+      },
+      {
+       "name": "clincher",
+       "value": 0
+      },
+      {
+       "name": "playoffSeed",
+       "value": 7
+      },
+      {
+       "name": "divisionWinPercent",
+       "value": 0
+      },
+      {
+       "name": "pointsAgainst",
+       "value": 179
+      },
+      {
+       "name": "gamesBehind",
+       "value": 0
+      },
+      {
+       "name": "playoffPercent",
+       "value": 0
+      },
+      {
+       "name": "avgPointsAgainst",
+       "value": 0
+      },
+      {
+       "name": "ties",
+       "value": 0
+      },
+      {
+       "name": "OTLosses",
+       "value": 0
+      },
+      {
+       "name": "divisionTies",
+       "value": 0
+      },
+      {
+       "name": "homeTies",
+       "value": 0
+      },
+      {
+       "name": "homeLosses",
+       "value": 12
+      },
+      {
+       "name": "roadTies",
+       "value": 0
+      },
+      {
+       "name": "roadLosses",
+       "value": 0
+      },
+      {
+       "name": "winPercent",
+       "value": 0.5714286
+      }
+     ],
+     "summary": "16-12",
+     "type": "home"
+    },
+    {
+     "description": "Away Record",
+     "stats": [
+      {
+       "name": "OTWins",
+       "value": 0
+      },
+      {
+       "name": "losses",
+       "value": 14
+      },
+      {
+       "name": "points",
+       "value": 0
+      },
+      {
+       "name": "homeWins",
+       "value": 0
+      },
+      {
+       "name": "pointDifferential",
+       "value": -32
+      },
+      {
+       "name": "gamesPlayed",
+       "value": 23
+      },
+      {
+       "name": "leagueWinPercent",
+       "value": 0.4
+      },
+      {
+       "name": "roadWins",
+       "value": 9
+      },
+      {
+       "name": "wins",
+       "value": 9
+      },
+      {
+       "name": "divisionPercent",
+       "value": 0
+      },
+      {
+       "name": "pointsFor",
+       "value": 118
+      },
+      {
+       "name": "magicNumberDivision",
+       "value": 0
+      },
+      {
+       "name": "streak",
+       "value": -2
+      },
+      {
+       "name": "divisionLosses",
+       "value": 0
+      },
+      {
+       "name": "divisionWins",
+       "value": 0
+      },
+      {
+       "name": "magicNumberWildcard",
+       "value": 0
+      },
+      {
+       "name": "avgPointsFor",
+       "value": 0
+      },
+      {
+       "name": "clincher",
+       "value": 0
+      },
+      {
+       "name": "playoffSeed",
+       "value": 7
+      },
+      {
+       "name": "divisionWinPercent",
+       "value": 0
+      },
+      {
+       "name": "pointsAgainst",
+       "value": 150
+      },
+      {
+       "name": "gamesBehind",
+       "value": 0
+      },
+      {
+       "name": "playoffPercent",
+       "value": 0
+      },
+      {
+       "name": "avgPointsAgainst",
+       "value": 0
+      },
+      {
+       "name": "ties",
+       "value": 0
+      },
+      {
+       "name": "OTLosses",
+       "value": 0
+      },
+      {
+       "name": "divisionTies",
+       "value": 0
+      },
+      {
+       "name": "homeTies",
+       "value": 0
+      },
+      {
+       "name": "homeLosses",
+       "value": 0
+      },
+      {
+       "name": "roadTies",
+       "value": 0
+      },
+      {
+       "name": "roadLosses",
+       "value": 14
+      },
+      {
+       "name": "winPercent",
+       "value": 0.39130434
+      }
+     ],
+     "summary": "9-14",
+     "type": "road"
+    }
+   ]
+  },
+  "shortDisplayName": "Kennesaw St",
+  "slug": "kennesaw-state-owls",
+  "uid": "s:1~l:14~t:307"
+ }
+}

@@ -7,6 +7,9 @@ const SportScope = z.object({
   label: z.string(),
   // Set to false when the sport is out of season. The weekly pull skips it, season data stays.
   inSeason: z.boolean().default(true),
+  // Where the roster comes from. ESPN has none for volleyball and women's soccer, so those say
+  // 'manual' and wait for WKU Athletics or a CSV file.
+  rosters: z.enum(['espn', 'manual']).default('espn'),
   homeEspnId: z.string(),
   conference: z.string(),
   conferenceGroupId: z.string(),

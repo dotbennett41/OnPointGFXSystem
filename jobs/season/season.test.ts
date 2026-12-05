@@ -283,6 +283,39 @@ describe('teams and rosters', () => {
   });
 });
 
+describe('mapRoster names', () => {
+  const map = (athlete: Record<string, unknown>) =>
+    mapRoster({
+      athletes: [athlete],
+      teamId: 't',
+      sport: 'baseball',
+      season: '2026-27',
+      fetchedAt: '2026-12-05T15:00:00.000Z',
+    });
+
+  it('fills an empty first name from the display name instead of failing the run', () => {
+    const { players, skipped } = map({
+      id: '9',
+      firstName: '',
+      lastName: 'Jordan Ellis',
+      displayName: 'Jordan Ellis',
+    });
+    expect(skipped).toBe(0);
+    expect(players[0]).toMatchObject({ firstName: 'Jordan', lastName: 'Ellis' });
+  });
+
+  it('copes with a one-name player', () => {
+    const { players } = map({ id: '9', firstName: '', lastName: '', displayName: 'Pelé' });
+    expect(players[0]).toMatchObject({ firstName: 'Pelé', lastName: 'Pelé' });
+  });
+
+  it('skips and counts a player that cannot be made valid, without failing the rest', () => {
+    const { players, skipped } = map({ id: '9', firstName: '', lastName: '', displayName: '' });
+    expect(players).toEqual([]);
+    expect(skipped).toBe(1);
+  });
+});
+
 describe('downloadAsset', () => {
   it('downloads once, skips while unchanged, and refetches on a new version or a damaged file', async () => {
     const client = fakeClient();

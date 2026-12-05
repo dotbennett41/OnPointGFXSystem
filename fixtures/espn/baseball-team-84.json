@@ -1,0 +1,566 @@
+{
+ "team": {
+  "abbreviation": "WKU",
+  "color": "000000",
+  "displayName": "Western Kentucky Hilltoppers",
+  "id": "84",
+  "isActive": true,
+  "location": "Western Kentucky",
+  "logos": [
+   {
+    "alt": "",
+    "height": 500,
+    "href": "https://a.espncdn.com/i/teamlogos/ncaa/500/98.png",
+    "rel": [
+     "full",
+     "default"
+    ],
+    "width": 500
+   },
+   {
+    "alt": "",
+    "height": 500,
+    "href": "https://a.espncdn.com/i/teamlogos/ncaa/500-dark/98.png",
+    "rel": [
+     "full",
+     "dark"
+    ],
+    "width": 500
+   },
+   {
+    "alt": "",
+    "height": 4096,
+    "href": "https://a.espncdn.com/guid/cd14a4de-c2a6-38dd-b7d9-f2d115051d7a/logos/primary_logo_on_white_color.png",
+    "rel": [
+     "full",
+     "primary_logo_on_white_color"
+    ],
+    "width": 4096
+   },
+   {
+    "alt": "",
+    "height": 4096,
+    "href": "https://a.espncdn.com/guid/cd14a4de-c2a6-38dd-b7d9-f2d115051d7a/logos/primary_logo_on_black_color.png",
+    "rel": [
+     "full",
+     "primary_logo_on_black_color"
+    ],
+    "width": 4096
+   },
+   {
+    "alt": "",
+    "height": 4096,
+    "href": "https://a.espncdn.com/guid/cd14a4de-c2a6-38dd-b7d9-f2d115051d7a/logos/primary_logo_on_primary_color.png",
+    "rel": [
+     "full",
+     "primary_logo_on_primary_color"
+    ],
+    "width": 4096
+   },
+   {
+    "alt": "",
+    "height": 4096,
+    "href": "https://a.espncdn.com/guid/cd14a4de-c2a6-38dd-b7d9-f2d115051d7a/logos/primary_logo_on_secondary_color.png",
+    "rel": [
+     "full",
+     "primary_logo_on_secondary_color"
+    ],
+    "width": 4096
+   },
+   {
+    "alt": "",
+    "height": 4096,
+    "href": "https://a.espncdn.com/guid/cd14a4de-c2a6-38dd-b7d9-f2d115051d7a/logos/primary_logo_black.png",
+    "rel": [
+     "full",
+     "primary_logo_black"
+    ],
+    "width": 4096
+   },
+   {
+    "alt": "",
+    "height": 4096,
+    "href": "https://a.espncdn.com/guid/cd14a4de-c2a6-38dd-b7d9-f2d115051d7a/logos/primary_logo_white.png",
+    "rel": [
+     "full",
+     "primary_logo_white"
+    ],
+    "width": 4096
+   },
+   {
+    "alt": "",
+    "height": 4096,
+    "href": "https://a.espncdn.com/guid/cd14a4de-c2a6-38dd-b7d9-f2d115051d7a/logos/secondary_logo_on_white_color.png",
+    "rel": [
+     "full",
+     "secondary_logo_on_white_color"
+    ],
+    "width": 4096
+   },
+   {
+    "alt": "",
+    "height": 4096,
+    "href": "https://a.espncdn.com/guid/cd14a4de-c2a6-38dd-b7d9-f2d115051d7a/logos/secondary_logo_on_black_color.png",
+    "rel": [
+     "full",
+     "secondary_logo_on_black_color"
+    ],
+    "width": 4096
+   },
+   {
+    "alt": "",
+    "height": 4096,
+    "href": "https://a.espncdn.com/guid/cd14a4de-c2a6-38dd-b7d9-f2d115051d7a/logos/secondary_logo_on_primary_color.png",
+    "rel": [
+     "full",
+     "secondary_logo_on_primary_color"
+    ],
+    "width": 4096
+   },
+   {
+    "alt": "",
+    "height": 4096,
+    "href": "https://a.espncdn.com/guid/cd14a4de-c2a6-38dd-b7d9-f2d115051d7a/logos/secondary_logo_on_secondary_color.png",
+    "rel": [
+     "full",
+     "secondary_logo_on_secondary_color"
+    ],
+    "width": 4096
+   },
+   {
+    "alt": "",
+    "height": 4096,
+    "href": "https://a.espncdn.com/guid/cd14a4de-c2a6-38dd-b7d9-f2d115051d7a/logos/secondary_logo_black.png",
+    "rel": [
+     "full",
+     "secondary_logo_black"
+    ],
+    "width": 4096
+   },
+   {
+    "alt": "",
+    "height": 4096,
+    "href": "https://a.espncdn.com/guid/cd14a4de-c2a6-38dd-b7d9-f2d115051d7a/logos/secondary_logo_white.png",
+    "rel": [
+     "full",
+     "secondary_logo_white"
+    ],
+    "width": 4096
+   }
+  ],
+  "name": "Hilltoppers",
+  "nickname": "Western KY",
+  "record": {
+   "items": [
+    {
+     "description": "Overall Record",
+     "stats": [
+      {
+       "name": "OTWins",
+       "value": 0
+      },
+      {
+       "name": "losses",
+       "value": 27
+      },
+      {
+       "name": "points",
+       "value": 0
+      },
+      {
+       "name": "homeWins",
+       "value": 22
+      },
+      {
+       "name": "pointDifferential",
+       "value": 36
+      },
+      {
+       "name": "gamesPlayed",
+       "value": 57
+      },
+      {
+       "name": "leagueWinPercent",
+       "value": 0.46666667
+      },
+      {
+       "name": "roadWins",
+       "value": 7
+      },
+      {
+       "name": "wins",
+       "value": 30
+      },
+      {
+       "name": "divisionPercent",
+       "value": 0
+      },
+      {
+       "name": "pointsFor",
+       "value": 367
+      },
+      {
+       "name": "magicNumberDivision",
+       "value": 0
+      },
+      {
+       "name": "streak",
+       "value": -1
+      },
+      {
+       "name": "divisionLosses",
+       "value": 0
+      },
+      {
+       "name": "divisionWins",
+       "value": 0
+      },
+      {
+       "name": "magicNumberWildcard",
+       "value": 0
+      },
+      {
+       "name": "avgPointsFor",
+       "value": 0
+      },
+      {
+       "name": "clincher",
+       "value": 0
+      },
+      {
+       "name": "playoffSeed",
+       "value": 6
+      },
+      {
+       "name": "divisionWinPercent",
+       "value": 0
+      },
+      {
+       "name": "pointsAgainst",
+       "value": 331
+      },
+      {
+       "name": "gamesBehind",
+       "value": 0
+      },
+      {
+       "name": "playoffPercent",
+       "value": 0
+      },
+      {
+       "name": "avgPointsAgainst",
+       "value": 0
+      },
+      {
+       "name": "ties",
+       "value": 0
+      },
+      {
+       "name": "OTLosses",
+       "value": 0
+      },
+      {
+       "name": "divisionTies",
+       "value": 0
+      },
+      {
+       "name": "homeTies",
+       "value": 0
+      },
+      {
+       "name": "homeLosses",
+       "value": 14
+      },
+      {
+       "name": "roadTies",
+       "value": 0
+      },
+      {
+       "name": "roadLosses",
+       "value": 12
+      },
+      {
+       "name": "winPercent",
+       "value": 0.5263158
+      }
+     ],
+     "summary": "30-27",
+     "type": "total"
+    },
+    {
+     "description": "Home Record",
+     "stats": [
+      {
+       "name": "OTWins",
+       "value": 0
+      },
+      {
+       "name": "losses",
+       "value": 14
+      },
+      {
+       "name": "points",
+       "value": 0
+      },
+      {
+       "name": "homeWins",
+       "value": 22
+      },
+      {
+       "name": "pointDifferential",
+       "value": 43
+      },
+      {
+       "name": "gamesPlayed",
+       "value": 36
+      },
+      {
+       "name": "leagueWinPercent",
+       "value": 0.6
+      },
+      {
+       "name": "roadWins",
+       "value": 0
+      },
+      {
+       "name": "wins",
+       "value": 22
+      },
+      {
+       "name": "divisionPercent",
+       "value": 0
+      },
+      {
+       "name": "pointsFor",
+       "value": 242
+      },
+      {
+       "name": "magicNumberDivision",
+       "value": 0
+      },
+      {
+       "name": "streak",
+       "value": -1
+      },
+      {
+       "name": "divisionLosses",
+       "value": 0
+      },
+      {
+       "name": "divisionWins",
+       "value": 0
+      },
+      {
+       "name": "magicNumberWildcard",
+       "value": 0
+      },
+      {
+       "name": "avgPointsFor",
+       "value": 0
+      },
+      {
+       "name": "clincher",
+       "value": 0
+      },
+      {
+       "name": "playoffSeed",
+       "value": 6
+      },
+      {
+       "name": "divisionWinPercent",
+       "value": 0
+      },
+      {
+       "name": "pointsAgainst",
+       "value": 199
+      },
+      {
+       "name": "gamesBehind",
+       "value": 0
+      },
+      {
+       "name": "playoffPercent",
+       "value": 0
+      },
+      {
+       "name": "avgPointsAgainst",
+       "value": 0
+      },
+      {
+       "name": "ties",
+       "value": 0
+      },
+      {
+       "name": "OTLosses",
+       "value": 0
+      },
+      {
+       "name": "divisionTies",
+       "value": 0
+      },
+      {
+       "name": "homeTies",
+       "value": 0
+      },
+      {
+       "name": "homeLosses",
+       "value": 14
+      },
+      {
+       "name": "roadTies",
+       "value": 0
+      },
+      {
+       "name": "roadLosses",
+       "value": 0
+      },
+      {
+       "name": "winPercent",
+       "value": 0.6111111
+      }
+     ],
+     "summary": "22-14",
+     "type": "home"
+    },
+    {
+     "description": "Away Record",
+     "stats": [
+      {
+       "name": "OTWins",
+       "value": 0
+      },
+      {
+       "name": "losses",
+       "value": 12
+      },
+      {
+       "name": "points",
+       "value": 0
+      },
+      {
+       "name": "homeWins",
+       "value": 0
+      },
+      {
+       "name": "pointDifferential",
+       "value": -12
+      },
+      {
+       "name": "gamesPlayed",
+       "value": 19
+      },
+      {
+       "name": "leagueWinPercent",
+       "value": 0.33333334
+      },
+      {
+       "name": "roadWins",
+       "value": 7
+      },
+      {
+       "name": "wins",
+       "value": 7
+      },
+      {
+       "name": "divisionPercent",
+       "value": 0
+      },
+      {
+       "name": "pointsFor",
+       "value": 106
+      },
+      {
+       "name": "magicNumberDivision",
+       "value": 0
+      },
+      {
+       "name": "streak",
+       "value": -1
+      },
+      {
+       "name": "divisionLosses",
+       "value": 0
+      },
+      {
+       "name": "divisionWins",
+       "value": 0
+      },
+      {
+       "name": "magicNumberWildcard",
+       "value": 0
+      },
+      {
+       "name": "avgPointsFor",
+       "value": 0
+      },
+      {
+       "name": "clincher",
+       "value": 0
+      },
+      {
+       "name": "playoffSeed",
+       "value": 6
+      },
+      {
+       "name": "divisionWinPercent",
+       "value": 0
+      },
+      {
+       "name": "pointsAgainst",
+       "value": 118
+      },
+      {
+       "name": "gamesBehind",
+       "value": 0
+      },
+      {
+       "name": "playoffPercent",
+       "value": 0
+      },
+      {
+       "name": "avgPointsAgainst",
+       "value": 0
+      },
+      {
+       "name": "ties",
+       "value": 0
+      },
+      {
+       "name": "OTLosses",
+       "value": 0
+      },
+      {
+       "name": "divisionTies",
+       "value": 0
+      },
+      {
+       "name": "homeTies",
+       "value": 0
+      },
+      {
+       "name": "homeLosses",
+       "value": 0
+      },
+      {
+       "name": "roadTies",
+       "value": 0
+      },
+      {
+       "name": "roadLosses",
+       "value": 12
+      },
+      {
+       "name": "winPercent",
+       "value": 0.36842105
+      }
+     ],
+     "summary": "7-12",
+     "type": "road"
+    }
+   ]
+  },
+  "shortDisplayName": "Western KY",
+  "slug": "western-kentucky-hilltoppers",
+  "uid": "s:1~l:14~t:84"
+ }
+}

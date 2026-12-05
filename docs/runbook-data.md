@@ -28,6 +28,22 @@ Run when the sport's roster posts.
 
 Graphics draw each team in its own primary color, as the data has it, even when it is dark or matches the other team. The secondary is used only if a team has no primary, and a gray block only if it has neither. Only the text on the block adapts, so it always reads.
 
+### The seven sports
+
+All seven are set up in `config/scope.json`. What differs between them:
+
+| Sport              | ESPN team id | Conference group | In season now | What to know                                                                                                                                                                                                                              |
+| ------------------ | ------------ | ---------------- | ------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Men's basketball   | 98           | 11               | yes           | Full.                                                                                                                                                                                                                                     |
+| Women's basketball | 98           | 11               | yes           | Full.                                                                                                                                                                                                                                     |
+| Football           | 98           | 12               | yes           | Rosters come in position groups, about 100 players per team.                                                                                                                                                                              |
+| Volleyball         | 98           | 57               | yes           | **ESPN has no roster.** The report warns until one is added (WKU Athletics or CSV, Phase 2 step 5/6). Scores come as sets.                                                                                                                |
+| Women's soccer     | 20324        | 27               | yes           | **ESPN has no roster, no standings and no conference member list.** Members are found from each team's own page. No halves in the line score.                                                                                             |
+| Baseball           | 84           | 50               | **no**        | ESPN has not posted the 2027 season yet, so season setup loads last season's roster and conference list (the report says so). Run season setup again when the 2027 schedule appears, then set `inSeason` to `true`. No headshots on ESPN. |
+| Softball           | 496          | 60               | **no**        | Same as baseball.                                                                                                                                                                                                                         |
+
+Team ids and conference groups come from ESPN and were checked in December 2026. If a sport's season setup reports no members, the group id is the first thing to check. Standings are built from team records for the sports that have conference records; football, volleyball and soccer standings come with NCAA standings in Phase 2 step 4.
+
 ## The weekly pull (automatic, Friday 10:00 UTC)
 
 One run pulls **every sport in season** into one snapshot. A sport is in season unless its entry in `config/scope.json` has `"inSeason": false`; flip that at the end of a sport's season and back at the start of the next. Season setup must have been run for each sport first. If any one sport cannot be pulled, nothing is published and the run reports which sport failed, so the app keeps showing the previous week for all of them.

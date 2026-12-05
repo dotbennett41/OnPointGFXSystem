@@ -1,7 +1,12 @@
 {
   "pins": {
     "mbb:98": "wku",
-    "wbb:98": "wku"
+    "wbb:98": "wku",
+    "football:98": "wku",
+    "baseball:84": "wku",
+    "softball:496": "wku",
+    "volleyball:98": "wku",
+    "wsoccer:20324": "wku"
   },
   "names": {},
   "colors": {}

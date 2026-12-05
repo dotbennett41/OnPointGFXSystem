@@ -5,6 +5,7 @@
 import { mkdir, writeFile } from 'node:fs/promises';
 import { buildUserAgent, createClient } from '../shared/http.ts';
 import {
+  groupTeamsUrl,
   rosterUrl,
   scheduleUrl,
   scoreboardUrl,
@@ -12,6 +13,7 @@ import {
   teamUrl,
   type EspnSport,
 } from './endpoints.ts';
+import { RECORDING_PLANS, type RecordingPlan } from './recording-plans.ts';
 
 const OUT = new URL('../../../fixtures/espn/', import.meta.url);
 const client = createClient({
@@ -19,39 +21,50 @@ const client = createClient({
   cacheDir: null,
 });
 
-// What to record per sport: WKU, two other teams that appear on the recorded conference
-// scoreboard day, the WKU schedule and roster, the standings and that one scoreboard day.
-// Pick a day with a final WKU game on it, so the fixture exercises a finished game.
-// Recording a sport rewrites only that sport's files. Pass the sport to record just one:
+// What to record per sport is in recording-plans.ts. Recording a sport rewrites only that
+// sport's files. Pass the sport to record just one:
 //   node jobs/adapters/espn/record.ts wbb
-interface Plan {
-  groupId: string;
-  home: string;
-  others: string[];
-  day: string;
-}
-const PLANS: Partial<Record<EspnSport, Plan>> = {
-  mbb: { groupId: '11', home: '98', others: ['242', '2534'], day: '20261204' },
-  wbb: { groupId: '11', home: '98', others: ['2097', '55'], day: '20261202' },
-};
-
 const only = process.argv[2];
-if (only && !(only in PLANS)) throw new Error(`No recording plan for "${only}"`);
+const plans = Object.entries(RECORDING_PLANS) as [EspnSport, RecordingPlan][];
+if (only && !plans.some(([sport]) => sport === only)) {
+  throw new Error(`No recording plan for "${only}"`);
+}
+
+interface Scoreboard {
+  events?: { competitions: { competitors: { team: { id: string } }[] }[] }[];
+}
+
 const files: [string, string][] = [];
-for (const [sport, plan] of Object.entries(PLANS) as [EspnSport, Plan][]) {
+for (const [sport, plan] of plans) {
   if (only && only !== sport) continue;
-  for (const id of [plan.home, ...plan.others]) {
+  const scoreboard = scoreboardUrl(sport, plan.day, plan.groupId);
+  // With no teams named, take two opponents from the recorded scoreboard day.
+  let others = plan.others;
+  if (!others) {
+    const day = (await client.getJson(scoreboard)) as Scoreboard;
+    const ids = (day.events ?? []).flatMap((e) =>
+      (e.competitions[0]?.competitors ?? []).map((c) => c.team.id),
+    );
+    others = [...new Set(ids)].filter((id) => id !== plan.home).slice(0, 2);
+    console.log(`${sport}: recording teams ${others.join(', ')} from the scoreboard day`);
+  }
+  for (const id of [plan.home, ...others]) {
     files.push([`${sport}-team-${id}.json`, teamUrl(sport, id)]);
   }
   files.push(
     [`${sport}-schedule-${plan.home}.json`, scheduleUrl(sport, plan.home)],
     [`${sport}-roster-${plan.home}.json`, rosterUrl(sport, plan.home)],
-    [`${sport}-standings-g${plan.groupId}.json`, standingsUrl(sport, plan.groupId)],
-    [
-      `${sport}-scoreboard-${plan.day}-g${plan.groupId}.json`,
-      scoreboardUrl(sport, plan.day, plan.groupId),
-    ],
+    [`${sport}-scoreboard-${plan.day}-g${plan.groupId}.json`, scoreboard],
   );
+  if (plan.standings) {
+    files.push([`${sport}-standings-g${plan.groupId}.json`, standingsUrl(sport, plan.groupId)]);
+  }
+  for (const year of plan.memberYears) {
+    files.push([
+      `${sport}-members-g${plan.groupId}-${year}.json`,
+      groupTeamsUrl(sport, year, plan.groupId),
+    ]);
+  }
 }
 
 await mkdir(OUT, { recursive: true });

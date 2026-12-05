@@ -1,0 +1,408 @@
+{
+ "team": {
+  "abbreviation": "KENN",
+  "alternateColor": "0b1315",
+  "color": "fdbb30",
+  "displayName": "Kennesaw State Owls",
+  "groups": {
+   "id": "12",
+   "isConference": true,
+   "parent": {
+    "id": "80"
+   }
+  },
+  "id": "338",
+  "isActive": true,
+  "links": [
+   {
+    "href": "https://www.espn.com/college-football/team/_/id/338/kennesaw-state-owls",
+    "isExternal": false,
+    "isPremium": false,
+    "language": "en-US",
+    "rel": [
+     "clubhouse",
+     "desktop",
+     "team"
+    ],
+    "shortText": "Clubhouse",
+    "text": "Clubhouse"
+   },
+   {
+    "href": "https://www.espn.com/college-football/team/_/id/338/kennesaw-state-owls",
+    "isExternal": false,
+    "isPremium": false,
+    "language": "en-US",
+    "rel": [
+     "clubhouse",
+     "mobile",
+     "team"
+    ],
+    "shortText": "Clubhouse",
+    "text": "Clubhouse"
+   },
+   {
+    "href": "https://www.espn.com/college-football/team/roster/_/id/338",
+    "isExternal": false,
+    "isPremium": false,
+    "language": "en-US",
+    "rel": [
+     "roster",
+     "desktop",
+     "team"
+    ],
+    "shortText": "Roster",
+    "text": "Roster"
+   },
+   {
+    "href": "sportscenter://x-callback-url/showClubhouse?uid=s:20~l:23~t:338&section=roster",
+    "isExternal": false,
+    "isPremium": false,
+    "language": "en-US",
+    "rel": [
+     "roster",
+     "sportscenter",
+     "app",
+     "team"
+    ],
+    "shortText": "Roster",
+    "text": "Roster"
+   },
+   {
+    "href": "https://www.espn.com/college-football/team/stats/_/id/338",
+    "isExternal": false,
+    "isPremium": false,
+    "language": "en-US",
+    "rel": [
+     "stats",
+     "desktop",
+     "team"
+    ],
+    "shortText": "Statistics",
+    "text": "Statistics"
+   },
+   {
+    "href": "sportscenter://x-callback-url/showClubhouse?uid=s:20~l:23~t:338&section=stats",
+    "isExternal": false,
+    "isPremium": false,
+    "language": "en-US",
+    "rel": [
+     "stats",
+     "sportscenter",
+     "app",
+     "team"
+    ],
+    "shortText": "Statistics",
+    "text": "Statistics"
+   },
+   {
+    "href": "https://www.espn.com/college-football/team/schedule/_/id/338",
+    "isExternal": false,
+    "isPremium": false,
+    "language": "en-US",
+    "rel": [
+     "schedule",
+     "desktop",
+     "team"
+    ],
+    "shortText": "Schedule",
+    "text": "Schedule"
+   },
+   {
+    "href": "sportscenter://x-callback-url/showClubhouse?uid=s:20~l:23~t:338&section=scores",
+    "isExternal": false,
+    "isPremium": false,
+    "language": "en-US",
+    "rel": [
+     "schedule",
+     "sportscenter",
+     "app",
+     "team"
+    ],
+    "shortText": "Schedule",
+    "text": "Schedule"
+   },
+   {
+    "href": "https://www.vividseats.com/kennesaw-state-owls-football-tickets--sports-ncaa-football/performer/43918?wsUser=717",
+    "isExternal": true,
+    "isPremium": false,
+    "language": "en-US",
+    "rel": [
+     "tickets",
+     "desktop",
+     "team"
+    ],
+    "shortText": "Tickets",
+    "text": "Tickets"
+   },
+   {
+    "href": "https://www.espn.com/college-football/awards/_/team/338",
+    "isExternal": false,
+    "isPremium": false,
+    "language": "en-US",
+    "rel": [
+     "awards",
+     "desktop",
+     "team"
+    ],
+    "shortText": "Awards",
+    "text": "Awards"
+   }
+  ],
+  "location": "Kennesaw State",
+  "logos": [
+   {
+    "alt": "",
+    "height": 500,
+    "href": "https://a.espncdn.com/i/teamlogos/ncaa/500/338.png",
+    "rel": [
+     "full",
+     "default"
+    ],
+    "width": 500
+   },
+   {
+    "alt": "",
+    "height": 500,
+    "href": "https://a.espncdn.com/i/teamlogos/ncaa/500-dark/338.png",
+    "rel": [
+     "full",
+     "dark"
+    ],
+    "width": 500
+   },
+   {
+    "alt": "",
+    "height": 4096,
+    "href": "https://a.espncdn.com/guid/42a09b71-db38-d5e6-05f8-36a343711210/logos/primary_logo_on_white_color.png",
+    "rel": [
+     "full",
+     "primary_logo_on_white_color"
+    ],
+    "width": 4096
+   },
+   {
+    "alt": "",
+    "height": 4096,
+    "href": "https://a.espncdn.com/guid/42a09b71-db38-d5e6-05f8-36a343711210/logos/primary_logo_on_black_color.png",
+    "rel": [
+     "full",
+     "primary_logo_on_black_color"
+    ],
+    "width": 4096
+   },
+   {
+    "alt": "",
+    "height": 4096,
+    "href": "https://a.espncdn.com/guid/42a09b71-db38-d5e6-05f8-36a343711210/logos/primary_logo_on_primary_color.png",
+    "rel": [
+     "full",
+     "primary_logo_on_primary_color"
+    ],
+    "width": 4096
+   },
+   {
+    "alt": "",
+    "height": 4096,
+    "href": "https://a.espncdn.com/guid/42a09b71-db38-d5e6-05f8-36a343711210/logos/primary_logo_on_secondary_color.png",
+    "rel": [
+     "full",
+     "primary_logo_on_secondary_color"
+    ],
+    "width": 4096
+   },
+   {
+    "alt": "",
+    "height": 4096,
+    "href": "https://a.espncdn.com/guid/42a09b71-db38-d5e6-05f8-36a343711210/logos/primary_logo_black.png",
+    "rel": [
+     "full",
+     "primary_logo_black"
+    ],
+    "width": 4096
+   },
+   {
+    "alt": "",
+    "height": 4096,
+    "href": "https://a.espncdn.com/guid/42a09b71-db38-d5e6-05f8-36a343711210/logos/primary_logo_white.png",
+    "rel": [
+     "full",
+     "primary_logo_white"
+    ],
+    "width": 4096
+   },
+   {
+    "alt": "",
+    "height": 4096,
+    "href": "https://a.espncdn.com/guid/42a09b71-db38-d5e6-05f8-36a343711210/logos/secondary_logo_on_white_color.png",
+    "rel": [
+     "full",
+     "secondary_logo_on_white_color"
+    ],
+    "width": 4096
+   },
+   {
+    "alt": "",
+    "height": 4096,
+    "href": "https://a.espncdn.com/guid/42a09b71-db38-d5e6-05f8-36a343711210/logos/secondary_logo_on_black_color.png",
+    "rel": [
+     "full",
+     "secondary_logo_on_black_color"
+    ],
+    "width": 4096
+   },
+   {
+    "alt": "",
+    "height": 4096,
+    "href": "https://a.espncdn.com/guid/42a09b71-db38-d5e6-05f8-36a343711210/logos/secondary_logo_on_primary_color.png",
+    "rel": [
+     "full",
+     "secondary_logo_on_primary_color"
+    ],
+    "width": 4096
+   },
+   {
+    "alt": "",
+    "height": 4096,
+    "href": "https://a.espncdn.com/guid/42a09b71-db38-d5e6-05f8-36a343711210/logos/secondary_logo_on_secondary_color.png",
+    "rel": [
+     "full",
+     "secondary_logo_on_secondary_color"
+    ],
+    "width": 4096
+   },
+   {
+    "alt": "",
+    "height": 4096,
+    "href": "https://a.espncdn.com/guid/42a09b71-db38-d5e6-05f8-36a343711210/logos/secondary_logo_black.png",
+    "rel": [
+     "full",
+     "secondary_logo_black"
+    ],
+    "width": 4096
+   },
+   {
+    "alt": "",
+    "height": 4096,
+    "href": "https://a.espncdn.com/guid/42a09b71-db38-d5e6-05f8-36a343711210/logos/secondary_logo_white.png",
+    "rel": [
+     "full",
+     "secondary_logo_white"
+    ],
+    "width": 4096
+   }
+  ],
+  "name": "Owls",
+  "nickname": "Kennesaw St",
+  "record": {
+   "items": [
+    {
+     "description": "Overall Record",
+     "stats": [
+      {
+       "name": "OTLosses",
+       "value": 0
+      },
+      {
+       "name": "OTWins",
+       "value": 0
+      },
+      {
+       "name": "avgPointsAgainst",
+       "value": 25.416666
+      },
+      {
+       "name": "avgPointsFor",
+       "value": 26.833334
+      },
+      {
+       "name": "differential",
+       "value": 17
+      },
+      {
+       "name": "divisionWinPercent",
+       "value": 0
+      },
+      {
+       "name": "gamesBehind",
+       "value": 0
+      },
+      {
+       "name": "gamesPlayed",
+       "value": 12
+      },
+      {
+       "name": "leagueWinPercent",
+       "value": 0.625
+      },
+      {
+       "name": "losses",
+       "value": 6
+      },
+      {
+       "name": "playoffSeed",
+       "value": 3
+      },
+      {
+       "name": "pointDifferential",
+       "value": 17
+      },
+      {
+       "name": "points",
+       "value": 0
+      },
+      {
+       "name": "pointsAgainst",
+       "value": 305
+      },
+      {
+       "name": "pointsFor",
+       "value": 322
+      },
+      {
+       "name": "streak",
+       "value": 5
+      },
+      {
+       "name": "ties",
+       "value": 0
+      },
+      {
+       "name": "winPercent",
+       "value": 0.5
+      },
+      {
+       "name": "wins",
+       "value": 6
+      },
+      {
+       "name": "divisionLosses",
+       "value": 0
+      },
+      {
+       "name": "divisionRecord",
+       "value": 0
+      },
+      {
+       "name": "divisionTies",
+       "value": 0
+      },
+      {
+       "name": "divisionWins",
+       "value": 0
+      },
+      {
+       "name": "lockedDivRank",
+       "value": 0
+      }
+     ],
+     "summary": "6-6",
+     "type": "total"
+    }
+   ]
+  },
+  "shortDisplayName": "Kennesaw St",
+  "slug": "kennesaw-state-owls",
+  "standingSummary": "3rd in CUSA",
+  "uid": "s:20~l:23~t:338"
+ }
+}

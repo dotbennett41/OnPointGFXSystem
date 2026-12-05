@@ -1,0 +1,550 @@
+{
+ "team": {
+  "abbreviation": "DEL",
+  "alternateColor": "FFD200",
+  "color": "00539F",
+  "defaultLeague": {
+   "abbreviation": "CWSOC",
+   "alternateId": "1929",
+   "id": "5499",
+   "links": [
+    {
+     "href": "https://www.espn.com/soccer/league/_/name/usa.ncaa.w.1",
+     "isExternal": false,
+     "isPremium": false,
+     "language": "en-US",
+     "rel": [
+      "index",
+      "desktop",
+      "league"
+     ],
+     "shortText": "Index",
+     "text": "Index"
+    },
+    {
+     "href": "sportscenter://x-callback-url/showClubhouse?uid=s:600~l:5499",
+     "isExternal": false,
+     "isPremium": false,
+     "language": "en-US",
+     "rel": [
+      "index",
+      "sportscenter",
+      "app",
+      "league"
+     ],
+     "shortText": "Index",
+     "text": "Index"
+    },
+    {
+     "href": "https://www.espn.com/soccer/schedule/_/league/usa.ncaa.w.1",
+     "isExternal": false,
+     "isPremium": false,
+     "language": "en-US",
+     "rel": [
+      "schedule",
+      "desktop",
+      "league"
+     ],
+     "shortText": "Schedule",
+     "text": "Schedule"
+    },
+    {
+     "href": "sportscenter://x-callback-url/showClubhouse?uid=s:600~l:5499&section=scores",
+     "isExternal": false,
+     "isPremium": false,
+     "language": "en-US",
+     "rel": [
+      "schedule",
+      "sportscenter",
+      "app",
+      "league"
+     ],
+     "shortText": "Schedule",
+     "text": "Schedule"
+    },
+    {
+     "href": "https://www.espn.com/soccer/table/_/league/usa.ncaa.w.1",
+     "isExternal": false,
+     "isPremium": false,
+     "language": "en-US",
+     "rel": [
+      "standings",
+      "desktop",
+      "league"
+     ],
+     "shortText": "Standings",
+     "text": "Standings"
+    },
+    {
+     "href": "sportscenter://x-callback-url/showClubhouse?uid=s:600~l:5499&section=standings",
+     "isExternal": false,
+     "isPremium": false,
+     "language": "en-US",
+     "rel": [
+      "standings",
+      "sportscenter",
+      "app",
+      "league"
+     ],
+     "shortText": "Standings",
+     "text": "Standings"
+    },
+    {
+     "href": "https://www.espn.com/womens-college-soccer/rankings",
+     "isExternal": false,
+     "isPremium": false,
+     "language": "en-US",
+     "rel": [
+      "rankings",
+      "desktop",
+      "league"
+     ],
+     "shortText": "Rankings",
+     "text": "Rankings"
+    },
+    {
+     "href": "https://www.espn.com/soccer/scoreboard/_/league/usa.ncaa.w.1",
+     "isExternal": false,
+     "isPremium": false,
+     "language": "en-US",
+     "rel": [
+      "scores",
+      "desktop",
+      "league"
+     ],
+     "shortText": "Scores",
+     "text": "Scores"
+    },
+    {
+     "href": "sportscenter://x-callback-url/showClubhouse?uid=s:600~l:5499&section=scores",
+     "isExternal": false,
+     "isPremium": false,
+     "language": "en-US",
+     "rel": [
+      "scores",
+      "sportscenter",
+      "app",
+      "league"
+     ],
+     "shortText": "Scores",
+     "text": "Scores"
+    },
+    {
+     "href": "https://www.espn.com/soccer/stats/_/league/usa.ncaa.w.1",
+     "isExternal": false,
+     "isPremium": false,
+     "language": "en-US",
+     "rel": [
+      "stats",
+      "desktop",
+      "league"
+     ],
+     "shortText": "Stats",
+     "text": "Stats"
+    },
+    {
+     "href": "sportscenter://x-callback-url/showClubhouse?uid=s:600~l:5499&section=stats",
+     "isExternal": false,
+     "isPremium": false,
+     "language": "en-US",
+     "rel": [
+      "stats",
+      "sportscenter",
+      "app",
+      "league"
+     ],
+     "shortText": "Stats",
+     "text": "Stats"
+    },
+    {
+     "href": "https://www.espn.com/soccer/teams/_/league/usa.ncaa.w.1",
+     "isExternal": false,
+     "isPremium": false,
+     "language": "en-US",
+     "rel": [
+      "teams",
+      "desktop",
+      "league"
+     ],
+     "shortText": "Teams",
+     "text": "Teams"
+    }
+   ],
+   "logos": [
+    {
+     "alt": "",
+     "height": 500,
+     "href": "https://a.espncdn.com/combiner/i?img=/redesign/assets/img/icons/sports-soccer-solid.png",
+     "lastUpdated": "2026-12-05T02:20Z",
+     "rel": [
+      "full",
+      "default"
+     ],
+     "width": 500
+    },
+    {
+     "alt": "",
+     "height": 500,
+     "href": "https://a.espncdn.com/redesign/assets/img/icons/ESPN-icon-soccer.png",
+     "lastUpdated": "2021-07-12T15:09Z",
+     "rel": [
+      "full",
+      "dark"
+     ],
+     "width": 500
+    }
+   ],
+   "midsizeName": "USA.NCAA.W.1",
+   "name": "NCAA Women's Soccer",
+   "season": {
+    "type": {
+     "hasStandings": true
+    }
+   },
+   "shortName": "NCAAW Soccer",
+   "slug": "usa.ncaa.w.1"
+  },
+  "displayName": "Delaware Fightin' Blue Hens",
+  "groups": {
+   "id": "27"
+  },
+  "id": "20450",
+  "isActive": true,
+  "leagueAbbrev": "usa.ncaa.w.1",
+  "links": [
+   {
+    "href": "sportscenter://x-callback-url/showClubhouse?uid=s:600~t:20450&section=stats",
+    "isExternal": false,
+    "isPremium": false,
+    "language": "en-US",
+    "rel": [
+     "stats",
+     "sportscenter",
+     "app",
+     "team"
+    ],
+    "shortText": "Stats",
+    "text": "Stats"
+   },
+   {
+    "href": "sportscenter://x-callback-url/showClubhouse?uid=s:600~t:20450&section=scores",
+    "isExternal": false,
+    "isPremium": false,
+    "language": "en-US",
+    "rel": [
+     "schedule",
+     "sportscenter",
+     "app",
+     "team"
+    ],
+    "shortText": "Fixtures",
+    "text": "Fixtures"
+   },
+   {
+    "href": "sportscenter://x-callback-url/showClubhouse?uid=s:600~t:20450&section=scores",
+    "isExternal": false,
+    "isPremium": false,
+    "language": "en-US",
+    "rel": [
+     "results",
+     "sportscenter",
+     "app",
+     "team"
+    ],
+    "shortText": "Results",
+    "text": "Results"
+   },
+   {
+    "href": "sportscenter://x-callback-url/showClubhouse?uid=s:600~t:20450&section=standings",
+    "isExternal": false,
+    "isPremium": false,
+    "language": "en-US",
+    "rel": [
+     "standings",
+     "sportscenter",
+     "app",
+     "team"
+    ],
+    "shortText": "Standings",
+    "text": "Standings"
+   },
+   {
+    "href": "sportscenter://x-callback-url/showClubhouse?uid=s:600~t:20450&section=squad",
+    "isExternal": false,
+    "isPremium": false,
+    "language": "en-US",
+    "rel": [
+     "squad",
+     "sportscenter",
+     "app",
+     "team"
+    ],
+    "shortText": "Squad",
+    "text": "Squad"
+   }
+  ],
+  "location": "Delaware",
+  "logos": [
+   {
+    "alt": "",
+    "height": 500,
+    "href": "https://a.espncdn.com/i/teamlogos/ncaa/500/48.png",
+    "rel": [
+     "full",
+     "default"
+    ],
+    "width": 500
+   },
+   {
+    "alt": "",
+    "height": 500,
+    "href": "https://a.espncdn.com/i/teamlogos/ncaa/500-dark/48.png",
+    "rel": [
+     "full",
+     "dark"
+    ],
+    "width": 500
+   },
+   {
+    "alt": "",
+    "height": 4096,
+    "href": "https://a.espncdn.com/guid/3cb95fc3-5952-3bb9-a9d4-9e0e72ecb169/logos/primary_logo_on_white_color.png",
+    "rel": [
+     "full",
+     "primary_logo_on_white_color"
+    ],
+    "width": 4096
+   },
+   {
+    "alt": "",
+    "height": 4096,
+    "href": "https://a.espncdn.com/guid/3cb95fc3-5952-3bb9-a9d4-9e0e72ecb169/logos/primary_logo_on_black_color.png",
+    "rel": [
+     "full",
+     "primary_logo_on_black_color"
+    ],
+    "width": 4096
+   },
+   {
+    "alt": "",
+    "height": 4096,
+    "href": "https://a.espncdn.com/guid/3cb95fc3-5952-3bb9-a9d4-9e0e72ecb169/logos/primary_logo_on_primary_color.png",
+    "rel": [
+     "full",
+     "primary_logo_on_primary_color"
+    ],
+    "width": 4096
+   },
+   {
+    "alt": "",
+    "height": 4096,
+    "href": "https://a.espncdn.com/guid/3cb95fc3-5952-3bb9-a9d4-9e0e72ecb169/logos/primary_logo_on_secondary_color.png",
+    "rel": [
+     "full",
+     "primary_logo_on_secondary_color"
+    ],
+    "width": 4096
+   },
+   {
+    "alt": "",
+    "height": 4096,
+    "href": "https://a.espncdn.com/guid/3cb95fc3-5952-3bb9-a9d4-9e0e72ecb169/logos/primary_logo_black.png",
+    "rel": [
+     "full",
+     "primary_logo_black"
+    ],
+    "width": 4096
+   },
+   {
+    "alt": "",
+    "height": 4096,
+    "href": "https://a.espncdn.com/guid/3cb95fc3-5952-3bb9-a9d4-9e0e72ecb169/logos/primary_logo_white.png",
+    "rel": [
+     "full",
+     "primary_logo_white"
+    ],
+    "width": 4096
+   },
+   {
+    "alt": "",
+    "height": 4096,
+    "href": "https://a.espncdn.com/guid/3cb95fc3-5952-3bb9-a9d4-9e0e72ecb169/logos/secondary_logo_on_white_color.png",
+    "rel": [
+     "full",
+     "secondary_logo_on_white_color"
+    ],
+    "width": 4096
+   },
+   {
+    "alt": "",
+    "height": 4096,
+    "href": "https://a.espncdn.com/guid/3cb95fc3-5952-3bb9-a9d4-9e0e72ecb169/logos/secondary_logo_on_black_color.png",
+    "rel": [
+     "full",
+     "secondary_logo_on_black_color"
+    ],
+    "width": 4096
+   },
+   {
+    "alt": "",
+    "height": 4096,
+    "href": "https://a.espncdn.com/guid/3cb95fc3-5952-3bb9-a9d4-9e0e72ecb169/logos/secondary_logo_on_primary_color.png",
+    "rel": [
+     "full",
+     "secondary_logo_on_primary_color"
+    ],
+    "width": 4096
+   },
+   {
+    "alt": "",
+    "height": 4096,
+    "href": "https://a.espncdn.com/guid/3cb95fc3-5952-3bb9-a9d4-9e0e72ecb169/logos/secondary_logo_on_secondary_color.png",
+    "rel": [
+     "full",
+     "secondary_logo_on_secondary_color"
+    ],
+    "width": 4096
+   },
+   {
+    "alt": "",
+    "height": 4096,
+    "href": "https://a.espncdn.com/guid/3cb95fc3-5952-3bb9-a9d4-9e0e72ecb169/logos/secondary_logo_black.png",
+    "rel": [
+     "full",
+     "secondary_logo_black"
+    ],
+    "width": 4096
+   },
+   {
+    "alt": "",
+    "height": 4096,
+    "href": "https://a.espncdn.com/guid/3cb95fc3-5952-3bb9-a9d4-9e0e72ecb169/logos/secondary_logo_white.png",
+    "rel": [
+     "full",
+     "secondary_logo_white"
+    ],
+    "width": 4096
+   }
+  ],
+  "name": "Delaware",
+  "nickname": "Fightin' Blue Hens",
+  "record": {
+   "items": [
+    {
+     "description": "Overall Record",
+     "stats": [
+      {
+       "name": "awayPointsFor",
+       "value": 14
+      },
+      {
+       "name": "pointsAgainst",
+       "value": 18
+      },
+      {
+       "name": "awayGamesPlayed",
+       "value": 7
+      },
+      {
+       "name": "advanced",
+       "value": 0
+      },
+      {
+       "name": "awayWins",
+       "value": 5
+      },
+      {
+       "name": "deductions",
+       "value": 0
+      },
+      {
+       "name": "losses",
+       "value": 4
+      },
+      {
+       "name": "points",
+       "value": 17
+      },
+      {
+       "name": "homeWins",
+       "value": 6
+      },
+      {
+       "name": "pointDifferential",
+       "value": 14
+      },
+      {
+       "name": "homePointsAgainst",
+       "value": 9
+      },
+      {
+       "name": "gamesPlayed",
+       "value": 20
+      },
+      {
+       "name": "ties",
+       "value": 5
+      },
+      {
+       "name": "awayLosses",
+       "value": 2
+      },
+      {
+       "name": "rank",
+       "value": 3
+      },
+      {
+       "name": "homePointsFor",
+       "value": 17
+      },
+      {
+       "name": "awayTies",
+       "value": 0
+      },
+      {
+       "name": "wins",
+       "value": 11
+      },
+      {
+       "name": "ppg",
+       "value": 0
+      },
+      {
+       "name": "rankChange",
+       "value": 0
+      },
+      {
+       "name": "homeTies",
+       "value": 5
+      },
+      {
+       "name": "pointsFor",
+       "value": 32
+      },
+      {
+       "name": "homeLosses",
+       "value": 1
+      },
+      {
+       "name": "streak",
+       "value": 0
+      },
+      {
+       "name": "homeGamesPlayed",
+       "value": 12
+      },
+      {
+       "name": "awayPointsAgainst",
+       "value": 7
+      }
+     ],
+     "summary": "11-5-4",
+     "type": "total"
+    }
+   ]
+  },
+  "shortDisplayName": "Delaware",
+  "slug": "usa.delaware",
+  "uid": "s:600~t:20450"
+ }
+}

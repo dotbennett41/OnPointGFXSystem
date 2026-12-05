@@ -88,6 +88,12 @@ export const EspnStandingsResponse = z.object({
   standings: z.object({ entries: z.array(z.object({ team: EspnTeamRef })) }),
 });
 
+// The core API's list of a conference's teams. Only the team ids in the links are used.
+export const EspnGroupTeams = z.object({
+  count: z.number(),
+  items: z.array(z.object({ $ref: z.string() })),
+});
+
 // A roster is a flat list of athletes in basketball and groups of athletes in football.
 // Athletes are checked one at a time, so one odd player does not lose the whole roster.
 export const EspnRosterResponse = z.object({ athletes: z.array(z.unknown()) });

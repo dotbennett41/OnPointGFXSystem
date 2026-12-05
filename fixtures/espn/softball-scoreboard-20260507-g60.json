@@ -1,0 +1,856 @@
+{
+ "leagues": [
+  {
+   "id": "102",
+   "uid": "s:1~l:102",
+   "name": "NCAA Softball",
+   "abbreviation": "CSOFT",
+   "slug": "college-softball",
+   "season": {
+    "year": 2026,
+    "startDate": "2025-06-12T04:00Z",
+    "endDate": "2026-06-11T03:59Z",
+    "displayName": "2025-26",
+    "type": {
+     "id": "1",
+     "type": 1,
+     "name": "Preseason",
+     "abbreviation": "pre"
+    }
+   },
+   "logos": [
+    {
+     "href": "https://a.espncdn.com/i/espn/misc_logos/500/ncaa_womens_softball.png",
+     "width": 500,
+     "height": 500,
+     "alt": "",
+     "rel": [
+      "full",
+      "default"
+     ],
+     "lastUpdated": "2019-05-24T21:26Z"
+    },
+    {
+     "href": "https://a.espncdn.com/i/espn/misc_logos/500/ncaa_womens_softball.png",
+     "width": 500,
+     "height": 500,
+     "alt": "",
+     "rel": [
+      "full",
+      "dark"
+     ],
+     "lastUpdated": "2019-05-24T21:26Z"
+    }
+   ],
+   "calendarType": "day",
+   "calendarIsWhitelist": true,
+   "calendarStartDate": "2025-06-12T04:00Z",
+   "calendarEndDate": "2026-06-11T03:59Z",
+   "calendar": [
+    "2026-02-05T08:00Z",
+    "2026-02-06T08:00Z",
+    "2026-02-07T08:00Z",
+    "2026-02-08T08:00Z",
+    "2026-02-09T08:00Z",
+    "2026-02-10T08:00Z",
+    "2026-02-11T08:00Z",
+    "2026-02-12T08:00Z",
+    "2026-02-13T08:00Z",
+    "2026-02-14T08:00Z",
+    "2026-02-15T08:00Z",
+    "2026-02-16T08:00Z",
+    "2026-02-17T08:00Z",
+    "2026-02-18T08:00Z",
+    "2026-02-19T08:00Z",
+    "2026-02-20T08:00Z",
+    "2026-02-21T08:00Z",
+    "2026-02-22T08:00Z",
+    "2026-02-23T08:00Z",
+    "2026-02-24T08:00Z",
+    "2026-02-25T08:00Z",
+    "2026-02-26T08:00Z",
+    "2026-02-27T08:00Z",
+    "2026-02-28T08:00Z",
+    "2026-03-01T08:00Z",
+    "2026-03-03T08:00Z",
+    "2026-03-04T08:00Z",
+    "2026-03-05T08:00Z",
+    "2026-03-06T08:00Z",
+    "2026-03-07T08:00Z",
+    "2026-03-08T08:00Z",
+    "2026-03-09T07:00Z",
+    "2026-03-10T07:00Z",
+    "2026-03-11T07:00Z",
+    "2026-03-12T07:00Z",
+    "2026-03-13T07:00Z",
+    "2026-03-14T07:00Z",
+    "2026-03-15T07:00Z",
+    "2026-03-16T07:00Z",
+    "2026-03-17T07:00Z",
+    "2026-03-18T07:00Z",
+    "2026-03-19T07:00Z",
+    "2026-03-20T07:00Z",
+    "2026-03-21T07:00Z",
+    "2026-03-22T07:00Z",
+    "2026-03-23T07:00Z",
+    "2026-03-24T07:00Z",
+    "2026-03-25T07:00Z",
+    "2026-03-26T07:00Z",
+    "2026-03-27T07:00Z",
+    "2026-03-28T07:00Z",
+    "2026-03-29T07:00Z",
+    "2026-03-30T07:00Z",
+    "2026-03-31T07:00Z",
+    "2026-04-01T07:00Z",
+    "2026-04-02T07:00Z",
+    "2026-04-03T07:00Z",
+    "2026-04-04T07:00Z",
+    "2026-04-05T07:00Z",
+    "2026-04-06T07:00Z",
+    "2026-04-07T07:00Z",
+    "2026-04-08T07:00Z",
+    "2026-04-09T07:00Z",
+    "2026-04-10T07:00Z",
+    "2026-04-11T07:00Z",
+    "2026-04-12T07:00Z",
+    "2026-04-13T07:00Z",
+    "2026-04-14T07:00Z",
+    "2026-04-15T07:00Z",
+    "2026-04-16T07:00Z",
+    "2026-04-17T07:00Z",
+    "2026-04-18T07:00Z",
+    "2026-04-19T07:00Z",
+    "2026-04-20T07:00Z",
+    "2026-04-21T07:00Z",
+    "2026-04-22T07:00Z",
+    "2026-04-23T07:00Z",
+    "2026-04-24T07:00Z",
+    "2026-04-25T07:00Z",
+    "2026-04-26T07:00Z",
+    "2026-04-27T07:00Z",
+    "2026-04-28T07:00Z",
+    "2026-04-29T07:00Z",
+    "2026-04-30T07:00Z",
+    "2026-05-01T07:00Z",
+    "2026-05-02T07:00Z",
+    "2026-05-03T07:00Z",
+    "2026-05-04T07:00Z",
+    "2026-05-05T07:00Z",
+    "2026-05-06T07:00Z",
+    "2026-05-07T07:00Z",
+    "2026-05-08T07:00Z",
+    "2026-05-09T07:00Z",
+    "2026-05-10T07:00Z",
+    "2026-05-15T07:00Z",
+    "2026-05-16T07:00Z",
+    "2026-05-17T07:00Z",
+    "2026-05-21T07:00Z",
+    "2026-05-22T07:00Z",
+    "2026-05-23T07:00Z",
+    "2026-05-24T07:00Z",
+    "2026-05-28T07:00Z",
+    "2026-05-29T07:00Z",
+    "2026-05-30T07:00Z",
+    "2026-05-31T07:00Z",
+    "2026-06-01T07:00Z",
+    "2026-06-03T07:00Z",
+    "2026-06-04T07:00Z"
+   ]
+  }
+ ],
+ "groups": [
+  "60"
+ ],
+ "events": [
+  {
+   "id": "401870665",
+   "uid": "s:1~l:102~e:401870665",
+   "date": "2026-05-07T16:00Z",
+   "name": "Delaware Blue Hens at Jacksonville State Gamecocks",
+   "shortName": "DEL @ JXST",
+   "season": {
+    "year": 2026,
+    "type": 2,
+    "slug": "regular-season"
+   },
+   "competitions": [
+    {
+     "id": "401870665",
+     "uid": "s:1~l:102~e:401870665~c:401870665",
+     "date": "2026-05-07T16:00Z",
+     "attendance": 0,
+     "timeValid": true,
+     "neutralSite": true,
+     "conferenceCompetition": false,
+     "playByPlayAvailable": false,
+     "recent": false,
+     "wasSuspended": false,
+     "competitors": [
+      {
+       "id": "485",
+       "uid": "s:1~l:102~t:485",
+       "type": "team",
+       "order": 0,
+       "homeAway": "home",
+       "winner": true,
+       "team": {
+        "id": "485",
+        "uid": "s:1~l:102~t:485",
+        "location": "Jacksonville State",
+        "name": "Gamecocks",
+        "abbreviation": "JXST",
+        "displayName": "Jacksonville State Gamecocks",
+        "shortDisplayName": "Jax State",
+        "color": "C61018",
+        "isActive": true,
+        "links": [],
+        "logo": "https://a.espncdn.com/guid/62594352-08f3-370f-b68b-91ff319a42f6/logos/default.png",
+        "logoDark": "https://a.espncdn.com/guid/62594352-08f3-370f-b68b-91ff319a42f6/logos/default-dark.png"
+       },
+       "score": "7",
+       "linescores": [],
+       "statistics": [],
+       "hits": 7,
+       "errors": 0,
+       "records": [
+        {
+         "name": "overall",
+         "abbreviation": "Ytd",
+         "type": "total",
+         "summary": "43-13"
+        }
+       ]
+      },
+      {
+       "id": "693",
+       "uid": "s:1~l:102~t:693",
+       "type": "team",
+       "order": 1,
+       "homeAway": "away",
+       "winner": false,
+       "team": {
+        "id": "693",
+        "uid": "s:1~l:102~t:693",
+        "location": "Delaware",
+        "name": "Blue Hens",
+        "abbreviation": "DEL",
+        "displayName": "Delaware Blue Hens",
+        "shortDisplayName": "Delaware",
+        "color": "285998",
+        "isActive": true,
+        "links": [],
+        "logo": "https://a.espncdn.com/guid/48d23631-a4e1-3e2f-9dfb-18d663cbb5e1/logos/default.png",
+        "logoDark": "https://a.espncdn.com/guid/48d23631-a4e1-3e2f-9dfb-18d663cbb5e1/logos/default-dark.png"
+       },
+       "score": "0",
+       "linescores": [
+        {
+         "value": 0,
+         "displayValue": "0",
+         "period": 1
+        }
+       ],
+       "statistics": [],
+       "hits": 3,
+       "errors": 3,
+       "records": [
+        {
+         "name": "overall",
+         "abbreviation": "Ytd",
+         "type": "total",
+         "summary": "31-23"
+        }
+       ]
+      }
+     ],
+     "notes": [
+      {
+       "type": "event",
+       "headline": "Conference USA Tournament"
+      }
+     ],
+     "status": {
+      "period": 7,
+      "type": {
+       "id": "3",
+       "name": "STATUS_FINAL",
+       "state": "post",
+       "completed": true,
+       "description": "Final",
+       "detail": "Final",
+       "shortDetail": "Final",
+       "altDetail": "Final"
+      }
+     },
+     "broadcasts": [
+      {
+       "market": "national",
+       "names": [
+        "ESPN+"
+       ]
+      }
+     ],
+     "format": {
+      "regulation": {
+       "periods": 7
+      }
+     },
+     "startDate": "2026-05-07T16:00Z",
+     "broadcast": "ESPN+",
+     "geoBroadcasts": [
+      {
+       "type": {
+        "id": "4",
+        "shortName": "Streaming"
+       },
+       "market": {
+        "id": "1",
+        "type": "National"
+       },
+       "media": {
+        "shortName": "ESPN+",
+        "logo": "https://a.espncdn.com/guid/322a7e47-3cdb-3b5c-ab1b-678e1f2c27e5/logos/default.png",
+        "darkLogo": "https://a.espncdn.com/guid/322a7e47-3cdb-3b5c-ab1b-678e1f2c27e5/logos/default-dark.png"
+       },
+       "lang": "en",
+       "region": "us"
+      }
+     ],
+     "highlights": []
+    }
+   ],
+   "links": [],
+   "status": {
+    "period": 7,
+    "type": {
+     "id": "3",
+     "name": "STATUS_FINAL",
+     "state": "post",
+     "completed": true,
+     "description": "Final",
+     "detail": "Final",
+     "shortDetail": "Final",
+     "altDetail": "Final"
+    }
+   }
+  },
+  {
+   "id": "401870666",
+   "uid": "s:1~l:102~e:401870666",
+   "date": "2026-05-07T19:15Z",
+   "name": "Liberty Flames at Western Kentucky Hilltoppers",
+   "shortName": "LIB @ WKU",
+   "season": {
+    "year": 2026,
+    "type": 2,
+    "slug": "regular-season"
+   },
+   "competitions": [
+    {
+     "id": "401870666",
+     "uid": "s:1~l:102~e:401870666~c:401870666",
+     "date": "2026-05-07T19:15Z",
+     "attendance": 0,
+     "timeValid": true,
+     "neutralSite": true,
+     "conferenceCompetition": false,
+     "playByPlayAvailable": false,
+     "recent": false,
+     "wasSuspended": false,
+     "competitors": [
+      {
+       "id": "496",
+       "uid": "s:1~l:102~t:496",
+       "type": "team",
+       "order": 0,
+       "homeAway": "home",
+       "winner": false,
+       "team": {
+        "id": "496",
+        "uid": "s:1~l:102~t:496",
+        "location": "Western Kentucky",
+        "name": "Hilltoppers",
+        "abbreviation": "WKU",
+        "displayName": "Western Kentucky Hilltoppers",
+        "shortDisplayName": "Western KY",
+        "color": "000000",
+        "isActive": true,
+        "links": [],
+        "logo": "https://a.espncdn.com/guid/035bb5a3-5f5b-3cf5-bcc6-5e7c257a63cb/logos/default.png",
+        "logoDark": "https://a.espncdn.com/guid/035bb5a3-5f5b-3cf5-bcc6-5e7c257a63cb/logos/default-dark.png"
+       },
+       "score": "0",
+       "linescores": [],
+       "statistics": [],
+       "hits": 2,
+       "errors": 0,
+       "records": [
+        {
+         "name": "overall",
+         "abbreviation": "Ytd",
+         "type": "total",
+         "summary": "37-13"
+        }
+       ]
+      },
+      {
+       "id": "584",
+       "uid": "s:1~l:102~t:584",
+       "type": "team",
+       "order": 1,
+       "homeAway": "away",
+       "winner": true,
+       "team": {
+        "id": "584",
+        "uid": "s:1~l:102~t:584",
+        "location": "Liberty",
+        "name": "Flames",
+        "abbreviation": "LIB",
+        "displayName": "Liberty Flames",
+        "shortDisplayName": "Liberty",
+        "color": "000073",
+        "isActive": true,
+        "links": [],
+        "logo": "https://a.espncdn.com/guid/c45ef4ff-25c9-36b9-a660-9a9c4b1aea4a/logos/default.png",
+        "logoDark": "https://a.espncdn.com/guid/c45ef4ff-25c9-36b9-a660-9a9c4b1aea4a/logos/default-dark.png"
+       },
+       "score": "3",
+       "linescores": [
+        {
+         "value": 0,
+         "displayValue": "0",
+         "period": 1
+        }
+       ],
+       "statistics": [],
+       "hits": 10,
+       "errors": 0,
+       "records": [
+        {
+         "name": "overall",
+         "abbreviation": "Ytd",
+         "type": "total",
+         "summary": "28-27"
+        }
+       ]
+      }
+     ],
+     "notes": [
+      {
+       "type": "event",
+       "headline": "Conference USA Tournament"
+      }
+     ],
+     "status": {
+      "period": 7,
+      "type": {
+       "id": "3",
+       "name": "STATUS_FINAL",
+       "state": "post",
+       "completed": true,
+       "description": "Final",
+       "detail": "Final",
+       "shortDetail": "Final",
+       "altDetail": "Final"
+      }
+     },
+     "broadcasts": [
+      {
+       "market": "national",
+       "names": [
+        "ESPN+"
+       ]
+      }
+     ],
+     "format": {
+      "regulation": {
+       "periods": 7
+      }
+     },
+     "startDate": "2026-05-07T19:15Z",
+     "broadcast": "ESPN+",
+     "geoBroadcasts": [
+      {
+       "type": {
+        "id": "4",
+        "shortName": "Streaming"
+       },
+       "market": {
+        "id": "1",
+        "type": "National"
+       },
+       "media": {
+        "shortName": "ESPN+",
+        "logo": "https://a.espncdn.com/guid/322a7e47-3cdb-3b5c-ab1b-678e1f2c27e5/logos/default.png",
+        "darkLogo": "https://a.espncdn.com/guid/322a7e47-3cdb-3b5c-ab1b-678e1f2c27e5/logos/default-dark.png"
+       },
+       "lang": "en",
+       "region": "us"
+      }
+     ],
+     "highlights": []
+    }
+   ],
+   "links": [],
+   "status": {
+    "period": 7,
+    "type": {
+     "id": "3",
+     "name": "STATUS_FINAL",
+     "state": "post",
+     "completed": true,
+     "description": "Final",
+     "detail": "Final",
+     "shortDetail": "Final",
+     "altDetail": "Final"
+    }
+   }
+  },
+  {
+   "id": "401870667",
+   "uid": "s:1~l:102~e:401870667",
+   "date": "2026-05-07T21:00Z",
+   "name": "Louisiana Tech Bulldogs at New Mexico State Aggies",
+   "shortName": "LT @ NMSU",
+   "season": {
+    "year": 2026,
+    "type": 2,
+    "slug": "regular-season"
+   },
+   "competitions": [
+    {
+     "id": "401870667",
+     "uid": "s:1~l:102~e:401870667~c:401870667",
+     "date": "2026-05-07T21:00Z",
+     "attendance": 0,
+     "timeValid": true,
+     "neutralSite": true,
+     "conferenceCompetition": false,
+     "playByPlayAvailable": false,
+     "recent": false,
+     "wasSuspended": false,
+     "competitors": [
+      {
+       "id": "515",
+       "uid": "s:1~l:102~t:515",
+       "type": "team",
+       "order": 0,
+       "homeAway": "home",
+       "winner": false,
+       "team": {
+        "id": "515",
+        "uid": "s:1~l:102~t:515",
+        "location": "New Mexico State",
+        "name": "Aggies",
+        "abbreviation": "NMSU",
+        "displayName": "New Mexico State Aggies",
+        "shortDisplayName": "New Mexico St",
+        "color": "730000",
+        "isActive": true,
+        "links": [],
+        "logo": "https://a.espncdn.com/guid/350311ea-ba0e-37cd-981a-d5e9a82f4c0a/logos/default.png",
+        "logoDark": "https://a.espncdn.com/guid/350311ea-ba0e-37cd-981a-d5e9a82f4c0a/logos/default-dark.png"
+       },
+       "score": "1",
+       "linescores": [],
+       "statistics": [],
+       "hits": 5,
+       "errors": 1,
+       "records": [
+        {
+         "name": "overall",
+         "abbreviation": "Ytd",
+         "type": "total",
+         "summary": "27-27"
+        }
+       ]
+      },
+      {
+       "id": "585",
+       "uid": "s:1~l:102~t:585",
+       "type": "team",
+       "order": 1,
+       "homeAway": "away",
+       "winner": true,
+       "team": {
+        "id": "585",
+        "uid": "s:1~l:102~t:585",
+        "location": "Louisiana Tech",
+        "name": "Bulldogs",
+        "abbreviation": "LT",
+        "displayName": "Louisiana Tech Bulldogs",
+        "shortDisplayName": "Louisiana Tech",
+        "color": "3129E7",
+        "isActive": true,
+        "links": [],
+        "logo": "https://a.espncdn.com/guid/997bf2cc-28b3-332d-ac78-2741d27970db/logos/default.png",
+        "logoDark": "https://a.espncdn.com/guid/997bf2cc-28b3-332d-ac78-2741d27970db/logos/default-dark.png"
+       },
+       "score": "3",
+       "linescores": [
+        {
+         "value": 0,
+         "displayValue": "0",
+         "period": 1
+        }
+       ],
+       "statistics": [],
+       "hits": 12,
+       "errors": 0,
+       "records": [
+        {
+         "name": "overall",
+         "abbreviation": "Ytd",
+         "type": "total",
+         "summary": "31-24"
+        }
+       ]
+      }
+     ],
+     "notes": [
+      {
+       "type": "event",
+       "headline": "Conference USA Tournament"
+      }
+     ],
+     "status": {
+      "period": 11,
+      "type": {
+       "id": "3",
+       "name": "STATUS_FINAL",
+       "state": "post",
+       "completed": true,
+       "description": "Final",
+       "detail": "Final/11",
+       "shortDetail": "Final/11",
+       "altDetail": "Final"
+      }
+     },
+     "broadcasts": [
+      {
+       "market": "national",
+       "names": [
+        "ESPN+"
+       ]
+      }
+     ],
+     "format": {
+      "regulation": {
+       "periods": 7
+      }
+     },
+     "startDate": "2026-05-07T21:00Z",
+     "broadcast": "ESPN+",
+     "geoBroadcasts": [
+      {
+       "type": {
+        "id": "4",
+        "shortName": "Streaming"
+       },
+       "market": {
+        "id": "1",
+        "type": "National"
+       },
+       "media": {
+        "shortName": "ESPN+",
+        "logo": "https://a.espncdn.com/guid/322a7e47-3cdb-3b5c-ab1b-678e1f2c27e5/logos/default.png",
+        "darkLogo": "https://a.espncdn.com/guid/322a7e47-3cdb-3b5c-ab1b-678e1f2c27e5/logos/default-dark.png"
+       },
+       "lang": "en",
+       "region": "us"
+      }
+     ],
+     "highlights": []
+    }
+   ],
+   "links": [],
+   "status": {
+    "period": 11,
+    "type": {
+     "id": "3",
+     "name": "STATUS_FINAL",
+     "state": "post",
+     "completed": true,
+     "description": "Final",
+     "detail": "Final/11",
+     "shortDetail": "Final/11",
+     "altDetail": "Final"
+    }
+   }
+  },
+  {
+   "id": "401870668",
+   "uid": "s:1~l:102~e:401870668",
+   "date": "2026-05-08T00:30Z",
+   "name": "Delaware Blue Hens at Western Kentucky Hilltoppers",
+   "shortName": "DEL @ WKU",
+   "season": {
+    "year": 2026,
+    "type": 2,
+    "slug": "regular-season"
+   },
+   "competitions": [
+    {
+     "id": "401870668",
+     "uid": "s:1~l:102~e:401870668~c:401870668",
+     "date": "2026-05-08T00:30Z",
+     "attendance": 0,
+     "timeValid": true,
+     "neutralSite": true,
+     "conferenceCompetition": false,
+     "playByPlayAvailable": false,
+     "recent": false,
+     "wasSuspended": false,
+     "competitors": [
+      {
+       "id": "496",
+       "uid": "s:1~l:102~t:496",
+       "type": "team",
+       "order": 0,
+       "homeAway": "home",
+       "winner": true,
+       "team": {
+        "id": "496",
+        "uid": "s:1~l:102~t:496",
+        "location": "Western Kentucky",
+        "name": "Hilltoppers",
+        "abbreviation": "WKU",
+        "displayName": "Western Kentucky Hilltoppers",
+        "shortDisplayName": "Western KY",
+        "color": "000000",
+        "isActive": true,
+        "links": [],
+        "logo": "https://a.espncdn.com/guid/035bb5a3-5f5b-3cf5-bcc6-5e7c257a63cb/logos/default.png",
+        "logoDark": "https://a.espncdn.com/guid/035bb5a3-5f5b-3cf5-bcc6-5e7c257a63cb/logos/default-dark.png"
+       },
+       "score": "4",
+       "statistics": [],
+       "hits": 7,
+       "errors": 1,
+       "records": [
+        {
+         "name": "overall",
+         "abbreviation": "Ytd",
+         "type": "total",
+         "summary": "38-13"
+        }
+       ]
+      },
+      {
+       "id": "693",
+       "uid": "s:1~l:102~t:693",
+       "type": "team",
+       "order": 1,
+       "homeAway": "away",
+       "winner": false,
+       "team": {
+        "id": "693",
+        "uid": "s:1~l:102~t:693",
+        "location": "Delaware",
+        "name": "Blue Hens",
+        "abbreviation": "DEL",
+        "displayName": "Delaware Blue Hens",
+        "shortDisplayName": "Delaware",
+        "color": "285998",
+        "isActive": true,
+        "links": [],
+        "logo": "https://a.espncdn.com/guid/48d23631-a4e1-3e2f-9dfb-18d663cbb5e1/logos/default.png",
+        "logoDark": "https://a.espncdn.com/guid/48d23631-a4e1-3e2f-9dfb-18d663cbb5e1/logos/default-dark.png"
+       },
+       "score": "3",
+       "statistics": [],
+       "hits": 4,
+       "errors": 0,
+       "records": [
+        {
+         "name": "overall",
+         "abbreviation": "Ytd",
+         "type": "total",
+         "summary": "31-24"
+        }
+       ]
+      }
+     ],
+     "notes": [
+      {
+       "type": "event",
+       "headline": "Conference USA Tournament"
+      }
+     ],
+     "status": {
+      "period": 7,
+      "type": {
+       "id": "3",
+       "name": "STATUS_FINAL",
+       "state": "post",
+       "completed": true,
+       "description": "Final",
+       "detail": "Final",
+       "shortDetail": "Final",
+       "altDetail": "Final"
+      }
+     },
+     "broadcasts": [
+      {
+       "market": "national",
+       "names": [
+        "ESPN+"
+       ]
+      }
+     ],
+     "format": {
+      "regulation": {
+       "periods": 7
+      }
+     },
+     "startDate": "2026-05-08T00:30Z",
+     "broadcast": "ESPN+",
+     "geoBroadcasts": [
+      {
+       "type": {
+        "id": "4",
+        "shortName": "Streaming"
+       },
+       "market": {
+        "id": "1",
+        "type": "National"
+       },
+       "media": {
+        "shortName": "ESPN+",
+        "logo": "https://a.espncdn.com/guid/322a7e47-3cdb-3b5c-ab1b-678e1f2c27e5/logos/default.png",
+        "darkLogo": "https://a.espncdn.com/guid/322a7e47-3cdb-3b5c-ab1b-678e1f2c27e5/logos/default-dark.png"
+       },
+       "lang": "en",
+       "region": "us"
+      }
+     ],
+     "highlights": []
+    }
+   ],
+   "links": [],
+   "status": {
+    "period": 7,
+    "type": {
+     "id": "3",
+     "name": "STATUS_FINAL",
+     "state": "post",
+     "completed": true,
+     "description": "Final",
+     "detail": "Final",
+     "shortDetail": "Final",
+     "altDetail": "Final"
+    }
+   }
+  }
+ ],
+ "provider": {
+  "id": "100",
+  "name": "Draft Kings",
+  "displayName": "Draft Kings",
+  "priority": 1
+ },
+ "eventsDate": {
+  "date": "2026-05-07T16:00Z",
+  "seasonType": 2
+ }
+}

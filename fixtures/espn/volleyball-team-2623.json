@@ -1,0 +1,514 @@
+{
+ "team": {
+  "abbreviation": "MOST",
+  "alternateColor": "e8e8e8",
+  "color": "4A0010",
+  "displayName": "Missouri State Bears",
+  "groups": {
+   "id": "90",
+   "isConference": false,
+   "parent": {
+    "id": "91"
+   }
+  },
+  "id": "2623",
+  "isActive": true,
+  "location": "Missouri State",
+  "logos": [
+   {
+    "alt": "",
+    "height": 500,
+    "href": "https://a.espncdn.com/i/teamlogos/ncaa/500/2623.png",
+    "rel": [
+     "full",
+     "default"
+    ],
+    "width": 500
+   },
+   {
+    "alt": "",
+    "height": 500,
+    "href": "https://a.espncdn.com/i/teamlogos/ncaa/500-dark/2623.png",
+    "rel": [
+     "full",
+     "dark"
+    ],
+    "width": 500
+   },
+   {
+    "alt": "",
+    "height": 4096,
+    "href": "https://a.espncdn.com/guid/bde5af94-4743-3785-8d42-83785bb2d48b/logos/primary_logo_on_white_color.png",
+    "rel": [
+     "full",
+     "primary_logo_on_white_color"
+    ],
+    "width": 4096
+   },
+   {
+    "alt": "",
+    "height": 4096,
+    "href": "https://a.espncdn.com/guid/bde5af94-4743-3785-8d42-83785bb2d48b/logos/primary_logo_on_black_color.png",
+    "rel": [
+     "full",
+     "primary_logo_on_black_color"
+    ],
+    "width": 4096
+   },
+   {
+    "alt": "",
+    "height": 4096,
+    "href": "https://a.espncdn.com/guid/bde5af94-4743-3785-8d42-83785bb2d48b/logos/primary_logo_on_primary_color.png",
+    "rel": [
+     "full",
+     "primary_logo_on_primary_color"
+    ],
+    "width": 4096
+   },
+   {
+    "alt": "",
+    "height": 4096,
+    "href": "https://a.espncdn.com/guid/bde5af94-4743-3785-8d42-83785bb2d48b/logos/primary_logo_on_secondary_color.png",
+    "rel": [
+     "full",
+     "primary_logo_on_secondary_color"
+    ],
+    "width": 4096
+   },
+   {
+    "alt": "",
+    "height": 4096,
+    "href": "https://a.espncdn.com/guid/bde5af94-4743-3785-8d42-83785bb2d48b/logos/primary_logo_black.png",
+    "rel": [
+     "full",
+     "primary_logo_black"
+    ],
+    "width": 4096
+   },
+   {
+    "alt": "",
+    "height": 4096,
+    "href": "https://a.espncdn.com/guid/bde5af94-4743-3785-8d42-83785bb2d48b/logos/primary_logo_white.png",
+    "rel": [
+     "full",
+     "primary_logo_white"
+    ],
+    "width": 4096
+   },
+   {
+    "alt": "",
+    "height": 4096,
+    "href": "https://a.espncdn.com/guid/bde5af94-4743-3785-8d42-83785bb2d48b/logos/secondary_logo_on_white_color.png",
+    "rel": [
+     "full",
+     "secondary_logo_on_white_color"
+    ],
+    "width": 4096
+   },
+   {
+    "alt": "",
+    "height": 4096,
+    "href": "https://a.espncdn.com/guid/bde5af94-4743-3785-8d42-83785bb2d48b/logos/secondary_logo_on_black_color.png",
+    "rel": [
+     "full",
+     "secondary_logo_on_black_color"
+    ],
+    "width": 4096
+   },
+   {
+    "alt": "",
+    "height": 4096,
+    "href": "https://a.espncdn.com/guid/bde5af94-4743-3785-8d42-83785bb2d48b/logos/secondary_logo_on_primary_color.png",
+    "rel": [
+     "full",
+     "secondary_logo_on_primary_color"
+    ],
+    "width": 4096
+   },
+   {
+    "alt": "",
+    "height": 4096,
+    "href": "https://a.espncdn.com/guid/bde5af94-4743-3785-8d42-83785bb2d48b/logos/secondary_logo_on_secondary_color.png",
+    "rel": [
+     "full",
+     "secondary_logo_on_secondary_color"
+    ],
+    "width": 4096
+   },
+   {
+    "alt": "",
+    "height": 4096,
+    "href": "https://a.espncdn.com/guid/bde5af94-4743-3785-8d42-83785bb2d48b/logos/secondary_logo_black.png",
+    "rel": [
+     "full",
+     "secondary_logo_black"
+    ],
+    "width": 4096
+   },
+   {
+    "alt": "",
+    "height": 4096,
+    "href": "https://a.espncdn.com/guid/bde5af94-4743-3785-8d42-83785bb2d48b/logos/secondary_logo_white.png",
+    "rel": [
+     "full",
+     "secondary_logo_white"
+    ],
+    "width": 4096
+   }
+  ],
+  "name": "Bears",
+  "nickname": "Missouri St",
+  "record": {
+   "items": [
+    {
+     "description": "Overall Record",
+     "stats": [
+      {
+       "name": "OTWins",
+       "value": 0
+      },
+      {
+       "name": "losses",
+       "value": 8
+      },
+      {
+       "name": "points",
+       "value": 11
+      },
+      {
+       "name": "homeWins",
+       "value": 10
+      },
+      {
+       "name": "pointDifferential",
+       "value": 0
+      },
+      {
+       "name": "gamesPlayed",
+       "value": 30
+      },
+      {
+       "name": "leagueWinPercent",
+       "value": 0.75
+      },
+      {
+       "name": "roadWins",
+       "value": 7
+      },
+      {
+       "name": "wins",
+       "value": 22
+      },
+      {
+       "name": "pointsFor",
+       "value": 0
+      },
+      {
+       "name": "streak",
+       "value": 0
+      },
+      {
+       "name": "divisionLosses",
+       "value": 0
+      },
+      {
+       "name": "divisionWins",
+       "value": 0
+      },
+      {
+       "name": "avgPointsFor",
+       "value": 0
+      },
+      {
+       "name": "playoffSeed",
+       "value": 2
+      },
+      {
+       "name": "divisionWinPercent",
+       "value": 0
+      },
+      {
+       "name": "pointsAgainst",
+       "value": 0
+      },
+      {
+       "name": "gamesBehind",
+       "value": 0
+      },
+      {
+       "name": "avgPointsAgainst",
+       "value": 0
+      },
+      {
+       "name": "ties",
+       "value": 0
+      },
+      {
+       "name": "OTLosses",
+       "value": 0
+      },
+      {
+       "name": "divisionTies",
+       "value": 0
+      },
+      {
+       "name": "homeTies",
+       "value": 0
+      },
+      {
+       "name": "homeLosses",
+       "value": 1
+      },
+      {
+       "name": "roadTies",
+       "value": 0
+      },
+      {
+       "name": "roadLosses",
+       "value": 4
+      },
+      {
+       "name": "winPercent",
+       "value": 0.73333335
+      }
+     ],
+     "summary": "22-8",
+     "type": "total"
+    },
+    {
+     "description": "Home Record",
+     "stats": [
+      {
+       "name": "OTWins",
+       "value": 0
+      },
+      {
+       "name": "losses",
+       "value": 1
+      },
+      {
+       "name": "points",
+       "value": 11
+      },
+      {
+       "name": "homeWins",
+       "value": 10
+      },
+      {
+       "name": "pointDifferential",
+       "value": 0
+      },
+      {
+       "name": "gamesPlayed",
+       "value": 11
+      },
+      {
+       "name": "leagueWinPercent",
+       "value": 0.875
+      },
+      {
+       "name": "roadWins",
+       "value": 0
+      },
+      {
+       "name": "wins",
+       "value": 10
+      },
+      {
+       "name": "pointsFor",
+       "value": 0
+      },
+      {
+       "name": "streak",
+       "value": 0
+      },
+      {
+       "name": "divisionLosses",
+       "value": 0
+      },
+      {
+       "name": "divisionWins",
+       "value": 0
+      },
+      {
+       "name": "avgPointsFor",
+       "value": 0
+      },
+      {
+       "name": "playoffSeed",
+       "value": 2
+      },
+      {
+       "name": "divisionWinPercent",
+       "value": 0
+      },
+      {
+       "name": "pointsAgainst",
+       "value": 0
+      },
+      {
+       "name": "gamesBehind",
+       "value": 0
+      },
+      {
+       "name": "avgPointsAgainst",
+       "value": 0
+      },
+      {
+       "name": "ties",
+       "value": 0
+      },
+      {
+       "name": "OTLosses",
+       "value": 0
+      },
+      {
+       "name": "divisionTies",
+       "value": 0
+      },
+      {
+       "name": "homeTies",
+       "value": 0
+      },
+      {
+       "name": "homeLosses",
+       "value": 1
+      },
+      {
+       "name": "roadTies",
+       "value": 0
+      },
+      {
+       "name": "roadLosses",
+       "value": 0
+      },
+      {
+       "name": "winPercent",
+       "value": 0.90909094
+      }
+     ],
+     "summary": "10-1",
+     "type": "home"
+    },
+    {
+     "description": "Away Record",
+     "stats": [
+      {
+       "name": "OTWins",
+       "value": 0
+      },
+      {
+       "name": "losses",
+       "value": 4
+      },
+      {
+       "name": "points",
+       "value": 11
+      },
+      {
+       "name": "homeWins",
+       "value": 0
+      },
+      {
+       "name": "pointDifferential",
+       "value": 0
+      },
+      {
+       "name": "gamesPlayed",
+       "value": 11
+      },
+      {
+       "name": "leagueWinPercent",
+       "value": 0.625
+      },
+      {
+       "name": "roadWins",
+       "value": 7
+      },
+      {
+       "name": "wins",
+       "value": 7
+      },
+      {
+       "name": "pointsFor",
+       "value": 0
+      },
+      {
+       "name": "streak",
+       "value": 0
+      },
+      {
+       "name": "divisionLosses",
+       "value": 0
+      },
+      {
+       "name": "divisionWins",
+       "value": 0
+      },
+      {
+       "name": "avgPointsFor",
+       "value": 0
+      },
+      {
+       "name": "playoffSeed",
+       "value": 2
+      },
+      {
+       "name": "divisionWinPercent",
+       "value": 0
+      },
+      {
+       "name": "pointsAgainst",
+       "value": 0
+      },
+      {
+       "name": "gamesBehind",
+       "value": 0
+      },
+      {
+       "name": "avgPointsAgainst",
+       "value": 0
+      },
+      {
+       "name": "ties",
+       "value": 0
+      },
+      {
+       "name": "OTLosses",
+       "value": 0
+      },
+      {
+       "name": "divisionTies",
+       "value": 0
+      },
+      {
+       "name": "homeTies",
+       "value": 0
+      },
+      {
+       "name": "homeLosses",
+       "value": 0
+      },
+      {
+       "name": "roadTies",
+       "value": 0
+      },
+      {
+       "name": "roadLosses",
+       "value": 4
+      },
+      {
+       "name": "winPercent",
+       "value": 0.6363636
+      }
+     ],
+     "summary": "7-4",
+     "type": "road"
+    }
+   ]
+  },
+  "shortDisplayName": "Missouri St",
+  "slug": "missouri-state-bears",
+  "uid": "s:400~l:402~t:2623"
+ }
+}

@@ -1,0 +1,408 @@
+{
+ "team": {
+  "abbreviation": "WKU",
+  "alternateColor": "ffffff",
+  "color": "e13a3e",
+  "displayName": "Western Kentucky Hilltoppers",
+  "groups": {
+   "id": "12",
+   "isConference": true,
+   "parent": {
+    "id": "80"
+   }
+  },
+  "id": "98",
+  "isActive": true,
+  "links": [
+   {
+    "href": "https://www.espn.com/college-football/team/_/id/98/western-kentucky-hilltoppers",
+    "isExternal": false,
+    "isPremium": false,
+    "language": "en-US",
+    "rel": [
+     "clubhouse",
+     "desktop",
+     "team"
+    ],
+    "shortText": "Clubhouse",
+    "text": "Clubhouse"
+   },
+   {
+    "href": "https://www.espn.com/college-football/team/_/id/98/western-kentucky-hilltoppers",
+    "isExternal": false,
+    "isPremium": false,
+    "language": "en-US",
+    "rel": [
+     "clubhouse",
+     "mobile",
+     "team"
+    ],
+    "shortText": "Clubhouse",
+    "text": "Clubhouse"
+   },
+   {
+    "href": "https://www.espn.com/college-football/team/roster/_/id/98",
+    "isExternal": false,
+    "isPremium": false,
+    "language": "en-US",
+    "rel": [
+     "roster",
+     "desktop",
+     "team"
+    ],
+    "shortText": "Roster",
+    "text": "Roster"
+   },
+   {
+    "href": "sportscenter://x-callback-url/showClubhouse?uid=s:20~l:23~t:98&section=roster",
+    "isExternal": false,
+    "isPremium": false,
+    "language": "en-US",
+    "rel": [
+     "roster",
+     "sportscenter",
+     "app",
+     "team"
+    ],
+    "shortText": "Roster",
+    "text": "Roster"
+   },
+   {
+    "href": "https://www.espn.com/college-football/team/stats/_/id/98",
+    "isExternal": false,
+    "isPremium": false,
+    "language": "en-US",
+    "rel": [
+     "stats",
+     "desktop",
+     "team"
+    ],
+    "shortText": "Statistics",
+    "text": "Statistics"
+   },
+   {
+    "href": "sportscenter://x-callback-url/showClubhouse?uid=s:20~l:23~t:98&section=stats",
+    "isExternal": false,
+    "isPremium": false,
+    "language": "en-US",
+    "rel": [
+     "stats",
+     "sportscenter",
+     "app",
+     "team"
+    ],
+    "shortText": "Statistics",
+    "text": "Statistics"
+   },
+   {
+    "href": "https://www.espn.com/college-football/team/schedule/_/id/98",
+    "isExternal": false,
+    "isPremium": false,
+    "language": "en-US",
+    "rel": [
+     "schedule",
+     "desktop",
+     "team"
+    ],
+    "shortText": "Schedule",
+    "text": "Schedule"
+   },
+   {
+    "href": "sportscenter://x-callback-url/showClubhouse?uid=s:20~l:23~t:98&section=scores",
+    "isExternal": false,
+    "isPremium": false,
+    "language": "en-US",
+    "rel": [
+     "schedule",
+     "sportscenter",
+     "app",
+     "team"
+    ],
+    "shortText": "Schedule",
+    "text": "Schedule"
+   },
+   {
+    "href": "https://www.vividseats.com/western-kentucky-hilltoppers-football-tickets--sports-ncaa-football/performer/1271?wsUser=717",
+    "isExternal": true,
+    "isPremium": false,
+    "language": "en-US",
+    "rel": [
+     "tickets",
+     "desktop",
+     "team"
+    ],
+    "shortText": "Tickets",
+    "text": "Tickets"
+   },
+   {
+    "href": "https://www.espn.com/college-football/awards/_/team/98",
+    "isExternal": false,
+    "isPremium": false,
+    "language": "en-US",
+    "rel": [
+     "awards",
+     "desktop",
+     "team"
+    ],
+    "shortText": "Awards",
+    "text": "Awards"
+   }
+  ],
+  "location": "Western Kentucky",
+  "logos": [
+   {
+    "alt": "",
+    "height": 500,
+    "href": "https://a.espncdn.com/i/teamlogos/ncaa/500/98.png",
+    "rel": [
+     "full",
+     "default"
+    ],
+    "width": 500
+   },
+   {
+    "alt": "",
+    "height": 500,
+    "href": "https://a.espncdn.com/i/teamlogos/ncaa/500-dark/98.png",
+    "rel": [
+     "full",
+     "dark"
+    ],
+    "width": 500
+   },
+   {
+    "alt": "",
+    "height": 4096,
+    "href": "https://a.espncdn.com/guid/c040b0cf-ecec-ea8d-c2c6-e32eaf01fec9/logos/primary_logo_on_white_color.png",
+    "rel": [
+     "full",
+     "primary_logo_on_white_color"
+    ],
+    "width": 4096
+   },
+   {
+    "alt": "",
+    "height": 4096,
+    "href": "https://a.espncdn.com/guid/c040b0cf-ecec-ea8d-c2c6-e32eaf01fec9/logos/primary_logo_on_black_color.png",
+    "rel": [
+     "full",
+     "primary_logo_on_black_color"
+    ],
+    "width": 4096
+   },
+   {
+    "alt": "",
+    "height": 4096,
+    "href": "https://a.espncdn.com/guid/c040b0cf-ecec-ea8d-c2c6-e32eaf01fec9/logos/primary_logo_on_primary_color.png",
+    "rel": [
+     "full",
+     "primary_logo_on_primary_color"
+    ],
+    "width": 4096
+   },
+   {
+    "alt": "",
+    "height": 4096,
+    "href": "https://a.espncdn.com/guid/c040b0cf-ecec-ea8d-c2c6-e32eaf01fec9/logos/primary_logo_on_secondary_color.png",
+    "rel": [
+     "full",
+     "primary_logo_on_secondary_color"
+    ],
+    "width": 4096
+   },
+   {
+    "alt": "",
+    "height": 4096,
+    "href": "https://a.espncdn.com/guid/c040b0cf-ecec-ea8d-c2c6-e32eaf01fec9/logos/primary_logo_black.png",
+    "rel": [
+     "full",
+     "primary_logo_black"
+    ],
+    "width": 4096
+   },
+   {
+    "alt": "",
+    "height": 4096,
+    "href": "https://a.espncdn.com/guid/c040b0cf-ecec-ea8d-c2c6-e32eaf01fec9/logos/primary_logo_white.png",
+    "rel": [
+     "full",
+     "primary_logo_white"
+    ],
+    "width": 4096
+   },
+   {
+    "alt": "",
+    "height": 4096,
+    "href": "https://a.espncdn.com/guid/c040b0cf-ecec-ea8d-c2c6-e32eaf01fec9/logos/secondary_logo_on_white_color.png",
+    "rel": [
+     "full",
+     "secondary_logo_on_white_color"
+    ],
+    "width": 4096
+   },
+   {
+    "alt": "",
+    "height": 4096,
+    "href": "https://a.espncdn.com/guid/c040b0cf-ecec-ea8d-c2c6-e32eaf01fec9/logos/secondary_logo_on_black_color.png",
+    "rel": [
+     "full",
+     "secondary_logo_on_black_color"
+    ],
+    "width": 4096
+   },
+   {
+    "alt": "",
+    "height": 4096,
+    "href": "https://a.espncdn.com/guid/c040b0cf-ecec-ea8d-c2c6-e32eaf01fec9/logos/secondary_logo_on_primary_color.png",
+    "rel": [
+     "full",
+     "secondary_logo_on_primary_color"
+    ],
+    "width": 4096
+   },
+   {
+    "alt": "",
+    "height": 4096,
+    "href": "https://a.espncdn.com/guid/c040b0cf-ecec-ea8d-c2c6-e32eaf01fec9/logos/secondary_logo_on_secondary_color.png",
+    "rel": [
+     "full",
+     "secondary_logo_on_secondary_color"
+    ],
+    "width": 4096
+   },
+   {
+    "alt": "",
+    "height": 4096,
+    "href": "https://a.espncdn.com/guid/c040b0cf-ecec-ea8d-c2c6-e32eaf01fec9/logos/secondary_logo_black.png",
+    "rel": [
+     "full",
+     "secondary_logo_black"
+    ],
+    "width": 4096
+   },
+   {
+    "alt": "",
+    "height": 4096,
+    "href": "https://a.espncdn.com/guid/c040b0cf-ecec-ea8d-c2c6-e32eaf01fec9/logos/secondary_logo_white.png",
+    "rel": [
+     "full",
+     "secondary_logo_white"
+    ],
+    "width": 4096
+   }
+  ],
+  "name": "Hilltoppers",
+  "nickname": "Western KY",
+  "record": {
+   "items": [
+    {
+     "description": "Overall Record",
+     "stats": [
+      {
+       "name": "OTLosses",
+       "value": 0
+      },
+      {
+       "name": "OTWins",
+       "value": 0
+      },
+      {
+       "name": "avgPointsAgainst",
+       "value": 33.666668
+      },
+      {
+       "name": "avgPointsFor",
+       "value": 24.25
+      },
+      {
+       "name": "differential",
+       "value": -113
+      },
+      {
+       "name": "divisionWinPercent",
+       "value": 0
+      },
+      {
+       "name": "gamesBehind",
+       "value": 0
+      },
+      {
+       "name": "gamesPlayed",
+       "value": 12
+      },
+      {
+       "name": "leagueWinPercent",
+       "value": 0.375
+      },
+      {
+       "name": "losses",
+       "value": 8
+      },
+      {
+       "name": "playoffSeed",
+       "value": 7
+      },
+      {
+       "name": "pointDifferential",
+       "value": -113
+      },
+      {
+       "name": "points",
+       "value": -2
+      },
+      {
+       "name": "pointsAgainst",
+       "value": 404
+      },
+      {
+       "name": "pointsFor",
+       "value": 291
+      },
+      {
+       "name": "streak",
+       "value": -2
+      },
+      {
+       "name": "ties",
+       "value": 0
+      },
+      {
+       "name": "winPercent",
+       "value": 0.33333334
+      },
+      {
+       "name": "wins",
+       "value": 4
+      },
+      {
+       "name": "divisionLosses",
+       "value": 0
+      },
+      {
+       "name": "divisionRecord",
+       "value": 0
+      },
+      {
+       "name": "divisionTies",
+       "value": 0
+      },
+      {
+       "name": "divisionWins",
+       "value": 0
+      },
+      {
+       "name": "lockedDivRank",
+       "value": 0
+      }
+     ],
+     "summary": "4-8",
+     "type": "total"
+    }
+   ]
+  },
+  "shortDisplayName": "Western KY",
+  "slug": "western-kentucky-hilltoppers",
+  "standingSummary": "7th in CUSA",
+  "uid": "s:20~l:23~t:98"
+ }
+}

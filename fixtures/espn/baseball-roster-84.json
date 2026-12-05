@@ -1,0 +1,2516 @@
+{
+ "timestamp": "2026-12-05T17:43:38Z",
+ "status": "success",
+ "season": {
+  "year": 2026,
+  "displayName": "2025-26",
+  "type": 1,
+  "name": "Preseason"
+ },
+ "athletes": [
+  {
+   "id": "14703",
+   "uid": "s:1~l:14~a:14703",
+   "firstName": "Evan",
+   "lastName": "Acosta",
+   "fullName": "Evan Acosta",
+   "displayName": "Evan Acosta",
+   "shortName": "E. Acosta",
+   "height": 74,
+   "displayHeight": "6' 2\"",
+   "links": [],
+   "birthPlace": {
+    "city": "Batavia",
+    "state": "IL",
+    "country": "United States"
+   },
+   "slug": "evan-acosta",
+   "jersey": "0",
+   "position": {
+    "id": "99",
+    "name": "Unspecified Position",
+    "displayName": "Unspecified Position",
+    "abbreviation": "UN",
+    "leaf": true
+   },
+   "injuries": []
+  },
+  {
+   "id": "17398",
+   "uid": "s:1~l:14~a:17398",
+   "firstName": "Evan",
+   "lastName": "Acosta",
+   "fullName": "Evan Acosta",
+   "displayName": "Evan Acosta",
+   "shortName": "E. Acosta",
+   "links": [],
+   "birthPlace": {},
+   "slug": "evan-acosta",
+   "jersey": "0",
+   "position": {
+    "id": "99",
+    "name": "Unspecified Position",
+    "displayName": "Unspecified Position",
+    "abbreviation": "UN",
+    "leaf": true
+   },
+   "injuries": []
+  },
+  {
+   "id": "8692",
+   "uid": "s:1~l:14~a:8692",
+   "firstName": "Josh",
+   "lastName": "Bartley",
+   "fullName": "Josh Bartley",
+   "displayName": "Josh Bartley",
+   "shortName": "J. Bartley",
+   "height": 69,
+   "displayHeight": "5' 9\"",
+   "links": [],
+   "birthPlace": {
+    "city": "Bowling Green",
+    "state": "KY",
+    "country": "United States"
+   },
+   "slug": "josh-bartley",
+   "jersey": "0",
+   "position": {
+    "id": "99",
+    "name": "Unspecified Position",
+    "displayName": "Unspecified Position",
+    "abbreviation": "UN",
+    "leaf": true
+   },
+   "injuries": [],
+   "bats": {
+    "type": "LEFT",
+    "abbreviation": "L",
+    "displayValue": "Left"
+   },
+   "throws": {
+    "type": "RIGHT",
+    "abbreviation": "R",
+    "displayValue": "Right"
+   }
+  },
+  {
+   "id": "18810",
+   "uid": "s:1~l:14~a:18810",
+   "firstName": "Conner",
+   "lastName": "Boyd",
+   "fullName": "Conner Boyd",
+   "displayName": "Conner Boyd",
+   "shortName": "C. Boyd",
+   "links": [],
+   "birthPlace": {},
+   "slug": "conner-boyd",
+   "jersey": "0",
+   "position": {
+    "id": "99",
+    "name": "Unspecified Position",
+    "displayName": "Unspecified Position",
+    "abbreviation": "UN",
+    "leaf": true
+   },
+   "injuries": []
+  },
+  {
+   "id": "18858",
+   "uid": "s:1~l:14~a:18858",
+   "firstName": "Conner",
+   "lastName": "Boyd",
+   "fullName": "Conner Boyd",
+   "displayName": "Conner Boyd",
+   "shortName": "C. Boyd",
+   "links": [],
+   "birthPlace": {},
+   "slug": "conner-boyd",
+   "jersey": "0",
+   "position": {
+    "id": "99",
+    "name": "Unspecified Position",
+    "displayName": "Unspecified Position",
+    "abbreviation": "UN",
+    "leaf": true
+   },
+   "injuries": []
+  },
+  {
+   "id": "29806",
+   "uid": "s:1~l:14~a:29806",
+   "firstName": "Reese",
+   "lastName": "Brewer",
+   "fullName": "Reese Brewer",
+   "displayName": "Reese Brewer",
+   "shortName": "R. Brewer",
+   "links": [],
+   "birthPlace": {},
+   "slug": "reese-brewer",
+   "jersey": "0",
+   "position": {
+    "id": "99",
+    "name": "Unspecified Position",
+    "displayName": "Unspecified Position",
+    "abbreviation": "UN",
+    "leaf": true
+   },
+   "injuries": []
+  },
+  {
+   "id": "23219",
+   "uid": "s:1~l:14~a:23219",
+   "firstName": "Luke",
+   "lastName": "Brown",
+   "fullName": "Luke Brown",
+   "displayName": "Luke Brown",
+   "shortName": "L. Brown",
+   "links": [],
+   "birthPlace": {},
+   "slug": "luke-brown",
+   "jersey": "0",
+   "position": {
+    "id": "99",
+    "name": "Unspecified Position",
+    "displayName": "Unspecified Position",
+    "abbreviation": "UN",
+    "leaf": true
+   },
+   "injuries": []
+  },
+  {
+   "id": "23220",
+   "uid": "s:1~l:14~a:23220",
+   "firstName": "Nick",
+   "lastName": "Brunson",
+   "fullName": "Nick Brunson",
+   "displayName": "Nick Brunson",
+   "shortName": "N. Brunson",
+   "links": [],
+   "birthPlace": {},
+   "slug": "nick-brunson",
+   "jersey": "0",
+   "position": {
+    "id": "99",
+    "name": "Unspecified Position",
+    "displayName": "Unspecified Position",
+    "abbreviation": "UN",
+    "leaf": true
+   },
+   "injuries": []
+  },
+  {
+   "id": "21804",
+   "uid": "s:1~l:14~a:21804",
+   "firstName": "Colin",
+   "lastName": "Butkiewicz",
+   "fullName": "Colin Butkiewicz",
+   "displayName": "Colin Butkiewicz",
+   "shortName": "C. Butkiewicz",
+   "links": [],
+   "birthPlace": {},
+   "slug": "colin-butkiewicz",
+   "jersey": "0",
+   "position": {
+    "id": "99",
+    "name": "Unspecified Position",
+    "displayName": "Unspecified Position",
+    "abbreviation": "UN",
+    "leaf": true
+   },
+   "injuries": []
+  },
+  {
+   "id": "29201",
+   "uid": "s:1~l:14~a:29201",
+   "firstName": "Reece",
+   "lastName": "Calvert",
+   "fullName": "Reece Calvert",
+   "displayName": "Reece Calvert",
+   "shortName": "R. Calvert",
+   "links": [],
+   "birthPlace": {},
+   "slug": "reece-calvert",
+   "jersey": "0",
+   "position": {
+    "id": "99",
+    "name": "Unspecified Position",
+    "displayName": "Unspecified Position",
+    "abbreviation": "UN",
+    "leaf": true
+   },
+   "injuries": []
+  },
+  {
+   "id": "7287",
+   "uid": "s:1~l:14~a:7287",
+   "firstName": "Ryan",
+   "lastName": "Church",
+   "fullName": "Ryan Church",
+   "displayName": "Ryan Church",
+   "shortName": "R. Church",
+   "links": [],
+   "birthPlace": {},
+   "slug": "ryan-church",
+   "jersey": "0",
+   "position": {
+    "id": "99",
+    "name": "Unspecified Position",
+    "displayName": "Unspecified Position",
+    "abbreviation": "UN",
+    "leaf": true
+   },
+   "injuries": []
+  },
+  {
+   "id": "17399",
+   "uid": "s:1~l:14~a:17399",
+   "firstName": "Jeff",
+   "lastName": "Ciocco",
+   "fullName": "Jeff Ciocco",
+   "displayName": "Jeff Ciocco",
+   "shortName": "J. Ciocco",
+   "links": [],
+   "birthPlace": {},
+   "slug": "jeff-ciocco",
+   "jersey": "0",
+   "position": {
+    "id": "99",
+    "name": "Unspecified Position",
+    "displayName": "Unspecified Position",
+    "abbreviation": "UN",
+    "leaf": true
+   },
+   "injuries": []
+  },
+  {
+   "id": "18811",
+   "uid": "s:1~l:14~a:18811",
+   "firstName": "Jeff",
+   "lastName": "Ciocco",
+   "fullName": "Jeff Ciocco",
+   "displayName": "Jeff Ciocco",
+   "shortName": "J. Ciocco",
+   "links": [],
+   "birthPlace": {},
+   "slug": "jeff-ciocco",
+   "jersey": "0",
+   "position": {
+    "id": "99",
+    "name": "Unspecified Position",
+    "displayName": "Unspecified Position",
+    "abbreviation": "UN",
+    "leaf": true
+   },
+   "injuries": []
+  },
+  {
+   "id": "8575",
+   "uid": "s:1~l:14~a:8575",
+   "firstName": "Leiff",
+   "lastName": "Clarkson",
+   "fullName": "Leiff Clarkson",
+   "displayName": "Leiff Clarkson",
+   "shortName": "L. Clarkson",
+   "height": 71,
+   "displayHeight": "5' 11\"",
+   "links": [],
+   "birthPlace": {
+    "city": "Union",
+    "state": "KY",
+    "country": "United States"
+   },
+   "slug": "leiff-clarkson",
+   "jersey": "0",
+   "position": {
+    "id": "99",
+    "name": "Unspecified Position",
+    "displayName": "Unspecified Position",
+    "abbreviation": "UN",
+    "leaf": true
+   },
+   "injuries": [],
+   "bats": {
+    "type": "RIGHT",
+    "abbreviation": "R",
+    "displayValue": "Right"
+   },
+   "throws": {
+    "type": "RIGHT",
+    "abbreviation": "R",
+    "displayValue": "Right"
+   }
+  },
+  {
+   "id": "17400",
+   "uid": "s:1~l:14~a:17400",
+   "firstName": "Leiff",
+   "lastName": "Clarkson",
+   "fullName": "Leiff Clarkson",
+   "displayName": "Leiff Clarkson",
+   "shortName": "L. Clarkson",
+   "links": [],
+   "birthPlace": {},
+   "slug": "leiff-clarkson",
+   "jersey": "0",
+   "position": {
+    "id": "99",
+    "name": "Unspecified Position",
+    "displayName": "Unspecified Position",
+    "abbreviation": "UN",
+    "leaf": true
+   },
+   "injuries": []
+  },
+  {
+   "id": "8693",
+   "uid": "s:1~l:14~a:8693",
+   "firstName": "Cody",
+   "lastName": "Coll",
+   "fullName": "Cody Coll",
+   "displayName": "Cody Coll",
+   "shortName": "C. Coll",
+   "height": 75,
+   "displayHeight": "6' 3\"",
+   "links": [],
+   "birthPlace": {
+    "city": "Naperville",
+    "state": "IL",
+    "country": "United States"
+   },
+   "slug": "cody-coll",
+   "jersey": "0",
+   "position": {
+    "id": "99",
+    "name": "Unspecified Position",
+    "displayName": "Unspecified Position",
+    "abbreviation": "UN",
+    "leaf": true
+   },
+   "injuries": [],
+   "bats": {
+    "type": "RIGHT",
+    "abbreviation": "R",
+    "displayValue": "Right"
+   },
+   "throws": {
+    "type": "RIGHT",
+    "abbreviation": "R",
+    "displayValue": "Right"
+   }
+  },
+  {
+   "id": "23221",
+   "uid": "s:1~l:14~a:23221",
+   "firstName": "Richard",
+   "lastName": "Constantine",
+   "fullName": "Richard Constantine",
+   "displayName": "Richard Constantine",
+   "shortName": "R. Constantine",
+   "links": [],
+   "birthPlace": {},
+   "slug": "richard-constantine",
+   "jersey": "0",
+   "position": {
+    "id": "99",
+    "name": "Unspecified Position",
+    "displayName": "Unspecified Position",
+    "abbreviation": "UN",
+    "leaf": true
+   },
+   "injuries": []
+  },
+  {
+   "id": "17401",
+   "uid": "s:1~l:14~a:17401",
+   "firstName": "Cody",
+   "lastName": "Cooper",
+   "fullName": "Cody Cooper",
+   "displayName": "Cody Cooper",
+   "shortName": "C. Cooper",
+   "links": [],
+   "birthPlace": {},
+   "slug": "cody-cooper",
+   "jersey": "0",
+   "position": {
+    "id": "99",
+    "name": "Unspecified Position",
+    "displayName": "Unspecified Position",
+    "abbreviation": "UN",
+    "leaf": true
+   },
+   "injuries": []
+  },
+  {
+   "id": "29202",
+   "uid": "s:1~l:14~a:29202",
+   "firstName": "Eric",
+   "lastName": "Crawford",
+   "fullName": "Eric Crawford",
+   "displayName": "Eric Crawford",
+   "shortName": "E. Crawford",
+   "links": [],
+   "birthPlace": {},
+   "slug": "eric-crawford",
+   "jersey": "0",
+   "position": {
+    "id": "99",
+    "name": "Unspecified Position",
+    "displayName": "Unspecified Position",
+    "abbreviation": "UN",
+    "leaf": true
+   },
+   "injuries": []
+  },
+  {
+   "id": "17402",
+   "uid": "s:1~l:14~a:17402",
+   "firstName": "Colie",
+   "lastName": "Currie",
+   "fullName": "Colie Currie",
+   "displayName": "Colie Currie",
+   "shortName": "C. Currie",
+   "links": [],
+   "birthPlace": {},
+   "slug": "colie-currie",
+   "jersey": "0",
+   "position": {
+    "id": "99",
+    "name": "Unspecified Position",
+    "displayName": "Unspecified Position",
+    "abbreviation": "UN",
+    "leaf": true
+   },
+   "injuries": []
+  },
+  {
+   "id": "18812",
+   "uid": "s:1~l:14~a:18812",
+   "firstName": "Colie",
+   "lastName": "Currie",
+   "fullName": "Colie Currie",
+   "displayName": "Colie Currie",
+   "shortName": "C. Currie",
+   "links": [],
+   "birthPlace": {},
+   "slug": "colie-currie",
+   "jersey": "0",
+   "position": {
+    "id": "99",
+    "name": "Unspecified Position",
+    "displayName": "Unspecified Position",
+    "abbreviation": "UN",
+    "leaf": true
+   },
+   "injuries": []
+  },
+  {
+   "id": "7288",
+   "uid": "s:1~l:14~a:7288",
+   "firstName": "Philip",
+   "lastName": "Diedrick",
+   "fullName": "Philip Diedrick",
+   "displayName": "Philip Diedrick",
+   "shortName": "P. Diedrick",
+   "links": [],
+   "birthPlace": {},
+   "slug": "philip-diedrick",
+   "jersey": "0",
+   "position": {
+    "id": "99",
+    "name": "Unspecified Position",
+    "displayName": "Unspecified Position",
+    "abbreviation": "UN",
+    "leaf": true
+   },
+   "injuries": []
+  },
+  {
+   "id": "12919",
+   "uid": "s:1~l:14~a:12919",
+   "firstName": "Steven",
+   "lastName": "DiPuglia",
+   "fullName": "Steven DiPuglia",
+   "displayName": "Steven DiPuglia",
+   "shortName": "S. DiPuglia",
+   "height": 73,
+   "displayHeight": "6' 1\"",
+   "links": [],
+   "birthPlace": {
+    "city": "Pembroke Pines",
+    "state": "FL",
+    "country": "United States"
+   },
+   "slug": "steven-dipuglia",
+   "jersey": "0",
+   "position": {
+    "id": "99",
+    "name": "Unspecified Position",
+    "displayName": "Unspecified Position",
+    "abbreviation": "UN",
+    "leaf": true
+   },
+   "injuries": []
+  },
+  {
+   "id": "17403",
+   "uid": "s:1~l:14~a:17403",
+   "firstName": "Steven",
+   "lastName": "Dipuglia",
+   "fullName": "Steven Dipuglia",
+   "displayName": "Steven Dipuglia",
+   "shortName": "S. Dipuglia",
+   "links": [],
+   "birthPlace": {},
+   "slug": "steven-dipuglia",
+   "jersey": "0",
+   "position": {
+    "id": "99",
+    "name": "Unspecified Position",
+    "displayName": "Unspecified Position",
+    "abbreviation": "UN",
+    "leaf": true
+   },
+   "injuries": []
+  },
+  {
+   "id": "12920",
+   "uid": "s:1~l:14~a:12920",
+   "firstName": "Ty",
+   "lastName": "Downing",
+   "fullName": "Ty Downing",
+   "displayName": "Ty Downing",
+   "shortName": "T. Downing",
+   "links": [],
+   "birthPlace": {
+    "city": "Bowling Green",
+    "state": "KY",
+    "country": "United States"
+   },
+   "slug": "ty-downing",
+   "jersey": "0",
+   "position": {
+    "id": "99",
+    "name": "Unspecified Position",
+    "displayName": "Unspecified Position",
+    "abbreviation": "UN",
+    "leaf": true
+   },
+   "injuries": []
+  },
+  {
+   "id": "7289",
+   "uid": "s:1~l:14~a:7289",
+   "firstName": "Kaleb",
+   "lastName": "Duckworth",
+   "fullName": "Kaleb Duckworth",
+   "displayName": "Kaleb Duckworth",
+   "shortName": "K. Duckworth",
+   "height": 76,
+   "displayHeight": "6' 4\"",
+   "links": [],
+   "birthPlace": {
+    "city": "Henderson",
+    "state": "KY",
+    "country": "United States"
+   },
+   "slug": "kaleb-duckworth",
+   "jersey": "0",
+   "position": {
+    "id": "99",
+    "name": "Unspecified Position",
+    "displayName": "Unspecified Position",
+    "abbreviation": "UN",
+    "leaf": true
+   },
+   "injuries": [],
+   "bats": {
+    "type": "RIGHT",
+    "abbreviation": "R",
+    "displayValue": "Right"
+   },
+   "throws": {
+    "type": "RIGHT",
+    "abbreviation": "R",
+    "displayValue": "Right"
+   }
+  },
+  {
+   "id": "17404",
+   "uid": "s:1~l:14~a:17404",
+   "firstName": "Kaleb",
+   "lastName": "Duckworth",
+   "fullName": "Kaleb Duckworth",
+   "displayName": "Kaleb Duckworth",
+   "shortName": "K. Duckworth",
+   "links": [],
+   "birthPlace": {},
+   "slug": "kaleb-duckworth",
+   "jersey": "0",
+   "position": {
+    "id": "99",
+    "name": "Unspecified Position",
+    "displayName": "Unspecified Position",
+    "abbreviation": "UN",
+    "leaf": true
+   },
+   "injuries": []
+  },
+  {
+   "id": "7290",
+   "uid": "s:1~l:14~a:7290",
+   "firstName": "Kevin",
+   "lastName": "Elder",
+   "fullName": "Kevin Elder",
+   "displayName": "Kevin Elder",
+   "shortName": "K. Elder",
+   "weight": 250,
+   "displayWeight": "250 lbs",
+   "height": 72,
+   "displayHeight": "6' 0\"",
+   "links": [],
+   "birthPlace": {
+    "city": "Hampshire",
+    "state": "IL",
+    "country": "United States"
+   },
+   "slug": "kevin-elder",
+   "jersey": "0",
+   "position": {
+    "id": "99",
+    "name": "Unspecified Position",
+    "displayName": "Unspecified Position",
+    "abbreviation": "UN",
+    "leaf": true
+   },
+   "injuries": [],
+   "bats": {
+    "type": "RIGHT",
+    "abbreviation": "R",
+    "displayValue": "Right"
+   },
+   "throws": {
+    "type": "RIGHT",
+    "abbreviation": "R",
+    "displayValue": "Right"
+   }
+  },
+  {
+   "id": "18663",
+   "uid": "s:1~l:14~a:18663",
+   "firstName": "Kevin",
+   "lastName": "Elder",
+   "fullName": "Kevin Elder",
+   "displayName": "Kevin Elder",
+   "shortName": "K. Elder",
+   "links": [],
+   "birthPlace": {},
+   "slug": "kevin-elder",
+   "jersey": "0",
+   "position": {
+    "id": "99",
+    "name": "Unspecified Position",
+    "displayName": "Unspecified Position",
+    "abbreviation": "UN",
+    "leaf": true
+   },
+   "injuries": []
+  },
+  {
+   "id": "29808",
+   "uid": "s:1~l:14~a:29808",
+   "firstName": "Aidan",
+   "lastName": "Elias",
+   "fullName": "Aidan Elias",
+   "displayName": "Aidan Elias",
+   "shortName": "A. Elias",
+   "links": [],
+   "birthPlace": {},
+   "slug": "aidan-elias",
+   "jersey": "0",
+   "position": {
+    "id": "99",
+    "name": "Unspecified Position",
+    "displayName": "Unspecified Position",
+    "abbreviation": "UN",
+    "leaf": true
+   },
+   "injuries": []
+  },
+  {
+   "id": "17405",
+   "uid": "s:1~l:14~a:17405",
+   "firstName": "Wyatt",
+   "lastName": "Featherston",
+   "fullName": "Wyatt Featherston",
+   "displayName": "Wyatt Featherston",
+   "shortName": "W. Featherston",
+   "links": [],
+   "birthPlace": {},
+   "slug": "wyatt-featherston",
+   "jersey": "0",
+   "position": {
+    "id": "99",
+    "name": "Unspecified Position",
+    "displayName": "Unspecified Position",
+    "abbreviation": "UN",
+    "leaf": true
+   },
+   "injuries": []
+  },
+  {
+   "id": "18813",
+   "uid": "s:1~l:14~a:18813",
+   "firstName": "Wyatt",
+   "lastName": "Featherston",
+   "fullName": "Wyatt Featherston",
+   "displayName": "Wyatt Featherston",
+   "shortName": "W. Featherston",
+   "links": [],
+   "birthPlace": {},
+   "slug": "wyatt-featherston",
+   "jersey": "0",
+   "position": {
+    "id": "99",
+    "name": "Unspecified Position",
+    "displayName": "Unspecified Position",
+    "abbreviation": "UN",
+    "leaf": true
+   },
+   "injuries": []
+  },
+  {
+   "id": "29203",
+   "uid": "s:1~l:14~a:29203",
+   "firstName": "Joe",
+   "lastName": "Filosa",
+   "fullName": "Joe Filosa",
+   "displayName": "Joe Filosa",
+   "shortName": "J. Filosa",
+   "links": [],
+   "birthPlace": {},
+   "slug": "joe-filosa",
+   "jersey": "0",
+   "position": {
+    "id": "99",
+    "name": "Unspecified Position",
+    "displayName": "Unspecified Position",
+    "abbreviation": "UN",
+    "leaf": true
+   },
+   "injuries": []
+  },
+  {
+   "id": "7291",
+   "uid": "s:1~l:14~a:7291",
+   "firstName": "Tate",
+   "lastName": "Glasscock",
+   "fullName": "Tate Glasscock",
+   "displayName": "Tate Glasscock",
+   "shortName": "T. Glasscock",
+   "links": [],
+   "birthPlace": {},
+   "slug": "tate-glasscock",
+   "jersey": "0",
+   "position": {
+    "id": "99",
+    "name": "Unspecified Position",
+    "displayName": "Unspecified Position",
+    "abbreviation": "UN",
+    "leaf": true
+   },
+   "injuries": []
+  },
+  {
+   "id": "23222",
+   "uid": "s:1~l:14~a:23222",
+   "firstName": "Jacob",
+   "lastName": "Green",
+   "fullName": "Jacob Green",
+   "displayName": "Jacob Green",
+   "shortName": "J. Green",
+   "links": [],
+   "birthPlace": {},
+   "slug": "jacob-green",
+   "jersey": "0",
+   "position": {
+    "id": "99",
+    "name": "Unspecified Position",
+    "displayName": "Unspecified Position",
+    "abbreviation": "UN",
+    "leaf": true
+   },
+   "injuries": []
+  },
+  {
+   "id": "7292",
+   "uid": "s:1~l:14~a:7292",
+   "firstName": "John",
+   "lastName": "Harman",
+   "fullName": "John Harman",
+   "displayName": "John Harman",
+   "shortName": "J. Harman",
+   "height": 74,
+   "displayHeight": "6' 2\"",
+   "links": [],
+   "birthPlace": {
+    "city": "Carrollton",
+    "state": "GA",
+    "country": "United States"
+   },
+   "slug": "john-harman",
+   "jersey": "0",
+   "position": {
+    "id": "99",
+    "name": "Unspecified Position",
+    "displayName": "Unspecified Position",
+    "abbreviation": "UN",
+    "leaf": true
+   },
+   "injuries": [],
+   "bats": {
+    "type": "LEFT",
+    "abbreviation": "L",
+    "displayValue": "Left"
+   },
+   "throws": {
+    "type": "LEFT",
+    "abbreviation": "L",
+    "displayValue": "Left"
+   }
+  },
+  {
+   "id": "18814",
+   "uid": "s:1~l:14~a:18814",
+   "firstName": "Michael",
+   "lastName": "Hicks",
+   "fullName": "Michael Hicks",
+   "displayName": "Michael Hicks",
+   "shortName": "M. Hicks",
+   "links": [],
+   "birthPlace": {},
+   "slug": "michael-hicks",
+   "jersey": "0",
+   "position": {
+    "id": "99",
+    "name": "Unspecified Position",
+    "displayName": "Unspecified Position",
+    "abbreviation": "UN",
+    "leaf": true
+   },
+   "injuries": []
+  },
+  {
+   "id": "18859",
+   "uid": "s:1~l:14~a:18859",
+   "firstName": "Michael",
+   "lastName": "Hicks",
+   "fullName": "Michael Hicks",
+   "displayName": "Michael Hicks",
+   "shortName": "M. Hicks",
+   "links": [],
+   "birthPlace": {},
+   "slug": "michael-hicks",
+   "jersey": "0",
+   "position": {
+    "id": "99",
+    "name": "Unspecified Position",
+    "displayName": "Unspecified Position",
+    "abbreviation": "UN",
+    "leaf": true
+   },
+   "injuries": []
+  },
+  {
+   "id": "9093",
+   "uid": "s:1~l:14~a:9093",
+   "firstName": "Sam",
+   "lastName": "Higgs",
+   "fullName": "Sam Higgs",
+   "displayName": "Sam Higgs",
+   "shortName": "S. Higgs",
+   "height": 72,
+   "displayHeight": "6' 0\"",
+   "links": [],
+   "birthPlace": {
+    "city": "Henderson",
+    "state": "KY",
+    "country": "United States"
+   },
+   "slug": "sam-higgs",
+   "jersey": "0",
+   "position": {
+    "id": "99",
+    "name": "Unspecified Position",
+    "displayName": "Unspecified Position",
+    "abbreviation": "UN",
+    "leaf": true
+   },
+   "injuries": [],
+   "bats": {
+    "type": "RIGHT",
+    "abbreviation": "R",
+    "displayValue": "Right"
+   },
+   "throws": {
+    "type": "RIGHT",
+    "abbreviation": "R",
+    "displayValue": "Right"
+   }
+  },
+  {
+   "id": "8576",
+   "uid": "s:1~l:14~a:8576",
+   "firstName": "Ty",
+   "lastName": "Hogan",
+   "fullName": "Ty Hogan",
+   "displayName": "Ty Hogan",
+   "shortName": "T. Hogan",
+   "height": 73,
+   "displayHeight": "6' 1\"",
+   "links": [],
+   "birthPlace": {
+    "city": "Lisle",
+    "state": "IL",
+    "country": "United States"
+   },
+   "slug": "ty-hogan",
+   "jersey": "0",
+   "position": {
+    "id": "99",
+    "name": "Unspecified Position",
+    "displayName": "Unspecified Position",
+    "abbreviation": "UN",
+    "leaf": true
+   },
+   "injuries": [],
+   "bats": {
+    "type": "RIGHT",
+    "abbreviation": "R",
+    "displayValue": "Right"
+   },
+   "throws": {
+    "type": "RIGHT",
+    "abbreviation": "R",
+    "displayValue": "Right"
+   }
+  },
+  {
+   "id": "17406",
+   "uid": "s:1~l:14~a:17406",
+   "firstName": "Ty",
+   "lastName": "Hogan",
+   "fullName": "Ty Hogan",
+   "displayName": "Ty Hogan",
+   "shortName": "T. Hogan",
+   "links": [],
+   "birthPlace": {},
+   "slug": "ty-hogan",
+   "jersey": "0",
+   "position": {
+    "id": "99",
+    "name": "Unspecified Position",
+    "displayName": "Unspecified Position",
+    "abbreviation": "UN",
+    "leaf": true
+   },
+   "injuries": []
+  },
+  {
+   "id": "29809",
+   "uid": "s:1~l:14~a:29809",
+   "firstName": "Collin",
+   "lastName": "Hopkins",
+   "fullName": "Collin Hopkins",
+   "displayName": "Collin Hopkins",
+   "shortName": "C. Hopkins",
+   "links": [],
+   "birthPlace": {},
+   "slug": "collin-hopkins",
+   "jersey": "0",
+   "position": {
+    "id": "99",
+    "name": "Unspecified Position",
+    "displayName": "Unspecified Position",
+    "abbreviation": "UN",
+    "leaf": true
+   },
+   "injuries": []
+  },
+  {
+   "id": "7293",
+   "uid": "s:1~l:14~a:7293",
+   "firstName": "Danny",
+   "lastName": "Hudzina",
+   "fullName": "Danny Hudzina",
+   "displayName": "Danny Hudzina",
+   "shortName": "D. Hudzina",
+   "height": 71,
+   "displayHeight": "5' 11\"",
+   "links": [],
+   "birthPlace": {
+    "city": "Palm City",
+    "state": "FL",
+    "country": "United States"
+   },
+   "slug": "danny-hudzina",
+   "jersey": "0",
+   "position": {
+    "id": "99",
+    "name": "Unspecified Position",
+    "displayName": "Unspecified Position",
+    "abbreviation": "UN",
+    "leaf": true
+   },
+   "injuries": [],
+   "bats": {
+    "type": "RIGHT",
+    "abbreviation": "R",
+    "displayValue": "Right"
+   },
+   "throws": {
+    "type": "RIGHT",
+    "abbreviation": "R",
+    "displayValue": "Right"
+   }
+  },
+  {
+   "id": "17407",
+   "uid": "s:1~l:14~a:17407",
+   "firstName": "Grayson",
+   "lastName": "Ivey",
+   "fullName": "Grayson Ivey",
+   "displayName": "Grayson Ivey",
+   "shortName": "G. Ivey",
+   "links": [],
+   "birthPlace": {},
+   "slug": "grayson-ivey",
+   "jersey": "0",
+   "position": {
+    "id": "99",
+    "name": "Unspecified Position",
+    "displayName": "Unspecified Position",
+    "abbreviation": "UN",
+    "leaf": true
+   },
+   "injuries": []
+  },
+  {
+   "id": "18815",
+   "uid": "s:1~l:14~a:18815",
+   "firstName": "Grayson",
+   "lastName": "Ivey",
+   "fullName": "Grayson Ivey",
+   "displayName": "Grayson Ivey",
+   "shortName": "G. Ivey",
+   "height": 75,
+   "displayHeight": "6' 3\"",
+   "links": [],
+   "birthPlace": {
+    "city": "Winder",
+    "state": "GA",
+    "country": "United States"
+   },
+   "slug": "grayson-ivey",
+   "jersey": "0",
+   "position": {
+    "id": "99",
+    "name": "Unspecified Position",
+    "displayName": "Unspecified Position",
+    "abbreviation": "UN",
+    "leaf": true
+   },
+   "injuries": []
+  },
+  {
+   "id": "8694",
+   "uid": "s:1~l:14~a:8694",
+   "firstName": "Zach",
+   "lastName": "Janes",
+   "fullName": "Zach Janes",
+   "displayName": "Zach Janes",
+   "shortName": "Z. Janes",
+   "height": 68,
+   "displayHeight": "5' 8\"",
+   "links": [],
+   "birthPlace": {
+    "city": "Louisville",
+    "state": "KY",
+    "country": "United States"
+   },
+   "slug": "zach-janes",
+   "jersey": "0",
+   "position": {
+    "id": "99",
+    "name": "Unspecified Position",
+    "displayName": "Unspecified Position",
+    "abbreviation": "UN",
+    "leaf": true
+   },
+   "injuries": [],
+   "bats": {
+    "type": "LEFT",
+    "abbreviation": "L",
+    "displayValue": "Left"
+   },
+   "throws": {
+    "type": "LEFT",
+    "abbreviation": "L",
+    "displayValue": "Left"
+   }
+  },
+  {
+   "id": "9094",
+   "uid": "s:1~l:14~a:9094",
+   "firstName": "Steven",
+   "lastName": "Kraft",
+   "fullName": "Steven Kraft",
+   "displayName": "Steven Kraft",
+   "shortName": "S. Kraft",
+   "height": 70,
+   "displayHeight": "5' 10\"",
+   "links": [],
+   "birthPlace": {
+    "city": "Gainesville",
+    "state": "VA",
+    "country": "United States"
+   },
+   "slug": "steven-kraft",
+   "jersey": "0",
+   "position": {
+    "id": "99",
+    "name": "Unspecified Position",
+    "displayName": "Unspecified Position",
+    "abbreviation": "UN",
+    "leaf": true
+   },
+   "injuries": [],
+   "bats": {
+    "type": "RIGHT",
+    "abbreviation": "R",
+    "displayValue": "Right"
+   },
+   "throws": {
+    "type": "RIGHT",
+    "abbreviation": "R",
+    "displayValue": "Right"
+   }
+  },
+  {
+   "id": "17408",
+   "uid": "s:1~l:14~a:17408",
+   "firstName": "Steven",
+   "lastName": "Kraft",
+   "fullName": "Steven Kraft",
+   "displayName": "Steven Kraft",
+   "shortName": "S. Kraft",
+   "links": [],
+   "birthPlace": {},
+   "slug": "steven-kraft",
+   "jersey": "0",
+   "position": {
+    "id": "99",
+    "name": "Unspecified Position",
+    "displayName": "Unspecified Position",
+    "abbreviation": "UN",
+    "leaf": true
+   },
+   "injuries": []
+  },
+  {
+   "id": "29810",
+   "uid": "s:1~l:14~a:29810",
+   "firstName": "Jack",
+   "lastName": "Lambert",
+   "fullName": "Jack Lambert",
+   "displayName": "Jack Lambert",
+   "shortName": "J. Lambert",
+   "links": [],
+   "birthPlace": {},
+   "slug": "jack-lambert",
+   "jersey": "0",
+   "position": {
+    "id": "99",
+    "name": "Unspecified Position",
+    "displayName": "Unspecified Position",
+    "abbreviation": "UN",
+    "leaf": true
+   },
+   "injuries": []
+  },
+  {
+   "id": "17409",
+   "uid": "s:1~l:14~a:17409",
+   "firstName": "Kevin",
+   "lastName": "Lambert",
+   "fullName": "Kevin Lambert",
+   "displayName": "Kevin Lambert",
+   "shortName": "K. Lambert",
+   "links": [],
+   "birthPlace": {},
+   "slug": "kevin-lambert",
+   "jersey": "0",
+   "position": {
+    "id": "99",
+    "name": "Unspecified Position",
+    "displayName": "Unspecified Position",
+    "abbreviation": "UN",
+    "leaf": true
+   },
+   "injuries": []
+  },
+  {
+   "id": "18816",
+   "uid": "s:1~l:14~a:18816",
+   "firstName": "Kevin",
+   "lastName": "Lambert",
+   "fullName": "Kevin Lambert",
+   "displayName": "Kevin Lambert",
+   "shortName": "K. Lambert",
+   "links": [],
+   "birthPlace": {},
+   "slug": "kevin-lambert",
+   "jersey": "0",
+   "position": {
+    "id": "99",
+    "name": "Unspecified Position",
+    "displayName": "Unspecified Position",
+    "abbreviation": "UN",
+    "leaf": true
+   },
+   "injuries": []
+  },
+  {
+   "id": "29811",
+   "uid": "s:1~l:14~a:29811",
+   "firstName": "Kenny",
+   "lastName": "Lapierre",
+   "fullName": "Kenny Lapierre",
+   "displayName": "Kenny Lapierre",
+   "shortName": "K. Lapierre",
+   "links": [],
+   "birthPlace": {},
+   "slug": "kenny-lapierre",
+   "jersey": "0",
+   "position": {
+    "id": "99",
+    "name": "Unspecified Position",
+    "displayName": "Unspecified Position",
+    "abbreviation": "UN",
+    "leaf": true
+   },
+   "injuries": []
+  },
+  {
+   "id": "21805",
+   "uid": "s:1~l:14~a:21805",
+   "firstName": "Chase",
+   "lastName": "Larsen",
+   "fullName": "Chase Larsen",
+   "displayName": "Chase Larsen",
+   "shortName": "C. Larsen",
+   "links": [],
+   "birthPlace": {},
+   "slug": "chase-larsen",
+   "jersey": "0",
+   "position": {
+    "id": "99",
+    "name": "Unspecified Position",
+    "displayName": "Unspecified Position",
+    "abbreviation": "UN",
+    "leaf": true
+   },
+   "injuries": []
+  },
+  {
+   "id": "18817",
+   "uid": "s:1~l:14~a:18817",
+   "firstName": "Devon",
+   "lastName": "Loomis",
+   "fullName": "Devon Loomis",
+   "displayName": "Devon Loomis",
+   "shortName": "D. Loomis",
+   "links": [],
+   "birthPlace": {},
+   "slug": "devon-loomis",
+   "jersey": "0",
+   "position": {
+    "id": "99",
+    "name": "Unspecified Position",
+    "displayName": "Unspecified Position",
+    "abbreviation": "UN",
+    "leaf": true
+   },
+   "injuries": []
+  },
+  {
+   "id": "18860",
+   "uid": "s:1~l:14~a:18860",
+   "firstName": "Devon",
+   "lastName": "Loomis",
+   "fullName": "Devon Loomis",
+   "displayName": "Devon Loomis",
+   "shortName": "D. Loomis",
+   "links": [],
+   "birthPlace": {},
+   "slug": "devon-loomis",
+   "jersey": "0",
+   "position": {
+    "id": "99",
+    "name": "Unspecified Position",
+    "displayName": "Unspecified Position",
+    "abbreviation": "UN",
+    "leaf": true
+   },
+   "injuries": []
+  },
+  {
+   "id": "7294",
+   "uid": "s:1~l:14~a:7294",
+   "firstName": "Trevor",
+   "lastName": "Lowe",
+   "fullName": "Trevor Lowe",
+   "displayName": "Trevor Lowe",
+   "shortName": "T. Lowe",
+   "links": [],
+   "birthPlace": {},
+   "slug": "trevor-lowe",
+   "jersey": "0",
+   "position": {
+    "id": "99",
+    "name": "Unspecified Position",
+    "displayName": "Unspecified Position",
+    "abbreviation": "UN",
+    "leaf": true
+   },
+   "injuries": []
+  },
+  {
+   "id": "12921",
+   "uid": "s:1~l:14~a:12921",
+   "firstName": "Grant",
+   "lastName": "Malott",
+   "fullName": "Grant Malott",
+   "displayName": "Grant Malott",
+   "shortName": "G. Malott",
+   "height": 72,
+   "displayHeight": "6' 0\"",
+   "links": [],
+   "birthPlace": {
+    "city": "New Castle",
+    "state": "IN",
+    "country": "United States"
+   },
+   "slug": "grant-malott",
+   "jersey": "0",
+   "position": {
+    "id": "99",
+    "name": "Unspecified Position",
+    "displayName": "Unspecified Position",
+    "abbreviation": "UN",
+    "leaf": true
+   },
+   "injuries": [],
+   "bats": {
+    "type": "RIGHT",
+    "abbreviation": "R",
+    "displayValue": "Right"
+   },
+   "throws": {
+    "type": "RIGHT",
+    "abbreviation": "R",
+    "displayValue": "Right"
+   }
+  },
+  {
+   "id": "23223",
+   "uid": "s:1~l:14~a:23223",
+   "firstName": "Michael",
+   "lastName": "Martin",
+   "fullName": "Michael Martin",
+   "displayName": "Michael Martin",
+   "shortName": "M. Martin",
+   "links": [],
+   "birthPlace": {},
+   "slug": "michael-martin",
+   "jersey": "0",
+   "position": {
+    "id": "99",
+    "name": "Unspecified Position",
+    "displayName": "Unspecified Position",
+    "abbreviation": "UN",
+    "leaf": true
+   },
+   "injuries": []
+  },
+  {
+   "id": "21806",
+   "uid": "s:1~l:14~a:21806",
+   "firstName": "Sam",
+   "lastName": "Mcelreath",
+   "fullName": "Sam Mcelreath",
+   "displayName": "Sam Mcelreath",
+   "shortName": "S. Mcelreath",
+   "links": [],
+   "birthPlace": {},
+   "slug": "sam-mcelreath",
+   "jersey": "0",
+   "position": {
+    "id": "99",
+    "name": "Unspecified Position",
+    "displayName": "Unspecified Position",
+    "abbreviation": "UN",
+    "leaf": true
+   },
+   "injuries": []
+  },
+  {
+   "id": "8695",
+   "uid": "s:1~l:14~a:8695",
+   "firstName": "Connor",
+   "lastName": "McHugh",
+   "fullName": "Connor McHugh",
+   "displayName": "Connor McHugh",
+   "shortName": "C. McHugh",
+   "height": 72,
+   "displayHeight": "6' 0\"",
+   "links": [],
+   "birthPlace": {
+    "city": "Lexington",
+    "state": "KY",
+    "country": "United States"
+   },
+   "slug": "connor-mchugh",
+   "jersey": "0",
+   "position": {
+    "id": "99",
+    "name": "Unspecified Position",
+    "displayName": "Unspecified Position",
+    "abbreviation": "UN",
+    "leaf": true
+   },
+   "injuries": [],
+   "bats": {
+    "type": "RIGHT",
+    "abbreviation": "R",
+    "displayValue": "Right"
+   },
+   "throws": {
+    "type": "RIGHT",
+    "abbreviation": "R",
+    "displayValue": "Right"
+   }
+  },
+  {
+   "id": "7295",
+   "uid": "s:1~l:14~a:7295",
+   "firstName": "Ryan",
+   "lastName": "Messex",
+   "fullName": "Ryan Messex",
+   "displayName": "Ryan Messex",
+   "shortName": "R. Messex",
+   "links": [],
+   "birthPlace": {},
+   "slug": "ryan-messex",
+   "jersey": "0",
+   "position": {
+    "id": "99",
+    "name": "Unspecified Position",
+    "displayName": "Unspecified Position",
+    "abbreviation": "UN",
+    "leaf": true
+   },
+   "injuries": []
+  },
+  {
+   "id": "17410",
+   "uid": "s:1~l:14~a:17410",
+   "firstName": "Nathan",
+   "lastName": "Methvin",
+   "fullName": "Nathan Methvin",
+   "displayName": "Nathan Methvin",
+   "shortName": "N. Methvin",
+   "links": [],
+   "birthPlace": {},
+   "slug": "nathan-methvin",
+   "jersey": "0",
+   "position": {
+    "id": "99",
+    "name": "Unspecified Position",
+    "displayName": "Unspecified Position",
+    "abbreviation": "UN",
+    "leaf": true
+   },
+   "injuries": []
+  },
+  {
+   "id": "18818",
+   "uid": "s:1~l:14~a:18818",
+   "firstName": "Nathan",
+   "lastName": "Methvin",
+   "fullName": "Nathan Methvin",
+   "displayName": "Nathan Methvin",
+   "shortName": "N. Methvin",
+   "links": [],
+   "birthPlace": {},
+   "slug": "nathan-methvin",
+   "jersey": "0",
+   "position": {
+    "id": "99",
+    "name": "Unspecified Position",
+    "displayName": "Unspecified Position",
+    "abbreviation": "UN",
+    "leaf": true
+   },
+   "injuries": []
+  },
+  {
+   "id": "7296",
+   "uid": "s:1~l:14~a:7296",
+   "firstName": "Anderson",
+   "lastName": "Miller",
+   "fullName": "Anderson Miller",
+   "displayName": "Anderson Miller",
+   "shortName": "A. Miller",
+   "weight": 215,
+   "displayWeight": "215 lbs",
+   "height": 75,
+   "displayHeight": "6' 3\"",
+   "age": 28,
+   "dateOfBirth": "1994-05-06T07:00Z",
+   "links": [],
+   "birthPlace": {
+    "city": "Lexington",
+    "state": "KY",
+    "country": "United States"
+   },
+   "slug": "anderson-miller",
+   "jersey": "0",
+   "position": {
+    "id": "99",
+    "name": "Unspecified Position",
+    "displayName": "Unspecified Position",
+    "abbreviation": "UN",
+    "leaf": true
+   },
+   "injuries": [],
+   "proAthlete": {
+    "$ref": "http://sports.core.api.espn.pvt/v2/sports/baseball/leagues/mlb/athletes/37126?lang=en&region=us"
+   },
+   "bats": {
+    "type": "LEFT",
+    "abbreviation": "L",
+    "displayValue": "Left"
+   },
+   "throws": {
+    "type": "LEFT",
+    "abbreviation": "L",
+    "displayValue": "Left"
+   }
+  },
+  {
+   "id": "7297",
+   "uid": "s:1~l:14~a:7297",
+   "firstName": "Ben",
+   "lastName": "Morrison",
+   "fullName": "Ben Morrison",
+   "displayName": "Ben Morrison",
+   "shortName": "B. Morrison",
+   "height": 70,
+   "displayHeight": "5' 10\"",
+   "links": [],
+   "birthPlace": {
+    "city": "Bowling Green",
+    "state": "KY",
+    "country": "United States"
+   },
+   "slug": "ben-morrison",
+   "jersey": "0",
+   "position": {
+    "id": "99",
+    "name": "Unspecified Position",
+    "displayName": "Unspecified Position",
+    "abbreviation": "UN",
+    "leaf": true
+   },
+   "injuries": [],
+   "bats": {
+    "type": "RIGHT",
+    "abbreviation": "R",
+    "displayValue": "Right"
+   },
+   "throws": {
+    "type": "RIGHT",
+    "abbreviation": "R",
+    "displayValue": "Right"
+   }
+  },
+  {
+   "id": "21807",
+   "uid": "s:1~l:14~a:21807",
+   "firstName": "Ben",
+   "lastName": "Morrison",
+   "fullName": "Ben Morrison",
+   "displayName": "Ben Morrison",
+   "shortName": "B. Morrison",
+   "links": [],
+   "birthPlace": {},
+   "slug": "ben-morrison",
+   "jersey": "0",
+   "position": {
+    "id": "99",
+    "name": "Unspecified Position",
+    "displayName": "Unspecified Position",
+    "abbreviation": "UN",
+    "leaf": true
+   },
+   "injuries": []
+  },
+  {
+   "id": "8577",
+   "uid": "s:1~l:14~a:8577",
+   "firstName": "Paul",
+   "lastName": "Murray",
+   "fullName": "Paul Murray",
+   "displayName": "Paul Murray",
+   "shortName": "P. Murray",
+   "height": 72,
+   "displayHeight": "6' 0\"",
+   "links": [],
+   "birthPlace": {
+    "city": "San Bruno",
+    "state": "CA",
+    "country": "United States"
+   },
+   "slug": "paul-murray",
+   "jersey": "0",
+   "position": {
+    "id": "99",
+    "name": "Unspecified Position",
+    "displayName": "Unspecified Position",
+    "abbreviation": "UN",
+    "leaf": true
+   },
+   "injuries": [],
+   "bats": {
+    "type": "RIGHT",
+    "abbreviation": "R",
+    "displayValue": "Right"
+   },
+   "throws": {
+    "type": "RIGHT",
+    "abbreviation": "R",
+    "displayValue": "Right"
+   }
+  },
+  {
+   "id": "17411",
+   "uid": "s:1~l:14~a:17411",
+   "firstName": "Paul",
+   "lastName": "Murray",
+   "fullName": "Paul Murray",
+   "displayName": "Paul Murray",
+   "shortName": "P. Murray",
+   "links": [],
+   "birthPlace": {},
+   "slug": "paul-murray",
+   "jersey": "0",
+   "position": {
+    "id": "99",
+    "name": "Unspecified Position",
+    "displayName": "Unspecified Position",
+    "abbreviation": "UN",
+    "leaf": true
+   },
+   "injuries": []
+  },
+  {
+   "id": "21808",
+   "uid": "s:1~l:14~a:21808",
+   "firstName": "Dillon",
+   "lastName": "Nelson",
+   "fullName": "Dillon Nelson",
+   "displayName": "Dillon Nelson",
+   "shortName": "D. Nelson",
+   "links": [],
+   "birthPlace": {},
+   "slug": "dillon-nelson",
+   "jersey": "0",
+   "position": {
+    "id": "99",
+    "name": "Unspecified Position",
+    "displayName": "Unspecified Position",
+    "abbreviation": "UN",
+    "leaf": true
+   },
+   "injuries": []
+  },
+  {
+   "id": "23224",
+   "uid": "s:1~l:14~a:23224",
+   "firstName": "Troy",
+   "lastName": "Newell",
+   "fullName": "Troy Newell",
+   "displayName": "Troy Newell",
+   "shortName": "T. Newell",
+   "links": [],
+   "birthPlace": {},
+   "slug": "troy-newell",
+   "jersey": "0",
+   "position": {
+    "id": "99",
+    "name": "Unspecified Position",
+    "displayName": "Unspecified Position",
+    "abbreviation": "UN",
+    "leaf": true
+   },
+   "injuries": []
+  },
+  {
+   "id": "7298",
+   "uid": "s:1~l:14~a:7298",
+   "firstName": "Brennan",
+   "lastName": "Pearson",
+   "fullName": "Brennan Pearson",
+   "displayName": "Brennan Pearson",
+   "shortName": "B. Pearson",
+   "links": [],
+   "birthPlace": {},
+   "slug": "brennan-pearson",
+   "jersey": "0",
+   "position": {
+    "id": "99",
+    "name": "Unspecified Position",
+    "displayName": "Unspecified Position",
+    "abbreviation": "UN",
+    "leaf": true
+   },
+   "injuries": []
+  },
+  {
+   "id": "7299",
+   "uid": "s:1~l:14~a:7299",
+   "firstName": "Thomas",
+   "lastName": "Peter",
+   "fullName": "Thomas Peter",
+   "displayName": "Thomas Peter",
+   "shortName": "T. Peter",
+   "height": 74,
+   "displayHeight": "6' 2\"",
+   "links": [],
+   "birthPlace": {
+    "city": "San Ramon",
+    "state": "CA",
+    "country": "United States"
+   },
+   "slug": "thomas-peter",
+   "jersey": "0",
+   "position": {
+    "id": "99",
+    "name": "Unspecified Position",
+    "displayName": "Unspecified Position",
+    "abbreviation": "UN",
+    "leaf": true
+   },
+   "injuries": [],
+   "bats": {
+    "type": "RIGHT",
+    "abbreviation": "R",
+    "displayValue": "Right"
+   },
+   "throws": {
+    "type": "RIGHT",
+    "abbreviation": "R",
+    "displayValue": "Right"
+   }
+  },
+  {
+   "id": "17412",
+   "uid": "s:1~l:14~a:17412",
+   "firstName": "Thomas",
+   "lastName": "Peter",
+   "fullName": "Thomas Peter",
+   "displayName": "Thomas Peter",
+   "shortName": "T. Peter",
+   "links": [],
+   "birthPlace": {},
+   "slug": "thomas-peter",
+   "jersey": "0",
+   "position": {
+    "id": "99",
+    "name": "Unspecified Position",
+    "displayName": "Unspecified Position",
+    "abbreviation": "UN",
+    "leaf": true
+   },
+   "injuries": []
+  },
+  {
+   "id": "29204",
+   "uid": "s:1~l:14~a:29204",
+   "firstName": "Matt",
+   "lastName": "Phipps",
+   "fullName": "Matt Phipps",
+   "displayName": "Matt Phipps",
+   "shortName": "M. Phipps",
+   "links": [],
+   "birthPlace": {},
+   "slug": "matt-phipps",
+   "jersey": "0",
+   "position": {
+    "id": "99",
+    "name": "Unspecified Position",
+    "displayName": "Unspecified Position",
+    "abbreviation": "UN",
+    "leaf": true
+   },
+   "injuries": []
+  },
+  {
+   "id": "14704",
+   "uid": "s:1~l:14~a:14704",
+   "firstName": "Brandon",
+   "lastName": "Pollock",
+   "fullName": "Brandon Pollock",
+   "displayName": "Brandon Pollock",
+   "shortName": "B. Pollock",
+   "height": 69,
+   "displayHeight": "5' 9\"",
+   "links": [],
+   "birthPlace": {
+    "city": "Gilbert",
+    "state": "AZ",
+    "country": "United States"
+   },
+   "slug": "brandon-pollock",
+   "jersey": "0",
+   "position": {
+    "id": "99",
+    "name": "Unspecified Position",
+    "displayName": "Unspecified Position",
+    "abbreviation": "UN",
+    "leaf": true
+   },
+   "injuries": []
+  },
+  {
+   "id": "21809",
+   "uid": "s:1~l:14~a:21809",
+   "firstName": "Jacob",
+   "lastName": "Rhinesmith",
+   "fullName": "Jacob Rhinesmith",
+   "displayName": "Jacob Rhinesmith",
+   "shortName": "J. Rhinesmith",
+   "links": [],
+   "birthPlace": {},
+   "slug": "jacob-rhinesmith",
+   "jersey": "0",
+   "position": {
+    "id": "99",
+    "name": "Unspecified Position",
+    "displayName": "Unspecified Position",
+    "abbreviation": "UN",
+    "leaf": true
+   },
+   "injuries": [],
+   "proAthlete": {
+    "$ref": "http://sports.core.api.espn.pvt/v2/sports/baseball/leagues/mlb/athletes/41705?lang=en&region=us"
+   }
+  },
+  {
+   "id": "23225",
+   "uid": "s:1~l:14~a:23225",
+   "firstName": "Maddex",
+   "lastName": "Richardson",
+   "fullName": "Maddex Richardson",
+   "displayName": "Maddex Richardson",
+   "shortName": "M. Richardson",
+   "links": [],
+   "birthPlace": {},
+   "slug": "maddex-richardson",
+   "jersey": "0",
+   "position": {
+    "id": "99",
+    "name": "Unspecified Position",
+    "displayName": "Unspecified Position",
+    "abbreviation": "UN",
+    "leaf": true
+   },
+   "injuries": []
+  },
+  {
+   "id": "18664",
+   "uid": "s:1~l:14~a:18664",
+   "firstName": "Tyler",
+   "lastName": "Robertson",
+   "fullName": "Tyler Robertson",
+   "displayName": "Tyler Robertson",
+   "shortName": "T. Robertson",
+   "links": [],
+   "birthPlace": {},
+   "slug": "tyler-robertson",
+   "jersey": "0",
+   "position": {
+    "id": "99",
+    "name": "Unspecified Position",
+    "displayName": "Unspecified Position",
+    "abbreviation": "UN",
+    "leaf": true
+   },
+   "injuries": []
+  },
+  {
+   "id": "18819",
+   "uid": "s:1~l:14~a:18819",
+   "firstName": "Tyler",
+   "lastName": "Robertson",
+   "fullName": "Tyler Robertson",
+   "displayName": "Tyler Robertson",
+   "shortName": "T. Robertson",
+   "links": [],
+   "birthPlace": {},
+   "slug": "tyler-robertson",
+   "jersey": "0",
+   "position": {
+    "id": "99",
+    "name": "Unspecified Position",
+    "displayName": "Unspecified Position",
+    "abbreviation": "UN",
+    "leaf": true
+   },
+   "injuries": []
+  },
+  {
+   "id": "12922",
+   "uid": "s:1~l:14~a:12922",
+   "firstName": "Chris",
+   "lastName": "Rogers",
+   "fullName": "Chris Rogers",
+   "displayName": "Chris Rogers",
+   "shortName": "C. Rogers",
+   "height": 74,
+   "displayHeight": "6' 2\"",
+   "links": [],
+   "birthPlace": {
+    "city": "Issaquah",
+    "state": "WA",
+    "country": "United States"
+   },
+   "slug": "chris-rogers",
+   "jersey": "0",
+   "position": {
+    "id": "99",
+    "name": "Unspecified Position",
+    "displayName": "Unspecified Position",
+    "abbreviation": "UN",
+    "leaf": true
+   },
+   "injuries": []
+  },
+  {
+   "id": "29205",
+   "uid": "s:1~l:14~a:29205",
+   "firstName": "Jacob",
+   "lastName": "Sanford",
+   "fullName": "Jacob Sanford",
+   "displayName": "Jacob Sanford",
+   "shortName": "J. Sanford",
+   "weight": 215,
+   "displayWeight": "215 lbs",
+   "height": 74,
+   "displayHeight": "6' 2\"",
+   "age": 24,
+   "dateOfBirth": "1997-10-24T07:00Z",
+   "links": [],
+   "birthPlace": {
+    "city": "Dartmouth",
+    "state": "NS",
+    "country": "Canada"
+   },
+   "slug": "jacob-sanford",
+   "jersey": "0",
+   "position": {
+    "id": "99",
+    "name": "Unspecified Position",
+    "displayName": "Unspecified Position",
+    "abbreviation": "UN",
+    "leaf": true
+   },
+   "injuries": [],
+   "proAthlete": {
+    "$ref": "http://sports.core.api.espn.pvt/v2/sports/baseball/leagues/mlb/athletes/4417320?lang=en&region=us"
+   },
+   "bats": {
+    "type": "LEFT",
+    "abbreviation": "L",
+    "displayValue": "Left"
+   },
+   "throws": {
+    "type": "RIGHT",
+    "abbreviation": "R",
+    "displayValue": "Right"
+   }
+  },
+  {
+   "id": "9569",
+   "uid": "s:1~l:14~a:9569",
+   "firstName": "Harrison",
+   "lastName": "Scanlon",
+   "fullName": "Harrison Scanlon",
+   "displayName": "Harrison Scanlon",
+   "shortName": "H. Scanlon",
+   "height": 76,
+   "displayHeight": "6' 4\"",
+   "links": [],
+   "birthPlace": {
+    "city": "Louisville",
+    "state": "KY",
+    "country": "United States"
+   },
+   "slug": "harrison-scanlon",
+   "jersey": "0",
+   "position": {
+    "id": "99",
+    "name": "Unspecified Position",
+    "displayName": "Unspecified Position",
+    "abbreviation": "UN",
+    "leaf": true
+   },
+   "injuries": [],
+   "bats": {
+    "type": "LEFT",
+    "abbreviation": "L",
+    "displayValue": "Left"
+   },
+   "throws": {
+    "type": "RIGHT",
+    "abbreviation": "R",
+    "displayValue": "Right"
+   }
+  },
+  {
+   "id": "29812",
+   "uid": "s:1~l:14~a:29812",
+   "firstName": "Joey",
+   "lastName": "Schwartz",
+   "fullName": "Joey Schwartz",
+   "displayName": "Joey Schwartz",
+   "shortName": "J. Schwartz",
+   "links": [],
+   "birthPlace": {},
+   "slug": "joey-schwartz",
+   "jersey": "0",
+   "position": {
+    "id": "99",
+    "name": "Unspecified Position",
+    "displayName": "Unspecified Position",
+    "abbreviation": "UN",
+    "leaf": true
+   },
+   "injuries": []
+  },
+  {
+   "id": "30171",
+   "uid": "s:1~l:14~a:30171",
+   "firstName": "Dalton",
+   "lastName": "Shoemake",
+   "fullName": "Dalton Shoemake",
+   "displayName": "Dalton Shoemake",
+   "shortName": "D. Shoemake",
+   "links": [],
+   "birthPlace": {},
+   "slug": "dalton-shoemake",
+   "jersey": "0",
+   "position": {
+    "id": "99",
+    "name": "Unspecified Position",
+    "displayName": "Unspecified Position",
+    "abbreviation": "UN",
+    "leaf": true
+   },
+   "injuries": []
+  },
+  {
+   "id": "29206",
+   "uid": "s:1~l:14~a:29206",
+   "firstName": "Davis",
+   "lastName": "Sims",
+   "fullName": "Davis Sims",
+   "displayName": "Davis Sims",
+   "shortName": "D. Sims",
+   "links": [],
+   "birthPlace": {},
+   "slug": "davis-sims",
+   "jersey": "0",
+   "position": {
+    "id": "99",
+    "name": "Unspecified Position",
+    "displayName": "Unspecified Position",
+    "abbreviation": "UN",
+    "leaf": true
+   },
+   "injuries": []
+  },
+  {
+   "id": "17413",
+   "uid": "s:1~l:14~a:17413",
+   "firstName": "Bryson",
+   "lastName": "Smith",
+   "fullName": "Bryson Smith",
+   "displayName": "Bryson Smith",
+   "shortName": "B. Smith",
+   "links": [],
+   "birthPlace": {},
+   "slug": "bryson-smith",
+   "jersey": "0",
+   "position": {
+    "id": "99",
+    "name": "Unspecified Position",
+    "displayName": "Unspecified Position",
+    "abbreviation": "UN",
+    "leaf": true
+   },
+   "injuries": []
+  },
+  {
+   "id": "18665",
+   "uid": "s:1~l:14~a:18665",
+   "firstName": "Marshall",
+   "lastName": "Smith",
+   "fullName": "Marshall Smith",
+   "displayName": "Marshall Smith",
+   "shortName": "M. Smith",
+   "links": [],
+   "birthPlace": {},
+   "slug": "marshall-smith",
+   "jersey": "0",
+   "position": {
+    "id": "99",
+    "name": "Unspecified Position",
+    "displayName": "Unspecified Position",
+    "abbreviation": "UN",
+    "leaf": true
+   },
+   "injuries": []
+  },
+  {
+   "id": "18820",
+   "uid": "s:1~l:14~a:18820",
+   "firstName": "Marshall",
+   "lastName": "Smith",
+   "fullName": "Marshall Smith",
+   "displayName": "Marshall Smith",
+   "shortName": "M. Smith",
+   "links": [],
+   "birthPlace": {},
+   "slug": "marshall-smith",
+   "jersey": "0",
+   "position": {
+    "id": "99",
+    "name": "Unspecified Position",
+    "displayName": "Unspecified Position",
+    "abbreviation": "UN",
+    "leaf": true
+   },
+   "injuries": []
+  },
+  {
+   "id": "29807",
+   "uid": "s:1~l:14~a:29807",
+   "firstName": "Evan",
+   "lastName": "Snyder",
+   "fullName": "Evan Snyder",
+   "displayName": "Evan Snyder",
+   "shortName": "E. Snyder",
+   "links": [],
+   "birthPlace": {},
+   "slug": "evan-snyder",
+   "jersey": "0",
+   "position": {
+    "id": "99",
+    "name": "Unspecified Position",
+    "displayName": "Unspecified Position",
+    "abbreviation": "UN",
+    "leaf": true
+   },
+   "injuries": []
+  },
+  {
+   "id": "12923",
+   "uid": "s:1~l:14~a:12923",
+   "firstName": "Jackson",
+   "lastName": "Sowell",
+   "fullName": "Jackson Sowell",
+   "displayName": "Jackson Sowell",
+   "shortName": "J. Sowell",
+   "height": 72,
+   "displayHeight": "6' 0\"",
+   "links": [],
+   "birthPlace": {
+    "city": "Bowling Green",
+    "state": "KY",
+    "country": "United States"
+   },
+   "slug": "jackson-sowell",
+   "jersey": "0",
+   "position": {
+    "id": "99",
+    "name": "Unspecified Position",
+    "displayName": "Unspecified Position",
+    "abbreviation": "UN",
+    "leaf": true
+   },
+   "injuries": [],
+   "bats": {
+    "type": "RIGHT",
+    "abbreviation": "R",
+    "displayValue": "Right"
+   },
+   "throws": {
+    "type": "RIGHT",
+    "abbreviation": "R",
+    "displayValue": "Right"
+   }
+  },
+  {
+   "id": "18861",
+   "uid": "s:1~l:14~a:18861",
+   "firstName": "Jackson",
+   "lastName": "Sowell",
+   "fullName": "Jackson Sowell",
+   "displayName": "Jackson Sowell",
+   "shortName": "J. Sowell",
+   "links": [],
+   "birthPlace": {},
+   "slug": "jackson-sowell",
+   "jersey": "0",
+   "position": {
+    "id": "99",
+    "name": "Unspecified Position",
+    "displayName": "Unspecified Position",
+    "abbreviation": "UN",
+    "leaf": true
+   },
+   "injuries": []
+  },
+  {
+   "id": "29813",
+   "uid": "s:1~l:14~a:29813",
+   "firstName": "Drew",
+   "lastName": "Strohm",
+   "fullName": "Drew Strohm",
+   "displayName": "Drew Strohm",
+   "shortName": "D. Strohm",
+   "links": [],
+   "birthPlace": {},
+   "slug": "drew-strohm",
+   "jersey": "0",
+   "position": {
+    "id": "99",
+    "name": "Unspecified Position",
+    "displayName": "Unspecified Position",
+    "abbreviation": "UN",
+    "leaf": true
+   },
+   "injuries": []
+  },
+  {
+   "id": "18666",
+   "uid": "s:1~l:14~a:18666",
+   "firstName": "Bailey",
+   "lastName": "Sutton",
+   "fullName": "Bailey Sutton",
+   "displayName": "Bailey Sutton",
+   "shortName": "B. Sutton",
+   "links": [],
+   "birthPlace": {},
+   "slug": "bailey-sutton",
+   "jersey": "0",
+   "position": {
+    "id": "99",
+    "name": "Unspecified Position",
+    "displayName": "Unspecified Position",
+    "abbreviation": "UN",
+    "leaf": true
+   },
+   "injuries": []
+  },
+  {
+   "id": "29207",
+   "uid": "s:1~l:14~a:29207",
+   "firstName": "Jackson",
+   "lastName": "Swiney",
+   "fullName": "Jackson Swiney",
+   "displayName": "Jackson Swiney",
+   "shortName": "J. Swiney",
+   "links": [],
+   "birthPlace": {},
+   "slug": "jackson-swiney",
+   "jersey": "0",
+   "position": {
+    "id": "99",
+    "name": "Unspecified Position",
+    "displayName": "Unspecified Position",
+    "abbreviation": "UN",
+    "leaf": true
+   },
+   "injuries": []
+  },
+  {
+   "id": "7300",
+   "uid": "s:1~l:14~a:7300",
+   "firstName": "Ryan",
+   "lastName": "Thurston",
+   "fullName": "Ryan Thurston",
+   "displayName": "Ryan Thurston",
+   "shortName": "R. Thurston",
+   "links": [],
+   "birthPlace": {},
+   "slug": "ryan-thurston",
+   "jersey": "0",
+   "position": {
+    "id": "99",
+    "name": "Unspecified Position",
+    "displayName": "Unspecified Position",
+    "abbreviation": "UN",
+    "leaf": true
+   },
+   "injuries": [],
+   "proAthlete": {
+    "$ref": "http://sports.core.api.espn.pvt/v2/sports/baseball/leagues/mlb/athletes/42150?lang=en&region=us"
+   }
+  },
+  {
+   "id": "21810",
+   "uid": "s:1~l:14~a:21810",
+   "firstName": "Ryan",
+   "lastName": "Thurston",
+   "fullName": "Ryan Thurston",
+   "displayName": "Ryan Thurston",
+   "shortName": "R. Thurston",
+   "links": [],
+   "birthPlace": {},
+   "slug": "ryan-thurston",
+   "jersey": "0",
+   "position": {
+    "id": "99",
+    "name": "Unspecified Position",
+    "displayName": "Unspecified Position",
+    "abbreviation": "UN",
+    "leaf": true
+   },
+   "injuries": []
+  },
+  {
+   "id": "21811",
+   "uid": "s:1~l:14~a:21811",
+   "firstName": "Austin",
+   "lastName": "Tibbs",
+   "fullName": "Austin Tibbs",
+   "displayName": "Austin Tibbs",
+   "shortName": "A. Tibbs",
+   "links": [],
+   "birthPlace": {},
+   "slug": "austin-tibbs",
+   "jersey": "0",
+   "position": {
+    "id": "99",
+    "name": "Unspecified Position",
+    "displayName": "Unspecified Position",
+    "abbreviation": "UN",
+    "leaf": true
+   },
+   "injuries": []
+  },
+  {
+   "id": "17414",
+   "uid": "s:1~l:14~a:17414",
+   "firstName": "Brett",
+   "lastName": "Vansant",
+   "fullName": "Brett Vansant",
+   "displayName": "Brett Vansant",
+   "shortName": "B. Vansant",
+   "links": [],
+   "birthPlace": {},
+   "slug": "brett-vansant",
+   "jersey": "0",
+   "position": {
+    "id": "99",
+    "name": "Unspecified Position",
+    "displayName": "Unspecified Position",
+    "abbreviation": "UN",
+    "leaf": true
+   },
+   "injuries": []
+  },
+  {
+   "id": "8696",
+   "uid": "s:1~l:14~a:8696",
+   "firstName": "Logan",
+   "lastName": "Weins",
+   "fullName": "Logan Weins",
+   "displayName": "Logan Weins",
+   "shortName": "L. Weins",
+   "height": 73,
+   "displayHeight": "6' 1\"",
+   "links": [],
+   "birthPlace": {
+    "city": "Frankton",
+    "state": "IN",
+    "country": "United States"
+   },
+   "slug": "logan-weins",
+   "jersey": "0",
+   "position": {
+    "id": "99",
+    "name": "Unspecified Position",
+    "displayName": "Unspecified Position",
+    "abbreviation": "UN",
+    "leaf": true
+   },
+   "injuries": [],
+   "bats": {
+    "type": "LEFT",
+    "abbreviation": "L",
+    "displayValue": "Left"
+   },
+   "throws": {
+    "type": "LEFT",
+    "abbreviation": "L",
+    "displayValue": "Left"
+   }
+  },
+  {
+   "id": "18862",
+   "uid": "s:1~l:14~a:18862",
+   "firstName": "Logan",
+   "lastName": "Weins",
+   "fullName": "Logan Weins",
+   "displayName": "Logan Weins",
+   "shortName": "L. Weins",
+   "links": [],
+   "birthPlace": {},
+   "slug": "logan-weins",
+   "jersey": "0",
+   "position": {
+    "id": "99",
+    "name": "Unspecified Position",
+    "displayName": "Unspecified Position",
+    "abbreviation": "UN",
+    "leaf": true
+   },
+   "injuries": []
+  }
+ ],
+ "team": {
+  "id": "84",
+  "abbreviation": "WKU",
+  "location": "Western Kentucky",
+  "name": "Hilltoppers",
+  "displayName": "Western Kentucky Hilltoppers",
+  "color": "000000",
+  "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/98.png",
+  "logoDark": "https://a.espncdn.com/i/teamlogos/ncaa/500-dark/98.png",
+  "seasonSummary": "2025-26",
+  "standingSummary": "1st in C-USA"
+ }
+}

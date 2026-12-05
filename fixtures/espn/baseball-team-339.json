@@ -1,0 +1,572 @@
+{
+ "team": {
+  "abbreviation": "DEL",
+  "color": "285998",
+  "displayName": "Delaware Blue Hens",
+  "groups": {
+   "id": "27",
+   "parent": {
+    "id": "37"
+   }
+  },
+  "id": "339",
+  "isActive": true,
+  "location": "Delaware",
+  "logos": [
+   {
+    "alt": "",
+    "height": 500,
+    "href": "https://a.espncdn.com/i/teamlogos/ncaa/500/48.png",
+    "rel": [
+     "full",
+     "default"
+    ],
+    "width": 500
+   },
+   {
+    "alt": "",
+    "height": 500,
+    "href": "https://a.espncdn.com/i/teamlogos/ncaa/500-dark/48.png",
+    "rel": [
+     "full",
+     "dark"
+    ],
+    "width": 500
+   },
+   {
+    "alt": "",
+    "height": 4096,
+    "href": "https://a.espncdn.com/guid/ade75c74-c958-36c0-9ce6-c0da0a1069dd/logos/primary_logo_on_white_color.png",
+    "rel": [
+     "full",
+     "primary_logo_on_white_color"
+    ],
+    "width": 4096
+   },
+   {
+    "alt": "",
+    "height": 4096,
+    "href": "https://a.espncdn.com/guid/ade75c74-c958-36c0-9ce6-c0da0a1069dd/logos/primary_logo_on_black_color.png",
+    "rel": [
+     "full",
+     "primary_logo_on_black_color"
+    ],
+    "width": 4096
+   },
+   {
+    "alt": "",
+    "height": 4096,
+    "href": "https://a.espncdn.com/guid/ade75c74-c958-36c0-9ce6-c0da0a1069dd/logos/primary_logo_on_primary_color.png",
+    "rel": [
+     "full",
+     "primary_logo_on_primary_color"
+    ],
+    "width": 4096
+   },
+   {
+    "alt": "",
+    "height": 4096,
+    "href": "https://a.espncdn.com/guid/ade75c74-c958-36c0-9ce6-c0da0a1069dd/logos/primary_logo_on_secondary_color.png",
+    "rel": [
+     "full",
+     "primary_logo_on_secondary_color"
+    ],
+    "width": 4096
+   },
+   {
+    "alt": "",
+    "height": 4096,
+    "href": "https://a.espncdn.com/guid/ade75c74-c958-36c0-9ce6-c0da0a1069dd/logos/primary_logo_black.png",
+    "rel": [
+     "full",
+     "primary_logo_black"
+    ],
+    "width": 4096
+   },
+   {
+    "alt": "",
+    "height": 4096,
+    "href": "https://a.espncdn.com/guid/ade75c74-c958-36c0-9ce6-c0da0a1069dd/logos/primary_logo_white.png",
+    "rel": [
+     "full",
+     "primary_logo_white"
+    ],
+    "width": 4096
+   },
+   {
+    "alt": "",
+    "height": 4096,
+    "href": "https://a.espncdn.com/guid/ade75c74-c958-36c0-9ce6-c0da0a1069dd/logos/secondary_logo_on_white_color.png",
+    "rel": [
+     "full",
+     "secondary_logo_on_white_color"
+    ],
+    "width": 4096
+   },
+   {
+    "alt": "",
+    "height": 4096,
+    "href": "https://a.espncdn.com/guid/ade75c74-c958-36c0-9ce6-c0da0a1069dd/logos/secondary_logo_on_black_color.png",
+    "rel": [
+     "full",
+     "secondary_logo_on_black_color"
+    ],
+    "width": 4096
+   },
+   {
+    "alt": "",
+    "height": 4096,
+    "href": "https://a.espncdn.com/guid/ade75c74-c958-36c0-9ce6-c0da0a1069dd/logos/secondary_logo_on_primary_color.png",
+    "rel": [
+     "full",
+     "secondary_logo_on_primary_color"
+    ],
+    "width": 4096
+   },
+   {
+    "alt": "",
+    "height": 4096,
+    "href": "https://a.espncdn.com/guid/ade75c74-c958-36c0-9ce6-c0da0a1069dd/logos/secondary_logo_on_secondary_color.png",
+    "rel": [
+     "full",
+     "secondary_logo_on_secondary_color"
+    ],
+    "width": 4096
+   },
+   {
+    "alt": "",
+    "height": 4096,
+    "href": "https://a.espncdn.com/guid/ade75c74-c958-36c0-9ce6-c0da0a1069dd/logos/secondary_logo_black.png",
+    "rel": [
+     "full",
+     "secondary_logo_black"
+    ],
+    "width": 4096
+   },
+   {
+    "alt": "",
+    "height": 4096,
+    "href": "https://a.espncdn.com/guid/ade75c74-c958-36c0-9ce6-c0da0a1069dd/logos/secondary_logo_white.png",
+    "rel": [
+     "full",
+     "secondary_logo_white"
+    ],
+    "width": 4096
+   }
+  ],
+  "name": "Blue Hens",
+  "nickname": "Delaware",
+  "record": {
+   "items": [
+    {
+     "description": "Overall Record",
+     "stats": [
+      {
+       "name": "OTWins",
+       "value": 0
+      },
+      {
+       "name": "losses",
+       "value": 35
+      },
+      {
+       "name": "points",
+       "value": 0
+      },
+      {
+       "name": "homeWins",
+       "value": 15
+      },
+      {
+       "name": "pointDifferential",
+       "value": -108
+      },
+      {
+       "name": "gamesPlayed",
+       "value": 54
+      },
+      {
+       "name": "leagueWinPercent",
+       "value": 0.23333333
+      },
+      {
+       "name": "roadWins",
+       "value": 4
+      },
+      {
+       "name": "wins",
+       "value": 19
+      },
+      {
+       "name": "divisionPercent",
+       "value": 0
+      },
+      {
+       "name": "pointsFor",
+       "value": 307
+      },
+      {
+       "name": "magicNumberDivision",
+       "value": 0
+      },
+      {
+       "name": "streak",
+       "value": 1
+      },
+      {
+       "name": "divisionLosses",
+       "value": 0
+      },
+      {
+       "name": "divisionWins",
+       "value": 0
+      },
+      {
+       "name": "magicNumberWildcard",
+       "value": 0
+      },
+      {
+       "name": "avgPointsFor",
+       "value": 0
+      },
+      {
+       "name": "clincher",
+       "value": 0
+      },
+      {
+       "name": "playoffSeed",
+       "value": 12
+      },
+      {
+       "name": "divisionWinPercent",
+       "value": 0
+      },
+      {
+       "name": "pointsAgainst",
+       "value": 415
+      },
+      {
+       "name": "gamesBehind",
+       "value": 0
+      },
+      {
+       "name": "playoffPercent",
+       "value": 0
+      },
+      {
+       "name": "avgPointsAgainst",
+       "value": 0
+      },
+      {
+       "name": "ties",
+       "value": 0
+      },
+      {
+       "name": "OTLosses",
+       "value": 0
+      },
+      {
+       "name": "divisionTies",
+       "value": 0
+      },
+      {
+       "name": "homeTies",
+       "value": 0
+      },
+      {
+       "name": "homeLosses",
+       "value": 11
+      },
+      {
+       "name": "roadTies",
+       "value": 0
+      },
+      {
+       "name": "roadLosses",
+       "value": 23
+      },
+      {
+       "name": "winPercent",
+       "value": 0.35185185
+      }
+     ],
+     "summary": "19-35",
+     "type": "total"
+    },
+    {
+     "description": "Home Record",
+     "stats": [
+      {
+       "name": "OTWins",
+       "value": 0
+      },
+      {
+       "name": "losses",
+       "value": 11
+      },
+      {
+       "name": "points",
+       "value": 0
+      },
+      {
+       "name": "homeWins",
+       "value": 15
+      },
+      {
+       "name": "pointDifferential",
+       "value": 26
+      },
+      {
+       "name": "gamesPlayed",
+       "value": 26
+      },
+      {
+       "name": "leagueWinPercent",
+       "value": 0.4
+      },
+      {
+       "name": "roadWins",
+       "value": 0
+      },
+      {
+       "name": "wins",
+       "value": 15
+      },
+      {
+       "name": "divisionPercent",
+       "value": 0
+      },
+      {
+       "name": "pointsFor",
+       "value": 188
+      },
+      {
+       "name": "magicNumberDivision",
+       "value": 0
+      },
+      {
+       "name": "streak",
+       "value": 1
+      },
+      {
+       "name": "divisionLosses",
+       "value": 0
+      },
+      {
+       "name": "divisionWins",
+       "value": 0
+      },
+      {
+       "name": "magicNumberWildcard",
+       "value": 0
+      },
+      {
+       "name": "avgPointsFor",
+       "value": 0
+      },
+      {
+       "name": "clincher",
+       "value": 0
+      },
+      {
+       "name": "playoffSeed",
+       "value": 12
+      },
+      {
+       "name": "divisionWinPercent",
+       "value": 0
+      },
+      {
+       "name": "pointsAgainst",
+       "value": 162
+      },
+      {
+       "name": "gamesBehind",
+       "value": 0
+      },
+      {
+       "name": "playoffPercent",
+       "value": 0
+      },
+      {
+       "name": "avgPointsAgainst",
+       "value": 0
+      },
+      {
+       "name": "ties",
+       "value": 0
+      },
+      {
+       "name": "OTLosses",
+       "value": 0
+      },
+      {
+       "name": "divisionTies",
+       "value": 0
+      },
+      {
+       "name": "homeTies",
+       "value": 0
+      },
+      {
+       "name": "homeLosses",
+       "value": 11
+      },
+      {
+       "name": "roadTies",
+       "value": 0
+      },
+      {
+       "name": "roadLosses",
+       "value": 0
+      },
+      {
+       "name": "winPercent",
+       "value": 0.5769231
+      }
+     ],
+     "summary": "15-11",
+     "type": "home"
+    },
+    {
+     "description": "Away Record",
+     "stats": [
+      {
+       "name": "OTWins",
+       "value": 0
+      },
+      {
+       "name": "losses",
+       "value": 23
+      },
+      {
+       "name": "points",
+       "value": 0
+      },
+      {
+       "name": "homeWins",
+       "value": 0
+      },
+      {
+       "name": "pointDifferential",
+       "value": -129
+      },
+      {
+       "name": "gamesPlayed",
+       "value": 27
+      },
+      {
+       "name": "leagueWinPercent",
+       "value": 0.06666667
+      },
+      {
+       "name": "roadWins",
+       "value": 4
+      },
+      {
+       "name": "wins",
+       "value": 4
+      },
+      {
+       "name": "divisionPercent",
+       "value": 0
+      },
+      {
+       "name": "pointsFor",
+       "value": 114
+      },
+      {
+       "name": "magicNumberDivision",
+       "value": 0
+      },
+      {
+       "name": "streak",
+       "value": 1
+      },
+      {
+       "name": "divisionLosses",
+       "value": 0
+      },
+      {
+       "name": "divisionWins",
+       "value": 0
+      },
+      {
+       "name": "magicNumberWildcard",
+       "value": 0
+      },
+      {
+       "name": "avgPointsFor",
+       "value": 0
+      },
+      {
+       "name": "clincher",
+       "value": 0
+      },
+      {
+       "name": "playoffSeed",
+       "value": 12
+      },
+      {
+       "name": "divisionWinPercent",
+       "value": 0
+      },
+      {
+       "name": "pointsAgainst",
+       "value": 243
+      },
+      {
+       "name": "gamesBehind",
+       "value": 0
+      },
+      {
+       "name": "playoffPercent",
+       "value": 0
+      },
+      {
+       "name": "avgPointsAgainst",
+       "value": 0
+      },
+      {
+       "name": "ties",
+       "value": 0
+      },
+      {
+       "name": "OTLosses",
+       "value": 0
+      },
+      {
+       "name": "divisionTies",
+       "value": 0
+      },
+      {
+       "name": "homeTies",
+       "value": 0
+      },
+      {
+       "name": "homeLosses",
+       "value": 0
+      },
+      {
+       "name": "roadTies",
+       "value": 0
+      },
+      {
+       "name": "roadLosses",
+       "value": 23
+      },
+      {
+       "name": "winPercent",
+       "value": 0.14814815
+      }
+     ],
+     "summary": "4-23",
+     "type": "road"
+    }
+   ]
+  },
+  "shortDisplayName": "Delaware",
+  "slug": "delaware-blue-hens",
+  "uid": "s:1~l:14~t:339"
+ }
+}

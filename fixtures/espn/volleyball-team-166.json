@@ -1,0 +1,512 @@
+{
+ "team": {
+  "abbreviation": "NMSU",
+  "alternateColor": "000000",
+  "color": "730000",
+  "displayName": "New Mexico State Aggies",
+  "groups": {
+   "id": "57",
+   "isConference": true
+  },
+  "id": "166",
+  "isActive": true,
+  "location": "New Mexico State",
+  "logos": [
+   {
+    "alt": "",
+    "height": 500,
+    "href": "https://a.espncdn.com/i/teamlogos/ncaa/500/166.png",
+    "rel": [
+     "full",
+     "default"
+    ],
+    "width": 500
+   },
+   {
+    "alt": "",
+    "height": 500,
+    "href": "https://a.espncdn.com/i/teamlogos/ncaa/500-dark/166.png",
+    "rel": [
+     "full",
+     "dark"
+    ],
+    "width": 500
+   },
+   {
+    "alt": "",
+    "height": 4096,
+    "href": "https://a.espncdn.com/guid/71935280-0a57-3fcd-9401-f565b8baa2ba/logos/primary_logo_on_white_color.png",
+    "rel": [
+     "full",
+     "primary_logo_on_white_color"
+    ],
+    "width": 4096
+   },
+   {
+    "alt": "",
+    "height": 4096,
+    "href": "https://a.espncdn.com/guid/71935280-0a57-3fcd-9401-f565b8baa2ba/logos/primary_logo_on_black_color.png",
+    "rel": [
+     "full",
+     "primary_logo_on_black_color"
+    ],
+    "width": 4096
+   },
+   {
+    "alt": "",
+    "height": 4096,
+    "href": "https://a.espncdn.com/guid/71935280-0a57-3fcd-9401-f565b8baa2ba/logos/primary_logo_on_primary_color.png",
+    "rel": [
+     "full",
+     "primary_logo_on_primary_color"
+    ],
+    "width": 4096
+   },
+   {
+    "alt": "",
+    "height": 4096,
+    "href": "https://a.espncdn.com/guid/71935280-0a57-3fcd-9401-f565b8baa2ba/logos/primary_logo_on_secondary_color.png",
+    "rel": [
+     "full",
+     "primary_logo_on_secondary_color"
+    ],
+    "width": 4096
+   },
+   {
+    "alt": "",
+    "height": 4096,
+    "href": "https://a.espncdn.com/guid/71935280-0a57-3fcd-9401-f565b8baa2ba/logos/primary_logo_black.png",
+    "rel": [
+     "full",
+     "primary_logo_black"
+    ],
+    "width": 4096
+   },
+   {
+    "alt": "",
+    "height": 4096,
+    "href": "https://a.espncdn.com/guid/71935280-0a57-3fcd-9401-f565b8baa2ba/logos/primary_logo_white.png",
+    "rel": [
+     "full",
+     "primary_logo_white"
+    ],
+    "width": 4096
+   },
+   {
+    "alt": "",
+    "height": 4096,
+    "href": "https://a.espncdn.com/guid/71935280-0a57-3fcd-9401-f565b8baa2ba/logos/secondary_logo_on_white_color.png",
+    "rel": [
+     "full",
+     "secondary_logo_on_white_color"
+    ],
+    "width": 4096
+   },
+   {
+    "alt": "",
+    "height": 4096,
+    "href": "https://a.espncdn.com/guid/71935280-0a57-3fcd-9401-f565b8baa2ba/logos/secondary_logo_on_black_color.png",
+    "rel": [
+     "full",
+     "secondary_logo_on_black_color"
+    ],
+    "width": 4096
+   },
+   {
+    "alt": "",
+    "height": 4096,
+    "href": "https://a.espncdn.com/guid/71935280-0a57-3fcd-9401-f565b8baa2ba/logos/secondary_logo_on_primary_color.png",
+    "rel": [
+     "full",
+     "secondary_logo_on_primary_color"
+    ],
+    "width": 4096
+   },
+   {
+    "alt": "",
+    "height": 4096,
+    "href": "https://a.espncdn.com/guid/71935280-0a57-3fcd-9401-f565b8baa2ba/logos/secondary_logo_on_secondary_color.png",
+    "rel": [
+     "full",
+     "secondary_logo_on_secondary_color"
+    ],
+    "width": 4096
+   },
+   {
+    "alt": "",
+    "height": 4096,
+    "href": "https://a.espncdn.com/guid/71935280-0a57-3fcd-9401-f565b8baa2ba/logos/secondary_logo_black.png",
+    "rel": [
+     "full",
+     "secondary_logo_black"
+    ],
+    "width": 4096
+   },
+   {
+    "alt": "",
+    "height": 4096,
+    "href": "https://a.espncdn.com/guid/71935280-0a57-3fcd-9401-f565b8baa2ba/logos/secondary_logo_white.png",
+    "rel": [
+     "full",
+     "secondary_logo_white"
+    ],
+    "width": 4096
+   }
+  ],
+  "name": "Aggies",
+  "nickname": "New Mexico St",
+  "record": {
+   "items": [
+    {
+     "description": "Overall Record",
+     "stats": [
+      {
+       "name": "OTWins",
+       "value": 0
+      },
+      {
+       "name": "losses",
+       "value": 14
+      },
+      {
+       "name": "points",
+       "value": 14
+      },
+      {
+       "name": "homeWins",
+       "value": 7
+      },
+      {
+       "name": "pointDifferential",
+       "value": 0
+      },
+      {
+       "name": "gamesPlayed",
+       "value": 31
+      },
+      {
+       "name": "leagueWinPercent",
+       "value": 0.5625
+      },
+      {
+       "name": "roadWins",
+       "value": 7
+      },
+      {
+       "name": "wins",
+       "value": 17
+      },
+      {
+       "name": "pointsFor",
+       "value": 0
+      },
+      {
+       "name": "streak",
+       "value": 0
+      },
+      {
+       "name": "divisionLosses",
+       "value": 0
+      },
+      {
+       "name": "divisionWins",
+       "value": 0
+      },
+      {
+       "name": "avgPointsFor",
+       "value": 0
+      },
+      {
+       "name": "playoffSeed",
+       "value": 6
+      },
+      {
+       "name": "divisionWinPercent",
+       "value": 0
+      },
+      {
+       "name": "pointsAgainst",
+       "value": 0
+      },
+      {
+       "name": "gamesBehind",
+       "value": 0
+      },
+      {
+       "name": "avgPointsAgainst",
+       "value": 0
+      },
+      {
+       "name": "ties",
+       "value": 0
+      },
+      {
+       "name": "OTLosses",
+       "value": 0
+      },
+      {
+       "name": "divisionTies",
+       "value": 0
+      },
+      {
+       "name": "homeTies",
+       "value": 0
+      },
+      {
+       "name": "homeLosses",
+       "value": 6
+      },
+      {
+       "name": "roadTies",
+       "value": 0
+      },
+      {
+       "name": "roadLosses",
+       "value": 6
+      },
+      {
+       "name": "winPercent",
+       "value": 0.5483871
+      }
+     ],
+     "summary": "17-14",
+     "type": "total"
+    },
+    {
+     "description": "Home Record",
+     "stats": [
+      {
+       "name": "OTWins",
+       "value": 0
+      },
+      {
+       "name": "losses",
+       "value": 6
+      },
+      {
+       "name": "points",
+       "value": 14
+      },
+      {
+       "name": "homeWins",
+       "value": 7
+      },
+      {
+       "name": "pointDifferential",
+       "value": 0
+      },
+      {
+       "name": "gamesPlayed",
+       "value": 13
+      },
+      {
+       "name": "leagueWinPercent",
+       "value": 0.5
+      },
+      {
+       "name": "roadWins",
+       "value": 0
+      },
+      {
+       "name": "wins",
+       "value": 7
+      },
+      {
+       "name": "pointsFor",
+       "value": 0
+      },
+      {
+       "name": "streak",
+       "value": 0
+      },
+      {
+       "name": "divisionLosses",
+       "value": 0
+      },
+      {
+       "name": "divisionWins",
+       "value": 0
+      },
+      {
+       "name": "avgPointsFor",
+       "value": 0
+      },
+      {
+       "name": "playoffSeed",
+       "value": 6
+      },
+      {
+       "name": "divisionWinPercent",
+       "value": 0
+      },
+      {
+       "name": "pointsAgainst",
+       "value": 0
+      },
+      {
+       "name": "gamesBehind",
+       "value": 0
+      },
+      {
+       "name": "avgPointsAgainst",
+       "value": 0
+      },
+      {
+       "name": "ties",
+       "value": 0
+      },
+      {
+       "name": "OTLosses",
+       "value": 0
+      },
+      {
+       "name": "divisionTies",
+       "value": 0
+      },
+      {
+       "name": "homeTies",
+       "value": 0
+      },
+      {
+       "name": "homeLosses",
+       "value": 6
+      },
+      {
+       "name": "roadTies",
+       "value": 0
+      },
+      {
+       "name": "roadLosses",
+       "value": 0
+      },
+      {
+       "name": "winPercent",
+       "value": 0.53846157
+      }
+     ],
+     "summary": "7-6",
+     "type": "home"
+    },
+    {
+     "description": "Away Record",
+     "stats": [
+      {
+       "name": "OTWins",
+       "value": 0
+      },
+      {
+       "name": "losses",
+       "value": 6
+      },
+      {
+       "name": "points",
+       "value": 14
+      },
+      {
+       "name": "homeWins",
+       "value": 0
+      },
+      {
+       "name": "pointDifferential",
+       "value": 0
+      },
+      {
+       "name": "gamesPlayed",
+       "value": 13
+      },
+      {
+       "name": "leagueWinPercent",
+       "value": 0.625
+      },
+      {
+       "name": "roadWins",
+       "value": 7
+      },
+      {
+       "name": "wins",
+       "value": 7
+      },
+      {
+       "name": "pointsFor",
+       "value": 0
+      },
+      {
+       "name": "streak",
+       "value": 0
+      },
+      {
+       "name": "divisionLosses",
+       "value": 0
+      },
+      {
+       "name": "divisionWins",
+       "value": 0
+      },
+      {
+       "name": "avgPointsFor",
+       "value": 0
+      },
+      {
+       "name": "playoffSeed",
+       "value": 6
+      },
+      {
+       "name": "divisionWinPercent",
+       "value": 0
+      },
+      {
+       "name": "pointsAgainst",
+       "value": 0
+      },
+      {
+       "name": "gamesBehind",
+       "value": 0
+      },
+      {
+       "name": "avgPointsAgainst",
+       "value": 0
+      },
+      {
+       "name": "ties",
+       "value": 0
+      },
+      {
+       "name": "OTLosses",
+       "value": 0
+      },
+      {
+       "name": "divisionTies",
+       "value": 0
+      },
+      {
+       "name": "homeTies",
+       "value": 0
+      },
+      {
+       "name": "homeLosses",
+       "value": 0
+      },
+      {
+       "name": "roadTies",
+       "value": 0
+      },
+      {
+       "name": "roadLosses",
+       "value": 6
+      },
+      {
+       "name": "winPercent",
+       "value": 0.53846157
+      }
+     ],
+     "summary": "7-6",
+     "type": "road"
+    }
+   ]
+  },
+  "shortDisplayName": "New Mexico St",
+  "slug": "new-mexico-state-aggies",
+  "standingSummary": "6th in CUSA",
+  "uid": "s:400~l:402~t:166"
+ }
+}

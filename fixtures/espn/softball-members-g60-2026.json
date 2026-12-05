@@ -1,0 +1,44 @@
+{
+ "count": 12,
+ "pageIndex": 1,
+ "pageSize": 50,
+ "pageCount": 1,
+ "items": [
+  {
+   "$ref": "http://sports.core.api.espn.com/v2/sports/baseball/leagues/college-softball/seasons/2026/teams/485?lang=en&region=us"
+  },
+  {
+   "$ref": "http://sports.core.api.espn.com/v2/sports/baseball/leagues/college-softball/seasons/2026/teams/496?lang=en&region=us"
+  },
+  {
+   "$ref": "http://sports.core.api.espn.com/v2/sports/baseball/leagues/college-softball/seasons/2026/teams/515?lang=en&region=us"
+  },
+  {
+   "$ref": "http://sports.core.api.espn.com/v2/sports/baseball/leagues/college-softball/seasons/2026/teams/576?lang=en&region=us"
+  },
+  {
+   "$ref": "http://sports.core.api.espn.com/v2/sports/baseball/leagues/college-softball/seasons/2026/teams/584?lang=en&region=us"
+  },
+  {
+   "$ref": "http://sports.core.api.espn.com/v2/sports/baseball/leagues/college-softball/seasons/2026/teams/585?lang=en&region=us"
+  },
+  {
+   "$ref": "http://sports.core.api.espn.com/v2/sports/baseball/leagues/college-softball/seasons/2026/teams/589?lang=en&region=us"
+  },
+  {
+   "$ref": "http://sports.core.api.espn.com/v2/sports/baseball/leagues/college-softball/seasons/2026/teams/602?lang=en&region=us"
+  },
+  {
+   "$ref": "http://sports.core.api.espn.com/v2/sports/baseball/leagues/college-softball/seasons/2026/teams/609?lang=en&region=us"
+  },
+  {
+   "$ref": "http://sports.core.api.espn.com/v2/sports/baseball/leagues/college-softball/seasons/2026/teams/661?lang=en&region=us"
+  },
+  {
+   "$ref": "http://sports.core.api.espn.com/v2/sports/baseball/leagues/college-softball/seasons/2026/teams/693?lang=en&region=us"
+  },
+  {
+   "$ref": "http://sports.core.api.espn.com/v2/sports/baseball/leagues/college-softball/seasons/2026/teams/810?lang=en&region=us"
+  }
+ ]
+}

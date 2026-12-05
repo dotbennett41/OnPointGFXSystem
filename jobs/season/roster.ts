@@ -1,4 +1,4 @@
-import type { Player, Sport } from '@extra-point/schema';
+import { Player, type Sport } from '@extra-point/schema';
 import { EspnAthlete } from '../adapters/espn/types.ts';
 
 // Basketball rosters are a flat list. Football rosters are groups with an "items" list.
@@ -10,6 +10,18 @@ function flatten(entries: readonly unknown[]): unknown[] {
     }
     return [entry];
   });
+}
+
+// ESPN leaves a first or last name empty for some players, such as one-name players and
+// players listed before their full name is entered. The display name is the fallback.
+function splitName(a: { firstName: string; lastName: string; displayName: string }) {
+  const words = a.displayName.trim().split(/\s+/).filter(Boolean);
+  const given = a.firstName.trim();
+  const family = a.lastName.trim();
+  if (given) return { first: given, last: family || words.slice(1).join(' ') || given };
+  // No first name: the display name is the best source for both parts.
+  const first = words[0] ?? '';
+  return { first, last: words.slice(1).join(' ') || family || first };
 }
 
 const orNull = (value: string | undefined) => (value && value.trim() !== '' ? value : null);
@@ -30,14 +42,15 @@ export function mapRoster(options: {
       continue;
     }
     const a = parsed.data;
-    players.push({
+    const name = splitName(a);
+    const player = {
       // The ESPN athlete id keeps a player's id stable when a jersey number changes.
       id: `${options.teamId}-${options.sport}-${a.id}`,
       teamId: options.teamId,
       sport: options.sport,
       season: options.season,
-      firstName: a.firstName,
-      lastName: a.lastName,
+      firstName: name.first,
+      lastName: name.last,
       displayName: a.displayName,
       jersey: orNull(a.jersey),
       position: orNull(a.position?.abbreviation),
@@ -46,8 +59,12 @@ export function mapRoster(options: {
       height: orNull(a.displayHeight),
       // Headshots are downloaded and cut out in Phase 2.
       headshot: { cutout: null, original: null, source: null },
-      prov: { source: 'espn', fetchedAt: options.fetchedAt },
-    });
+      prov: { source: 'espn' as const, fetchedAt: options.fetchedAt },
+    };
+    // One player the schema rejects is skipped and counted, never allowed to fail the whole run.
+    const checked = Player.safeParse(player);
+    if (checked.success) players.push(checked.data);
+    else skipped++;
   }
   return { players, skipped };
 }
