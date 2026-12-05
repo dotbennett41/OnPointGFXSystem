@@ -11,23 +11,25 @@ import { writeDemoData } from './demo-data.ts';
 //   data/                           the snapshot, season data and logos
 //   sw.js                           the service worker, with the list of files to keep offline
 //
-//   node scripts/build-site.ts [--data DIR] [--demo-if-missing]
+//   node scripts/build-site.ts [--data DIR] [--out DIR] [--demo-if-missing | --demo]
 //
 // --data        a data folder (default ./data). The weekly workflow checks the data branch out there.
+// --out         where to build (default dist/site)
 // --demo-if-missing   use sample data when there is no data folder, so a clean checkout runs.
+// --demo        always use sample data, even when a data folder exists. For tests.
 //
 // The data folder is copied in as it is and is not part of the offline file list: the service
 // worker fetches data fresh when online and keeps the last copy.
 
 const root = fileURLToPath(new URL('..', import.meta.url));
-const site = path.join(root, 'dist/site');
-
 const args = process.argv.slice(2);
 const flag = (name: string) => args.includes(name);
 const option = (name: string) => {
   const at = args.indexOf(name);
   return at >= 0 ? args[at + 1] : undefined;
 };
+
+const site = path.resolve(root, option('--out') ?? 'dist/site');
 
 const exists = (p: string) =>
   stat(p).then(
@@ -47,22 +49,25 @@ async function listFiles(dir: string, base = dir): Promise<string[]> {
 
 async function main(): Promise<void> {
   console.log('Building the apps…');
-  await build({ configFile: path.join(root, 'vite.site.config.ts') });
+  await build({
+    configFile: path.join(root, 'vite.site.config.ts'),
+    build: { outDir: site, emptyOutDir: true },
+  });
 
   await cp(path.join(root, 'themes'), path.join(site, 'themes'), { recursive: true });
   await mkdir(path.join(site, 'config'), { recursive: true });
   await cp(path.join(root, 'config/scope.json'), path.join(site, 'config/scope.json'));
 
   const dataDir = path.resolve(root, option('--data') ?? 'data');
-  if (await exists(path.join(dataDir, 'latest.json'))) {
+  if (!flag('--demo') && (await exists(path.join(dataDir, 'latest.json')))) {
     await cp(dataDir, path.join(site, 'data'), {
       recursive: true,
       filter: (src) => !src.split(path.sep).includes('.git'),
     });
     console.log(`Data: copied from ${path.relative(root, dataDir) || '.'}`);
-  } else if (flag('--demo-if-missing')) {
+  } else if (flag('--demo') || flag('--demo-if-missing')) {
     await writeDemoData(root, path.join(site, 'data'));
-    console.log('Data: none found, so the sample data is included. It is labeled demo in the app.');
+    console.log('Data: the sample data is included. It is labeled demo in the app.');
   } else {
     console.log('Data: none included. The control page will say it has no data.');
   }

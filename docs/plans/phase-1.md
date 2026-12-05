@@ -32,4 +32,7 @@ packages/schema, packages/stage, packages/messaging, packages/templates, apps/br
 
 ## Departures from the plan
 
-None. The spike findings change Phase 2 (WKU Athletics, stats.ncaa.org and the conference standings page are blocked), not Phase 1.
+Phase 1 is built. See docs/phase-1-report.md for what changed against this plan, how each
+"done when" criterion was verified, the gaps, and the questions that need a person.
+
+The spike findings change Phase 2 (WKU Athletics, stats.ncaa.org and the conference standings page are blocked), not Phase 1.

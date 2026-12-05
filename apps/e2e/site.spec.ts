@@ -1,54 +1,32 @@
 import { cp, mkdtemp } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
-import { expect, test, type Browser, type BrowserContext, type Page } from '@playwright/test';
-import { startBridge, type Bridge } from '../bridge/src/server.ts';
+import { expect, test, type Page } from '@playwright/test';
+import { type Bridge } from '../bridge/src/server.ts';
+import { Contexts, connected, pickGame, score, startTestBridge, take } from './harness.ts';
 
-// The built control and output pages, talking through the real bridge, in a real browser. The
-// output runs in its own browser context, like OBS's browser source: separate from the control
-// page, so only the bridge connects them.
+// The built control and output pages, talking through the real bridge, in a real browser.
 
 const SITE = path.resolve('dist/site');
 // The demo data has a finished game and a postponed one at WKU. This picks the finished one.
 const WKU_FINAL = /LIB \d+ at WKU \d+/;
 let bridge: Bridge;
 let origin: string;
-let opened: BrowserContext[] = [];
+const pages = new Contexts();
 
 test.beforeEach(async () => {
-  bridge = await startBridge({
-    port: 0,
-    host: '127.0.0.1',
-    root: SITE,
-    stateDir: await mkdtemp(path.join(tmpdir(), 'xp-bridge-')),
-  });
+  bridge = await startTestBridge(SITE);
   origin = `http://127.0.0.1:${bridge.port}`;
 });
 test.afterEach(async () => {
-  await Promise.all(opened.map((c) => c.close()));
-  opened = [];
+  await pages.closeAll();
   await bridge.close().catch(() => {});
 });
 
-async function openPage(browser: Browser, url: string, viewport = { width: 1280, height: 900 }) {
-  const context = await browser.newContext({ viewport });
-  opened.push(context);
-  const page = await context.newPage();
-  const errors: string[] = [];
-  page.on('pageerror', (e) => errors.push(e.message));
-  await page.goto(url);
-  return { page, context, errors };
-}
-const openOutput = (browser: Browser, query = 'bridge=auto&bg=checker') =>
-  openPage(browser, `${origin}/output/?${query}`, { width: 1920, height: 1080 });
-const openControl = (browser: Browser, query = 'bridge=auto') =>
-  openPage(browser, `${origin}/control/?${query}`);
-
-const connected = (page: Page) =>
-  expect(page.getByTestId('link-status')).toContainText('Connected');
-const take = (page: Page) => page.getByRole('button', { name: /^Take/ }).click();
-const pickGame = (page: Page, text: RegExp) => page.getByRole('radio', { name: text }).check();
-const score = (page: Page, side: 'home' | 'away') => page.locator(`[data-slot="${side}-score"]`);
+const openOutput = (browser: Parameters<Contexts['openOutput']>[0], query?: string) =>
+  pages.openOutput(browser, origin, query);
+const openControl = (browser: Parameters<Contexts['openControl']>[0], query?: string) =>
+  pages.openControl(browser, origin, query);
 
 test('control page to output page through the bridge: take, update, clear', async ({ browser }) => {
   const out = await openOutput(browser);
@@ -170,19 +148,14 @@ test('with no data the control page says so, and clear and panic still work', as
 }) => {
   const bare = await mkdtemp(path.join(tmpdir(), 'xp-nodata-'));
   await cp(SITE, bare, { recursive: true, filter: (src) => !src.includes(`${path.sep}data`) });
-  const other = await startBridge({
-    port: 0,
-    host: '127.0.0.1',
-    root: bare,
-    stateDir: await mkdtemp(path.join(tmpdir(), 'xp-bridge-')),
-  });
+  const other = await startTestBridge(bare);
   try {
     const url = `http://127.0.0.1:${other.port}`;
-    const out = await openPage(browser, `${url}/output/?bridge=auto`, {
+    const out = await pages.openPage(browser, `${url}/output/?bridge=auto`, {
       width: 1920,
       height: 1080,
     });
-    const ctl = await openPage(browser, `${url}/control/?bridge=auto`);
+    const ctl = await pages.openPage(browser, `${url}/control/?bridge=auto`);
     await expect(ctl.page.getByRole('alert')).toContainText('latest-data pointer');
     await connected(ctl.page);
     // A lower third needs no data, so the operator is never locked out.
@@ -241,12 +214,7 @@ test('after one visit the pages open with the server gone, and reconnect when it
   await expect(out.page.locator('.xp-stage')).toBeVisible();
 
   // Plug back in on the same port. Both pages find the bridge again by themselves.
-  bridge = await startBridge({
-    port,
-    host: '127.0.0.1',
-    root: SITE,
-    stateDir: await mkdtemp(path.join(tmpdir(), 'xp-bridge-')),
-  });
+  bridge = await startTestBridge(SITE, port);
   await expect(ctl.page.getByTestId('link-status')).toContainText('Connected', { timeout: 15_000 });
   await pickGame(ctl.page, WKU_FINAL);
   await take(ctl.page);
