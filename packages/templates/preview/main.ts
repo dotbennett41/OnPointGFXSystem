@@ -1,0 +1,83 @@
+// A page that draws one template with one case, for the layout and screenshot tests and for a
+// designer to look at. /packages/templates/preview/index.html?template=final-score&case=full
+import { applyThemeConfig, createStage, loadTheme, type OutputMode } from '@extra-point/stage';
+import '../../stage/src/stage.css';
+import { allCases } from '../src/cases.ts';
+import { templates } from '../src/index.ts';
+
+interface PreviewResult {
+  done: boolean;
+  logs: string[];
+  error: string | null;
+}
+declare global {
+  interface Window {
+    __preview: PreviewResult;
+  }
+}
+
+const params = new URLSearchParams(location.search);
+const result: PreviewResult = { done: false, logs: [], error: null };
+window.__preview = result;
+
+async function run(): Promise<void> {
+  const wanted = allCases.find(
+    (c) => c.template === params.get('template') && c.id === params.get('case'),
+  );
+  if (!wanted) throw new Error(`No case ${params.get('template')} / ${params.get('case')}`);
+  const template = templates[wanted.template];
+  if (!template) throw new Error(`No template ${wanted.template}`);
+
+  const mode = (params.get('mode') ?? 'transparent') as OutputMode;
+  document.body.dataset['mode'] = mode;
+  const log = (level: string, message: string) => result.logs.push(`${level}: ${message}`);
+
+  const theme = await loadTheme({ baseUrl: `/themes/${params.get('theme') ?? 'studio-gray'}/` });
+  const stage = createStage(document.getElementById('host') as HTMLElement, { mode, onLog: log });
+  applyThemeConfig(stage, theme);
+  if (params.get('guide') === '1') stage.setSafeGuide(true);
+
+  const token = (name: string) =>
+    getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+  const panel = token('--panel');
+  const backdrop = token('--backdrop');
+  const parsed = (template.schema as { parse(v: unknown): never }).parse(wanted.data);
+  const instance = (
+    template as unknown as {
+      mount(
+        d: unknown,
+        c: { panel: string; backdrop: string; log: typeof log },
+      ): { element: HTMLElement; fit(): void };
+    }
+  ).mount(parsed, { panel, backdrop, log });
+
+  stage.take(
+    template.manifest.layer,
+    { id: wanted.id, element: instance.element },
+    { animate: false },
+  );
+  instance.fit();
+  // Wait for images, so a screenshot never catches a logo half loaded.
+  await Promise.all(
+    [...instance.element.querySelectorAll('img')]
+      .filter((img) => !img.hidden && img.getAttribute('src'))
+      .map(
+        (img) =>
+          img.complete ||
+          new Promise((resolve) => {
+            // addEventListener, so the template's own onerror handler still runs.
+            img.addEventListener('load', resolve, { once: true });
+            img.addEventListener('error', resolve, { once: true });
+          }),
+      ),
+  );
+  await document.fonts.ready;
+}
+
+run()
+  .catch((error: Error) => {
+    result.error = error.message;
+  })
+  .finally(() => {
+    result.done = true;
+  });

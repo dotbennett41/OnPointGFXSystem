@@ -1,5 +1,6 @@
 import { z } from 'zod';
-import { pickTeamColor, pickTextColor } from './contrast.ts';
+import { parseColor, pickTeamColor, pickTextColor } from './contrast.ts';
+import type { Stage } from './stage.ts';
 
 // theme.json: the few numbers a stylesheet cannot carry. Everything visual lives in theme.css.
 export const ThemeConfig = z.object({
@@ -66,8 +67,24 @@ export async function loadTheme(options: LoadThemeOptions): Promise<ThemeConfig>
     link.addEventListener('error', done, { once: true });
     doc.head.append(link);
   });
-  await doc.fonts?.ready;
+  // Fonts in a stylesheet load only when something uses them, so ask for them all now. Otherwise
+  // the first graphic would be measured with a fallback font and fit to the wrong widths.
+  if (doc.fonts) {
+    await Promise.allSettled([...doc.fonts].map((face) => face.load()));
+    await doc.fonts.ready;
+  }
   return config;
+}
+
+/** Puts a theme's numbers on the stage: the title-safe margin and where the bug and lower thirds sit. */
+export function applyThemeConfig(stage: Stage, config: ThemeConfig): void {
+  stage.setSafeMargin(config.safeMargin);
+  applyVars(stage.root, {
+    '--bug-top': `${config.bug.top}px`,
+    '--bug-right': `${config.bug.right}px`,
+    '--lt-left': `${config.lowerThird.left}px`,
+    '--lt-bottom': `${config.lowerThird.bottom}px`,
+  });
 }
 
 /** Sets custom properties on an element. */
@@ -91,10 +108,22 @@ export function teamVars(
   side: string,
   colors: TeamColors,
   panel: string,
+  /**
+   * How different a team color must be from what it sits on. The default of 3 suits thin marks.
+   * A large outlined block can use less: dark navy on a dark panel is still a navy block.
+   */
+  minRatio = 3,
 ): { vars: Record<string, string>; warnings: string[] } {
   const warnings: string[] = [];
-  const pick = pickTeamColor(panel, colors.primary, colors.secondary);
-  if (!pick.ok) warnings.push(`${side}: team colors do not stand out from the panel`);
+  const pick = pickTeamColor(panel, colors.primary, colors.secondary, minRatio);
+  if (!pick.ok) {
+    const none = parseColor(colors.primary) === null && parseColor(colors.secondary) === null;
+    warnings.push(
+      none
+        ? `${side}: no team colors in the data, so a neutral block is used`
+        : `${side}: team colors do not stand out from the panel`,
+    );
+  }
   const hex = pick.ok && pick.color ? `#${pick.color.replace(/^#/, '')}` : null;
   const text = pickTextColor(hex);
   if (hex && !text.ok) warnings.push(`${side}: no text color reaches 4.5 to 1 on ${hex}`);

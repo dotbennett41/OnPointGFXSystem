@@ -1,0 +1,29 @@
+{
+  "id": "final-score",
+  "number": 4,
+  "name": "Final score",
+  "layer": "full",
+  "boundTo": "Game",
+  "sports": "all",
+  "required": ["status", "statusLabel", "home", "away"],
+  "optional": [
+    "home.logo",
+    "home.record",
+    "away.logo",
+    "away.record",
+    "home.score",
+    "away.score",
+    "lineScore",
+    "detail",
+    "headline"
+  ],
+  "editable": [{ "field": "headline", "label": "Headline", "maxLines": 2, "softMaxChars": 34 }],
+  "fallbacks": [
+    "headline: the band is not drawn and the teams take its space",
+    "lineScore: not drawn",
+    "logo: the school's abbreviation in a plate",
+    "record: not drawn",
+    "colors: a neutral block, and the same when a team color blends into the panel",
+    "postponed, canceled or no score: the status is drawn in place of the numbers"
+  ]
+}

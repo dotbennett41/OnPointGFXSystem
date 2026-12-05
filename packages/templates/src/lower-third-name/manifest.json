@@ -1,0 +1,15 @@
+{
+  "id": "lower-third-name",
+  "number": 2,
+  "name": "Lower third: name",
+  "layer": "lower",
+  "boundTo": "Manual text",
+  "sports": "all",
+  "required": ["name"],
+  "optional": ["title"],
+  "editable": [
+    { "field": "name", "label": "Name", "maxLines": 1, "softMaxChars": 28 },
+    { "field": "title", "label": "Title or role", "maxLines": 1, "softMaxChars": 44 }
+  ],
+  "fallbacks": ["title: the title line is not drawn and the panel closes up around the name"]
+}

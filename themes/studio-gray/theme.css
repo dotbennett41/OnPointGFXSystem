@@ -1,0 +1,150 @@
+/*
+ * Studio Gray: the plain default theme, used for all development and testing. It exists to prove
+ * that no template depends on a particular look. Change the show's look by copying this folder
+ * and editing the values below. Templates only ever read these tokens.
+ *
+ * Chroma-safe: no green anywhere, and no soft shadows. Flat color and hard edges key cleanly.
+ */
+
+/* Fonts: Barlow and Barlow Condensed, SIL Open Font License (see fonts/OFL.txt).
+   Bundled as woff2, so nothing loads from the internet at show time. */
+
+@font-face {
+  font-family: 'Barlow Condensed';
+  font-weight: 500;
+  font-display: block;
+  src: url('fonts/barlow-condensed-latin-ext-500-normal.woff2') format('woff2');
+  unicode-range:
+    U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329,
+    U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F,
+    U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Barlow Condensed';
+  font-weight: 500;
+  font-display: block;
+  src: url('fonts/barlow-condensed-latin-500-normal.woff2') format('woff2');
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
+    U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Barlow Condensed';
+  font-weight: 600;
+  font-display: block;
+  src: url('fonts/barlow-condensed-latin-ext-600-normal.woff2') format('woff2');
+  unicode-range:
+    U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329,
+    U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F,
+    U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Barlow Condensed';
+  font-weight: 600;
+  font-display: block;
+  src: url('fonts/barlow-condensed-latin-600-normal.woff2') format('woff2');
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
+    U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Barlow Condensed';
+  font-weight: 700;
+  font-display: block;
+  src: url('fonts/barlow-condensed-latin-ext-700-normal.woff2') format('woff2');
+  unicode-range:
+    U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329,
+    U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F,
+    U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Barlow Condensed';
+  font-weight: 700;
+  font-display: block;
+  src: url('fonts/barlow-condensed-latin-700-normal.woff2') format('woff2');
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
+    U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Barlow';
+  font-weight: 400;
+  font-display: block;
+  src: url('fonts/barlow-latin-ext-400-normal.woff2') format('woff2');
+  unicode-range:
+    U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329,
+    U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F,
+    U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Barlow';
+  font-weight: 400;
+  font-display: block;
+  src: url('fonts/barlow-latin-400-normal.woff2') format('woff2');
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
+    U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Barlow';
+  font-weight: 600;
+  font-display: block;
+  src: url('fonts/barlow-latin-ext-600-normal.woff2') format('woff2');
+  unicode-range:
+    U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329,
+    U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F,
+    U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Barlow';
+  font-weight: 600;
+  font-display: block;
+  src: url('fonts/barlow-latin-600-normal.woff2') format('woff2');
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
+    U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+:root {
+  /* Surfaces */
+  --panel: #1f2328;
+  --panel-raised: #2a2f36;
+  --panel-line: #444c56;
+  --backdrop: #16191d;
+  --plate: #f3f5f7; /* the plate behind a logo, so any logo reads on any team color */
+  --on-plate: #1f2328;
+  --neutral: #4a525c; /* stands in for a team color that is missing or blends into the panel */
+
+  /* Text */
+  --text-primary: #ffffff;
+  --text-secondary: #b8c0ca;
+  --text-muted: #8b95a1;
+
+  /* Emphasis */
+  --accent: #9fb3c8; /* rules and small marks */
+  --highlight: #f3f5f7; /* the home team's row or tile edge */
+  --danger: #e5484d;
+
+  /* Type. Numerals use the condensed face with tabular figures so scores do not jitter. */
+  --font-display: 'Barlow Condensed', 'Arial Narrow', sans-serif;
+  --font-body: 'Barlow', Arial, sans-serif;
+  --font-numeral: 'Barlow Condensed', 'Arial Narrow', sans-serif;
+  --weight-display: 700;
+  --weight-body: 600;
+  --tracking-display: 0.01em;
+  --tracking-label: 0.12em;
+
+  /* Shape */
+  --radius: 10px;
+  --radius-small: 6px;
+  --border-width: 3px;
+  --rule-width: 4px;
+
+  /* Motion */
+  --enter-ms: 450ms;
+  --exit-ms: 300ms;
+  --update-ms: 500ms;
+  --stagger-ms: 70ms;
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --enter-offset: 32px;
+}

@@ -1,0 +1,6 @@
+{
+  "name": "Studio Gray",
+  "safeMargin": 0.05,
+  "bug": { "top": 0, "right": 0 },
+  "lowerThird": { "left": 0, "bottom": 40 }
+}

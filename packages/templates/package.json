@@ -1,0 +1,13 @@
+{
+  "name": "@extra-point/templates",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "main": "src/index.ts",
+  "types": "src/index.ts",
+  "dependencies": {
+    "@extra-point/schema": "*",
+    "@extra-point/stage": "*",
+    "zod": "^4.6.7"
+  }
+}

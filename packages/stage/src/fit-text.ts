@@ -75,7 +75,9 @@ export function fitText(
     el.style.fontSize = `${px}px`;
     const lineHeight = parseFloat(getComputedStyle(el).lineHeight) || px * 1.2;
     const wideEnough = el.scrollWidth <= el.clientWidth + 0.5;
-    const shortEnough = el.scrollHeight <= lineHeight * maxLines + 0.5;
+    // One line is held to one line by nowrap, so only its width can overflow. For more lines,
+    // count them by height. A font's glyph box is taller than its line box, so allow a quarter em.
+    const shortEnough = maxLines === 1 || el.scrollHeight <= lineHeight * maxLines + px * 0.25;
     return wideEnough && shortEnough;
   };
   const result = chooseText(candidates, options.minPx, options.maxPx, fitsAt);

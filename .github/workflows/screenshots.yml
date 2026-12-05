@@ -1,0 +1,46 @@
+name: Approve screenshots
+# A person runs this after looking at the template-screenshots artifact from a CI run and
+# agreeing that every image is how it should look. It records the images on a CI machine,
+# never a laptop, so fonts and anti-aliasing match what CI compares against, and commits them.
+on:
+  workflow_dispatch:
+    inputs:
+      confirm:
+        description: 'Type APPROVE to confirm you looked at the screenshots'
+        required: true
+
+jobs:
+  approve:
+    if: github.ref == 'refs/heads/main' && inputs.confirm == 'APPROVE'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - name: Record the approved screenshots
+        env:
+          XP_COMPARE: '1'
+        run: |
+          rm -rf packages/templates/e2e/baselines
+          npx playwright test --trace off --update-snapshots
+      - uses: actions/upload-artifact@v4
+        with:
+          name: approved-screenshots
+          path: packages/templates/e2e/baselines
+      - name: Commit them
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add packages/templates/e2e/baselines
+          if git diff --cached --quiet; then
+            echo "Nothing changed."
+          else
+            git commit -m "Approve template screenshots (run ${{ github.run_id }}, by ${{ github.actor }})"
+            git push origin HEAD:main
+          fi

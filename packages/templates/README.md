@@ -1,0 +1,69 @@
+# @extra-point/templates
+
+The graphics. Each template is a folder:
+
+```
+final-score/
+  manifest.json    id, number, layer, required and optional fields, editable text, fallbacks
+  template.html    the static structure, with data-slot attributes where data goes
+  template.css     layout only: every color, font and duration is a theme token
+  index.ts         the zod schema for its data, and mount(data, ctx)
+```
+
+A template never reads raw source data or the season file. The control app turns schema entities
+into the template's own data (`finalScoreFromGame` for the final score), so the output page can
+draw it from a message alone.
+
+## The contract
+
+`mount(data, ctx)` returns `{ element, fit(), update(data) }`.
+
+- `element` goes to the stage. `fit()` runs once it is on the page and fonts are loaded.
+- `update(data)` redraws in place. The stage plays the update transition around it.
+- `ctx.log(level, message)` is where problems go. Nothing is ever shown on screen as an error.
+- `ctx.backdrop` and `ctx.panel` are the theme colors, so team colors can be checked against
+  what they sit on.
+
+## Fallbacks
+
+Every optional field has a defined fallback, written in `manifest.json` and tested:
+
+| Missing                 | Drawn instead                                        |
+| ----------------------- | ---------------------------------------------------- |
+| headline                | no band, the teams take the room                     |
+| logo, or one that fails | the abbreviation in the plate, and a line in the log |
+| record                  | nothing                                              |
+| team colors             | a neutral block, and a line in the log               |
+| score (not played)      | the status chip alone                                |
+| lower-third title       | nothing, no empty bar                                |
+
+## Rules
+
+- HTML and CSS only. No canvas, no animation library.
+- **The theme lint** (`lint.ts`, run in the unit tests) fails a template that hard-codes a color,
+  a font or a duration, in its CSS or in an inline style. Local layout variables such as
+  `--fs-score-size` are fine.
+- Chroma safe: no pure green, no large soft shadows.
+- Text gets shorter before it gets small: `fitText` tries the full name, then the short name, then
+  the abbreviation, shrinking down to a minimum size. It never overflows.
+
+## Adding a template
+
+1. Add the folder above and register it in `src/index.ts`.
+2. Add edge cases to `src/cases.ts`: the longest text, each optional field missing, an odd value.
+3. Run `npx vitest run` and `npx playwright test`. Look at `test-results/shots/`.
+4. Add the template to the table in docs/plan.md if it is not already there.
+
+## Looking at a template
+
+```bash
+npx vite --config packages/templates/vite.config.ts
+```
+
+Then open `/packages/templates/preview/index.html?template=final-score&case=headline`. Other
+parameters: `mode=green|key|transparent`, `guide=1` for the title-safe outline.
+
+## Tests
+
+- `*.test.ts`: manifests, lint (with examples that must fail), schemas, fallbacks, data mapping.
+- `e2e/`: every case in real Chromium. See docs/screenshots.md.

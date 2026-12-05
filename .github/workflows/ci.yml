@@ -16,3 +16,32 @@ jobs:
       - run: npm run format:check
       - run: npm run typecheck
       - run: npm test
+
+  # Layout checks in a real browser: overflow, title-safe area, contrast and chroma green for
+  # every template edge case. Once approved images exist, a changed picture fails the build too.
+  layout:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - name: Run layout and screenshot tests
+        run: |
+          if ls packages/templates/e2e/baselines/*.png >/dev/null 2>&1; then
+            export XP_COMPARE=1
+            echo "Comparing against approved screenshots."
+          else
+            echo "No approved screenshots yet, so only the layout checks run."
+          fi
+          npx playwright test --trace off
+      - name: Keep the screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: template-screenshots
+          path: test-results
+          retention-days: 14
