@@ -1,0 +1,283 @@
+{
+  "meta": {
+    "schemaVersion": 1,
+    "week": "2027-W06",
+    "generatedAt": "2027-02-12T10:04:12Z",
+    "homeTeamId": "wku",
+    "seasonDataVersion": "2026-27-fixture",
+    "sources": [
+      {
+        "name": "fixture",
+        "ok": true
+      }
+    ],
+    "errors": 0,
+    "warnings": 1
+  },
+  "games": {
+    "mbb-2027-02-07-wku-lib": {
+      "id": "mbb-2027-02-07-wku-lib",
+      "sport": "mbb",
+      "date": "2027-02-07T00:00:00Z",
+      "homeTeamId": "wku",
+      "awayTeamId": "liberty",
+      "status": "final",
+      "score": {
+        "home": 82,
+        "away": 79
+      },
+      "periods": [
+        {
+          "home": 40,
+          "away": 38
+        },
+        {
+          "home": 42,
+          "away": 41
+        }
+      ],
+      "venue": "E.A. Diddle Arena",
+      "broadcast": "ESPN+",
+      "conferenceGame": true,
+      "prov": {
+        "source": "fixture",
+        "fetchedAt": "2027-02-12T10:04:12Z"
+      }
+    },
+    "mbb-2027-02-09-lib-mtsu": {
+      "id": "mbb-2027-02-09-lib-mtsu",
+      "sport": "mbb",
+      "date": "2027-02-09T00:00:00Z",
+      "homeTeamId": "liberty",
+      "awayTeamId": "mtsu",
+      "status": "final",
+      "score": {
+        "home": 101,
+        "away": 98
+      },
+      "periods": [
+        {
+          "home": 45,
+          "away": 46
+        },
+        {
+          "home": 47,
+          "away": 46
+        },
+        {
+          "home": 9,
+          "away": 6
+        }
+      ],
+      "venue": null,
+      "broadcast": null,
+      "conferenceGame": true,
+      "prov": {
+        "source": "fixture",
+        "fetchedAt": "2027-02-12T10:04:12Z"
+      }
+    },
+    "mbb-2027-02-10-wku-lat": {
+      "id": "mbb-2027-02-10-wku-lat",
+      "sport": "mbb",
+      "date": "2027-02-10T00:00:00Z",
+      "homeTeamId": "wku",
+      "awayTeamId": "latech",
+      "status": "postponed",
+      "score": null,
+      "periods": null,
+      "venue": "E.A. Diddle Arena",
+      "broadcast": null,
+      "conferenceGame": true,
+      "prov": {
+        "source": "fixture",
+        "fetchedAt": "2027-02-12T10:04:12Z"
+      }
+    },
+    "mbb-2027-02-14-mtsu-wku": {
+      "id": "mbb-2027-02-14-mtsu-wku",
+      "sport": "mbb",
+      "date": "2027-02-14T00:00:00Z",
+      "homeTeamId": "mtsu",
+      "awayTeamId": "wku",
+      "status": "scheduled",
+      "score": null,
+      "periods": null,
+      "venue": null,
+      "broadcast": null,
+      "conferenceGame": true,
+      "prov": {
+        "source": "fixture",
+        "fetchedAt": "2027-02-12T10:04:12Z"
+      }
+    }
+  },
+  "records": [
+    {
+      "teamId": "wku",
+      "sport": "mbb",
+      "overall": {
+        "wins": 6,
+        "losses": 3,
+        "ties": null
+      },
+      "conference": {
+        "wins": 3,
+        "losses": 2,
+        "ties": null
+      },
+      "home": null,
+      "away": null,
+      "streak": null,
+      "prov": {
+        "source": "fixture",
+        "fetchedAt": "2027-02-12T10:04:12Z"
+      }
+    },
+    {
+      "teamId": "liberty",
+      "sport": "mbb",
+      "overall": {
+        "wins": 7,
+        "losses": 2,
+        "ties": null
+      },
+      "conference": {
+        "wins": 4,
+        "losses": 1,
+        "ties": null
+      },
+      "home": null,
+      "away": null,
+      "streak": null,
+      "prov": {
+        "source": "fixture",
+        "fetchedAt": "2027-02-12T10:04:12Z"
+      }
+    },
+    {
+      "teamId": "mtsu",
+      "sport": "mbb",
+      "overall": {
+        "wins": 5,
+        "losses": 5,
+        "ties": null
+      },
+      "conference": {
+        "wins": 2,
+        "losses": 3,
+        "ties": null
+      },
+      "home": null,
+      "away": null,
+      "streak": null,
+      "prov": {
+        "source": "fixture",
+        "fetchedAt": "2027-02-12T10:04:12Z"
+      }
+    }
+  ],
+  "standings": [
+    {
+      "sport": "mbb",
+      "conference": "Conference USA",
+      "asOf": "2027-02-12T10:04:12Z",
+      "rows": [
+        {
+          "teamId": "liberty",
+          "rank": 1,
+          "overall": {
+            "wins": 7,
+            "losses": 2,
+            "ties": null
+          },
+          "conference": {
+            "wins": 4,
+            "losses": 1,
+            "ties": null
+          },
+          "gamesBack": null,
+          "points": null
+        },
+        {
+          "teamId": "wku",
+          "rank": 2,
+          "overall": {
+            "wins": 6,
+            "losses": 3,
+            "ties": null
+          },
+          "conference": {
+            "wins": 3,
+            "losses": 2,
+            "ties": null
+          },
+          "gamesBack": null,
+          "points": null
+        },
+        {
+          "teamId": "mtsu",
+          "rank": 3,
+          "overall": {
+            "wins": 5,
+            "losses": 5,
+            "ties": null
+          },
+          "conference": {
+            "wins": 2,
+            "losses": 3,
+            "ties": null
+          },
+          "gamesBack": null,
+          "points": null
+        }
+      ],
+      "prov": {
+        "source": "fixture",
+        "fetchedAt": "2027-02-12T10:04:12Z"
+      }
+    }
+  ],
+  "stats": [
+    {
+      "subject": {
+        "kind": "player",
+        "id": "wku-mbb-0012"
+      },
+      "sport": "mbb",
+      "scope": "season",
+      "gameId": null,
+      "stats": {
+        "ppg": 17.4,
+        "rpg": 4.1,
+        "apg": 5.2,
+        "fgPct": null
+      },
+      "prov": {
+        "source": "fixture",
+        "fetchedAt": "2027-02-12T10:04:12Z"
+      }
+    }
+  ],
+  "leaders": [
+    {
+      "sport": "mbb",
+      "scope": "conference",
+      "category": "ppg",
+      "rows": [
+        {
+          "subjectId": "liberty-mbb-0003",
+          "value": 19.8
+        },
+        {
+          "subjectId": "wku-mbb-0012",
+          "value": 17.4
+        }
+      ],
+      "prov": {
+        "source": "fixture",
+        "fetchedAt": "2027-02-12T10:04:12Z"
+      }
+    }
+  ]
+}

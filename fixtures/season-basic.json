@@ -1,0 +1,217 @@
+{
+  "meta": {
+    "schemaVersion": 1,
+    "season": "2026-27",
+    "version": "2026-27-fixture",
+    "generatedAt": "2027-02-12T10:04:12Z",
+    "homeTeamId": "wku"
+  },
+  "teams": {
+    "wku": {
+      "id": "wku",
+      "school": "Western Kentucky",
+      "shortName": "WKU",
+      "abbrev": "WKU",
+      "mascot": "Hilltoppers",
+      "conference": "Conference USA",
+      "colors": {
+        "primary": "e13a3e",
+        "secondary": "000000"
+      },
+      "logos": {
+        "primary": "assets/logos/wku.svg",
+        "onDark": null,
+        "onLight": null
+      },
+      "sourceIds": {
+        "mbb": {
+          "espn": "98",
+          "ncaa": null,
+          "sidearm": null
+        }
+      },
+      "prov": {
+        "source": "fixture",
+        "fetchedAt": "2027-02-12T10:04:12Z"
+      }
+    },
+    "liberty": {
+      "id": "liberty",
+      "school": "Liberty",
+      "shortName": "Liberty",
+      "abbrev": "LIB",
+      "mascot": "Flames",
+      "conference": "Conference USA",
+      "colors": {
+        "primary": "002d62",
+        "secondary": "c41e3a"
+      },
+      "logos": {
+        "primary": "assets/logos/liberty.svg",
+        "onDark": null,
+        "onLight": null
+      },
+      "sourceIds": {
+        "mbb": {
+          "espn": "2335",
+          "ncaa": null,
+          "sidearm": null
+        }
+      },
+      "prov": {
+        "source": "fixture",
+        "fetchedAt": "2027-02-12T10:04:12Z"
+      }
+    },
+    "mtsu": {
+      "id": "mtsu",
+      "school": "Middle Tennessee State",
+      "shortName": "Middle Tennessee",
+      "abbrev": "MTSU",
+      "mascot": "Blue Raiders",
+      "conference": "Conference USA",
+      "colors": {
+        "primary": "0066cc",
+        "secondary": "ffffff"
+      },
+      "logos": {
+        "primary": "assets/logos/mtsu.svg",
+        "onDark": null,
+        "onLight": null
+      },
+      "sourceIds": {
+        "mbb": {
+          "espn": "2393",
+          "ncaa": null,
+          "sidearm": null
+        }
+      },
+      "prov": {
+        "source": "fixture",
+        "fetchedAt": "2027-02-12T10:04:12Z"
+      }
+    },
+    "latech": {
+      "id": "latech",
+      "school": "Louisiana Tech",
+      "shortName": "Louisiana Tech",
+      "abbrev": "LT",
+      "mascot": "Bulldogs",
+      "conference": "Conference USA",
+      "colors": {
+        "primary": "002f8b",
+        "secondary": "e31937"
+      },
+      "logos": {
+        "primary": "assets/logos/latech.svg",
+        "onDark": null,
+        "onLight": null
+      },
+      "sourceIds": {
+        "mbb": {
+          "espn": "2348",
+          "ncaa": null,
+          "sidearm": null
+        }
+      },
+      "prov": {
+        "source": "fixture",
+        "fetchedAt": "2027-02-12T10:04:12Z"
+      }
+    }
+  },
+  "players": {
+    "wku-mbb-0012": {
+      "id": "wku-mbb-0012",
+      "teamId": "wku",
+      "sport": "mbb",
+      "season": "2026-27",
+      "firstName": "Marcus",
+      "lastName": "Hale",
+      "displayName": "Marcus Hale",
+      "jersey": "12",
+      "position": "G",
+      "classYear": "Jr",
+      "hometown": "Louisville, KY",
+      "height": "6-3",
+      "headshot": {
+        "cutout": "assets/headshots/wku-mbb-0012.webp",
+        "original": null,
+        "source": "fixture"
+      },
+      "prov": {
+        "source": "fixture",
+        "fetchedAt": "2027-02-12T10:04:12Z"
+      }
+    },
+    "wku-mbb-0000": {
+      "id": "wku-mbb-0000",
+      "teamId": "wku",
+      "sport": "mbb",
+      "season": "2026-27",
+      "firstName": "Christopher",
+      "lastName": "Vandenberghe",
+      "displayName": "Christopher Vandenberghe",
+      "jersey": "00",
+      "position": "F",
+      "classYear": "Sr",
+      "hometown": "Bowling Green, KY",
+      "height": "6-8",
+      "headshot": {
+        "cutout": null,
+        "original": null,
+        "source": null
+      },
+      "prov": {
+        "source": "fixture",
+        "fetchedAt": "2027-02-12T10:04:12Z"
+      }
+    },
+    "wku-mbb-0024": {
+      "id": "wku-mbb-0024",
+      "teamId": "wku",
+      "sport": "mbb",
+      "season": "2026-27",
+      "firstName": "Dee",
+      "lastName": "Okafor-Smith",
+      "displayName": "Dee Okafor-Smith",
+      "jersey": "24",
+      "position": "C",
+      "classYear": "So",
+      "hometown": null,
+      "height": "6-10",
+      "headshot": {
+        "cutout": "assets/headshots/wku-mbb-0024.webp",
+        "original": null,
+        "source": "fixture"
+      },
+      "prov": {
+        "source": "fixture",
+        "fetchedAt": "2027-02-12T10:04:12Z"
+      }
+    },
+    "liberty-mbb-0003": {
+      "id": "liberty-mbb-0003",
+      "teamId": "liberty",
+      "sport": "mbb",
+      "season": "2026-27",
+      "firstName": "Sam",
+      "lastName": "Teller",
+      "displayName": "Sam Teller",
+      "jersey": "3",
+      "position": "G",
+      "classYear": "Sr",
+      "hometown": "Lynchburg, VA",
+      "height": "6-1",
+      "headshot": {
+        "cutout": "assets/headshots/liberty-mbb-0003.webp",
+        "original": null,
+        "source": "fixture"
+      },
+      "prov": {
+        "source": "fixture",
+        "fetchedAt": "2027-02-12T10:04:12Z"
+      }
+    }
+  }
+}
