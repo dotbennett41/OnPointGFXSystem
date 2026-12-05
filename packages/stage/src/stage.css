@@ -1,0 +1,83 @@
+/*
+ * The stage's own styles. Nothing here is the show's look: colors, fonts and motion come from
+ * the theme's custom properties, and the fallbacks below only keep the stage working with no
+ * theme loaded. Templates restyle .xp-enter, .xp-out and .xp-update for their own motion.
+ */
+
+.xp-stage {
+  position: relative;
+  width: 1920px;
+  height: 1080px;
+  overflow: hidden;
+  --safe-x: 96px;
+  --safe-y: 54px;
+  /* Chroma green for the fallback. Templates never use it, so nothing in a graphic keys out. */
+  --chroma: #00b140;
+}
+
+.xp-stage[data-mode='transparent'] {
+  background: transparent;
+}
+.xp-stage[data-mode='green'] {
+  background: var(--chroma);
+}
+/* Luma key: every graphic pixel turns white and the background is black, so brightness is alpha. */
+.xp-stage[data-mode='key'] {
+  background: #000;
+}
+.xp-stage[data-mode='key'] .xp-layers {
+  filter: brightness(0) invert(1);
+}
+
+.xp-layers,
+.xp-layer {
+  position: absolute;
+  inset: 0;
+}
+.xp-layer {
+  pointer-events: none;
+}
+/* Bug on top, full screen at the back. */
+.xp-layer[data-layer='full'] {
+  z-index: 1;
+}
+.xp-layer[data-layer='lower'] {
+  z-index: 2;
+}
+.xp-layer[data-layer='bug'] {
+  z-index: 3;
+}
+
+.xp-graphic {
+  position: absolute;
+  inset: 0;
+  transition-property: opacity, transform;
+  transition-duration: var(--enter-ms, 400ms);
+  transition-timing-function: var(--ease, cubic-bezier(0.2, 0.7, 0.2, 1));
+  will-change: opacity, transform;
+}
+
+.xp-graphic.xp-enter:not(.xp-in) {
+  opacity: 0;
+  transform: translateY(var(--enter-offset, 24px));
+}
+.xp-graphic.xp-instant {
+  transition: none;
+}
+.xp-graphic.xp-out {
+  opacity: 0;
+  transform: translateY(var(--exit-offset, 0px));
+  transition-duration: var(--exit-ms, 300ms);
+}
+
+.xp-safe-guide {
+  position: absolute;
+  inset: var(--safe-y) var(--safe-x);
+  z-index: 10;
+  outline: 2px dashed rgb(255 255 255 / 0.8);
+  box-shadow: 0 0 0 2px rgb(0 0 0 / 0.5);
+  pointer-events: none;
+}
+.xp-safe-guide[hidden] {
+  display: none;
+}
