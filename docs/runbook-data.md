@@ -44,6 +44,12 @@ All seven are set up in `config/scope.json`. What differs between them:
 
 Team ids and conference groups come from ESPN and were checked in December 2026. If a sport's season setup reports no members, the group id is the first thing to check. Standings are built from team records for the sports that have conference records. Football gets its standings from NCAA.com (below). Volleyball is ordered by overall record, because ESPN's team pages carry no conference record for it (`standingsBy: "overall"` in `config/scope.json`; the weekly report says so and the table's conference column stays empty). Women's soccer has no standings yet: ESPN has none, and NCAA.com's feed returns an error for it.
 
+## Manual roster CSV
+
+`config/manual/<sport>.csv` holds players and corrections kept by hand. It is how volleyball and women's soccer get a roster (ESPN has none), and how a walk-on is added or a wrong name, number or hometown is fixed. **A filled cell always wins over ESPN. An empty cell leaves ESPN alone.** Season setup reads it, so after editing the file run **Season setup** for that sport. The columns, how a row finds its player and what the report says about a bad row are in `config/manual/README.md`.
+
+`config/manual/volleyball.csv` and `wsoccer.csv` are in the repo with only the column names. Nobody has filled in WKU's players: they come from WKU Athletics or the team (Phase 2 step 6).
+
 ## Season stats, leaders and NCAA.com standings
 
 Both run inside the weekly pull. Neither can stop it: a problem becomes a warning in the report.

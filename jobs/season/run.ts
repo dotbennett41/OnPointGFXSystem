@@ -1,4 +1,5 @@
 import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 import {
   SeasonData,
   countIssues,
@@ -9,6 +10,7 @@ import {
   type Team,
 } from '@extra-point/schema';
 import { parseOrThrow } from '../adapters/espn/collect.ts';
+import { applyManualRoster, readManualRoster } from '../adapters/manualcsv/roster.ts';
 import {
   espnSeasonYear,
   groupTeamsUrl,
@@ -32,6 +34,8 @@ import { downloadAsset, loadManifest, saveManifest } from './assets.ts';
 import { mapRoster } from './roster.ts';
 import { assignTeamId, buildTeam, pickLogos } from './teams.ts';
 
+const MANUAL_DIR = fileURLToPath(new URL('../../config/manual/', import.meta.url));
+
 export interface SeasonRunOptions {
   client: Client;
   scope: Scope;
@@ -39,6 +43,8 @@ export interface SeasonRunOptions {
   sport: Sport & EspnSport;
   season: string;
   dataDir: string;
+  /** Where config/manual/<sport>.csv lives. Tests point this at a fixture folder. */
+  manualDir?: string;
   now: () => Date;
 }
 
@@ -183,7 +189,11 @@ export async function runSeason(options: SeasonRunOptions): Promise<SeasonRunRes
   const espnRosters = sportScope.rosters === 'espn';
   const replaced = new Set(rosterTeams.map((t) => t.id));
   players = Object.fromEntries(
-    Object.entries(players).filter(([, p]) => !(p.sport === sport && replaced.has(p.teamId))),
+    Object.entries(players).filter(
+      ([, p]) =>
+        // Players added by hand are put back from the CSV below, so one taken out of the file goes.
+        !(p.sport === sport && (replaced.has(p.teamId) || p.prov.source === 'manual')),
+    ),
   );
   let skippedPlayers = 0;
   const rosterFailures: string[] = [];
@@ -206,6 +216,27 @@ export async function runSeason(options: SeasonRunOptions): Promise<SeasonRunRes
       rosterFailures.push(team.id);
       warnings.push(`Roster for ${team.id} failed: ${(error as Error).message}`);
     }
+  }
+
+  // The CSV kept by hand wins over the feeds for the fields it sets, and supplies a roster for
+  // a sport ESPN has none for.
+  const manual = await readManualRoster(options.manualDir ?? MANUAL_DIR, sport);
+  warnings.push(...manual.warnings);
+  if (manual.rows.length > 0) {
+    const applied = applyManualRoster({
+      rows: manual.rows,
+      players,
+      teams,
+      homeTeamId: scope.homeTeamId,
+      sport,
+      season,
+      fetchedAt,
+    });
+    players = applied.players;
+    warnings.push(...applied.warnings);
+    notes.push(
+      `Manual CSV (config/manual/${sport}.csv): ${applied.added} players added, ${applied.changed} changed`,
+    );
   }
 
   // 4. Check the result and write the report.
