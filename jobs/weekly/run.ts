@@ -6,6 +6,8 @@ import {
   Snapshot,
   countIssues,
   type Issue,
+  type Leaders,
+  type StatLine,
   type Report,
   type Sport,
   type Standings,
@@ -13,11 +15,16 @@ import {
   type TeamRecord,
 } from '@extra-point/schema';
 import { collect } from '../adapters/espn/collect.ts';
+import { collectStats } from '../adapters/espn/stats.ts';
+import { ncaaBase } from '../adapters/ncaa/endpoints.ts';
+import { fetchNcaaStandings } from '../adapters/ncaa/standings.ts';
 import type { EspnSport } from '../adapters/espn/endpoints.ts';
 import type { Client } from '../adapters/shared/http.ts';
-import type { Scope } from '../shared/config.ts';
+import type { Scope, TeamConfig } from '../shared/config.ts';
+import { loadStatsConfig, type StatsConfig } from '../shared/stats-config.ts';
 import { readJsonFile, writeJsonFile } from '../shared/files.ts';
-import { buildStandings, trimGames } from './build.ts';
+import { buildStandings, rankStandings, trimGames } from './build.ts';
+import { buildLeaders } from './leaders.ts';
 import { validateWeekly } from './validate.ts';
 import { fileStamp, scoreboardDates, weekId } from './week.ts';
 
@@ -28,6 +35,12 @@ export interface WeeklyRunOptions {
   sports: readonly (Sport & EspnSport)[];
   dataDir: string;
   now: () => Date;
+  /** Hand-kept NCAA school-name aliases. */
+  teamConfig?: TeamConfig;
+  /** Where ncaa-api is. Defaults to NCAA_API_URL, then the public instance. */
+  ncaaBase?: string;
+  /** Reads a sport's stats config. Defaults to config/stats/<sport>.json. */
+  loadStats?: (sport: Sport) => Promise<StatsConfig | null>;
 }
 
 export interface WeeklyRunResult {
@@ -46,6 +59,10 @@ interface SportPull {
   games: Record<string, Game>;
   records: TeamRecord[];
   standings: Standings | null;
+  stats: StatLine[];
+  leaders: Leaders[];
+  /** Null when this sport does not use NCAA standings. */
+  ncaaOk: boolean | null;
   issues: Issue[];
   notes: string[];
 }
@@ -89,7 +106,7 @@ async function pullSport(
     sportScope.pastGames,
     sportScope.upcomingGames,
   );
-  const standings = buildStandings({
+  const espnStandings = buildStandings({
     sport,
     conference: sportScope.conference,
     season,
@@ -107,10 +124,135 @@ async function pullSport(
     collectWarnings: collected.warnings,
     now,
   });
+  const add = (severity: Issue['severity'], code: string, message: string) =>
+    issues.push({ severity, code, message, sport, entity: null });
+
+  // NCAA.com standings: a second opinion on the records, and the only table for a sport whose
+  // ESPN team pages carry no conference record. A failure here never stops the run.
+  let standings = espnStandings;
+  let ncaaOk: boolean | null = null;
+  if (sportScope.ncaa) {
+    try {
+      const ncaa = await fetchNcaaStandings(client, {
+        base: options.ncaaBase ?? ncaaBase(),
+        path: sportScope.ncaa.path,
+        conference: sportScope.ncaa.conference,
+        teams: Object.values(season.teams),
+        aliases: options.teamConfig?.ncaaNames,
+      });
+      ncaaOk = true;
+      if (ncaa.unmatched.length > 0) {
+        add(
+          'warning',
+          'ncaa_unmatched',
+          `NCAA.com names ${ncaa.unmatched.map((n) => `"${n}"`).join(', ')}, which match no team. Add each to ncaaNames in config/teams.json`,
+        );
+      }
+      if (ncaa.skipped > 0)
+        add(
+          'warning',
+          'ncaa_rows_skipped',
+          `${ncaa.skipped} NCAA standings rows could not be read`,
+        );
+
+      // Compare with ESPN's own numbers, team by team.
+      const espnBy = new Map(collected.records.map((r) => [r.teamId, r]));
+      const disagree: string[] = [];
+      for (const row of ncaa.rows) {
+        const espn = espnBy.get(row.teamId);
+        const same = (a: { wins: number; losses: number }, b: { wins: number; losses: number }) =>
+          a.wins === b.wins && a.losses === b.losses;
+        if (espn && !same(espn.overall, row.overall)) {
+          const name = season.teams[row.teamId]?.school ?? row.teamId;
+          disagree.push(
+            `${name} ${espn.overall.wins}-${espn.overall.losses} on ESPN, ${row.overall.wins}-${row.overall.losses} on NCAA.com`,
+          );
+        }
+      }
+      if (disagree.length > 0) {
+        const shown = disagree.slice(0, 5).join('; ');
+        const more = disagree.length > 5 ? `; and ${disagree.length - 5} more` : '';
+        add(
+          'warning',
+          'standings_disagree',
+          `ESPN and NCAA.com disagree on overall records: ${shown}${more}. One of them is behind`,
+        );
+      }
+
+      if (!espnStandings && ncaa.rows.length > 0) {
+        standings = rankStandings({
+          sport,
+          conference: sportScope.conference,
+          rows: ncaa.rows,
+          asOf: fetchedAt,
+          source: 'ncaa',
+        });
+        notes.push('conference standings come from NCAA.com');
+      }
+    } catch (error) {
+      ncaaOk = false;
+      add(
+        'warning',
+        'ncaa_failed',
+        `NCAA.com standings were not available: ${(error as Error).message}`,
+      );
+    }
+  }
+
+  // Season stats for the home team and the conference, and the leader lists built from them.
+  let stats: StatLine[] = [];
+  let leaders: Leaders[] = [];
+  const statsConfig = await (options.loadStats ?? loadStatsConfig)(sport);
+  if (statsConfig && sportScope.statCategories.length > 0) {
+    const members = Object.values(season.players).filter(
+      (p) => p.sport === sport && season.teams[p.teamId]?.conference === sportScope.conference,
+    );
+    const result = await collectStats(client, {
+      sport,
+      season: scope.season,
+      players: members,
+      config: statsConfig,
+      fetchedAt,
+    });
+    stats = result.lines;
+    if (result.warnings.length > 0) {
+      const first = result.warnings[0] ?? '';
+      add(
+        'warning',
+        'stats_incomplete',
+        `Season stats failed for ${result.warnings.length} of ${members.length} players. First: ${first}`,
+      );
+    }
+    const built = buildLeaders({
+      sport,
+      config: statsConfig,
+      categories: sportScope.statCategories,
+      lines: stats,
+      players: season.players,
+      homeTeamId: scope.homeTeamId,
+      asOf: fetchedAt,
+    });
+    leaders = built.leaders;
+    for (const category of built.unknown) {
+      add(
+        'warning',
+        'leader_unknown',
+        `config/scope.json asks for the leader list "${category}", which config/stats/${sport}.json does not define`,
+      );
+    }
+    notes.push(
+      `season stats for ${stats.length} players, ${leaders.length} leader lists` +
+        (result.noStats > 0 ? `, ${result.noStats} players have not played` : ''),
+    );
+  }
+
   return {
     games,
     records: collected.records,
     standings,
+    stats,
+    leaders,
+    ncaaOk,
     issues,
     notes: notes.map((note) => `${sportScope.label}: ${note}`),
   };
@@ -142,6 +284,9 @@ export async function runWeekly(options: WeeklyRunOptions): Promise<WeeklyRunRes
     const games: Record<string, Game> = {};
     const records: TeamRecord[] = [];
     const standings: Standings[] = [];
+    const stats: StatLine[] = [];
+    const leaders: Leaders[] = [];
+    const ncaaResults: boolean[] = [];
     const issues: Issue[] = [];
     const notes: string[] = [];
     for (const sport of sports) {
@@ -155,6 +300,9 @@ export async function runWeekly(options: WeeklyRunOptions): Promise<WeeklyRunRes
       Object.assign(games, pulled.games);
       records.push(...pulled.records);
       if (pulled.standings) standings.push(pulled.standings);
+      stats.push(...pulled.stats);
+      leaders.push(...pulled.leaders);
+      if (pulled.ncaaOk !== null) ncaaResults.push(pulled.ncaaOk);
       issues.push(...pulled.issues);
       notes.push(...pulled.notes);
     }
@@ -167,15 +315,18 @@ export async function runWeekly(options: WeeklyRunOptions): Promise<WeeklyRunRes
         generatedAt: ranAt,
         homeTeamId: scope.homeTeamId,
         seasonDataVersion: season.meta.version,
-        sources: [{ name: 'espn', ok: true }],
+        sources: [
+          { name: 'espn', ok: true },
+          ...(ncaaResults.length > 0 ? [{ name: 'ncaa', ok: ncaaResults.every(Boolean) }] : []),
+        ],
         errors: counts.errors,
         warnings: counts.warnings,
       },
       games,
       records,
       standings,
-      stats: [],
-      leaders: [],
+      stats,
+      leaders,
     });
     const report: Report = {
       kind: 'weekly',

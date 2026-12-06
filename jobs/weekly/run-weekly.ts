@@ -6,7 +6,7 @@ import { mkdir, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { Sport } from '@extra-point/schema';
 import { buildUserAgent, createClient } from '../adapters/shared/http.ts';
-import { loadScope } from '../shared/config.ts';
+import { loadScope, loadTeamConfig } from '../shared/config.ts';
 import { runWeekly, sportsInSeason } from './run.ts';
 import { needsAttention, summarize } from './summary.ts';
 
@@ -26,6 +26,7 @@ const { status, report } = await runWeekly({
     cacheDir: null,
   }),
   scope,
+  teamConfig: await loadTeamConfig(),
   sports,
   dataDir,
   now: () => new Date(),

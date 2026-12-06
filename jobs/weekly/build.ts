@@ -31,8 +31,46 @@ const pct = (r: WinLoss) => {
   return played === 0 ? 0 : (r.wins + (r.ties ?? 0) / 2) / played;
 };
 
-// Conference standings worked out from team records: conference winning percentage first, then
-// overall. Teams that tie share a rank. Returns null when no member has a conference record.
+type RankInput = { teamId: string; overall: WinLoss; conference: WinLoss };
+
+// Conference standings from each member's records: conference winning percentage first, then
+// overall. Teams that tie share a rank. Returns null when there are no rows.
+export function rankStandings(options: {
+  sport: Standings['sport'];
+  conference: string;
+  rows: readonly RankInput[];
+  asOf: string;
+  source: string;
+}): Standings | null {
+  const rows = [...options.rows];
+  if (rows.length === 0) return null;
+  const better = (a: RankInput, b: RankInput) =>
+    pct(a.conference) > pct(b.conference) ||
+    (pct(a.conference) === pct(b.conference) && pct(a.overall) > pct(b.overall));
+  rows.sort(
+    (a, b) =>
+      pct(b.conference) - pct(a.conference) ||
+      pct(b.overall) - pct(a.overall) ||
+      a.teamId.localeCompare(b.teamId),
+  );
+  return {
+    sport: options.sport,
+    conference: options.conference,
+    asOf: options.asOf,
+    rows: rows.map((row) => ({
+      teamId: row.teamId,
+      overall: row.overall,
+      conference: row.conference,
+      rank: 1 + rows.filter((other) => better(other, row)).length,
+      gamesBack: null,
+      points: null,
+    })),
+    prov: { source: options.source, fetchedAt: options.asOf },
+  };
+}
+
+// Conference standings worked out from ESPN's team records. Null when no member has a
+// conference record.
 export function buildStandings(options: {
   sport: Standings['sport'];
   conference: string;
@@ -48,28 +86,13 @@ export function buildStandings(options: {
   const rows = options.records
     .filter((r) => members.has(r.teamId) && r.conference !== null)
     .map((r) => ({ teamId: r.teamId, overall: r.overall, conference: r.conference as WinLoss }));
-  if (rows.length === 0) return null;
-  const better = (a: (typeof rows)[number], b: (typeof rows)[number]) =>
-    pct(a.conference) > pct(b.conference) ||
-    (pct(a.conference) === pct(b.conference) && pct(a.overall) > pct(b.overall));
-  rows.sort(
-    (a, b) =>
-      pct(b.conference) - pct(a.conference) ||
-      pct(b.overall) - pct(a.overall) ||
-      a.teamId.localeCompare(b.teamId),
-  );
-  return {
+  return rankStandings({
     sport: options.sport,
     conference: options.conference,
+    rows,
     asOf: options.asOf,
-    rows: rows.map((row) => ({
-      ...row,
-      rank: 1 + rows.filter((other) => better(other, row)).length,
-      gamesBack: null,
-      points: null,
-    })),
-    prov: { source: 'espn', fetchedAt: options.asOf },
-  };
+    source: 'espn',
+  });
 }
 
 export type SnapshotParts = Omit<Snapshot, 'meta'>;

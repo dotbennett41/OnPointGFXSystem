@@ -1,5 +1,6 @@
 import { readFileSync, readdirSync } from 'node:fs';
-import type { Client } from '../adapters/shared/http.ts';
+import { HttpError, type Client } from '../adapters/shared/http.ts';
+import { PUBLIC_NCAA_API } from '../adapters/ncaa/endpoints.ts';
 import {
   LEAGUE_PATH,
   groupTeamsUrl,
@@ -39,15 +40,28 @@ const entry = (
   ...extra,
 });
 
+export const ncaaFixture = (name: string): unknown =>
+  JSON.parse(readFileSync(new URL(`../../fixtures/ncaa/${name}`, import.meta.url), 'utf8'));
+
+const LEADERS = ['ppg', 'rpg', 'apg', 'spg', 'bpg', 'fgPct', 'tpPct', 'ftPct'];
+
 export const scope: Scope = {
   homeTeamId: 'wku',
   season: '2026-27',
   timezone: 'America/Chicago',
   scoreboardDaysBack: 7,
   sports: {
-    mbb: entry("Men's basketball", '98', '11', { inSeason: true }),
-    wbb: entry("Women's basketball", '98', '11', { inSeason: true }),
-    football: entry('Football', '98', '12'),
+    mbb: entry("Men's basketball", '98', '11', {
+      inSeason: true,
+      statCategories: LEADERS,
+      ncaa: { path: 'basketball-men/d1', conference: 'CUSA' },
+    }),
+    wbb: entry("Women's basketball", '98', '11', {
+      inSeason: true,
+      statCategories: LEADERS,
+      ncaa: { path: 'basketball-women/d1', conference: 'CUSA' },
+    }),
+    football: entry('Football', '98', '12', { ncaa: { path: 'football/fbs', conference: 'CUSA' } }),
     baseball: entry('Baseball', '84', '50'),
     softball: entry('Softball', '496', '60'),
     volleyball: entry('Volleyball', '98', '57', { rosters: 'manual' }),
@@ -66,6 +80,7 @@ export const config: TeamConfig = {
   },
   names: {},
   colors: {},
+  ncaaNames: {},
 };
 export const NOW = () => new Date('2026-12-05T15:00:00.000Z');
 /** A time inside the recorded scoreboard day's pull window for a sport. */
@@ -101,6 +116,34 @@ export interface FakeOptions {
   roster?: unknown;
   /** Sports whose every request fails, to test a partial outage. */
   failSport?: EspnSport;
+  /** Makes every ncaa-api request fail, as if the service were down. */
+  failNcaa?: boolean;
+  /** Replaces what ncaa-api answers for a standings path such as "basketball-men/d1". */
+  ncaa?: Record<string, unknown>;
+  /** ESPN athlete ids that have not played: their season stats answer 404. */
+  noStatsFor?: string[];
+  /** ESPN athlete ids whose season stats request fails. */
+  failStatsFor?: string[];
+}
+
+// A season-stats page for a player we did not record: a recorded one with the scoring and
+// rebounding averages changed, so leader lists have something to sort.
+function syntheticAthleteStats(sport: EspnSport, athleteId: string): unknown {
+  const first = RECORDING_PLANS[sport]?.statAthletes?.[0];
+  const page = structuredClone(fixture(`${sport}-athlete-stats-${first}.json`)) as {
+    splits: { categories: { name: string; stats: { name: string; value: number }[] }[] };
+  };
+  const n = Number(athleteId.slice(-4)) || 1;
+  const set = (category: string, name: string, value: number) => {
+    const stat = page.splits.categories
+      .find((c) => c.name === category)
+      ?.stats.find((x) => x.name === name);
+    if (stat) stat.value = value;
+  };
+  set('offensive', 'avgPoints', (n % 23) + 0.5);
+  set('general', 'avgRebounds', (n % 11) + 0.2);
+  set('general', 'gamesPlayed', 5 + (n % 5));
+  return page;
 }
 
 const sportOf = (url: string): EspnSport => {
@@ -127,12 +170,34 @@ export function fakeClient(options: FakeOptions = {}): Client & { byteRequests: 
       return Promise.resolve(new TextEncoder().encode(`image:${url}`));
     },
     getJson(url) {
+      if (url.startsWith(PUBLIC_NCAA_API)) {
+        if (options.failNcaa) return Promise.reject(new Error('503 for ncaa-api'));
+        const path = url.slice(`${PUBLIC_NCAA_API}/standings/`.length);
+        if (options.ncaa?.[path]) return Promise.resolve(options.ncaa[path]);
+        const file = `standings-${path.replace('/', '-')}.json`;
+        try {
+          return Promise.resolve(ncaaFixture(file));
+        } catch {
+          return Promise.reject(new HttpError(500, url));
+        }
+      }
       const sport = sportOf(url);
       const plan = RECORDING_PLANS[sport];
       if (!plan) return Promise.reject(new Error(`no recording for ${sport}`));
       if (options.failSport === sport) return Promise.reject(new Error(`503 for ${sport}`));
       const { home, groupId } = plan;
 
+      const statsFor = /athletes\/(\d+)\/statistics/.exec(url)?.[1];
+      if (statsFor) {
+        if (options.failStatsFor?.includes(statsFor))
+          return Promise.reject(new Error('503 for stats'));
+        if (options.noStatsFor?.includes(statsFor)) return Promise.reject(new HttpError(404, url));
+        return Promise.resolve(
+          plan.statAthletes?.includes(statsFor)
+            ? fixture(`${sport}-athlete-stats-${statsFor}.json`)
+            : syntheticAthleteStats(sport, statsFor),
+        );
+      }
       if (url.includes('sports.core.api.espn.com')) {
         const year = Number(/seasons\/(\d+)\//.exec(url)?.[1]);
         return plan.memberYears.includes(year)

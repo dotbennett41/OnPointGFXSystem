@@ -42,7 +42,18 @@ All seven are set up in `config/scope.json`. What differs between them:
 | Baseball           | 84           | 50               | **no**        | ESPN has not posted the 2027 season yet, so season setup loads last season's roster and conference list (the report says so). Run season setup again when the 2027 schedule appears, then set `inSeason` to `true`. No headshots on ESPN. |
 | Softball           | 496          | 60               | **no**        | Same as baseball.                                                                                                                                                                                                                         |
 
-Team ids and conference groups come from ESPN and were checked in December 2026. If a sport's season setup reports no members, the group id is the first thing to check. Standings are built from team records for the sports that have conference records; football, volleyball and soccer standings come with NCAA standings in Phase 2 step 4.
+Team ids and conference groups come from ESPN and were checked in December 2026. If a sport's season setup reports no members, the group id is the first thing to check. Standings are built from team records for the sports that have conference records. Football gets its standings from NCAA.com (below). Volleyball and women's soccer have no standings yet: ESPN has none, and NCAA.com's feed returns an error for both.
+
+## Season stats, leaders and NCAA.com standings
+
+Both run inside the weekly pull. Neither can stop it: a problem becomes a warning in the report.
+
+- **Standings from NCAA.com** (men's and women's basketball, football). Read from the public `ncaa-api` instance, `https://ncaa-api.henrygd.me`. Which feed and which conference to read is `ncaa` in `config/scope.json`. ESPN's table stays the source when it has one; NCAA.com is the check (`standings_disagree` warns when the two overall records differ) and the only source for football. Volleyball, baseball, softball and soccer return an error from that feed, so they have no `ncaa` entry. To run your own copy instead, start `docker run --rm -p 3000:3000 henrygd/ncaa-api` and set `NCAA_API_URL=http://localhost:3000`.
+- **School names.** NCAA.com writes "Western Ky." where ESPN says "Western Kentucky". The job matches them by name (abbreviations like St. and Ky. are expanded) and reports any it cannot match as `ncaa_unmatched`. Fix one by adding it to `ncaaNames` in `config/teams.json`: `"ncaaNames": { "Kennesaw St.": "kennesaw-state" }`, NCAA.com's spelling on the left, our team id on the right.
+- **Player season stats** (men's and women's basketball). One ESPN request per player on a conference team, about 140 players per sport, so the pull takes about 1.5 minutes longer per sport. **This comes from ESPN, not ncaa-api** (ncaa-api has no per-player season stats). A player ESPN has no line for has not played; that is counted in the notes, not warned. Which stats exist and how they print is `config/stats/<sport>.json`.
+- **Leader lists.** Built from those stats, for WKU's team and for the conference, top 10 each. Which lists to build is `statCategories` in `config/scope.json`. Percentage leaders need a minimum number of attempts per game (set per list in the stats file) so a player with one shot does not lead the conference.
+
+Not built yet: football, volleyball, soccer, baseball and softball player stats, and national leaders.
 
 ## The weekly pull (automatic, Friday 10:00 UTC)
 

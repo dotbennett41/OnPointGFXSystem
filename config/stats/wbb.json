@@ -1,0 +1,213 @@
+{
+  "_about": "Which ESPN season stats the weekly pull keeps (stats), and which leader lists it builds (leaders). 'from' is ESPN's category.name. 'qualify' keeps a player out of a percentage list until they attempt at least 'min' per game. Which leader lists are built is set per sport in config/scope.json under statCategories.",
+  "stats": {
+    "gp": {
+      "label": "Games played",
+      "short": "GP",
+      "format": "int",
+      "from": "general.gamesPlayed"
+    },
+    "gs": {
+      "label": "Games started",
+      "short": "GS",
+      "format": "int",
+      "from": "general.gamesStarted"
+    },
+    "mpg": {
+      "label": "Minutes per game",
+      "short": "MPG",
+      "format": "dec1",
+      "from": "general.avgMinutes"
+    },
+    "ppg": {
+      "label": "Points per game",
+      "short": "PPG",
+      "format": "dec1",
+      "from": "offensive.avgPoints"
+    },
+    "rpg": {
+      "label": "Rebounds per game",
+      "short": "RPG",
+      "format": "dec1",
+      "from": "general.avgRebounds"
+    },
+    "apg": {
+      "label": "Assists per game",
+      "short": "APG",
+      "format": "dec1",
+      "from": "offensive.avgAssists"
+    },
+    "spg": {
+      "label": "Steals per game",
+      "short": "SPG",
+      "format": "dec1",
+      "from": "defensive.avgSteals"
+    },
+    "bpg": {
+      "label": "Blocks per game",
+      "short": "BPG",
+      "format": "dec1",
+      "from": "defensive.avgBlocks"
+    },
+    "topg": {
+      "label": "Turnovers per game",
+      "short": "TOPG",
+      "format": "dec1",
+      "from": "offensive.avgTurnovers"
+    },
+    "fgPct": {
+      "label": "Field goal percentage",
+      "short": "FG%",
+      "format": "pct1",
+      "from": "offensive.fieldGoalPct"
+    },
+    "tpPct": {
+      "label": "Three-point percentage",
+      "short": "3P%",
+      "format": "pct1",
+      "from": "offensive.threePointFieldGoalPct"
+    },
+    "ftPct": {
+      "label": "Free throw percentage",
+      "short": "FT%",
+      "format": "pct1",
+      "from": "offensive.freeThrowPct"
+    },
+    "pts": {
+      "label": "Points",
+      "short": "PTS",
+      "format": "int",
+      "from": "offensive.points"
+    },
+    "reb": {
+      "label": "Rebounds",
+      "short": "REB",
+      "format": "int",
+      "from": "general.rebounds"
+    },
+    "ast": {
+      "label": "Assists",
+      "short": "AST",
+      "format": "int",
+      "from": "offensive.assists"
+    },
+    "stl": {
+      "label": "Steals",
+      "short": "STL",
+      "format": "int",
+      "from": "defensive.steals"
+    },
+    "blk": {
+      "label": "Blocks",
+      "short": "BLK",
+      "format": "int",
+      "from": "defensive.blocks"
+    },
+    "tov": {
+      "label": "Turnovers",
+      "short": "TO",
+      "format": "int",
+      "from": "offensive.turnovers"
+    },
+    "fgm": {
+      "label": "Field goals made",
+      "short": "FGM",
+      "format": "int",
+      "from": "offensive.fieldGoalsMade"
+    },
+    "fga": {
+      "label": "Field goals attempted",
+      "short": "FGA",
+      "format": "int",
+      "from": "offensive.fieldGoalsAttempted"
+    },
+    "tpm": {
+      "label": "Three-pointers made",
+      "short": "3PM",
+      "format": "int",
+      "from": "offensive.threePointFieldGoalsMade"
+    },
+    "tpa": {
+      "label": "Three-pointers attempted",
+      "short": "3PA",
+      "format": "int",
+      "from": "offensive.threePointFieldGoalsAttempted"
+    },
+    "ftm": {
+      "label": "Free throws made",
+      "short": "FTM",
+      "format": "int",
+      "from": "offensive.freeThrowsMade"
+    },
+    "fta": {
+      "label": "Free throws attempted",
+      "short": "FTA",
+      "format": "int",
+      "from": "offensive.freeThrowsAttempted"
+    },
+    "fgaPg": {
+      "label": "Field goals attempted per game",
+      "short": "FGA/G",
+      "format": "dec1",
+      "from": "offensive.avgFieldGoalsAttempted"
+    },
+    "tpaPg": {
+      "label": "Three-pointers attempted per game",
+      "short": "3PA/G",
+      "format": "dec1",
+      "from": "offensive.avgThreePointFieldGoalsAttempted"
+    },
+    "ftaPg": {
+      "label": "Free throws attempted per game",
+      "short": "FTA/G",
+      "format": "dec1",
+      "from": "offensive.avgFreeThrowsAttempted"
+    }
+  },
+  "leaders": {
+    "ppg": {
+      "label": "Points per game",
+      "stat": "ppg"
+    },
+    "rpg": {
+      "label": "Rebounds per game",
+      "stat": "rpg"
+    },
+    "apg": {
+      "label": "Assists per game",
+      "stat": "apg"
+    },
+    "spg": {
+      "label": "Steals per game",
+      "stat": "spg"
+    },
+    "bpg": {
+      "label": "Blocks per game",
+      "stat": "bpg"
+    },
+    "fgPct": {
+      "label": "Field goal percentage",
+      "stat": "fgPct",
+      "qualify": {
+        "stat": "fgaPg",
+        "min": 3
+      }
+    },
+    "tpPct": {
+      "label": "Three-point percentage",
+      "stat": "tpPct",
+      "qualify": {
+        "stat": "tpaPg",
+        "min": 1
+      }
+    },
+    "ftPct": {
+      "label": "Free throw percentage",
+      "stat": "ftPct",
+      "qualify": {
+        "stat": "ftaPg",
+        "min": 1
+      }
+    }
+  }
+}

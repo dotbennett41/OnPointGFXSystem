@@ -73,3 +73,9 @@ export function espnSeasonYear(sport: EspnSport, season: string): number {
   if (Number.isNaN(start)) throw new Error(`Season "${season}" should look like 2026-27`);
   return FILED_UNDER_END_YEAR[sport] ? start + 1 : start;
 }
+
+// One player's season totals and averages, by ESPN athlete id. Answers 404 for a player who has
+// not played. The year is the one ESPN files the season under (see espnSeasonYear).
+export function athleteStatsUrl(sport: EspnSport, year: number, athleteId: string): string {
+  return `${CORE}/${CORE_LEAGUE[sport]}/seasons/${year}/types/2/athletes/${athleteId}/statistics/0?lang=en&region=us`;
+}

@@ -16,6 +16,8 @@ export interface RecordingPlan {
   standings: boolean;
   /** Seasons whose core-API conference team list is recorded, newest first. */
   memberYears: number[];
+  /** ESPN athlete ids whose season stats are recorded. */
+  statAthletes?: string[];
 }
 
 export const RECORDING_PLANS: Partial<Record<EspnSport, RecordingPlan>> = {
@@ -27,6 +29,7 @@ export const RECORDING_PLANS: Partial<Record<EspnSport, RecordingPlan>> = {
     now: '2026-12-05T15:00:00.000Z',
     standings: true,
     memberYears: [],
+    statAthletes: ['5460050', '5313164', '5312342'],
   },
   wbb: {
     groupId: '11',
@@ -36,6 +39,7 @@ export const RECORDING_PLANS: Partial<Record<EspnSport, RecordingPlan>> = {
     now: '2026-12-05T15:00:00.000Z',
     standings: true,
     memberYears: [],
+    statAthletes: ['5313020', '5239999'],
   },
   football: {
     groupId: '12',

@@ -1,0 +1,259 @@
+{
+ "sport": "Women's Basketball",
+ "title": "ALL CONFERENCES",
+ "updated": "Dec 06, 2026 05:44 AM EDT",
+ "page": 1,
+ "pages": 1,
+ "data": [
+  {
+   "conference": "CUSA",
+   "standings": [
+    {
+     "School": "Sam Houston",
+     "Conference W": "0",
+     "Conference L": "0",
+     "Conference PCT": "0.000",
+     "Overall W": "5",
+     "Overall L": "2",
+     "Overall PCT": "0.714",
+     "Overall STREAK": "Won 3"
+    },
+    {
+     "School": "Missouri St.",
+     "Conference W": "0",
+     "Conference L": "0",
+     "Conference PCT": "0.000",
+     "Overall W": "6",
+     "Overall L": "3",
+     "Overall PCT": "0.667",
+     "Overall STREAK": "Lost 1"
+    },
+    {
+     "School": "Middle Tenn.",
+     "Conference W": "0",
+     "Conference L": "0",
+     "Conference PCT": "0.000",
+     "Overall W": "6",
+     "Overall L": "3",
+     "Overall PCT": "0.667",
+     "Overall STREAK": "Won 4"
+    },
+    {
+     "School": "Western Ky.",
+     "Conference W": "0",
+     "Conference L": "0",
+     "Conference PCT": "0.000",
+     "Overall W": "5",
+     "Overall L": "3",
+     "Overall PCT": "0.625",
+     "Overall STREAK": "Lost 1"
+    },
+    {
+     "School": "New Mexico St.",
+     "Conference W": "0",
+     "Conference L": "0",
+     "Conference PCT": "0.000",
+     "Overall W": "6",
+     "Overall L": "4",
+     "Overall PCT": "0.600",
+     "Overall STREAK": "Won 2"
+    },
+    {
+     "School": "Liberty",
+     "Conference W": "0",
+     "Conference L": "0",
+     "Conference PCT": "0.000",
+     "Overall W": "5",
+     "Overall L": "4",
+     "Overall PCT": "0.556",
+     "Overall STREAK": "Lost 1"
+    },
+    {
+     "School": "Kennesaw St.",
+     "Conference W": "0",
+     "Conference L": "0",
+     "Conference PCT": "0.000",
+     "Overall W": "4",
+     "Overall L": "5",
+     "Overall PCT": "0.444",
+     "Overall STREAK": "Lost 2"
+    },
+    {
+     "School": "Jacksonville St.",
+     "Conference W": "0",
+     "Conference L": "0",
+     "Conference PCT": "0.000",
+     "Overall W": "3",
+     "Overall L": "5",
+     "Overall PCT": "0.375",
+     "Overall STREAK": "Lost 3"
+    },
+    {
+     "School": "Delaware",
+     "Conference W": "0",
+     "Conference L": "0",
+     "Conference PCT": "0.000",
+     "Overall W": "3",
+     "Overall L": "6",
+     "Overall PCT": "0.333",
+     "Overall STREAK": "Lost 1"
+    },
+    {
+     "School": "FIU",
+     "Conference W": "0",
+     "Conference L": "0",
+     "Conference PCT": "0.000",
+     "Overall W": "2",
+     "Overall L": "5",
+     "Overall PCT": "0.286",
+     "Overall STREAK": "Lost 1"
+    }
+   ]
+  },
+  {
+   "conference": "Sun Belt",
+   "standings": [
+    {
+     "School": "Southern Miss.",
+     "Conference W": "0",
+     "Conference L": "0",
+     "Conference PCT": "0.000",
+     "Overall W": "8",
+     "Overall L": "2",
+     "Overall PCT": "0.800",
+     "Overall STREAK": "Won 3"
+    },
+    {
+     "School": "Marshall",
+     "Conference W": "0",
+     "Conference L": "0",
+     "Conference PCT": "0.000",
+     "Overall W": "8",
+     "Overall L": "2",
+     "Overall PCT": "0.800",
+     "Overall STREAK": "Won 3"
+    },
+    {
+     "School": "Coastal Carolina",
+     "Conference W": "0",
+     "Conference L": "0",
+     "Conference PCT": "0.000",
+     "Overall W": "6",
+     "Overall L": "3",
+     "Overall PCT": "0.667",
+     "Overall STREAK": "Won 3"
+    },
+    {
+     "School": "Louisiana Tech",
+     "Conference W": "0",
+     "Conference L": "0",
+     "Conference PCT": "0.000",
+     "Overall W": "6",
+     "Overall L": "3",
+     "Overall PCT": "0.667",
+     "Overall STREAK": "Lost 1"
+    },
+    {
+     "School": "App State",
+     "Conference W": "0",
+     "Conference L": "0",
+     "Conference PCT": "0.000",
+     "Overall W": "6",
+     "Overall L": "3",
+     "Overall PCT": "0.667",
+     "Overall STREAK": "Lost 1"
+    },
+    {
+     "School": "James Madison",
+     "Conference W": "0",
+     "Conference L": "0",
+     "Conference PCT": "0.000",
+     "Overall W": "6",
+     "Overall L": "5",
+     "Overall PCT": "0.545",
+     "Overall STREAK": "Won 2"
+    },
+    {
+     "School": "Louisiana",
+     "Conference W": "0",
+     "Conference L": "0",
+     "Conference PCT": "0.000",
+     "Overall W": "5",
+     "Overall L": "5",
+     "Overall PCT": "0.500",
+     "Overall STREAK": "Won 1"
+    },
+    {
+     "School": "Troy",
+     "Conference W": "0",
+     "Conference L": "0",
+     "Conference PCT": "0.000",
+     "Overall W": "4",
+     "Overall L": "5",
+     "Overall PCT": "0.444",
+     "Overall STREAK": "Won 2"
+    },
+    {
+     "School": "Old Dominion",
+     "Conference W": "0",
+     "Conference L": "0",
+     "Conference PCT": "0.000",
+     "Overall W": "4",
+     "Overall L": "6",
+     "Overall PCT": "0.400",
+     "Overall STREAK": "Lost 2"
+    },
+    {
+     "School": "South Alabama",
+     "Conference W": "0",
+     "Conference L": "0",
+     "Conference PCT": "0.000",
+     "Overall W": "4",
+     "Overall L": "6",
+     "Overall PCT": "0.400",
+     "Overall STREAK": "Won 1"
+    },
+    {
+     "School": "Ga. Southern",
+     "Conference W": "0",
+     "Conference L": "0",
+     "Conference PCT": "0.000",
+     "Overall W": "3",
+     "Overall L": "6",
+     "Overall PCT": "0.333",
+     "Overall STREAK": "Lost 4"
+    },
+    {
+     "School": "Arkansas St.",
+     "Conference W": "0",
+     "Conference L": "0",
+     "Conference PCT": "0.000",
+     "Overall W": "2",
+     "Overall L": "6",
+     "Overall PCT": "0.250",
+     "Overall STREAK": "Lost 2"
+    },
+    {
+     "School": "ULM",
+     "Conference W": "0",
+     "Conference L": "0",
+     "Conference PCT": "0.000",
+     "Overall W": "2",
+     "Overall L": "7",
+     "Overall PCT": "0.222",
+     "Overall STREAK": "Won 1"
+    },
+    {
+     "School": "Georgia St.",
+     "Conference W": "0",
+     "Conference L": "0",
+     "Conference PCT": "0.000",
+     "Overall W": "1",
+     "Overall L": "8",
+     "Overall PCT": "0.111",
+     "Overall STREAK": "Lost 5"
+    }
+   ]
+  }
+ ]
+}

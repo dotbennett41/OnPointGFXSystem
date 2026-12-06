@@ -110,3 +110,16 @@ export const EspnAthlete = z.object({
   birthPlace: z.object({ displayText: z.string().optional() }).optional(),
 });
 export type EspnAthlete = z.infer<typeof EspnAthlete>;
+
+// One player's season statistics from the core API. Categories group the stats; a stat is found
+// by category and name, and a missing one is simply absent.
+export const EspnAthleteStats = z.object({
+  splits: z.object({
+    categories: z.array(
+      z.object({
+        name: z.string(),
+        stats: z.array(z.object({ name: z.string(), value: z.number().nullable().optional() })),
+      }),
+    ),
+  }),
+});

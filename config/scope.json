@@ -14,7 +14,11 @@
       "hasTies": false,
       "pastGames": 8,
       "upcomingGames": 8,
-      "statCategories": []
+      "statCategories": ["ppg", "rpg", "apg", "spg", "bpg", "fgPct", "tpPct", "ftPct"],
+      "ncaa": {
+        "path": "basketball-men/d1",
+        "conference": "CUSA"
+      }
     },
     "wbb": {
       "label": "Women's basketball",
@@ -26,7 +30,11 @@
       "hasTies": false,
       "pastGames": 8,
       "upcomingGames": 8,
-      "statCategories": []
+      "statCategories": ["ppg", "rpg", "apg", "spg", "bpg", "fgPct", "tpPct", "ftPct"],
+      "ncaa": {
+        "path": "basketball-women/d1",
+        "conference": "CUSA"
+      }
     },
     "football": {
       "label": "Football",
@@ -38,7 +46,11 @@
       "hasTies": false,
       "pastGames": 12,
       "upcomingGames": 6,
-      "statCategories": []
+      "statCategories": [],
+      "ncaa": {
+        "path": "football/fbs",
+        "conference": "CUSA"
+      }
     },
     "baseball": {
       "label": "Baseball",

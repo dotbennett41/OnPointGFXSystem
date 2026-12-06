@@ -16,7 +16,11 @@ const SportScope = z.object({
   hasTies: z.boolean(),
   pastGames: z.number().int().positive(),
   upcomingGames: z.number().int().positive(),
+  // Leader lists to build, named in config/stats/<sport>.json. Empty means no stats for the sport.
   statCategories: z.array(z.string()),
+  // Where ncaa.com has this sport's conference standings: the path ncaa-api uses and ncaa.com's
+  // name for the conference. Leave out for a sport ncaa-api cannot serve.
+  ncaa: z.object({ path: z.string(), conference: z.string() }).optional(),
 });
 
 export const Scope = z.object({
@@ -40,6 +44,10 @@ export const TeamConfig = z.object({
   // Hand-set team colors, by our team id. A color given here replaces the feed's color for that
   // slot on every run, so a bad feed color is fixed once and stays fixed. Leave a slot out to
   // keep the feed's value for it.
+  // School names as ncaa.com prints them, for a school the automatic match gets wrong or cannot
+  // find. For example "Western Ky.": "wku". The season report and the weekly report list the ones
+  // that need it.
+  ncaaNames: z.record(z.string(), z.string()).default({}),
   colors: z
     .record(z.string(), z.object({ primary: HexColor.optional(), secondary: HexColor.optional() }))
     .default({}),

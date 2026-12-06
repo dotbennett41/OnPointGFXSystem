@@ -5,6 +5,8 @@
 import { mkdir, writeFile } from 'node:fs/promises';
 import { buildUserAgent, createClient } from '../shared/http.ts';
 import {
+  athleteStatsUrl,
+  espnSeasonYear,
   groupTeamsUrl,
   rosterUrl,
   scheduleUrl,
@@ -58,6 +60,12 @@ for (const [sport, plan] of plans) {
   );
   if (plan.standings) {
     files.push([`${sport}-standings-g${plan.groupId}.json`, standingsUrl(sport, plan.groupId)]);
+  }
+  for (const id of plan.statAthletes ?? []) {
+    files.push([
+      `${sport}-athlete-stats-${id}.json`,
+      athleteStatsUrl(sport, espnSeasonYear(sport, '2026-27'), id),
+    ]);
   }
   for (const year of plan.memberYears) {
     files.push([

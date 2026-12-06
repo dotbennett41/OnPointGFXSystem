@@ -1,0 +1,307 @@
+{
+ "sport": "Football",
+ "title": "ALL CONFERENCES",
+ "updated": "Dec 06, 2026 05:22 AM EDT",
+ "page": 1,
+ "pages": 1,
+ "data": [
+  {
+   "conference": "CUSA",
+   "standings": [
+    {
+     "School": "Liberty",
+     "Conference W": "8",
+     "Conference L": "0",
+     "Overall W": "11",
+     "Overall L": "2",
+     "Overall PF": "442",
+     "Overall PA": "208",
+     "Overall HOME": "6-1",
+     "Overall AWAY": "5-1",
+     "Overall STREAK": "Lost 1"
+    },
+    {
+     "School": "Jacksonville St.",
+     "Conference W": "7",
+     "Conference L": "1",
+     "Overall W": "10",
+     "Overall L": "3",
+     "Overall PF": "359",
+     "Overall PA": "258",
+     "Overall HOME": "6-0",
+     "Overall AWAY": "4-3",
+     "Overall STREAK": "Won 3"
+    },
+    {
+     "School": "Middle Tenn.",
+     "Conference W": "5",
+     "Conference L": "3",
+     "Overall W": "7",
+     "Overall L": "5",
+     "Overall PF": "345",
+     "Overall PA": "370",
+     "Overall HOME": "5-1",
+     "Overall AWAY": "2-4",
+     "Overall STREAK": "Won 2"
+    },
+    {
+     "School": "Kennesaw St.",
+     "Conference W": "5",
+     "Conference L": "3",
+     "Overall W": "6",
+     "Overall L": "6",
+     "Overall PF": "322",
+     "Overall PA": "305",
+     "Overall HOME": "3-3",
+     "Overall AWAY": "3-3",
+     "Overall STREAK": "Won 5"
+    },
+    {
+     "School": "Delaware",
+     "Conference W": "4",
+     "Conference L": "4",
+     "Overall W": "6",
+     "Overall L": "6",
+     "Overall PF": "353",
+     "Overall PA": "336",
+     "Overall HOME": "4-2",
+     "Overall AWAY": "2-4",
+     "Overall STREAK": "Lost 1"
+    },
+    {
+     "School": "FIU",
+     "Conference W": "3",
+     "Conference L": "5",
+     "Overall W": "5",
+     "Overall L": "7",
+     "Overall PF": "242",
+     "Overall PA": "258",
+     "Overall HOME": "5-1",
+     "Overall AWAY": "0-6",
+     "Overall STREAK": "Won 1"
+    },
+    {
+     "School": "Missouri St.",
+     "Conference W": "3",
+     "Conference L": "5",
+     "Overall W": "4",
+     "Overall L": "8",
+     "Overall PF": "291",
+     "Overall PA": "368",
+     "Overall HOME": "4-2",
+     "Overall AWAY": "0-6",
+     "Overall STREAK": "Lost 2"
+    },
+    {
+     "School": "Western Ky.",
+     "Conference W": "3",
+     "Conference L": "5",
+     "Overall W": "4",
+     "Overall L": "8",
+     "Overall PF": "291",
+     "Overall PA": "404",
+     "Overall HOME": "3-2",
+     "Overall AWAY": "1-6",
+     "Overall STREAK": "Lost 2"
+    },
+    {
+     "School": "New Mexico St.",
+     "Conference W": "2",
+     "Conference L": "6",
+     "Overall W": "3",
+     "Overall L": "9",
+     "Overall PF": "272",
+     "Overall PA": "350",
+     "Overall HOME": "2-4",
+     "Overall AWAY": "1-5",
+     "Overall STREAK": "Lost 5"
+    },
+    {
+     "School": "Sam Houston",
+     "Conference W": "0",
+     "Conference L": "8",
+     "Overall W": "1",
+     "Overall L": "11",
+     "Overall PF": "209",
+     "Overall PA": "333",
+     "Overall HOME": "1-5",
+     "Overall AWAY": "0-6",
+     "Overall STREAK": "Lost 9"
+    }
+   ]
+  },
+  {
+   "conference": "Sun Belt",
+   "standings": [
+    {
+     "School": "Ga. Southern",
+     "Conference W": "7",
+     "Conference L": "1",
+     "Overall W": "9",
+     "Overall L": "4",
+     "Overall PF": "400",
+     "Overall PA": "221",
+     "Overall HOME": "5-2",
+     "Overall AWAY": "4-2",
+     "Overall STREAK": "Won 7"
+    },
+    {
+     "School": "James Madison",
+     "Conference W": "6",
+     "Conference L": "2",
+     "Overall W": "9",
+     "Overall L": "3",
+     "Overall PF": "494",
+     "Overall PA": "249",
+     "Overall HOME": "5-1",
+     "Overall AWAY": "4-2",
+     "Overall STREAK": "Won 1"
+    },
+    {
+     "School": "App State",
+     "Conference W": "4",
+     "Conference L": "4",
+     "Overall W": "7",
+     "Overall L": "5",
+     "Overall PF": "287",
+     "Overall PA": "272",
+     "Overall HOME": "4-2",
+     "Overall AWAY": "3-3",
+     "Overall STREAK": "Lost 1"
+    },
+    {
+     "School": "Marshall",
+     "Conference W": "4",
+     "Conference L": "4",
+     "Overall W": "7",
+     "Overall L": "5",
+     "Overall PF": "272",
+     "Overall PA": "351",
+     "Overall HOME": "4-2",
+     "Overall AWAY": "3-3",
+     "Overall STREAK": "Won 2"
+    },
+    {
+     "School": "Coastal Carolina",
+     "Conference W": "3",
+     "Conference L": "5",
+     "Overall W": "4",
+     "Overall L": "8",
+     "Overall PF": "284",
+     "Overall PA": "347",
+     "Overall HOME": "2-4",
+     "Overall AWAY": "2-4",
+     "Overall STREAK": "Lost 2"
+    },
+    {
+     "School": "Georgia St.",
+     "Conference W": "2",
+     "Conference L": "6",
+     "Overall W": "5",
+     "Overall L": "7",
+     "Overall PF": "392",
+     "Overall PA": "338",
+     "Overall HOME": "3-3",
+     "Overall AWAY": "2-4",
+     "Overall STREAK": "Lost 3"
+    },
+    {
+     "School": "Old Dominion",
+     "Conference W": "2",
+     "Conference L": "6",
+     "Overall W": "3",
+     "Overall L": "9",
+     "Overall PF": "199",
+     "Overall PA": "314",
+     "Overall HOME": "1-5",
+     "Overall AWAY": "2-4",
+     "Overall STREAK": "Lost 2"
+    },
+    {
+     "School": "Louisiana Tech",
+     "Conference W": "7",
+     "Conference L": "1",
+     "Overall W": "9",
+     "Overall L": "4",
+     "Overall PF": "433",
+     "Overall PA": "300",
+     "Overall HOME": "6-0",
+     "Overall AWAY": "3-4",
+     "Overall STREAK": "Lost 2"
+    },
+    {
+     "School": "Louisiana",
+     "Conference W": "6",
+     "Conference L": "2",
+     "Overall W": "9",
+     "Overall L": "3",
+     "Overall PF": "389",
+     "Overall PA": "279",
+     "Overall HOME": "6-0",
+     "Overall AWAY": "3-3",
+     "Overall STREAK": "Won 4"
+    },
+    {
+     "School": "South Alabama",
+     "Conference W": "5",
+     "Conference L": "3",
+     "Overall W": "7",
+     "Overall L": "5",
+     "Overall PF": "379",
+     "Overall PA": "352",
+     "Overall HOME": "5-1",
+     "Overall AWAY": "2-4",
+     "Overall STREAK": "Won 3"
+    },
+    {
+     "School": "Arkansas St.",
+     "Conference W": "3",
+     "Conference L": "5",
+     "Overall W": "5",
+     "Overall L": "7",
+     "Overall PF": "292",
+     "Overall PA": "320",
+     "Overall HOME": "4-2",
+     "Overall AWAY": "1-5",
+     "Overall STREAK": "Won 1"
+    },
+    {
+     "School": "Southern Miss.",
+     "Conference W": "3",
+     "Conference L": "5",
+     "Overall W": "4",
+     "Overall L": "8",
+     "Overall PF": "331",
+     "Overall PA": "415",
+     "Overall HOME": "2-4",
+     "Overall AWAY": "2-4",
+     "Overall STREAK": "Won 1"
+    },
+    {
+     "School": "Troy",
+     "Conference W": "2",
+     "Conference L": "6",
+     "Overall W": "4",
+     "Overall L": "8",
+     "Overall PF": "229",
+     "Overall PA": "329",
+     "Overall HOME": "3-3",
+     "Overall AWAY": "1-5",
+     "Overall STREAK": "Lost 4"
+    },
+    {
+     "School": "ULM",
+     "Conference W": "2",
+     "Conference L": "6",
+     "Overall W": "2",
+     "Overall L": "10",
+     "Overall PF": "235",
+     "Overall PA": "399",
+     "Overall HOME": "0-6",
+     "Overall AWAY": "2-4",
+     "Overall STREAK": "Lost 3"
+    }
+   ]
+  }
+ ]
+}

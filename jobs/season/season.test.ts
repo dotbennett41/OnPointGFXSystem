@@ -218,7 +218,12 @@ describe('teams and rosters', () => {
       sport: 'mbb',
       existing: undefined,
       conference: null,
-      config: { pins: {}, names: { x: { abbrev: 'XX', mascot: 'Yaks' } }, colors: {} },
+      config: {
+        pins: {},
+        names: { x: { abbrev: 'XX', mascot: 'Yaks' } },
+        colors: {},
+        ncaaNames: {},
+      },
       fetchedAt: '2026-12-05T15:00:00.000Z',
       logoPaths: { primary: null, onDark: null },
     });
