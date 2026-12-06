@@ -1,0 +1,107 @@
+/* Full-screen text: a quote, a stat or a note. Every color, font and duration is a theme token. */
+
+.xp-t-text {
+  --plate-size: 84px;
+  --ft-text-width: 1440px;
+}
+
+.xp-t-text .ft-backdrop {
+  position: absolute;
+  inset: 0;
+  background: var(--backdrop);
+}
+.xp-t-text .ft-frame {
+  position: absolute;
+  inset: var(--safe-y) var(--safe-x);
+  display: flex;
+  align-items: center;
+  gap: 56px;
+}
+
+/* The bar is the team's color, and a neutral color when there is no team. */
+.xp-t-text .ft-bar {
+  flex: none;
+  align-self: stretch;
+  width: 24px;
+  margin: 70px 0;
+  background: var(--team-color, var(--neutral));
+  border-radius: var(--radius-small);
+}
+
+.xp-t-text .ft-body {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 44px;
+}
+
+.xp-t-text .ft-text {
+  width: var(--ft-text-width);
+  font-family: var(--font-display);
+  font-weight: var(--weight-display);
+  font-size: 96px;
+  line-height: 1.08;
+  letter-spacing: var(--tracking-display);
+  color: var(--text-primary);
+}
+
+/* A quote reads as speech: a large mark above the words. */
+.xp-t-text[data-kind='quote'] .ft-body::before {
+  content: '\201C';
+  display: block;
+  height: 64px;
+  font-family: var(--font-display);
+  font-weight: var(--weight-display);
+  font-size: 200px;
+  line-height: 1;
+  color: var(--accent);
+}
+
+/* A stat is one big value. */
+.xp-t-text[data-kind='stat'] .ft-text {
+  font-family: var(--font-numeral);
+  font-variant-numeric: tabular-nums;
+  text-transform: uppercase;
+  line-height: 1;
+}
+
+.xp-t-text[data-kind='note'] .ft-text {
+  font-weight: var(--weight-body);
+}
+
+.xp-t-text .ft-by {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+.xp-t-text .ft-attribution {
+  font-family: var(--font-display);
+  font-weight: var(--weight-body);
+  font-size: 44px;
+  line-height: 1.1;
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  color: var(--text-secondary);
+  max-width: 1200px;
+  overflow: hidden;
+  white-space: nowrap;
+}
+.xp-t-text[data-kind='quote'] .ft-attribution::before {
+  content: '\2014\00a0';
+}
+
+.xp-t-text [hidden] {
+  display: none;
+}
+
+.xp-t-text.xp-update .ft-body {
+  animation: ft-update var(--update-ms) var(--ease);
+}
+@keyframes ft-update {
+  from {
+    opacity: 0.3;
+  }
+  to {
+    opacity: 1;
+  }
+}

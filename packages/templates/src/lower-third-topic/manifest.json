@@ -1,0 +1,16 @@
+{
+  "id": "lower-third-topic",
+  "number": 3,
+  "name": "Lower third: topic",
+  "layer": "lower",
+  "boundTo": "Manual text, optional team",
+  "sports": "all",
+  "required": ["topic"],
+  "optional": ["team", "team.logo", "team.colors"],
+  "editable": [{ "field": "topic", "label": "Topic", "maxLines": 2, "softMaxChars": 60 }],
+  "fallbacks": [
+    "team: a neutral color bar and no logo",
+    "team logo: the school's abbreviation in a plate",
+    "team color: a neutral color bar"
+  ]
+}

@@ -44,8 +44,11 @@ describe('every template folder', () => {
   it('is registered, and its manifest id is its folder name', () => {
     expect(folders.sort()).toEqual([
       'around-the-conference',
+      'corner-bug',
       'final-score',
+      'full-screen-text',
       'lower-third-name',
+      'lower-third-topic',
       'standings',
       'upcoming-schedule',
     ]);

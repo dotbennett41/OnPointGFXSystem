@@ -43,6 +43,10 @@ Every optional field has a defined fallback, written in `manifest.json` and test
 | schedule: start time not set                       | TBA                                                  |
 | schedule: no game has a TV channel                 | the TV column is not drawn                           |
 | schedule: opponent record                          | nothing                                              |
+| topic lower third, full-screen text: no team       | a neutral color bar and no logo                      |
+| corner bug: no logo, or one that fails             | the show's name in text, and a line in the log       |
+| corner bug: no label                               | the bug closes up around the logo                    |
+| full-screen text: no attribution                   | the line under the text is not drawn                 |
 
 ## Rules
 

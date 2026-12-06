@@ -1,0 +1,67 @@
+/* Corner bug. Every color, font and duration is a theme token. */
+
+.xp-t-bug {
+  --plate-size: 84px;
+  --cb-label-width: 330px;
+}
+
+.xp-t-bug .cb-panel {
+  position: absolute;
+  top: calc(var(--safe-y) + var(--bug-top, 0px));
+  right: calc(var(--safe-x) + var(--bug-right, 0px));
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 10px;
+  background: var(--panel);
+  border: var(--border-width) solid var(--panel-line);
+  border-radius: var(--radius);
+}
+
+/* The show's name in text, when there is no logo. */
+.xp-t-bug .cb-name {
+  padding: 0 14px;
+  font-family: var(--font-display);
+  font-weight: var(--weight-display);
+  font-size: 44px;
+  line-height: 1.05;
+  letter-spacing: var(--tracking-display);
+  text-transform: uppercase;
+  color: var(--text-primary);
+  white-space: nowrap;
+}
+
+.xp-t-bug .cb-label {
+  width: var(--cb-label-width);
+  padding-right: 14px;
+  font-family: var(--font-display);
+  font-weight: var(--weight-body);
+  font-size: 34px;
+  line-height: 1.1;
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  color: var(--text-secondary);
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.xp-t-bug [hidden] {
+  display: none;
+}
+
+/* The bug slides in from the right edge. */
+.xp-graphic.xp-t-bug.xp-enter:not(.xp-in),
+.xp-graphic.xp-t-bug.xp-out {
+  transform: translateX(calc(var(--enter-offset) * 3));
+}
+.xp-t-bug.xp-update .cb-label {
+  animation: cb-update var(--update-ms) var(--ease);
+}
+@keyframes cb-update {
+  from {
+    opacity: 0.3;
+  }
+  to {
+    opacity: 1;
+  }
+}

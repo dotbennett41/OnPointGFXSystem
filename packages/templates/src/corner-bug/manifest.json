@@ -1,0 +1,15 @@
+{
+  "id": "corner-bug",
+  "number": 1,
+  "name": "Corner bug",
+  "layer": "bug",
+  "boundTo": "Show",
+  "sports": "all",
+  "required": ["showName"],
+  "optional": ["logo", "label"],
+  "editable": [{ "field": "label", "label": "Segment label", "maxLines": 1, "softMaxChars": 22 }],
+  "fallbacks": [
+    "logo missing or failed to load: the show's name in text",
+    "label: not drawn, and the bug closes up around the logo"
+  ]
+}

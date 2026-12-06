@@ -4,6 +4,9 @@ import { game, prov, teams, type TemplateCase } from './case-data.ts';
 import { aroundCases } from './around-the-conference/cases.ts';
 import { scheduleCases } from './upcoming-schedule/cases.ts';
 import { standingsCases } from './standings/cases.ts';
+import { topicCases } from './lower-third-topic/cases.ts';
+import { bugCases } from './corner-bug/cases.ts';
+import { textCases } from './full-screen-text/cases.ts';
 
 export type { TemplateCase } from './case-data.ts';
 
@@ -227,5 +230,8 @@ export const allCases: TemplateCase[] = [
   ...standingsCases,
   ...aroundCases,
   ...scheduleCases,
+  ...topicCases,
+  ...bugCases,
+  ...textCases,
 ];
 export const caseTeams = teams;

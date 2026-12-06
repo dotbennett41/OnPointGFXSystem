@@ -1,0 +1,75 @@
+/* Lower third: topic. Every color, font and duration is a theme token. */
+
+.xp-t-lower-topic {
+  --tl-width: 1240px;
+  --plate-size: 104px;
+}
+
+.xp-t-lower-topic .tl-panel {
+  position: absolute;
+  left: calc(var(--safe-x) + var(--lt-left, 0px));
+  bottom: calc(var(--safe-y) + var(--lt-bottom, 40px));
+  width: var(--tl-width);
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  padding-right: 36px;
+  background: var(--panel);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+
+/* The bar is the team's color, and a neutral color when there is no team. */
+.xp-t-lower-topic .tl-bar {
+  flex: none;
+  align-self: stretch;
+  width: 22px;
+  background: var(--team-color, var(--neutral));
+}
+
+.xp-t-lower-topic .xp-plate {
+  margin: 20px 0;
+}
+
+.xp-t-lower-topic .tl-topic {
+  flex: 1;
+  min-width: 0;
+  /* Margin, not padding: the fit counts lines by the box's scroll height. */
+  margin: 24px 0;
+  font-family: var(--font-display);
+  font-weight: var(--weight-display);
+  font-size: 72px;
+  line-height: 1.05;
+  letter-spacing: var(--tracking-display);
+  text-transform: uppercase;
+  color: var(--text-primary);
+}
+
+/* Without a team there is no plate, and the text starts after the bar. */
+.xp-t-lower-topic[data-noteam] .tl-panel {
+  gap: 0;
+}
+.xp-t-lower-topic[data-noteam] .tl-topic {
+  margin-left: 32px;
+}
+.xp-t-lower-topic [hidden] {
+  display: none;
+}
+
+.xp-graphic.xp-t-lower-topic.xp-enter:not(.xp-in) {
+  transform: translateX(calc(var(--enter-offset) * -3));
+}
+.xp-graphic.xp-t-lower-topic.xp-out {
+  transform: translateX(calc(var(--enter-offset) * -3));
+}
+.xp-t-lower-topic.xp-update .tl-topic {
+  animation: tl-update var(--update-ms) var(--ease);
+}
+@keyframes tl-update {
+  from {
+    opacity: 0.3;
+  }
+  to {
+    opacity: 1;
+  }
+}

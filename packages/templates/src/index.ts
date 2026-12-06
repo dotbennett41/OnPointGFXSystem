@@ -4,6 +4,9 @@ import { lowerThirdName } from './lower-third-name/index.ts';
 import { aroundTheConference } from './around-the-conference/index.ts';
 import { standings } from './standings/index.ts';
 import { upcomingSchedule } from './upcoming-schedule/index.ts';
+import { lowerThirdTopic } from './lower-third-topic/index.ts';
+import { cornerBug } from './corner-bug/index.ts';
+import { fullScreenText } from './full-screen-text/index.ts';
 
 export * from './contract.ts';
 export * from './lint.ts';
@@ -13,6 +16,11 @@ export { LowerThirdNameData, lowerThirdName } from './lower-third-name/index.ts'
 export { StandingsData, standings, standingsFromTable } from './standings/index.ts';
 export { AroundData, aroundFromGames, aroundTheConference } from './around-the-conference/index.ts';
 export { ScheduleData, scheduleFromGames, upcomingSchedule } from './upcoming-schedule/index.ts';
+export { LowerThirdTopicData, lowerThirdTopic } from './lower-third-topic/index.ts';
+export { topicFromInput } from './lower-third-topic/from-schema.ts';
+export { CornerBugData, cornerBug } from './corner-bug/index.ts';
+export { FullScreenTextData, fullScreenText } from './full-screen-text/index.ts';
+export { textFromInput } from './full-screen-text/from-schema.ts';
 
 /** Every template by id. The output page looks a take up here. */
 export const templates: Readonly<Record<string, AnyTemplate>> = {
@@ -21,4 +29,7 @@ export const templates: Readonly<Record<string, AnyTemplate>> = {
   [standings.manifest.id]: standings as unknown as AnyTemplate,
   [aroundTheConference.manifest.id]: aroundTheConference as unknown as AnyTemplate,
   [upcomingSchedule.manifest.id]: upcomingSchedule as unknown as AnyTemplate,
+  [lowerThirdTopic.manifest.id]: lowerThirdTopic as unknown as AnyTemplate,
+  [cornerBug.manifest.id]: cornerBug as unknown as AnyTemplate,
+  [fullScreenText.manifest.id]: fullScreenText as unknown as AnyTemplate,
 };

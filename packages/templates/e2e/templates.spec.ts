@@ -24,6 +24,11 @@ const EXPECTED_LOGS: Record<string, string[]> = {
   'around-the-conference/home-team-not-playing': ['no team colors'],
   'around-the-conference/no-logos-no-colors': ['no team colors', 'did not load'],
   'upcoming-schedule/no-logos-no-colors': ['no team colors', 'did not load'],
+  'lower-third-topic/no-logo-no-colors': ['no team colors'],
+  'lower-third-topic/broken-logo': ['did not load'],
+  'corner-bug/broken-logo': ['did not load'],
+  'full-screen-text/no-logo-no-colors': ['no team colors'],
+  'full-screen-text/broken-logo': ['did not load'],
 };
 
 async function open(page: Page, template: string, id: string, extra = '') {

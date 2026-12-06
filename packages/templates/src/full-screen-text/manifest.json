@@ -1,0 +1,20 @@
+{
+  "id": "full-screen-text",
+  "number": 11,
+  "name": "Full-screen text",
+  "layer": "full",
+  "boundTo": "Manual text",
+  "sports": "all",
+  "required": ["kind", "text"],
+  "optional": ["attribution", "team", "team.logo", "team.colors"],
+  "editable": [
+    { "field": "text", "label": "Text", "maxLines": 6, "softMaxChars": 220 },
+    { "field": "attribution", "label": "Attribution", "maxLines": 1, "softMaxChars": 50 }
+  ],
+  "fallbacks": [
+    "attribution: not drawn",
+    "team: a neutral side bar and no logo",
+    "team logo: the school's abbreviation in a plate",
+    "team color: a neutral side bar"
+  ]
+}
