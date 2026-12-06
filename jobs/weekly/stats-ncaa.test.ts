@@ -139,11 +139,41 @@ describe('season stats and leaders in the weekly snapshot', () => {
   });
 
   it('pulls no stats for a sport that has none configured', async () => {
-    await setup('football', nowFor('football'));
-    await pull('football', {}, config, nowFor('football'));
+    await setup('baseball', nowFor('baseball'));
+    await pull('baseball', {}, config, nowFor('baseball'));
     const snap = await snapshot();
     expect(snap.stats).toEqual([]);
     expect(snap.leaders).toEqual([]);
+  });
+});
+
+describe('football season stats', () => {
+  beforeEach(async () => {
+    await setup('football', nowFor('football'));
+    await pull('football', {}, config, nowFor('football'));
+  });
+
+  it('reads a recorded quarterback and linebacker through, in football terms', async () => {
+    const snap = await snapshot();
+    // Brock Glenn, recorded 2026-12-06: 12 games, 1,659 passing yards, 11 touchdowns.
+    const glenn = snap.stats.find((s) => s.subject.id === 'wku-football-4920158');
+    expect(glenn?.stats['gp']).toBe(12);
+    expect(glenn?.stats['passYds']).toBe(1659);
+    expect(glenn?.stats['passTd']).toBe(11);
+    expect(glenn?.stats['rushYds']).toBe(770);
+    const akpaloo = snap.stats.find((s) => s.subject.id === 'wku-football-5193652');
+    expect(akpaloo?.stats['tackles']).toBe(5);
+  });
+
+  it('builds the leader lists, with no zeros padding a short list', async () => {
+    const snap = await snapshot();
+    const lists = snap.leaders.filter((l) => l.sport === 'football');
+    expect(lists.map((l) => l.category)).toContain('passYds');
+    expect(new Set(lists.map((l) => l.scope))).toEqual(new Set(['team', 'conference']));
+    for (const list of lists) {
+      expect(list.rows.length).toBeLessThanOrEqual(10);
+      for (const row of list.rows) expect(row.value).toBeGreaterThan(0);
+    }
   });
 });
 
@@ -256,5 +286,18 @@ describe('NCAA.com standings', () => {
       const j = ncaaFixture(file) as { data: { conference: string }[] };
       expect(j.data.map((d) => d.conference)).toContain('CUSA');
     }
+  });
+});
+
+describe('volleyball standings', () => {
+  it('are ordered by overall record, with no conference record, and say so', async () => {
+    await setup('volleyball', nowFor('volleyball'));
+    const result = await pull('volleyball', {}, config, nowFor('volleyball'));
+    expect(result.status.ok).toBe(true);
+    const table = (await snapshot()).standings.find((s) => s.sport === 'volleyball');
+    expect(table?.prov.source).toBe('espn');
+    expect(table?.rows.length).toBeGreaterThan(1);
+    for (const row of table?.rows ?? []) expect(row.conference).toBeNull();
+    expect(result.report?.notes.join('\n')).toContain('standings are ordered by overall record');
   });
 });

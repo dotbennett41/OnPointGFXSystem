@@ -21,6 +21,10 @@ const SportScope = z.object({
   // Where ncaa.com has this sport's conference standings: the path ncaa-api uses and ncaa.com's
   // name for the conference. Leave out for a sport ncaa-api cannot serve.
   ncaa: z.object({ path: z.string(), conference: z.string() }).optional(),
+  // How the standings table is ordered when it is built from team records. 'overall' is for a
+  // sport whose ESPN team pages have no conference record (volleyball): the table is ordered by
+  // overall record and says so.
+  standingsBy: z.enum(['conference', 'overall']).default('conference'),
 });
 
 export const Scope = z.object({

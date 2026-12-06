@@ -44,9 +44,22 @@
       "conference": "Conference USA",
       "conferenceGroupId": "12",
       "hasTies": false,
-      "pastGames": 12,
+      "pastGames": 20,
       "upcomingGames": 6,
-      "statCategories": [],
+      "statCategories": [
+        "passYds",
+        "passTd",
+        "rushYds",
+        "rushTd",
+        "recYds",
+        "rec",
+        "recTd",
+        "tackles",
+        "tfl",
+        "sacks",
+        "ints",
+        "points"
+      ],
       "ncaa": {
         "path": "football/fbs",
         "conference": "CUSA"
@@ -84,9 +97,10 @@
       "conference": "Conference USA",
       "conferenceGroupId": "57",
       "hasTies": false,
-      "pastGames": 10,
-      "upcomingGames": 6,
-      "statCategories": []
+      "pastGames": 40,
+      "upcomingGames": 8,
+      "statCategories": [],
+      "standingsBy": "overall"
     },
     "wsoccer": {
       "label": "Women's soccer",

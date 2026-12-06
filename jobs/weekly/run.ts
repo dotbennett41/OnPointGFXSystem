@@ -112,6 +112,7 @@ async function pullSport(
     season,
     records: collected.records,
     asOf: fetchedAt,
+    by: sportScope.standingsBy,
   });
   const { issues, notes } = validateWeekly({
     sport,
@@ -130,6 +131,11 @@ async function pullSport(
   // NCAA.com standings: a second opinion on the records, and the only table for a sport whose
   // ESPN team pages carry no conference record. A failure here never stops the run.
   let standings = espnStandings;
+  if (standings && sportScope.standingsBy === 'overall') {
+    notes.push(
+      'ESPN has no conference records for this sport, so standings are ordered by overall record',
+    );
+  }
   let ncaaOk: boolean | null = null;
   if (sportScope.ncaa) {
     try {

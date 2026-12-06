@@ -48,6 +48,8 @@ export const RECORDING_PLANS: Partial<Record<EspnSport, RecordingPlan>> = {
     now: '2026-11-15T15:00:00.000Z',
     standings: true,
     memberYears: [],
+    // Brock Glenn (QB), Geajorm Akpaloo (LB) and Moussa Barry (WR).
+    statAthletes: ['4920158', '5193652', '5095915'],
   },
   volleyball: {
     groupId: '57',

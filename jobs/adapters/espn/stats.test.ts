@@ -22,13 +22,13 @@ const player = (athleteId: string, name = 'A Player'): Player => ({
 });
 
 describe('stats config', () => {
-  it('loads for both basketball sports and rejects a leader that names a missing stat', async () => {
+  it('loads for the sports that have one, and rejects a leader that names a missing stat', async () => {
     for (const sport of ['mbb', 'wbb'] as const) {
       const config = await loadStatsConfig(sport);
       expect(config?.stats['ppg']?.from).toBe('offensive.avgPoints');
       expect(Object.keys(config?.leaders ?? {})).toContain('fgPct');
     }
-    expect(await loadStatsConfig('football')).toBeNull();
+    expect(await loadStatsConfig('volleyball')).toBeNull();
   });
 });
 

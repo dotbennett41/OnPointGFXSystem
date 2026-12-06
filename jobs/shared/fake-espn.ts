@@ -37,6 +37,7 @@ const entry = (
   pastGames: 8,
   upcomingGames: 8,
   statCategories: [],
+  standingsBy: 'conference',
   ...extra,
 });
 
@@ -44,6 +45,7 @@ export const ncaaFixture = (name: string): unknown =>
   JSON.parse(readFileSync(new URL(`../../fixtures/ncaa/${name}`, import.meta.url), 'utf8'));
 
 const LEADERS = ['ppg', 'rpg', 'apg', 'spg', 'bpg', 'fgPct', 'tpPct', 'ftPct'];
+const FOOTBALL_LEADERS = ['passYds', 'rushYds', 'recYds', 'tackles', 'sacks', 'ints', 'points'];
 
 export const scope: Scope = {
   homeTeamId: 'wku',
@@ -61,10 +63,13 @@ export const scope: Scope = {
       statCategories: LEADERS,
       ncaa: { path: 'basketball-women/d1', conference: 'CUSA' },
     }),
-    football: entry('Football', '98', '12', { ncaa: { path: 'football/fbs', conference: 'CUSA' } }),
+    football: entry('Football', '98', '12', {
+      statCategories: FOOTBALL_LEADERS,
+      ncaa: { path: 'football/fbs', conference: 'CUSA' },
+    }),
     baseball: entry('Baseball', '84', '50'),
     softball: entry('Softball', '496', '60'),
-    volleyball: entry('Volleyball', '98', '57', { rosters: 'manual' }),
+    volleyball: entry('Volleyball', '98', '57', { rosters: 'manual', standingsBy: 'overall' }),
     wsoccer: entry("Women's soccer", '20324', '27', { rosters: 'manual', hasTies: true }),
   },
 };
@@ -126,8 +131,8 @@ export interface FakeOptions {
   failStatsFor?: string[];
 }
 
-// A season-stats page for a player we did not record: a recorded one with the scoring and
-// rebounding averages changed, so leader lists have something to sort.
+// A season-stats page for a player we did not record: a recorded one with some numbers changed,
+// so leader lists have something to sort.
 function syntheticAthleteStats(sport: EspnSport, athleteId: string): unknown {
   const first = RECORDING_PLANS[sport]?.statAthletes?.[0];
   const page = structuredClone(fixture(`${sport}-athlete-stats-${first}.json`)) as {
@@ -140,9 +145,20 @@ function syntheticAthleteStats(sport: EspnSport, athleteId: string): unknown {
       ?.stats.find((x) => x.name === name);
     if (stat) stat.value = value;
   };
-  set('offensive', 'avgPoints', (n % 23) + 0.5);
-  set('general', 'avgRebounds', (n % 11) + 0.2);
-  set('general', 'gamesPlayed', 5 + (n % 5));
+  if (sport === 'football') {
+    set('general', 'gamesPlayed', 5 + (n % 8));
+    set('passing', 'passingYards', (n % 7) * 310);
+    set('rushing', 'rushingYards', (n % 13) * 85);
+    set('receiving', 'receivingYards', (n % 17) * 60);
+    set('defensive', 'totalTackles', n % 31);
+    set('defensive', 'sacks', (n % 9) / 2);
+    set('defensiveInterceptions', 'interceptions', n % 4);
+    set('scoring', 'totalPoints', (n % 12) * 6);
+  } else {
+    set('offensive', 'avgPoints', (n % 23) + 0.5);
+    set('general', 'avgRebounds', (n % 11) + 0.2);
+    set('general', 'gamesPlayed', 5 + (n % 5));
+  }
   return page;
 }
 

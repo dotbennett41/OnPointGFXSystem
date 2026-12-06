@@ -26,12 +26,13 @@ export function trimGames(
   );
 }
 
-const pct = (r: WinLoss) => {
+const pct = (r: WinLoss | null) => {
+  if (!r) return 0;
   const played = r.wins + r.losses + (r.ties ?? 0);
   return played === 0 ? 0 : (r.wins + (r.ties ?? 0) / 2) / played;
 };
 
-type RankInput = { teamId: string; overall: WinLoss; conference: WinLoss };
+type RankInput = { teamId: string; overall: WinLoss; conference: WinLoss | null };
 
 // Conference standings from each member's records: conference winning percentage first, then
 // overall. Teams that tie share a rank. Returns null when there are no rows.
@@ -70,22 +71,29 @@ export function rankStandings(options: {
 }
 
 // Conference standings worked out from ESPN's team records. Null when no member has a
-// conference record.
+// conference record. With by 'overall' the members' overall records are used instead and the
+// conference record stays empty, for a sport whose team pages carry none.
 export function buildStandings(options: {
   sport: Standings['sport'];
   conference: string;
   season: SeasonData;
   records: readonly TeamRecord[];
   asOf: string;
+  by?: 'conference' | 'overall';
 }): Standings | null {
   const members = new Set(
     Object.values(options.season.teams)
       .filter((t) => t.conference === options.conference)
       .map((t) => t.id),
   );
+  const byOverall = options.by === 'overall';
   const rows = options.records
-    .filter((r) => members.has(r.teamId) && r.conference !== null)
-    .map((r) => ({ teamId: r.teamId, overall: r.overall, conference: r.conference as WinLoss }));
+    .filter((r) => members.has(r.teamId) && (byOverall || r.conference !== null))
+    .map((r) => ({
+      teamId: r.teamId,
+      overall: r.overall,
+      conference: byOverall ? null : (r.conference as WinLoss),
+    }));
   return rankStandings({
     sport: options.sport,
     conference: options.conference,

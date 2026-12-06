@@ -1,0 +1,265 @@
+{
+  "_about": "Football season stats the weekly pull keeps (stats) and the leader lists it can build (leaders). 'from' is ESPN's category.name. A leader list only shows players with at least 'min' of its stat, so a list is not padded with zeros. Which lists are built is set in config/scope.json under statCategories.",
+  "stats": {
+    "gp": {
+      "label": "Games played",
+      "short": "GP",
+      "format": "int",
+      "from": "general.gamesPlayed"
+    },
+    "passCmp": {
+      "label": "Completions",
+      "short": "CMP",
+      "format": "int",
+      "from": "passing.completions"
+    },
+    "passAtt": {
+      "label": "Pass attempts",
+      "short": "ATT",
+      "format": "int",
+      "from": "passing.passingAttempts"
+    },
+    "passPct": {
+      "label": "Completion percentage",
+      "short": "CMP%",
+      "format": "pct1",
+      "from": "passing.completionPct"
+    },
+    "passYds": {
+      "label": "Passing yards",
+      "short": "PASS YDS",
+      "format": "int",
+      "from": "passing.passingYards"
+    },
+    "passYpg": {
+      "label": "Passing yards per game",
+      "short": "PASS YPG",
+      "format": "dec1",
+      "from": "passing.passingYardsPerGame"
+    },
+    "passTd": {
+      "label": "Passing touchdowns",
+      "short": "PASS TD",
+      "format": "int",
+      "from": "passing.passingTouchdowns"
+    },
+    "passInt": {
+      "label": "Interceptions thrown",
+      "short": "INT",
+      "format": "int",
+      "from": "passing.interceptions"
+    },
+    "qbRating": {
+      "label": "Passer rating",
+      "short": "RTG",
+      "format": "dec1",
+      "from": "passing.QBRating"
+    },
+    "rushAtt": {
+      "label": "Rushing attempts",
+      "short": "CAR",
+      "format": "int",
+      "from": "rushing.rushingAttempts"
+    },
+    "rushYds": {
+      "label": "Rushing yards",
+      "short": "RUSH YDS",
+      "format": "int",
+      "from": "rushing.rushingYards"
+    },
+    "rushYpc": {
+      "label": "Yards per carry",
+      "short": "YPC",
+      "format": "dec1",
+      "from": "rushing.yardsPerRushAttempt"
+    },
+    "rushYpg": {
+      "label": "Rushing yards per game",
+      "short": "RUSH YPG",
+      "format": "dec1",
+      "from": "rushing.rushingYardsPerGame"
+    },
+    "rushTd": {
+      "label": "Rushing touchdowns",
+      "short": "RUSH TD",
+      "format": "int",
+      "from": "rushing.rushingTouchdowns"
+    },
+    "rec": {
+      "label": "Receptions",
+      "short": "REC",
+      "format": "int",
+      "from": "receiving.receptions"
+    },
+    "recYds": {
+      "label": "Receiving yards",
+      "short": "REC YDS",
+      "format": "int",
+      "from": "receiving.receivingYards"
+    },
+    "recYpr": {
+      "label": "Yards per reception",
+      "short": "YPR",
+      "format": "dec1",
+      "from": "receiving.yardsPerReception"
+    },
+    "recYpg": {
+      "label": "Receiving yards per game",
+      "short": "REC YPG",
+      "format": "dec1",
+      "from": "receiving.receivingYardsPerGame"
+    },
+    "recTd": {
+      "label": "Receiving touchdowns",
+      "short": "REC TD",
+      "format": "int",
+      "from": "receiving.receivingTouchdowns"
+    },
+    "tackles": {
+      "label": "Total tackles",
+      "short": "TKL",
+      "format": "int",
+      "from": "defensive.totalTackles"
+    },
+    "solo": {
+      "label": "Solo tackles",
+      "short": "SOLO",
+      "format": "int",
+      "from": "defensive.soloTackles"
+    },
+    "tfl": {
+      "label": "Tackles for loss",
+      "short": "TFL",
+      "format": "int",
+      "from": "defensive.tacklesForLoss"
+    },
+    "sacks": {
+      "label": "Sacks",
+      "short": "SACK",
+      "format": "dec1",
+      "from": "defensive.sacks"
+    },
+    "pbu": {
+      "label": "Passes defended",
+      "short": "PD",
+      "format": "int",
+      "from": "defensive.passesDefended"
+    },
+    "ints": {
+      "label": "Interceptions",
+      "short": "INT",
+      "format": "int",
+      "from": "defensiveInterceptions.interceptions"
+    },
+    "ffum": {
+      "label": "Forced fumbles",
+      "short": "FF",
+      "format": "int",
+      "from": "general.fumblesForced"
+    },
+    "points": {
+      "label": "Points",
+      "short": "PTS",
+      "format": "int",
+      "from": "scoring.totalPoints"
+    }
+  },
+  "leaders": {
+    "passYds": {
+      "label": "Passing yards",
+      "stat": "passYds",
+      "qualify": {
+        "stat": "passYds",
+        "min": 1
+      }
+    },
+    "passTd": {
+      "label": "Passing touchdowns",
+      "stat": "passTd",
+      "qualify": {
+        "stat": "passTd",
+        "min": 1
+      }
+    },
+    "rushYds": {
+      "label": "Rushing yards",
+      "stat": "rushYds",
+      "qualify": {
+        "stat": "rushYds",
+        "min": 1
+      }
+    },
+    "rushTd": {
+      "label": "Rushing touchdowns",
+      "stat": "rushTd",
+      "qualify": {
+        "stat": "rushTd",
+        "min": 1
+      }
+    },
+    "recYds": {
+      "label": "Receiving yards",
+      "stat": "recYds",
+      "qualify": {
+        "stat": "recYds",
+        "min": 1
+      }
+    },
+    "rec": {
+      "label": "Receptions",
+      "stat": "rec",
+      "qualify": {
+        "stat": "rec",
+        "min": 1
+      }
+    },
+    "recTd": {
+      "label": "Receiving touchdowns",
+      "stat": "recTd",
+      "qualify": {
+        "stat": "recTd",
+        "min": 1
+      }
+    },
+    "tackles": {
+      "label": "Total tackles",
+      "stat": "tackles",
+      "qualify": {
+        "stat": "tackles",
+        "min": 1
+      }
+    },
+    "tfl": {
+      "label": "Tackles for loss",
+      "stat": "tfl",
+      "qualify": {
+        "stat": "tfl",
+        "min": 1
+      }
+    },
+    "sacks": {
+      "label": "Sacks",
+      "stat": "sacks",
+      "qualify": {
+        "stat": "sacks",
+        "min": 1
+      }
+    },
+    "ints": {
+      "label": "Interceptions",
+      "stat": "ints",
+      "qualify": {
+        "stat": "ints",
+        "min": 1
+      }
+    },
+    "points": {
+      "label": "Points",
+      "stat": "points",
+      "qualify": {
+        "stat": "points",
+        "min": 1
+      }
+    }
+  }
+}
