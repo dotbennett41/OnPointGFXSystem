@@ -14,7 +14,7 @@ import { fitSlot, shortPerson } from './dom.ts';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const folders = readdirSync(here, { withFileTypes: true })
-  .filter((d) => d.isDirectory())
+  .filter((d) => d.isDirectory() && d.name !== 'shared')
   .map((d) => d.name);
 
 function mount(id: string, data: unknown) {
@@ -42,7 +42,7 @@ const slotEl = (root: HTMLElement, slot: string) =>
 
 describe('every template folder', () => {
   it('is registered, and its manifest id is its folder name', () => {
-    expect(folders.sort()).toEqual(['final-score', 'lower-third-name']);
+    expect(folders.sort()).toEqual(['final-score', 'lower-third-name', 'standings']);
     for (const folder of folders) expect(templates[folder]?.manifest.id).toBe(folder);
   });
   for (const folder of folders) {

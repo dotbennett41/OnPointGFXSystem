@@ -33,13 +33,13 @@ ESPN's `summary?event=<id>` returned a full box score for a WKU men's basketball
 
 ### B. Template groundwork
 
-5. **Shared pieces.** The optional headline band (empty by default, reclaims its space, two lines, shrinks), a team block (logo, name, color, fallback to the abbreviation), a stat row, and a player block (headshot, or the large jersey number over the team logo and color). New edge-case fixtures: 14-team standings with ties, an eight-game week with WKU in it, a 24-character player name, a player with no headshot, a team with no SVG logo, a player with no box-score line. Files: `packages/templates/src/shared/`, `packages/templates/src/cases.ts`.
+5. **Shared pieces.** Done (the edge-case fixtures come with each template, in its own `cases.ts`). The optional headline band (empty by default, reclaims its space, two lines, shrinks), a team block (logo, name, color, fallback to the abbreviation), a stat row, and a player block (headshot, or the large jersey number over the team logo and color). New edge-case fixtures: 14-team standings with ties, an eight-game week with WKU in it, a 24-character player name, a player with no headshot, a team with no SVG logo, a player with no box-score line. Files: `packages/templates/src/shared/`, `packages/templates/src/cases.ts`.
 
 ### C. Templates
 
 Order is chosen so the data Phase 2 produced is used first. Each template is a folder with `manifest.json`, `template.html`, `template.css`, `data.ts`, `from-schema.ts`, `index.ts`, tests, layout checks, and an entry in the registry and the edge-case fixtures.
 
-6. **#7 Standings.** Rank, team, conference record, overall record, and the sport's own column (GB for baseball, PTS for soccer, from the stats config). Two columns above 8 rows. WKU highlighted. Volleyball prints its overall-ordered table with a note.
+6. **#7 Standings.** Done. Rank, team, conference record, overall record, and the sport's own column (GB for baseball, PTS for soccer, from the stats config). Two columns above 8 rows. WKU highlighted. Volleyball prints its overall-ordered table with a note.
 7. **#5 Around the conference** and **#6 Upcoming schedule.** Up to 8 results in two columns with WKU's game highlighted; the next 3 to 6 opponents with date, home or away, time (TBA when missing) and TV.
 8. **#3 Lower third: topic**, **#1 Corner bug** and **#11 Full-screen text.** The manual-text templates. Corner bug uses a placeholder show logo in Studio Gray until Phase 5 supplies the real one.
 9. **#9 Player card.** Headshot cutout (or the jersey fallback), name, number, position, class, key stats. Stat source: season, most recent game, or a chosen game; the game version names the game ("vs. Louisiana Tech, W 78-71"). A player with no line in the chosen game is a "missing data" case, not an empty card.

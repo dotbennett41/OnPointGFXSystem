@@ -14,6 +14,11 @@ const SAFE = { left: 96, top: 54, right: 1824, bottom: 1026 };
 const EXPECTED_LOGS: Record<string, string[]> = {
   'broken-logo': ['did not load'],
   'no-logo-no-record': ['do not stand out'].slice(0, 0),
+  // A key can also be "template/case", for a case id another template uses too.
+  'standings/fourteen-rows-ties': ['no team colors'],
+  'standings/fourteen-rows-headline': ['no team colors'],
+  'standings/fourteen-rows': ['no team colors'],
+  'standings/no-logos-no-colors': ['no team colors', 'did not load'],
 };
 
 async function open(page: Page, template: string, id: string, extra = '') {
@@ -131,9 +136,10 @@ for (const c of allCases) {
     expect.soft(facts.greenish, 'chroma green in a graphic').toEqual([]);
     expect(errors).toEqual([]);
 
-    const wanted = EXPECTED_LOGS[c.id] ?? [];
+    const expectedKey = `${c.template}/${c.id}` in EXPECTED_LOGS ? `${c.template}/${c.id}` : c.id;
+    const wanted = EXPECTED_LOGS[expectedKey] ?? [];
     for (const word of wanted) expect(logs.join('\n')).toContain(word);
-    if (!(c.id in EXPECTED_LOGS)) {
+    if (!(expectedKey in EXPECTED_LOGS)) {
       // Unexpected warnings in a clean case are a sign the data or the theme is off.
       const noise = logs.filter((l) => !l.startsWith('info'));
       expect.soft(noise, 'log lines from a case that should be clean').toEqual([]);

@@ -28,14 +28,16 @@ draw it from a message alone.
 
 Every optional field has a defined fallback, written in `manifest.json` and tested:
 
-| Missing                 | Drawn instead                                        |
-| ----------------------- | ---------------------------------------------------- |
-| headline                | no band, the teams take the room                     |
-| logo, or one that fails | the abbreviation in the plate, and a line in the log |
-| record                  | nothing                                              |
-| team colors             | a neutral block, and a line in the log               |
-| score (not played)      | the status chip alone                                |
-| lower-third title       | nothing, no empty bar                                |
+| Missing                                            | Drawn instead                                        |
+| -------------------------------------------------- | ---------------------------------------------------- |
+| headline                                           | no band, the teams take the room                     |
+| logo, or one that fails                            | the abbreviation in the plate, and a line in the log |
+| record                                             | nothing                                              |
+| team colors                                        | a neutral block, and a line in the log               |
+| score (not played)                                 | the status chip alone                                |
+| lower-third title                                  | nothing, no empty bar                                |
+| standings: conference record, games back or points | the column is not drawn                              |
+| standings: more than 8 rows                        | two columns                                          |
 
 ## Rules
 

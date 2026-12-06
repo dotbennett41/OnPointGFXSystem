@@ -1,0 +1,109 @@
+/* Pieces the templates share. Every color, font and duration is a theme token. */
+
+/* Headline band: drawn only when there is text, so no template shows an empty bar. */
+.xp-headline {
+  flex: none;
+  padding-bottom: 14px;
+  border-bottom: var(--rule-width) solid var(--accent);
+}
+.xp-headline[hidden] {
+  display: none;
+}
+.xp-headline-text {
+  width: 100%;
+  font-family: var(--font-display);
+  font-weight: var(--weight-display);
+  font-size: 84px;
+  line-height: 1.02;
+  letter-spacing: var(--tracking-display);
+  text-transform: uppercase;
+  color: var(--text-primary);
+  overflow: hidden;
+}
+
+/* A logo in a plate, or the abbreviation when there is no logo. The template sets the size with
+   --plate-size. */
+.xp-plate {
+  flex: none;
+  width: var(--plate-size, 96px);
+  height: var(--plate-size, 96px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--plate);
+  color: var(--on-plate);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+.xp-plate > img {
+  width: 82%;
+  height: 82%;
+  object-fit: contain;
+}
+.xp-plate > span {
+  font-family: var(--font-display);
+  font-weight: var(--weight-display);
+  font-size: calc(var(--plate-size, 96px) * 0.42);
+  letter-spacing: var(--tracking-display);
+}
+.xp-plate > [hidden] {
+  display: none;
+}
+
+/* A player's photo box. With a cutout it is the cutout over the team's color. With none it is
+   the team's color, the logo faint behind, and the jersey number large. The template sets the
+   size and puts the team color in --photo-color and --photo-on-color. */
+.xp-photo {
+  position: relative;
+  overflow: hidden;
+  background: var(--photo-color, var(--neutral));
+  color: var(--photo-on-color, var(--text-primary));
+  border-radius: var(--radius);
+}
+.xp-photo > img.xp-photo-cutout {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: bottom center;
+}
+.xp-photo > .xp-photo-logo {
+  position: absolute;
+  inset: 12%;
+  width: 76%;
+  height: 76%;
+  object-fit: contain;
+  opacity: 0.22;
+}
+.xp-photo > .xp-photo-mono {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-display);
+  font-weight: var(--weight-display);
+  font-size: 96px;
+  opacity: 0.22;
+}
+.xp-photo > .xp-photo-number {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-numeral);
+  font-weight: var(--weight-display);
+  font-variant-numeric: tabular-nums;
+  font-size: 220px;
+  line-height: 1;
+}
+.xp-photo > [hidden] {
+  display: none;
+}
+/* With a cutout, the logo and monogram behind it are not needed. */
+.xp-photo[data-photo='cutout'] > .xp-photo-logo,
+.xp-photo[data-photo='cutout'] > .xp-photo-mono {
+  display: none;
+}

@@ -1,0 +1,171 @@
+/* Standings: full screen. Every color, font and duration is a theme token. */
+
+.xp-t-standings {
+  --st-name-size: 46px;
+  --st-num-size: 44px;
+  --plate-size: 64px;
+  /* Columns of a row: rank, team, conference, overall, games back or points. */
+  --st-cols: 76px minmax(0, 1fr) 150px 150px 110px;
+}
+.xp-t-standings[data-two] {
+  --st-cols: 66px minmax(0, 1fr) 132px 132px 96px;
+  --st-name-size: 40px;
+  --st-num-size: 38px;
+  --plate-size: 56px;
+}
+.xp-t-standings[data-noconf] {
+  --st-cols: 76px minmax(0, 1fr) 170px 110px;
+}
+.xp-t-standings[data-noconf][data-two] {
+  --st-cols: 66px minmax(0, 1fr) 150px 96px;
+}
+.xp-t-standings[data-noconf]:not([data-extra]) {
+  --st-cols: 76px minmax(0, 1fr) 200px;
+}
+.xp-t-standings[data-noconf][data-two]:not([data-extra]) {
+  --st-cols: 66px minmax(0, 1fr) 170px;
+}
+.xp-t-standings:not([data-noconf]):not([data-extra]) {
+  --st-cols: 76px minmax(0, 1fr) 170px 170px;
+}
+.xp-t-standings[data-two]:not([data-noconf]):not([data-extra]) {
+  --st-cols: 66px minmax(0, 1fr) 150px 150px;
+}
+/* A crowded column gets a little smaller. */
+.xp-t-standings[data-dense] {
+  --st-name-size: 36px;
+  --st-num-size: 34px;
+  --plate-size: 50px;
+}
+
+.xp-t-standings .st-backdrop {
+  position: absolute;
+  inset: 0;
+  background: var(--backdrop);
+}
+.xp-t-standings .st-frame {
+  position: absolute;
+  inset: var(--safe-y) var(--safe-x);
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.xp-t-standings .st-title {
+  flex: none;
+  display: flex;
+  align-items: baseline;
+  gap: 24px;
+  font-family: var(--font-display);
+  font-weight: var(--weight-display);
+  text-transform: uppercase;
+  letter-spacing: var(--tracking-display);
+}
+.xp-t-standings .st-title-main {
+  font-size: 64px;
+  line-height: 1;
+  color: var(--text-primary);
+}
+.xp-t-standings .st-title-sub {
+  font-size: 40px;
+  line-height: 1;
+  color: var(--text-secondary);
+}
+.xp-t-standings .st-title-sub:empty {
+  display: none;
+}
+
+/* The tables share whatever height the headline, title and note leave. */
+.xp-t-standings .st-tables {
+  flex: 1 1 0;
+  min-height: 0;
+  display: flex;
+  gap: 48px;
+}
+.xp-t-standings .st-col {
+  flex: 1 1 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.xp-t-standings .st-head,
+.xp-t-standings .st-row {
+  display: grid;
+  grid-template-columns: var(--st-cols);
+  align-items: center;
+  column-gap: 14px;
+}
+.xp-t-standings .st-head {
+  flex: none;
+  padding: 0 20px 0 26px;
+  font-family: var(--font-body);
+  font-weight: var(--weight-body);
+  font-size: 26px;
+  letter-spacing: var(--tracking-label);
+  color: var(--text-muted);
+}
+.xp-t-standings .st-row {
+  flex: 1 1 0;
+  min-height: 0;
+  max-height: 104px;
+  padding: 0 20px 0 14px;
+  background: var(--panel);
+  color: var(--text-primary);
+  border: var(--border-width) solid var(--panel-line);
+  border-left: 14px solid var(--row-color, var(--neutral));
+  border-radius: var(--radius-small);
+}
+.xp-t-standings .st-row[data-home] {
+  background: var(--panel-raised);
+  border-color: var(--highlight);
+  border-left-color: var(--row-color, var(--neutral));
+}
+.xp-t-standings .st-rank,
+.xp-t-standings .st-num {
+  font-family: var(--font-numeral);
+  font-weight: var(--weight-display);
+  font-variant-numeric: tabular-nums;
+  font-size: var(--st-num-size);
+  line-height: 1;
+}
+.xp-t-standings .st-rank {
+  color: var(--text-secondary);
+}
+.xp-t-standings .st-num,
+.xp-t-standings .st-head .st-num {
+  text-align: right;
+}
+.xp-t-standings .st-team {
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.xp-t-standings .st-name {
+  min-width: 0;
+  flex: 1;
+  font-family: var(--font-display);
+  font-weight: var(--weight-display);
+  font-size: var(--st-name-size);
+  line-height: 1.05;
+  letter-spacing: var(--tracking-display);
+  text-transform: uppercase;
+  white-space: nowrap;
+  overflow: hidden;
+}
+.xp-t-standings .st-row[data-home] .st-name {
+  color: var(--highlight);
+}
+
+.xp-t-standings .st-note {
+  flex: none;
+  font-family: var(--font-body);
+  font-weight: var(--weight-body);
+  font-size: 28px;
+  letter-spacing: var(--tracking-label);
+  color: var(--text-secondary);
+}
+.xp-t-standings .st-note[hidden] {
+  display: none;
+}

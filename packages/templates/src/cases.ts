@@ -1,72 +1,9 @@
-import type { Game, Team, TeamRecord } from '@extra-point/schema';
+import type { Game, TeamRecord } from '@extra-point/schema';
 import { finalScoreFromGame } from './final-score/from-schema.ts';
+import { prov, teams, type TemplateCase } from './case-data.ts';
+import { standingsCases } from './standings/cases.ts';
 
-// Edge-case fixtures for the screenshot and layout tests. Made-up scores and colors, with real
-// school names where the point is the longest names in the conference. Each case is plain JSON
-// of the shape the output page receives in a take message.
-
-export interface TemplateCase {
-  id: string;
-  template: string;
-  data: unknown;
-}
-
-const NOW = '2026-12-05T15:00:00.000Z';
-const prov = { source: 'espn' as const, fetchedAt: NOW };
-
-function team(
-  id: string,
-  school: string,
-  abbrev: string,
-  primary: string | null,
-  secondary: string | null,
-  logo: string | null = '/fixtures/logos/a.svg',
-  shortName: string = school,
-): Team {
-  return {
-    id,
-    school,
-    shortName,
-    abbrev,
-    mascot: null,
-    conference: 'Conference USA',
-    colors: { primary, secondary },
-    logos: { primary: logo, onDark: null, onLight: null },
-    sourceIds: {},
-    prov,
-  };
-}
-
-const teams: Record<string, Team> = Object.fromEntries(
-  [
-    team('wku', 'Western Kentucky', 'WKU', 'c8102e', 'ffffff'),
-    team('liberty', 'Liberty', 'LIB', '12294d', 'c8102e', '/fixtures/logos/b.svg'),
-    team(
-      'mtsu',
-      'Middle Tennessee',
-      'MTSU',
-      '0066cc',
-      'ffffff',
-      '/fixtures/logos/b.svg',
-      'Middle Tenn',
-    ),
-    team('gw', 'George Washington', 'GW', '1f3a5f', 'b8a370', '/fixtures/logos/a.svg', 'GW'),
-    team(
-      'fiu',
-      'Florida International',
-      'FIU',
-      '081e3f',
-      'b6862c',
-      '/fixtures/logos/wide.svg',
-      'FIU',
-    ),
-    team('plain', 'Missouri State', 'MOST', null, null, null),
-    team('blend', 'Panel Match', 'PM', '1f2328', '20252a', '/fixtures/logos/a.svg'),
-    team('swap', 'Swap State', 'SWAP', '1d2227', 'ffcd00', '/fixtures/logos/b.svg'),
-    team('lime', 'Light Color', 'LC', 'f4e04d', 'ffffff', '/fixtures/logos/a.svg'),
-    team('broken', 'Broken Logo', 'BRK', 'a23b72', 'ffffff', '/fixtures/logos/does-not-exist.svg'),
-  ].map((t) => [t.id, t]),
-);
+export type { TemplateCase } from './case-data.ts';
 
 const record = (teamId: string, sport: Game['sport'], w: number, l: number): TeamRecord => ({
   teamId,
@@ -301,5 +238,5 @@ export const lowerThirdCases: TemplateCase[] = [
   },
 ];
 
-export const allCases: TemplateCase[] = [...finalScoreCases, ...lowerThirdCases];
+export const allCases: TemplateCase[] = [...finalScoreCases, ...lowerThirdCases, ...standingsCases];
 export const caseTeams = teams;
