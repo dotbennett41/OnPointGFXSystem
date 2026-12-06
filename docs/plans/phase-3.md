@@ -25,7 +25,7 @@ ESPN's `summary?event=<id>` returned a full box score for a WKU men's basketball
 1. **Schema and stat config.** Needs your approval, see "Schema change" below.
    - `Snapshot.guestPlayers` (new, defaults to `{}`, so every existing snapshot still parses).
    - `config/stats/<sport>.json` gets `gameStats` (the per-game stats and how they print, e.g. basketball `fg` as "7-14", football `passCmpAtt` as "22/34"), `better` (high or low) on each stat that can be compared, and `cards` (the key stats for the Player card and Head to head, per position group for football).
-   - Football position groups (QB, RB, WR and TE, DEF, other) in config, with the ESPN position codes that map to each.
+   - Football position groups (QB, RB, WR and TE, DEF, K, P, other) in config, with the ESPN position codes that map to each.
    - Files: `packages/schema/src/snapshot.ts`, `jobs/shared/stats-config.ts`, `config/stats/{mbb,wbb,football}.json`, schema tests.
 2. **Box score adapter.** Reads `summary?event=<id>` and maps both teams' players to game stat lines (`scope: 'game'`, `gameId` set). Basketball by label, football by category and label. Recorded fixtures for one basketball and one football game (record with a separate script, never in tests). A player the season data does not know becomes a guest player. Files: `jobs/adapters/espn/boxscore.ts`, `fixtures/espn/*-boxscore-*.json`, `jobs/adapters/espn/recording-plans.ts`, tests.
 3. **Weekly pull collects them.** For each sport with game stats configured: WKU's last 3 finals (`gameStatsGames` in `config/scope.json`) and each conference team's most recent final, each game fetched once. About 13 extra requests per sport. A box score that fails is a warning, never a failed run. Guest players go in `snapshot.guestPlayers`. New validation: a final game we fetched with no player lines is a warning. The data check (`npm run check:data`) and the runbook learn about game stats. Files: `jobs/weekly/run.ts`, `jobs/weekly/validate.ts`, `jobs/weekly/acceptance.ts`, tests with the fake client, `docs/runbook-data.md`.
@@ -69,7 +69,7 @@ Interceptions thrown, turnovers and fumbles lost are lower-is-better.
 
 **Other sports.** Volleyball, women's soccer, softball and baseball have no player stats source, so their Player cards render with no stat row, as the plan says. Nothing changes in the templates when stats arrive.
 
-## Schema change (needs approval)
+## Schema change (approved)
 
 Add `guestPlayers: Record<Id, Player>` to `Snapshot`, defaulting to `{}`. It is additive: old snapshots parse, new ones carry players the season data does not have. I considered putting these players in the season data and rejected it: season data is written by season setup, not the weekly pull, and the Publish and Load version stamp would change every Friday. A guest player has the same shape as any player (`headshot` all null, `prov.source` `espn`), and its id follows the same pattern (`<teamId>-<sport>-<espnId>`), so the templates treat it like any other.
 
@@ -80,12 +80,12 @@ Add `guestPlayers: Record<Id, Player>` to `Snapshot`, defaulting to `{}`. It is 
 New: `packages/templates/src/{standings,around-the-conference,upcoming-schedule,lower-third-topic,corner-bug,full-screen-text,player-card,head-to-head,stat-leaders,matchup-preview}/`, `packages/templates/src/shared/`, `jobs/adapters/espn/boxscore.ts`, box-score fixtures and a recording plan, `docs/phase-3-report.md`.
 Changed: `packages/schema/src/{snapshot,resolvers}.ts`, `config/stats/*.json`, `config/scope.json`, `jobs/weekly/*`, `packages/templates/src/{index,cases}.ts`, `docs/runbook-data.md`, `docs/plan.md` (template 12 and the game-stat rule), `CHANGELOG.md`.
 
-## Open questions for the program lead
+## Decided by the program lead (2026-12-06)
 
-- **Approve the schema change** above (`guestPlayers`).
-- **Last 3 games** for WKU is my default. Is that enough history for player of the week, or do you want the whole season's box scores (about 12 requests per sport more)?
-- **Template 12.** The plan's list had 11 templates; this makes 12, and I will update docs/plan.md. OK?
-- **Football position codes** that fall under "other" (kicker, punter, returner) have no card stats in this plan. Should a kicker's card show field goals and extra points?
+- `Snapshot.guestPlayers` is approved.
+- WKU's last 3 games is enough for now. A setting for the whole season (`gameStatsGames` in `config/scope.json`) can come later; it is one number to change, at about 12 more requests per sport.
+- Template 12, Head to head, is approved. docs/plan.md is updated when step 5 lands.
+- Kickers and punters get stats (see the table above). Season stats for them need a `statCategories` entry in `config/scope.json` and fields in `config/stats/football.json` that do not exist yet, so step 1 adds them.
 
 ## Departures from the plan
 
