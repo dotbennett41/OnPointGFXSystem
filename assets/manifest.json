@@ -658,5 +658,45 @@
     "url": "https://a.espncdn.com/i/teamlogos/ncaa/500-dark/2193.png",
     "version": null,
     "sha256": "57b9ce10573e6772658c3682139f309d37558b7c13348ee42c57d6c4fbc80da2"
+  },
+  "logos/lindenwood.png": {
+    "url": "https://a.espncdn.com/i/teamlogos/ncaa/500/2815.png",
+    "version": null,
+    "sha256": "e563c230bae64bcdc7e899c221f1a851a97a8b2fb863439d17e6e501bf98a187"
+  },
+  "logos/lindenwood-dark.png": {
+    "url": "https://a.espncdn.com/i/teamlogos/ncaa/500-dark/2815.png",
+    "version": null,
+    "sha256": "e563c230bae64bcdc7e899c221f1a851a97a8b2fb863439d17e6e501bf98a187"
+  },
+  "logos/uic.png": {
+    "url": "https://a.espncdn.com/i/teamlogos/ncaa/500/82.png",
+    "version": null,
+    "sha256": "b56fa02fe05dc73837411d21ab15e1233a3fdced02e31c6736bee77930f30bda"
+  },
+  "logos/uic-dark.png": {
+    "url": "https://a.espncdn.com/i/teamlogos/ncaa/500-dark/82.png",
+    "version": null,
+    "sha256": "b56fa02fe05dc73837411d21ab15e1233a3fdced02e31c6736bee77930f30bda"
+  },
+  "logos/depaul.png": {
+    "url": "https://a.espncdn.com/i/teamlogos/ncaa/500/305.png",
+    "version": null,
+    "sha256": "e300608a9b9a3ad69a166bbf8a35b5b989abd47cc75be8fe7e8a1e0757f5a82b"
+  },
+  "logos/depaul-dark.png": {
+    "url": "https://a.espncdn.com/i/teamlogos/ncaa/500-dark/305.png",
+    "version": null,
+    "sha256": "e300608a9b9a3ad69a166bbf8a35b5b989abd47cc75be8fe7e8a1e0757f5a82b"
+  },
+  "logos/missouri.png": {
+    "url": "https://a.espncdn.com/i/teamlogos/ncaa/500/142.png",
+    "version": null,
+    "sha256": "bb4a26eac90ad2ca3557f18180dc0f1cbdf88ba013c15c3293071701a3f43b53"
+  },
+  "logos/missouri-dark.png": {
+    "url": "https://a.espncdn.com/i/teamlogos/ncaa/500-dark/142.png",
+    "version": null,
+    "sha256": "4a81f03c66036adbf0bf14c11934a47996a5e4dde358a7018caea200139b5d6e"
   }
 }

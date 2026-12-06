@@ -1,0 +1,33 @@
+{
+  "kind": "season",
+  "generatedAt": "2026-12-06T16:30:54.034Z",
+  "week": null,
+  "season": "2026-27",
+  "issues": [
+    {
+      "severity": "warning",
+      "code": "team_no_logo",
+      "message": "Union (TN) has no logo",
+      "sport": "wsoccer",
+      "entity": "teams.union-tn"
+    },
+    {
+      "severity": "warning",
+      "code": "roster_manual",
+      "message": "No Western Kentucky roster yet. ESPN has none for this sport, so it comes from WKU Athletics or a CSV file",
+      "sport": "wsoccer",
+      "entity": "teams.wku"
+    },
+    {
+      "severity": "warning",
+      "code": "source_warning",
+      "message": "No conference members found for wsoccer. Teams on WKU's schedule that name the conference are used",
+      "sport": "wsoccer",
+      "entity": null
+    }
+  ],
+  "notes": [
+    "Added 5 teams: lindenwood (Lindenwood Lions), uic (UIC Flames), depaul (DePaul Blue Demons), union-tn (Union (TN)), missouri (Missouri Tigers)",
+    "Logos: 8 downloaded, 30 unchanged"
+  ]
+}

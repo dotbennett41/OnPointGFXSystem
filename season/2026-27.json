@@ -2,8 +2,8 @@
   "meta": {
     "schemaVersion": 1,
     "season": "2026-27",
-    "version": "2026-27-r6",
-    "generatedAt": "2026-12-05T18:13:21.321Z",
+    "version": "2026-27-r7",
+    "generatedAt": "2026-12-06T16:30:54.034Z",
     "homeTeamId": "wku"
   },
   "teams": {
@@ -15,8 +15,8 @@
       "mascot": "Hilltoppers",
       "conference": "Conference USA",
       "colors": {
-        "primary": "000000",
-        "secondary": "b3b5b8"
+        "primary": "c60c30",
+        "secondary": "000000"
       },
       "logos": {
         "primary": "assets/logos/wku.png",
@@ -53,11 +53,16 @@
           "espn": "98",
           "ncaa": null,
           "sidearm": null
+        },
+        "wsoccer": {
+          "espn": "20324",
+          "ncaa": null,
+          "sidearm": null
         }
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-05T18:13:21.321Z"
+        "fetchedAt": "2026-12-06T16:30:54.034Z"
       }
     },
     "middle-tennessee": {
@@ -68,7 +73,7 @@
       "mascot": "Blue Raiders",
       "conference": "Conference USA",
       "colors": {
-        "primary": "1842d6",
+        "primary": "0066cc",
         "secondary": "ffffff"
       },
       "logos": {
@@ -106,11 +111,16 @@
           "espn": "2393",
           "ncaa": null,
           "sidearm": null
+        },
+        "wsoccer": {
+          "espn": "20563",
+          "ncaa": null,
+          "sidearm": null
         }
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-05T18:13:21.321Z"
+        "fetchedAt": "2026-12-06T16:30:54.034Z"
       }
     },
     "kennesaw-state": {
@@ -121,8 +131,8 @@
       "mascot": "Owls",
       "conference": "Conference USA",
       "colors": {
-        "primary": null,
-        "secondary": "000000"
+        "primary": "fdbb30",
+        "secondary": "0b1315"
       },
       "logos": {
         "primary": "assets/logos/kennesaw-state.png",
@@ -159,11 +169,16 @@
           "espn": "338",
           "ncaa": null,
           "sidearm": null
+        },
+        "wsoccer": {
+          "espn": "20555",
+          "ncaa": null,
+          "sidearm": null
         }
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-05T18:13:21.321Z"
+        "fetchedAt": "2026-12-06T16:30:54.034Z"
       }
     },
     "florida-international": {
@@ -174,8 +189,8 @@
       "mascot": "Panthers",
       "conference": "Conference USA",
       "colors": {
-        "primary": "091731",
-        "secondary": "c5960c"
+        "primary": "081e3f",
+        "secondary": "b6862c"
       },
       "logos": {
         "primary": "assets/logos/florida-international.png",
@@ -212,11 +227,16 @@
           "espn": "2229",
           "ncaa": null,
           "sidearm": null
+        },
+        "wsoccer": {
+          "espn": "20415",
+          "ncaa": null,
+          "sidearm": null
         }
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-05T18:13:21.321Z"
+        "fetchedAt": "2026-12-06T16:30:54.034Z"
       }
     },
     "missouri-state": {
@@ -227,8 +247,8 @@
       "mascot": "Bears",
       "conference": "Conference USA",
       "colors": {
-        "primary": "4a0010",
-        "secondary": "e8e8e8"
+        "primary": "5e0009",
+        "secondary": "000000"
       },
       "logos": {
         "primary": "assets/logos/missouri-state.png",
@@ -265,11 +285,16 @@
           "espn": "2623",
           "ncaa": null,
           "sidearm": null
+        },
+        "wsoccer": {
+          "espn": "20375",
+          "ncaa": null,
+          "sidearm": null
         }
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-05T18:13:21.321Z"
+        "fetchedAt": "2026-12-06T16:30:54.034Z"
       }
     },
     "delaware": {
@@ -280,8 +305,8 @@
       "mascot": "Blue Hens",
       "conference": "Conference USA",
       "colors": {
-        "primary": "285998",
-        "secondary": "e8ce31"
+        "primary": "00539f",
+        "secondary": "ffd200"
       },
       "logos": {
         "primary": "assets/logos/delaware.png",
@@ -318,11 +343,16 @@
           "espn": "48",
           "ncaa": null,
           "sidearm": null
+        },
+        "wsoccer": {
+          "espn": "20450",
+          "ncaa": null,
+          "sidearm": null
         }
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-05T18:13:21.321Z"
+        "fetchedAt": "2026-12-06T16:30:54.034Z"
       }
     },
     "liberty": {
@@ -333,8 +363,8 @@
       "mascot": "Flames",
       "conference": "Conference USA",
       "colors": {
-        "primary": "000073",
-        "secondary": "a61f21"
+        "primary": "990000",
+        "secondary": "0a254e"
       },
       "logos": {
         "primary": "assets/logos/liberty.png",
@@ -371,11 +401,16 @@
           "espn": "2335",
           "ncaa": null,
           "sidearm": null
+        },
+        "wsoccer": {
+          "espn": "20474",
+          "ncaa": null,
+          "sidearm": null
         }
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-05T18:13:21.321Z"
+        "fetchedAt": "2026-12-06T16:30:54.034Z"
       }
     },
     "jacksonville-state": {
@@ -386,8 +421,8 @@
       "mascot": "Gamecocks",
       "conference": "Conference USA",
       "colors": {
-        "primary": "c61018",
-        "secondary": "b5b7ba"
+        "primary": "cc0000",
+        "secondary": "ffffff"
       },
       "logos": {
         "primary": "assets/logos/jacksonville-state.png",
@@ -424,11 +459,16 @@
           "espn": "55",
           "ncaa": null,
           "sidearm": null
+        },
+        "wsoccer": {
+          "espn": "20615",
+          "ncaa": null,
+          "sidearm": null
         }
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-05T18:13:21.321Z"
+        "fetchedAt": "2026-12-06T16:30:54.034Z"
       }
     },
     "sam-houston": {
@@ -439,8 +479,8 @@
       "mascot": "Bearkats",
       "conference": "Conference USA",
       "colors": {
-        "primary": "ff7800",
-        "secondary": "000000"
+        "primary": "f78e1e",
+        "secondary": "ffffff"
       },
       "logos": {
         "primary": "assets/logos/sam-houston.png",
@@ -477,11 +517,16 @@
           "espn": "2534",
           "ncaa": null,
           "sidearm": null
+        },
+        "wsoccer": {
+          "espn": "20567",
+          "ncaa": null,
+          "sidearm": null
         }
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-05T18:13:21.321Z"
+        "fetchedAt": "2026-12-06T16:30:54.034Z"
       }
     },
     "new-mexico-state": {
@@ -492,7 +537,7 @@
       "mascot": "Aggies",
       "conference": "Conference USA",
       "colors": {
-        "primary": "730000",
+        "primary": "891216",
         "secondary": "000000"
       },
       "logos": {
@@ -530,11 +575,16 @@
           "espn": "166",
           "ncaa": null,
           "sidearm": null
+        },
+        "wsoccer": {
+          "espn": "20619",
+          "ncaa": null,
+          "sidearm": null
         }
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-05T18:13:21.321Z"
+        "fetchedAt": "2026-12-06T16:30:54.034Z"
       }
     },
     "morehead-state": {
@@ -855,8 +905,8 @@
       "mascot": "Blazers",
       "conference": null,
       "colors": {
-        "primary": "1a5632",
-        "secondary": "fdb913"
+        "primary": "1e6b52",
+        "secondary": "cfc580"
       },
       "logos": {
         "primary": "assets/logos/uab.png",
@@ -868,11 +918,16 @@
           "espn": "5",
           "ncaa": null,
           "sidearm": null
+        },
+        "wsoccer": {
+          "espn": "20395",
+          "ncaa": null,
+          "sidearm": null
         }
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-05T17:18:47.424Z"
+        "fetchedAt": "2026-12-06T16:30:54.034Z"
       }
     },
     "lipscomb": {
@@ -883,8 +938,8 @@
       "mascot": "Bisons",
       "conference": null,
       "colors": {
-        "primary": "20366c",
-        "secondary": null
+        "primary": "f4aa00",
+        "secondary": "331e54"
       },
       "logos": {
         "primary": "assets/logos/lipscomb.png",
@@ -901,11 +956,16 @@
           "espn": "732",
           "ncaa": null,
           "sidearm": null
+        },
+        "wsoccer": {
+          "espn": "20594",
+          "ncaa": null,
+          "sidearm": null
         }
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-05T18:10:39.882Z"
+        "fetchedAt": "2026-12-06T16:30:54.034Z"
       }
     },
     "tulane": {
@@ -1491,7 +1551,7 @@
       "mascot": "Redhawks",
       "conference": null,
       "colors": {
-        "primary": "cc0000",
+        "primary": "c8102e",
         "secondary": "000000"
       },
       "logos": {
@@ -1509,11 +1569,16 @@
           "espn": "2546",
           "ncaa": null,
           "sidearm": null
+        },
+        "wsoccer": {
+          "espn": "20582",
+          "ncaa": null,
+          "sidearm": null
         }
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-05T18:13:21.321Z"
+        "fetchedAt": "2026-12-06T16:30:54.034Z"
       }
     },
     "kentucky": {
@@ -1580,8 +1645,8 @@
       "mascot": "Sycamores",
       "conference": null,
       "colors": {
-        "primary": null,
-        "secondary": null
+        "primary": "0142bc",
+        "secondary": "ffffff"
       },
       "logos": {
         "primary": "assets/logos/indiana-state.png",
@@ -1593,11 +1658,16 @@
           "espn": "308",
           "ncaa": null,
           "sidearm": null
+        },
+        "wsoccer": {
+          "espn": "20613",
+          "ncaa": null,
+          "sidearm": null
         }
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-05T18:04:48.816Z"
+        "fetchedAt": "2026-12-06T16:30:54.034Z"
       }
     },
     "eastern-kentucky": {
@@ -2020,8 +2090,8 @@
       "mascot": "Cardinals",
       "conference": null,
       "colors": {
-        "primary": "de0000",
-        "secondary": "ffffff"
+        "primary": "ba0c2f",
+        "secondary": "000000"
       },
       "logos": {
         "primary": "assets/logos/ball-state.png",
@@ -2038,11 +2108,16 @@
           "espn": "2050",
           "ncaa": null,
           "sidearm": null
+        },
+        "wsoccer": {
+          "espn": "20599",
+          "ncaa": null,
+          "sidearm": null
         }
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-05T18:13:21.321Z"
+        "fetchedAt": "2026-12-06T16:30:54.034Z"
       }
     },
     "oregon": {
@@ -2239,6 +2314,146 @@
       "prov": {
         "source": "espn",
         "fetchedAt": "2026-12-05T18:13:21.321Z"
+      }
+    },
+    "lindenwood": {
+      "id": "lindenwood",
+      "school": "Lindenwood",
+      "shortName": "Lindenwood",
+      "abbrev": "LIN",
+      "mascot": "Lindenwood",
+      "conference": null,
+      "colors": {
+        "primary": "231f20",
+        "secondary": "c8b362"
+      },
+      "logos": {
+        "primary": "assets/logos/lindenwood.png",
+        "onDark": "assets/logos/lindenwood-dark.png",
+        "onLight": null
+      },
+      "sourceIds": {
+        "wsoccer": {
+          "espn": "126595",
+          "ncaa": null,
+          "sidearm": null
+        }
+      },
+      "prov": {
+        "source": "espn",
+        "fetchedAt": "2026-12-06T16:30:54.034Z"
+      }
+    },
+    "uic": {
+      "id": "uic",
+      "school": "UIC",
+      "shortName": "UIC",
+      "abbrev": "UIC",
+      "mascot": "UIC",
+      "conference": null,
+      "colors": {
+        "primary": "ac1e2d",
+        "secondary": "041e42"
+      },
+      "logos": {
+        "primary": "assets/logos/uic.png",
+        "onDark": "assets/logos/uic-dark.png",
+        "onLight": null
+      },
+      "sourceIds": {
+        "wsoccer": {
+          "espn": "18849",
+          "ncaa": null,
+          "sidearm": null
+        }
+      },
+      "prov": {
+        "source": "espn",
+        "fetchedAt": "2026-12-06T16:30:54.034Z"
+      }
+    },
+    "depaul": {
+      "id": "depaul",
+      "school": "DePaul",
+      "shortName": "DePaul",
+      "abbrev": "DEP",
+      "mascot": "DePaul",
+      "conference": null,
+      "colors": {
+        "primary": "005eb8",
+        "secondary": "e4002b"
+      },
+      "logos": {
+        "primary": "assets/logos/depaul.png",
+        "onDark": "assets/logos/depaul-dark.png",
+        "onLight": null
+      },
+      "sourceIds": {
+        "wsoccer": {
+          "espn": "20402",
+          "ncaa": null,
+          "sidearm": null
+        }
+      },
+      "prov": {
+        "source": "espn",
+        "fetchedAt": "2026-12-06T16:30:54.034Z"
+      }
+    },
+    "union-tn": {
+      "id": "union-tn",
+      "school": "Union (TN)",
+      "shortName": "Union (TN)",
+      "abbrev": "UNI",
+      "mascot": "Union (TN)",
+      "conference": null,
+      "colors": {
+        "primary": "000000",
+        "secondary": "c60000"
+      },
+      "logos": {
+        "primary": null,
+        "onDark": null,
+        "onLight": null
+      },
+      "sourceIds": {
+        "wsoccer": {
+          "espn": "131330",
+          "ncaa": null,
+          "sidearm": null
+        }
+      },
+      "prov": {
+        "source": "espn",
+        "fetchedAt": "2026-12-06T16:30:54.034Z"
+      }
+    },
+    "missouri": {
+      "id": "missouri",
+      "school": "Missouri",
+      "shortName": "Missouri",
+      "abbrev": "MIZ",
+      "mascot": "Missouri",
+      "conference": null,
+      "colors": {
+        "primary": "000000",
+        "secondary": "f1b82d"
+      },
+      "logos": {
+        "primary": "assets/logos/missouri.png",
+        "onDark": "assets/logos/missouri-dark.png",
+        "onLight": null
+      },
+      "sourceIds": {
+        "wsoccer": {
+          "espn": "20523",
+          "ncaa": null,
+          "sidearm": null
+        }
+      },
+      "prov": {
+        "source": "espn",
+        "fetchedAt": "2026-12-06T16:30:54.034Z"
       }
     }
   },
