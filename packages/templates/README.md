@@ -47,6 +47,9 @@ Every optional field has a defined fallback, written in `manifest.json` and test
 | corner bug: no logo, or one that fails             | the show's name in text, and a line in the log       |
 | corner bug: no label                               | the bug closes up around the logo                    |
 | full-screen text: no attribution                   | the line under the text is not drawn                 |
+| player card: no headshot                           | team color, jersey number large over the logo        |
+| player card: no stats (sat out, no line, no group) | one plain line says why, no empty tiles              |
+| player card: a stat the player does not have       | skipped, the next key stat takes its place           |
 
 ## Rules
 

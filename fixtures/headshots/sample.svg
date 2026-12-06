@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" width="400" height="300">
+  <!-- A stand-in cutout for tests and screenshots: a head and shoulders on a transparent background. -->
+  <circle cx="200" cy="105" r="62" fill="#c9a98c"/>
+  <path d="M60 300c0-70 55-112 140-112s140 42 140 112z" fill="#e8eaed"/>
+  <path d="M170 168h60v30c-10 10-50 10-60 0z" fill="#b08e72"/>
+</svg>

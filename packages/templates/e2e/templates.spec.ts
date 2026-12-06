@@ -29,6 +29,8 @@ const EXPECTED_LOGS: Record<string, string[]> = {
   'corner-bug/broken-logo': ['did not load'],
   'full-screen-text/no-logo-no-colors': ['no team colors'],
   'full-screen-text/broken-logo': ['did not load'],
+  'player-card/broken-headshot': ['did not load'],
+  'player-card/no-logo-no-colors': ['no team colors'],
 };
 
 async function open(page: Page, template: string, id: string, extra = '') {

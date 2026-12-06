@@ -49,6 +49,7 @@ describe('every template folder', () => {
       'full-screen-text',
       'lower-third-name',
       'lower-third-topic',
+      'player-card',
       'standings',
       'upcoming-schedule',
     ]);

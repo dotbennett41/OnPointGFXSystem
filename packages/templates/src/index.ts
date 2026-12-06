@@ -7,6 +7,7 @@ import { upcomingSchedule } from './upcoming-schedule/index.ts';
 import { lowerThirdTopic } from './lower-third-topic/index.ts';
 import { cornerBug } from './corner-bug/index.ts';
 import { fullScreenText } from './full-screen-text/index.ts';
+import { playerCard } from './player-card/index.ts';
 
 export * from './contract.ts';
 export * from './lint.ts';
@@ -21,6 +22,13 @@ export { topicFromInput } from './lower-third-topic/from-schema.ts';
 export { CornerBugData, cornerBug } from './corner-bug/index.ts';
 export { FullScreenTextData, fullScreenText } from './full-screen-text/index.ts';
 export { textFromInput } from './full-screen-text/from-schema.ts';
+export { PlayerCardData, playerCard } from './player-card/index.ts';
+export {
+  gameCaption,
+  playerCardFromContext,
+  playerCardFromParts,
+} from './player-card/from-schema.ts';
+export * from './shared/stats.ts';
 
 /** Every template by id. The output page looks a take up here. */
 export const templates: Readonly<Record<string, AnyTemplate>> = {
@@ -32,4 +40,5 @@ export const templates: Readonly<Record<string, AnyTemplate>> = {
   [lowerThirdTopic.manifest.id]: lowerThirdTopic as unknown as AnyTemplate,
   [cornerBug.manifest.id]: cornerBug as unknown as AnyTemplate,
   [fullScreenText.manifest.id]: fullScreenText as unknown as AnyTemplate,
+  [playerCard.manifest.id]: playerCard as unknown as AnyTemplate,
 };

@@ -1,0 +1,29 @@
+{
+  "id": "player-card",
+  "number": 9,
+  "name": "Player card",
+  "layer": "full",
+  "boundTo": "Player",
+  "sports": "all",
+  "required": ["player", "scope", "caption"],
+  "optional": [
+    "player.headshot",
+    "player.number",
+    "player.position",
+    "player.classYear",
+    "player.team.logo",
+    "player.team.colors",
+    "detail",
+    "stats",
+    "note"
+  ],
+  "editable": [],
+  "fallbacks": [
+    "headshot missing or failed to load: the team color with the jersey number large over the logo",
+    "jersey number missing: the logo and abbreviation over the team color",
+    "position and class: left out of the line under the name",
+    "no stats (sat out the game, no season line, a position with no key stats, or a sport with none): a plain line says so and no empty tiles are drawn",
+    "a stat the player does not have: skipped, and the next key stat takes its place",
+    "team color: a neutral block"
+  ]
+}
