@@ -46,3 +46,33 @@ by hand, to confirm the new images pass.
 
 To compare locally against the approved images, which will only match if your machine renders
 exactly like CI's, run `XP_COMPARE=1 npx playwright test`. Never update the images locally.
+
+## Smoke render of real data
+
+The edge cases above are made-up data. The **Smoke render** workflow draws every template from the
+real snapshot on the data branch, so a template that cannot draw this week's data shows up before
+anyone opens the app. It runs by itself after every successful weekly pull, and by hand from
+**Actions → Smoke render → Run workflow**.
+
+For each sport that has games it builds every template the way the control app does (this week's
+final score, the standings table, around the conference, the upcoming schedule, a matchup preview,
+stat leaders, a player card for the team's leader for the season and for the last game, a player card for an opponent's player from a
+box score, and head to head against the next opponent's leader), plus the four manual-text
+templates. The pictures and a report are attached to the run (Artifacts, `smoke-render`), and the
+report is on the run's summary page.
+
+- **Drawn**: the data passed the template's own schema and the page drew it without an error.
+- **Skipped**: the snapshot has nothing for it (no conference game in the last seven days, no box
+  score yet, a sport with no player stats). The reason is in the report. Skipped is not a failure.
+- **Failed**: the template threw, drew data its own schema rejects, or logged an error. The run goes red.
+
+Layout findings on real data (text at its smallest size, content outside the title-safe area, a
+team with no colors, a logo that did not load) are listed in the report but do not fail the run:
+real names and numbers are not ours to change. A team with no colors is fixed once in
+`config/teams.json` under `colors`.
+
+To run it on your own machine after a local pull (needs `./data`):
+
+```bash
+npx playwright test --project=smoke
+```

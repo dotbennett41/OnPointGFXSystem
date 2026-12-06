@@ -1,0 +1,48 @@
+name: Smoke render
+# Draws every template from the real snapshot on the data branch, after each weekly pull and on
+# demand, so a template that cannot draw this week's data shows up here before anyone opens the
+# app. The pictures and a report are attached to the run (Artifacts, smoke-render), and the report
+# is on the run's summary page.
+#
+# A template that throws, or draws data its own schema rejects, fails the run. A template with
+# nothing to draw (no game this week, no box score yet) is listed as skipped, with the reason.
+on:
+  workflow_run:
+    workflows: ['Weekly pull']
+    types: [completed]
+  workflow_dispatch:
+
+jobs:
+  smoke:
+    # After a weekly pull only when it worked: a failed pull has its own email and banner.
+    if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - name: Fetch the data branch
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: .github/scripts/data-branch.sh checkout
+      - name: Draw every template from the real snapshot
+        run: npx playwright test --project=smoke --trace off
+      - name: Put the report on the run's summary page
+        if: always()
+        run: |
+          if [ -f test-results/smoke/smoke-report.md ]; then
+            cat test-results/smoke/smoke-report.md >> "$GITHUB_STEP_SUMMARY"
+          fi
+      - name: Keep the pictures and the report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: smoke-render
+          path: test-results/smoke
+          retention-days: 30

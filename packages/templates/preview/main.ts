@@ -13,6 +13,8 @@ interface PreviewResult {
 declare global {
   interface Window {
     __preview: PreviewResult;
+    /** Set by the smoke render before the page loads: draw this instead of a named edge case. */
+    __smoke?: { id: string; template: string; data: unknown };
   }
 }
 
@@ -21,9 +23,9 @@ const result: PreviewResult = { done: false, logs: [], error: null };
 window.__preview = result;
 
 async function run(): Promise<void> {
-  const wanted = allCases.find(
-    (c) => c.template === params.get('template') && c.id === params.get('case'),
-  );
+  const wanted =
+    window.__smoke ??
+    allCases.find((c) => c.template === params.get('template') && c.id === params.get('case'));
   if (!wanted) throw new Error(`No case ${params.get('template')} / ${params.get('case')}`);
   const template = templates[wanted.template];
   if (!template) throw new Error(`No template ${wanted.template}`);

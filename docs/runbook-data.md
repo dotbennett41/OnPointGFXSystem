@@ -104,6 +104,7 @@ The run writes `snapshots/<week>-<time>.json`, its report, `latest.json` and `la
 - **If ESPN fails:** `latest.json` is not touched, so the app keeps showing the previous week. `last-run.json` carries the reason and the app shows it in a banner. You get an email and GitHub marks the run failed.
 - **If the data has errors** (for example a final game with no score): the snapshot is published so the producer can correct it in the app, and you get an email. Warnings do not send email.
 - Snapshots are never edited after they are written.
+- **After a successful pull, the Smoke render workflow runs by itself.** It draws every template from the new snapshot and attaches the pictures and a report to its run (Actions, Smoke render, Artifacts `smoke-render`). Skipped means the snapshot had nothing for that template (for example no box score yet), failed means a template could not draw the real data. See docs/screenshots.md.
 
 ### What the pull checks
 

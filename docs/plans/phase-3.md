@@ -48,7 +48,7 @@ Order is chosen so the data Phase 2 produced is used first. Each template is a f
 
 ### D. Proof
 
-12. **Screenshots and real-data render.** Playwright screenshots of every template across full data, missing data and longest names, with and without a headline for the full-screen ones, in Studio Gray, recorded in CI and approved by you. A smoke render of every template from the real snapshot (attached to the run) so a broken one shows before anyone opens the app.
+12. **Screenshots and real-data render.** Done, except your approval of the screenshots in CI. Playwright screenshots of every template across full data, missing data and longest names, with and without a headline for the full-screen ones, in Studio Gray, recorded in CI and approved by you. A smoke render of every template from the real snapshot (attached to the run) so a broken one shows before anyone opens the app.
 13. **Phase report.** `docs/phase-3-report.md`: what was built, each acceptance criterion and how it was verified, known gaps, screenshots.
 
 ## Key stats

@@ -6,6 +6,7 @@ import { defineConfig } from '@playwright/test';
 //
 // Two projects:
 //   templates  every template edge case drawn in a real browser (packages/templates/e2e)
+//   smoke      every template drawn from the real snapshot in ./data (after a weekly pull)
 //   site       the built control and output pages talking through the real bridge (apps/e2e)
 const chromium = process.env['PW_CHROMIUM'];
 const launchOptions = chromium ? { executablePath: chromium, args: ['--no-sandbox'] } : {};
@@ -20,8 +21,20 @@ export default defineConfig({
     {
       name: 'templates',
       testDir: 'packages/templates/e2e',
-      testMatch: '*.spec.ts',
+      testMatch: 'templates.spec.ts',
       // Pinned so fonts and anti-aliasing match from run to run.
+      use: {
+        baseURL: 'http://127.0.0.1:5199',
+        viewport: { width: 1920, height: 1080 },
+        deviceScaleFactor: 1,
+        launchOptions,
+      },
+    },
+    {
+      // Every template drawn from the real snapshot in ./data. Run after a weekly pull.
+      name: 'smoke',
+      testDir: 'packages/templates/e2e',
+      testMatch: 'smoke.spec.ts',
       use: {
         baseURL: 'http://127.0.0.1:5199',
         viewport: { width: 1920, height: 1080 },
