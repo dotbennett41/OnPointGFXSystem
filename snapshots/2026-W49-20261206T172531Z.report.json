@@ -1,0 +1,29 @@
+{
+  "kind": "weekly",
+  "generatedAt": "2026-12-06T17:25:31.061Z",
+  "week": "2026-W49",
+  "season": "2026-27",
+  "issues": [
+    {
+      "severity": "warning",
+      "code": "team_no_logo",
+      "message": "Campbellsville has no logo",
+      "sport": "mbb",
+      "entity": "teams.campbellsville"
+    },
+    {
+      "severity": "warning",
+      "code": "team_no_logo",
+      "message": "Christian Brothers has no logo",
+      "sport": "wbb",
+      "entity": "teams.christian-brothers"
+    }
+  ],
+  "notes": [
+    "Men's basketball: season stats for 142 players, 16 leader lists, 6 players have not played",
+    "Women's basketball: No conference games played yet, so standings are ordered by overall record",
+    "Women's basketball: season stats for 138 players, 16 leader lists, 6 players have not played",
+    "Football: conference standings come from NCAA.com",
+    "Women's soccer: No Western Kentucky game in the last two weeks"
+  ]
+}
