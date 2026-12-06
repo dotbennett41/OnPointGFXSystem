@@ -27,6 +27,8 @@ export interface CardStatsConfig {
   gameStats: Readonly<Record<string, StatDef>>;
   groups: Readonly<Record<string, { positions: readonly string[] }>>;
   cards: Readonly<Record<string, { season: readonly string[]; game: readonly string[] }>>;
+  /** Leader lists: the name of each, and the season stat it ranks. */
+  leaders?: Readonly<Record<string, { label: string; stat: string }>>;
 }
 
 export type StatScope = 'season' | 'game';

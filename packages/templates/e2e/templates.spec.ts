@@ -31,6 +31,8 @@ const EXPECTED_LOGS: Record<string, string[]> = {
   'full-screen-text/broken-logo': ['did not load'],
   'player-card/broken-headshot': ['did not load'],
   'player-card/no-logo-no-colors': ['no team colors'],
+  'stat-leaders/no-logo-no-colors-broken-logo': ['no team colors', 'did not load'],
+  'matchup-preview/no-logo-no-colors-broken-logo': ['no team colors', 'did not load'],
   'head-to-head/broken-headshot-and-no-colors': ['did not load', 'no team colors'],
 };
 

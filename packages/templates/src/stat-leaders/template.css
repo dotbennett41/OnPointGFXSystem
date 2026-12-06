@@ -1,0 +1,160 @@
+/* Stat leaders: full screen. Every color, font and duration is a theme token. */
+
+.xp-t-leaders {
+  --plate-size: 104px;
+  --sl-row-height: 132px;
+  --sl-photo-width: 156px;
+  --sl-photo-height: 117px;
+  --sl-name-size: 64px;
+}
+.xp-t-leaders[data-headline] {
+  --sl-row-height: 112px;
+  --plate-size: 88px;
+  --sl-photo-width: 132px;
+  --sl-photo-height: 99px;
+  --sl-name-size: 54px;
+}
+
+.xp-t-leaders .sl-backdrop {
+  position: absolute;
+  inset: 0;
+  background: var(--backdrop);
+}
+.xp-t-leaders .sl-frame {
+  position: absolute;
+  inset: var(--safe-y) var(--safe-x);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 24px;
+}
+
+.xp-t-leaders .sl-title {
+  flex: none;
+  display: flex;
+  align-items: baseline;
+  gap: 28px;
+}
+.xp-t-leaders .sl-title-main {
+  min-width: 0;
+  font-family: var(--font-display);
+  font-weight: var(--weight-display);
+  font-size: 96px;
+  line-height: 1.02;
+  letter-spacing: var(--tracking-display);
+  text-transform: uppercase;
+  color: var(--text-primary);
+  white-space: nowrap;
+  overflow: hidden;
+}
+.xp-t-leaders .sl-title-sub {
+  min-width: 0;
+  font-family: var(--font-display);
+  font-weight: var(--weight-body);
+  font-size: 40px;
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  color: var(--text-secondary);
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+.xp-t-leaders .sl-rows {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.xp-t-leaders .sl-row {
+  position: relative;
+  height: var(--sl-row-height);
+  display: grid;
+  grid-template-columns: 110px var(--sl-photo-width) minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 24px;
+  padding: 0 36px 0 0;
+  background: var(--panel);
+  border: var(--border-width) solid var(--panel-line);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+/* The stripe on the left is the player's team color. */
+.xp-t-leaders .sl-row::before {
+  content: '';
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 14px;
+  background: var(--row-color, var(--neutral));
+}
+.xp-t-leaders .sl-rank {
+  padding-left: 14px;
+  text-align: center;
+  font-family: var(--font-numeral);
+  font-weight: var(--weight-display);
+  font-size: 64px;
+  color: var(--text-secondary);
+}
+.xp-t-leaders .sl-row[data-first] .sl-rank {
+  color: var(--text-primary);
+}
+
+/* The face: a headshot over the team color, or the team's logo in a plate. */
+.xp-t-leaders .sl-face {
+  display: flex;
+  justify-content: center;
+}
+.xp-t-leaders .sl-face .xp-photo {
+  width: var(--sl-photo-width);
+  height: var(--sl-photo-height);
+}
+.xp-t-leaders .sl-face .xp-photo > .xp-photo-number {
+  font-size: 80px;
+}
+
+.xp-t-leaders .sl-who {
+  min-width: 0;
+}
+.xp-t-leaders .sl-name {
+  font-family: var(--font-display);
+  font-weight: var(--weight-display);
+  font-size: var(--sl-name-size);
+  line-height: 1.05;
+  letter-spacing: var(--tracking-display);
+  text-transform: uppercase;
+  color: var(--text-primary);
+  white-space: nowrap;
+  overflow: hidden;
+}
+.xp-t-leaders .sl-team {
+  font-family: var(--font-display);
+  font-weight: var(--weight-body);
+  font-size: 32px;
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  color: var(--text-secondary);
+  white-space: nowrap;
+  overflow: hidden;
+}
+.xp-t-leaders .sl-value {
+  font-family: var(--font-numeral);
+  font-weight: var(--weight-display);
+  font-variant-numeric: tabular-nums;
+  font-size: 88px;
+  line-height: 1;
+  color: var(--text-primary);
+}
+
+.xp-t-leaders [hidden] {
+  display: none;
+}
+.xp-t-leaders.xp-update .sl-rows {
+  animation: sl-update var(--update-ms) var(--ease);
+}
+@keyframes sl-update {
+  from {
+    opacity: 0.3;
+  }
+  to {
+    opacity: 1;
+  }
+}

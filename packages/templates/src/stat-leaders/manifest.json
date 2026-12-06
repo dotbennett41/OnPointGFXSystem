@@ -1,0 +1,18 @@
+{
+  "id": "stat-leaders",
+  "number": 10,
+  "name": "Stat leaders",
+  "layer": "full",
+  "boundTo": "Leaders list",
+  "sports": ["mbb", "wbb", "football"],
+  "required": ["title", "rows"],
+  "optional": ["subtitle", "rows.player.headshot", "rows.player.team.logo", "headline"],
+  "editable": [{ "field": "headline", "label": "Headline", "maxLines": 2, "softMaxChars": 34 }],
+  "fallbacks": [
+    "headshot missing: the team's logo in a plate, or its abbreviation when the logo fails",
+    "headline: the band is not drawn and the rows take its space",
+    "fewer than 5 leaders: fewer rows, no empty ones",
+    "tied values: the same rank, marked T2",
+    "team color: a neutral stripe"
+  ]
+}

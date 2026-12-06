@@ -50,8 +50,10 @@ describe('every template folder', () => {
       'head-to-head',
       'lower-third-name',
       'lower-third-topic',
+      'matchup-preview',
       'player-card',
       'standings',
+      'stat-leaders',
       'upcoming-schedule',
     ]);
     for (const folder of folders) expect(templates[folder]?.manifest.id).toBe(folder);

@@ -9,6 +9,8 @@ import { bugCases } from './corner-bug/cases.ts';
 import { textCases } from './full-screen-text/cases.ts';
 import { playerCardCases } from './player-card/cases.ts';
 import { headToHeadCases } from './head-to-head/cases.ts';
+import { leadersCases } from './stat-leaders/cases.ts';
+import { matchupCases } from './matchup-preview/cases.ts';
 
 export type { TemplateCase } from './case-data.ts';
 
@@ -237,5 +239,7 @@ export const allCases: TemplateCase[] = [
   ...textCases,
   ...playerCardCases,
   ...headToHeadCases,
+  ...leadersCases,
+  ...matchupCases,
 ];
 export const caseTeams = teams;

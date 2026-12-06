@@ -44,7 +44,7 @@ Order is chosen so the data Phase 2 produced is used first. Each template is a f
 8. Done. **#3 Lower third: topic**, **#1 Corner bug** and **#11 Full-screen text.** The manual-text templates. Corner bug uses a placeholder show logo in Studio Gray until Phase 5 supplies the real one.
 9. **#9 Player card.** Done. Headshot cutout (or the jersey fallback), name, number, position, class, key stats. Stat source: season, most recent game, or a chosen game; the game version names the game ("vs. Louisiana Tech, W 78-71"). A player with no line in the chosen game is a "missing data" case, not an empty card.
 10. **#12 Head to head** (new, number 12 in the template list). Done. Two player blocks, 4 to 6 rows of the stats both players have, the better value highlighted using `better`, ties highlighted on neither. Different position groups show only shared stats; none shared, and it will not go to air. Sport must match.
-11. **#10 Stat leaders** and **#8 Matchup preview.** Top 5 with headshot or logo; two teams with records, 3 to 4 comparison stats, date and venue, dropping any stat either team lacks.
+11. Done. **#10 Stat leaders** and **#8 Matchup preview.** Top 5 with headshot or logo; two teams with records, 3 to 4 comparison stats, date and venue, dropping any stat either team lacks. The pipeline has no team-level stat lines, so the comparisons are the records the weekly pull already has (conference, road against home, streak) and each team's leader in the sport's first leader list. Team stat lines (points per game, and so on) can be added later without changing the template.
 
 ### D. Proof
 

@@ -9,6 +9,8 @@ import { cornerBug } from './corner-bug/index.ts';
 import { fullScreenText } from './full-screen-text/index.ts';
 import { playerCard } from './player-card/index.ts';
 import { headToHead } from './head-to-head/index.ts';
+import { statLeaders } from './stat-leaders/index.ts';
+import { matchupPreview } from './matchup-preview/index.ts';
 
 export * from './contract.ts';
 export * from './lint.ts';
@@ -32,6 +34,10 @@ export {
 export * from './shared/stats.ts';
 export { HeadToHeadData, headToHead } from './head-to-head/index.ts';
 export { headToHeadFromContext, headToHeadFromParts } from './head-to-head/from-schema.ts';
+export { LeadersData, statLeaders } from './stat-leaders/index.ts';
+export { leadersFromParts, leadersFromSnapshot } from './stat-leaders/from-schema.ts';
+export { MatchupData, matchupPreview } from './matchup-preview/index.ts';
+export { matchupFromContext, matchupFromParts, teamLeader } from './matchup-preview/from-schema.ts';
 export { pickPlayerStats } from './player-card/from-schema.ts';
 
 /** Every template by id. The output page looks a take up here. */
@@ -46,4 +52,6 @@ export const templates: Readonly<Record<string, AnyTemplate>> = {
   [fullScreenText.manifest.id]: fullScreenText as unknown as AnyTemplate,
   [playerCard.manifest.id]: playerCard as unknown as AnyTemplate,
   [headToHead.manifest.id]: headToHead as unknown as AnyTemplate,
+  [statLeaders.manifest.id]: statLeaders as unknown as AnyTemplate,
+  [matchupPreview.manifest.id]: matchupPreview as unknown as AnyTemplate,
 };
