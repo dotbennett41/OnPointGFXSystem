@@ -23,6 +23,7 @@
     "start": "npm run build && node apps/bridge/src/main.ts --root dist/site",
     "season": "node jobs/season/run-season.ts",
     "weekly": "node jobs/weekly/run-weekly.ts",
+    "check:data": "node jobs/weekly/check-data.ts",
     "record:espn": "node jobs/adapters/espn/record.ts"
   },
   "devDependencies": {

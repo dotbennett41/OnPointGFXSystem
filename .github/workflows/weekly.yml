@@ -23,6 +23,11 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
+      # Python is only for the headshot check: a new photo ESPN has posted gets its cutout made.
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install pillow
       - name: Fetch the data branch
         env:
           GITHUB_TOKEN: ${{ github.token }}
@@ -32,6 +37,9 @@ jobs:
         continue-on-error: true
         env:
           CONTACT_EMAIL: ${{ vars.CONTACT_EMAIL }}
+          # Set the repository variable MAIL_ALWAYS to true to get an email every run, not only
+          # when something needs a person.
+          MAIL_ALWAYS: ${{ vars.MAIL_ALWAYS }}
         run: node jobs/weekly/run-weekly.ts --data data
       - name: Save to the data branch
         env:
@@ -39,6 +47,8 @@ jobs:
         run: .github/scripts/data-branch.sh commit "Weekly pull ${{ github.run_id }}"
       - name: Email the producer
         if: steps.pull.outputs.notify == 'true'
+        # A broken email setup must not hide the pull's own result, so it never fails the run here.
+        continue-on-error: true
         env:
           SMTP_HOST: ${{ secrets.SMTP_HOST }}
           SMTP_USER: ${{ secrets.SMTP_USER }}

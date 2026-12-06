@@ -8,7 +8,7 @@ import { Sport } from '@extra-point/schema';
 import { buildUserAgent, createClient } from '../adapters/shared/http.ts';
 import { loadScope, loadTeamConfig } from '../shared/config.ts';
 import { runWeekly, sportsInSeason } from './run.ts';
-import { needsAttention, summarize } from './summary.ts';
+import { runUrlFromEnv, shouldEmail, summarize } from './summary.ts';
 
 function arg(name: string): string | undefined {
   const i = process.argv.indexOf(`--${name}`);
@@ -32,13 +32,13 @@ const { status, report } = await runWeekly({
   now: () => new Date(),
 });
 
-const summary = summarize(status, report);
+const summary = summarize(status, report, runUrlFromEnv(process.env));
 console.log(summary);
 await mkdir(path.resolve('.cache'), { recursive: true });
 await writeFile(path.resolve('.cache', 'summary.txt'), summary);
 if (process.env['GITHUB_STEP_SUMMARY']) appendFileSync(process.env['GITHUB_STEP_SUMMARY'], summary);
 if (process.env['GITHUB_OUTPUT']) {
-  appendFileSync(process.env['GITHUB_OUTPUT'], `notify=${needsAttention(status)}\n`);
+  appendFileSync(process.env['GITHUB_OUTPUT'], `notify=${shouldEmail(status, process.env)}\n`);
   appendFileSync(
     process.env['GITHUB_OUTPUT'],
     `subject=${status.ok ? 'Weekly pull needs a look' : 'Weekly pull FAILED'}\n`,

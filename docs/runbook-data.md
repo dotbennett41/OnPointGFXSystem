@@ -101,6 +101,58 @@ The run writes `snapshots/<week>-<time>.json`, its report, `latest.json` and `la
 - **If the data has errors** (for example a final game with no score): the snapshot is published so the producer can correct it in the app, and you get an email. Warnings do not send email.
 - Snapshots are never edited after they are written.
 
+### What the pull checks
+
+Every run applies these rules. An **error** means a graphic built from the data could be wrong on air, and sends an email. A **warning** is worth a look and waits in the app. Nothing here stops the snapshot from being published except a failed ESPN pull.
+
+| Rule                                                                    | Level                             | Meaning                                                                                                                |
+| ----------------------------------------------------------------------- | --------------------------------- | ---------------------------------------------------------------------------------------------------------------------- |
+| `no_home_games`, `final_no_score`                                       | error                             | WKU has no games, or a final game has no score                                                                         |
+| `no_record`                                                             | error for WKU, warning for others | A team has no win-loss record (non-Division I opponents are skipped, that is normal)                                   |
+| `stale_scheduled`                                                       | warning                           | A game is still "scheduled" a day after it started                                                                     |
+| `unmapped_team`                                                         | warning                           | A team ESPN shows is not in the season data, so its games were left out: run season setup                              |
+| `standings_no_home`, `standings_row_impossible`, `standings_unbalanced` | warning                           | The table does not include WKU, shows more conference games than games, or its conference wins and losses do not match |
+| `standings_disagree`                                                    | warning                           | ESPN's and NCAA.com's overall records differ                                                                           |
+| `headshot_check`                                                        | warning                           | WKU players still have no cutout after the weekly check below                                                          |
+
+**Weekly headshot check.** Once a week the pull looks at the players season setup listed as having no cutout. If ESPN has posted a photo, or a file named in the manual CSV has arrived, it is made into a cutout and the season data moves to its next revision. Players still without one are counted in the report and named in the season report from season setup. This is the only part of the weekly pull that downloads pictures, and a second run the same day downloads none.
+
+**The same day twice.** A second run on the same day makes no repeat downloads: season setup skips every logo and photo it already has, the weekly pull downloads no pictures, and the headshot check does not ask twice in one week. The second run still writes its own snapshot, because the scores may have changed. This is tested in `jobs/weekly/rerun.test.ts`.
+
+### Which source wins, field by field
+
+The jobs merge sources in this order. The first one that has the field wins, and every value carries where it came from (`prov`), so the app can show it.
+
+| Data                                               | Order                                                                                                                                                                                        |
+| -------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Games, scores, status, times                       | ESPN scoreboard (newest) over ESPN's team schedule                                                                                                                                           |
+| Win-loss records (overall, conference, home, away) | ESPN team pages                                                                                                                                                                              |
+| Conference standings                               | Built from those records. NCAA.com is the check (`standings_disagree`) and the only source for football. Volleyball is ordered by overall record, since ESPN has no conference record for it |
+| Roster fields                                      | ESPN, then the manual CSV (`config/manual/<sport>.csv`, a filled cell wins)                                                                                                                  |
+| Headshots                                          | A photo named in the manual CSV, then ESPN's photo                                                                                                                                           |
+| Player season stats and leader lists               | ESPN's core API                                                                                                                                                                              |
+| Team names, colors, logos                          | `config/teams.json` (names and `colors`), then ESPN                                                                                                                                          |
+| Anything the producer fixes in the app             | Wins over all of the above (the app's overrides arrive in Phase 4)                                                                                                                           |
+
+**Departure from the plan.** The plan says NCAA first for WKU's records, with the conference site as a tie-break. The jobs use ESPN first and NCAA.com as the check, because NCAA.com cannot serve volleyball, baseball, softball or soccer and its basketball and football tables come from a copy we do not run. The conference site (conferenceusa.com) returns 403 to cloud servers, so no adapter was built.
+
+### The summary email
+
+After every pull, `.github/scripts/send-mail.sh` sends the summary: what happened, the week, the error and warning counts, the first 20 of each, the notes, and a link to the run on GitHub.
+
+- **When.** By default only when the pull failed or has errors. Set the repository variable `MAIL_ALWAYS` to `true` (Settings, Secrets and variables, Actions, Variables) to also get one every Friday as confirmation.
+- **Secrets** (Settings, Secrets and variables, Actions, Secrets): `SMTP_HOST`, `SMTP_USER`, `SMTP_PASSWORD`, `MAIL_FROM`, `MAIL_TO` (several addresses separated by commas) and, only if the server does not use port 465, `SMTP_PORT`. Without `SMTP_HOST` or `MAIL_TO` the step says so and does nothing.
+- **Test it.** Run **Weekly pull** by hand with `MAIL_ALWAYS` set to `true`. The email step should print `Email sent.` and a message arrives.
+- **If sending fails** the run shows an error naming the secrets to check, but the pull's own result is not changed and Pages still deploys.
+
+### Is the data good enough? (Phase 2's check)
+
+```bash
+npm run check:data -- --data data
+```
+
+Reads the data folder, makes no requests, and prints PASS, FAIL or NOTE per sport: a valid snapshot, WKU games, a record for every conference team, every WKU opponent in the season data, standings, season stats and leader lists where the sport has them, the WKU roster, and the baseball preseason roster. A NOTE is a known gap (for example volleyball's empty roster before the manual CSV is filled in). Any FAIL makes it exit 1.
+
 ## Running locally
 
 ```bash

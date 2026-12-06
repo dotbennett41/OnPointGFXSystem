@@ -1,4 +1,5 @@
 import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 import {
   Manifest,
   RunStatus,
@@ -24,9 +25,13 @@ import type { Scope, TeamConfig } from '../shared/config.ts';
 import { loadStatsConfig, type StatsConfig } from '../shared/stats-config.ts';
 import { readJsonFile, writeJsonFile } from '../shared/files.ts';
 import { buildStandings, rankStandings, trimGames } from './build.ts';
+import { runCutout, type CutoutFn } from '../season/cutout.ts';
+import { checkHeadshots } from './headshot-check.ts';
 import { buildLeaders } from './leaders.ts';
-import { validateWeekly } from './validate.ts';
+import { validateStandings, validateWeekly } from './validate.ts';
 import { fileStamp, scoreboardDates, weekId } from './week.ts';
+
+const MANUAL_DIR = fileURLToPath(new URL('../../config/manual/', import.meta.url));
 
 export interface WeeklyRunOptions {
   client: Client;
@@ -41,6 +46,10 @@ export interface WeeklyRunOptions {
   ncaaBase?: string;
   /** Reads a sport's stats config. Defaults to config/stats/<sport>.json. */
   loadStats?: (sport: Sport) => Promise<StatsConfig | null>;
+  /** Makes a cutout from a photo. Tests replace it so they need no Python. */
+  cutout?: CutoutFn;
+  /** Where config/manual lives, for the photo check. */
+  manualDir?: string;
 }
 
 export interface WeeklyRunResult {
@@ -205,6 +214,11 @@ async function pullSport(
     }
   }
 
+  // Whichever source built the table, it has to add up.
+  if (standings) {
+    issues.push(...validateStandings({ standings, homeTeamId: scope.homeTeamId, season }));
+  }
+
   // Season stats for the home team and the conference, and the leader lists built from them.
   let stats: StatLine[] = [];
   let leaders: Leaders[] = [];
@@ -285,7 +299,43 @@ export async function runWeekly(options: WeeklyRunOptions): Promise<WeeklyRunRes
     const seasonPath = `season/${scope.season}.json`;
     const raw = await readJsonFile(path.join(dataDir, seasonPath));
     if (!raw) return failed(`No season data at ${seasonPath}. Run season setup first.`);
-    const season = SeasonData.parse(raw);
+    let season = SeasonData.parse(raw);
+
+    // Has ESPN posted a photo for a WKU player who had none? Once a week, and never a failure.
+    const issues: Issue[] = [];
+    const notes: string[] = [];
+    try {
+      const check = await checkHeadshots({
+        client: options.client,
+        cutout: options.cutout ?? runCutout,
+        scope,
+        sports,
+        season,
+        dataDir,
+        week,
+        manualDir: options.manualDir ?? MANUAL_DIR,
+      });
+      season = check.season;
+      if (check.changed) await writeJsonFile(path.join(dataDir, seasonPath), season);
+      notes.push(...check.notes);
+      for (const message of check.warnings) {
+        issues.push({
+          severity: 'warning',
+          code: 'headshot_check',
+          message,
+          sport: null,
+          entity: null,
+        });
+      }
+    } catch (error) {
+      issues.push({
+        severity: 'warning',
+        code: 'headshot_check',
+        message: `The headshot check failed: ${(error as Error).message}`,
+        sport: null,
+        entity: null,
+      });
+    }
 
     const games: Record<string, Game> = {};
     const records: TeamRecord[] = [];
@@ -293,8 +343,6 @@ export async function runWeekly(options: WeeklyRunOptions): Promise<WeeklyRunRes
     const stats: StatLine[] = [];
     const leaders: Leaders[] = [];
     const ncaaResults: boolean[] = [];
-    const issues: Issue[] = [];
-    const notes: string[] = [];
     for (const sport of sports) {
       let pulled: SportPull;
       try {

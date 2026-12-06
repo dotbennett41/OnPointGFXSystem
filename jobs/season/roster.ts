@@ -2,7 +2,7 @@ import { Player, type Sport } from '@extra-point/schema';
 import { EspnAthlete } from '../adapters/espn/types.ts';
 
 // Basketball rosters are a flat list. Football rosters are groups with an "items" list.
-function flatten(entries: readonly unknown[]): unknown[] {
+export function flatten(entries: readonly unknown[]): unknown[] {
   return entries.flatMap((entry) => {
     if (typeof entry === 'object' && entry !== null && 'items' in entry) {
       const items = (entry as { items: unknown }).items;
