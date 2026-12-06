@@ -34,7 +34,7 @@ import { downloadAsset, loadManifest, saveManifest } from './assets.ts';
 import { crosswalkReport, crosswalkRows, headshotGaps, writeCrosswalk } from './crosswalk.ts';
 import { runCutout, type CutoutFn } from './cutout.ts';
 import { processHeadshots } from './headshots.ts';
-import { mapRoster } from './roster.ts';
+import { duplicatePlayers, mapRoster } from './roster.ts';
 import { assignTeamId, buildTeam, pickLogos } from './teams.ts';
 
 const MANUAL_DIR = fileURLToPath(new URL('../../config/manual/', import.meta.url));
@@ -202,12 +202,20 @@ export async function runSeason(options: SeasonRunOptions): Promise<SeasonRunRes
   );
   let skippedPlayers = 0;
   const rosterFailures: string[] = [];
+  // Teams whose roster ESPN says belongs to another season, with how ESPN names that season.
+  const staleRosters: string[] = [];
+  let staleLabel = '';
+  const rosterYear = espnSeasonYear(sport, season);
   for (const team of espnRosters ? rosterTeams : []) {
     const espnId = teams[team.id]?.sourceIds[sport]?.espn;
     if (!espnId) continue;
     const endpoint = rosterUrl(sport, espnId);
     try {
       const roster = parseOrThrow(EspnRosterResponse, await client.getJson(endpoint), endpoint);
+      if (roster.season && roster.season.year !== rosterYear) {
+        staleRosters.push(team.id);
+        staleLabel = roster.season.displayName ?? String(roster.season.year);
+      }
       const mapped = mapRoster({
         athletes: roster.athletes,
         teamId: team.id,
@@ -242,7 +250,7 @@ export async function runSeason(options: SeasonRunOptions): Promise<SeasonRunRes
     manualHeadshots = applied.headshotFiles;
     warnings.push(...applied.warnings);
     notes.push(
-      `Manual CSV (config/manual/${sport}.csv): ${applied.added} players added, ${applied.changed} changed`,
+      `Manual CSV (config/manual/${sport}.csv): ${applied.added} players added, ${applied.changed} changed, ${applied.removed} removed`,
     );
   }
 
@@ -278,6 +286,42 @@ export async function runSeason(options: SeasonRunOptions): Promise<SeasonRunRes
     skippedPlayers,
     warnings,
   });
+  // ESPN keeps serving last season's roster until it posts the new one. Our own players who left
+  // are still on it and new ones are missing, so say so, and say where to correct it.
+  if (staleRosters.length > 0) {
+    const others = staleRosters.filter((id) => id !== scope.homeTeamId).length;
+    const ours = staleRosters.includes(scope.homeTeamId);
+    issues.push({
+      severity: 'warning',
+      code: 'roster_stale',
+      message: `${
+        ours
+          ? `ESPN's ${teams[scope.homeTeamId]?.school ?? scope.homeTeamId} roster`
+          : 'ESPN rosters'
+      } ${ours && others > 0 ? `and ${others} other teams' ` : ''}belong to ${staleLabel}, not ${season}: players who left are still listed and new ones are missing. Either list the real roster yourself (set "rosters": "manual" for ${sport} in config/scope.json and fill in config/manual/${sport}.csv), or fix them one by one in that CSV, or run Season setup again once ESPN posts the ${season} roster`,
+      sport,
+      entity: ours ? `teams.${scope.homeTeamId}` : null,
+    });
+  }
+  const homePlayers = Object.values(players).filter(
+    (p) => p.sport === sport && p.teamId === scope.homeTeamId && p.prov.source === 'espn',
+  );
+  const twice = duplicatePlayers(homePlayers);
+  if (twice.length > 0) {
+    const shown = twice
+      .slice(0, 10)
+      .map(([a, b]) =>
+        a.displayName === b.displayName ? a.displayName : `${a.displayName} / ${b.displayName}`,
+      );
+    issues.push({
+      severity: 'warning',
+      code: 'roster_duplicates',
+      message: `${teams[scope.homeTeamId]?.school ?? scope.homeTeamId} lists ${twice.length} people twice: ${shown.join(', ')}${twice.length > 10 ? `, and ${twice.length - 10} more` : ''}. Take the extra one off with a remove row in config/manual/${sport}.csv`,
+      sport,
+      entity: `teams.${scope.homeTeamId}`,
+    });
+  }
+
   // The gap list and the crosswalk table, for a person to check.
   const crosswalk = crosswalkRows(teams, teamConfig);
   const walk = crosswalkReport({ sport, rows: crosswalk, config: teamConfig, season });

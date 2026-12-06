@@ -11,6 +11,7 @@ import { parseCsv } from './csv.ts';
 //   id           an existing player id, to be exact about who a row changes. Optional.
 //   jersey, firstName, lastName, displayName, position, classYear, hometown, height
 //   headshot     a file name in config/manual/headshots/ (used by the headshot step)
+//   remove       yes, to take the matched player off the roster (someone who left)
 const COLUMNS = [
   'team',
   'id',
@@ -23,6 +24,7 @@ const COLUMNS = [
   'hometown',
   'height',
   'headshot',
+  'remove',
 ] as const;
 type Column = (typeof COLUMNS)[number];
 export type ManualRow = Record<Column, string> & { line: number };
@@ -89,6 +91,7 @@ export interface ApplyResult {
   warnings: string[];
   added: number;
   changed: number;
+  removed: number;
   /** The headshot file each touched player was given in the CSV, by player id. */
   headshotFiles: Record<string, string>;
 }
@@ -111,6 +114,7 @@ export function applyManualRoster(options: {
   const file = `config/manual/${sport}.csv`;
   let added = 0;
   let changed = 0;
+  let removed = 0;
 
   for (const row of options.rows) {
     const where = `${file} line ${row.line}`;
@@ -141,6 +145,16 @@ export function applyManualRoster(options: {
           `${where}: #${row.jersey} matched ${match.displayName} by jersey number, so the name was changed to ${name.display}. Add the id column to be exact`,
         );
       }
+    }
+
+    if (/^(yes|y|true|1|x)$/i.test(row.remove)) {
+      if (!match) {
+        warnings.push(`${where}: nobody on the roster matches, so there is no one to remove`);
+      } else {
+        delete players[match.id];
+        removed++;
+      }
+      continue;
     }
 
     if (!match && !name.display) {
@@ -191,7 +205,7 @@ export function applyManualRoster(options: {
     else added++;
     if (row.headshot) headshotFiles[checked.data.id] = row.headshot;
   }
-  return { players, warnings, added, changed, headshotFiles };
+  return { players, warnings, added, changed, removed, headshotFiles };
 }
 
 // A new player's id is made from the name, so it stays the same on every rerun. A second

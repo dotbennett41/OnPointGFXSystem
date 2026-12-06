@@ -68,6 +68,15 @@ Each Season setup run ends with a report (`season/<season>-<sport>.report.json` 
 - **Headshot gaps.** One warning per sport, `headshots_missing`, names every WKU player with no headshot ("2 of 100 Western Kentucky players have no headshot: ..."). The note above it counts them. Fix a gap by putting a photo in `config/manual/headshots/` and naming it in the sport's CSV. A sport with no photo source at all (baseball, softball) shows every player in that one line.
 - **Crosswalk confirmation.** The crosswalk ties ESPN's team ids to our own team ids, and a wrong tie puts one school's games or players on another. Season setup writes `season/<season>-crosswalk.csv` (open it in Excel): one row per team and sport, with ESPN's id, our id, the school and a `confirm as` key such as `football:48`. Check that each school is right, then add the keys you checked to `"confirmed"` in `config/teams.json`. The report counts the teams still unconfirmed. Pinned teams (WKU) count as confirmed. The report also warns when two of our teams share one ESPN id, and when a confirmed key matches no team.
 
+## Baseball and softball
+
+Both are out of season (`inSeason: false`) until ESPN posts the 2027 season. What to expect and what to do:
+
+- **The roster is last season's.** Until ESPN posts the new one it serves the old list, and some of its entries are duplicates (the same person twice) with every position "UN". Season setup says so: a `roster_stale` warning, a `roster_duplicates` warning naming the duplicates, and positions left empty instead of "UN". To use your own roster instead, set `"rosters": "manual"` for the sport in `config/scope.json` and fill in `config/manual/baseball.csv` or `softball.csv` (see `config/manual/README.md`, including `remove` for someone who left).
+- **No player stats yet, and no source for them.** ESPN has no individual stats for college baseball or softball, stats.ncaa.org answers 403 to GitHub's servers (so no adapter is built, per the rule for sources the job cannot reach), and ncaa-api only has national top-250 lists, which hold one WKU player and a few from the conference, so they cannot make team or conference leader lists. Baseball and softball therefore have no stat lines or leader lists. Revisit if Athletics or the conference provides a stats file.
+- **Standings** come from ESPN's team records once the season starts (ncaa-api returns an error for both sports; retest in season).
+- **When ESPN posts 2027:** rerun Season setup for each, check the warnings are gone, set `inSeason` to `true`, and set `rosters` back to `espn` if you had set it to `manual`.
+
 ## Season stats, leaders and NCAA.com standings
 
 Both run inside the weekly pull. Neither can stop it: a problem becomes a warning in the report.

@@ -96,7 +96,12 @@ export const EspnGroupTeams = z.object({
 
 // A roster is a flat list of athletes in basketball and groups of athletes in football.
 // Athletes are checked one at a time, so one odd player does not lose the whole roster.
-export const EspnRosterResponse = z.object({ athletes: z.array(z.unknown()) });
+export const EspnRosterResponse = z.object({
+  athletes: z.array(z.unknown()),
+  // The season the roster belongs to. Before a new season is posted ESPN keeps serving last
+  // season's roster under its own year.
+  season: z.object({ year: z.number(), displayName: z.string().optional() }).optional(),
+});
 
 export const EspnAthlete = z.object({
   id: z.string(),
@@ -105,7 +110,9 @@ export const EspnAthlete = z.object({
   displayName: z.string(),
   jersey: z.string().optional(),
   displayHeight: z.string().optional(),
-  position: z.object({ abbreviation: z.string().optional() }).optional(),
+  position: z
+    .object({ abbreviation: z.string().optional(), name: z.string().optional() })
+    .optional(),
   experience: z.object({ abbreviation: z.string().optional() }).optional(),
   birthPlace: z.object({ displayText: z.string().optional() }).optional(),
   headshot: z.object({ href: z.string().optional() }).optional(),

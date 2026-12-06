@@ -24,6 +24,10 @@ function splitName(a: { firstName: string; lastName: string; displayName: string
   return { first, last: words.slice(1).join(' ') || family || first };
 }
 
+// ESPN fills in "UN" for a position nobody has entered. A graphic should leave it out, not print it.
+const isUnspecified = (position: { abbreviation?: string; name?: string } | undefined) =>
+  /^unspecified/i.test(position?.name ?? '');
+
 const orNull = (value: string | undefined) => (value && value.trim() !== '' ? value : null);
 
 export function mapRoster(options: {
@@ -53,7 +57,7 @@ export function mapRoster(options: {
       lastName: name.last,
       displayName: a.displayName,
       jersey: orNull(a.jersey),
-      position: orNull(a.position?.abbreviation),
+      position: isUnspecified(a.position) ? null : orNull(a.position?.abbreviation),
       classYear: orNull(a.experience?.abbreviation),
       hometown: orNull(a.birthPlace?.displayText),
       height: orNull(a.displayHeight),
@@ -69,4 +73,38 @@ export function mapRoster(options: {
     else skipped++;
   }
   return { players, skipped };
+}
+
+const clean = (s: string) =>
+  s
+    .toLowerCase()
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/[^a-z0-9 ]+/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+
+// People ESPN lists twice on one roster: the same name, or one entry that is only an initial
+// and the last name ("K. Aikey" and "Kelsey Aikey"). ESPN does this on rosters it has not
+// cleaned up, such as a spring sport's before its season. Returns each pair once.
+export function duplicatePlayers(players: readonly Player[]): [Player, Player][] {
+  const pairs: [Player, Player][] = [];
+  const sorted = [...players].sort((a, b) => a.id.localeCompare(b.id));
+  for (let i = 0; i < sorted.length; i++) {
+    for (let j = i + 1; j < sorted.length; j++) {
+      const a = sorted[i];
+      const b = sorted[j];
+      if (!a || !b) continue;
+      if (clean(a.displayName) === clean(b.displayName)) {
+        pairs.push([a, b]);
+        continue;
+      }
+      const sameLast = clean(a.lastName) === clean(b.lastName) && clean(a.lastName) !== '';
+      const first = (p: Player) => clean(p.firstName);
+      const initialOf = (short: Player, full: Player) =>
+        first(short).replace(/ /g, '').length === 1 && first(full).startsWith(first(short));
+      if (sameLast && (initialOf(a, b) || initialOf(b, a))) pairs.push([a, b]);
+    }
+  }
+  return pairs;
 }

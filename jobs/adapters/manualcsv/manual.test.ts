@@ -20,7 +20,7 @@ afterEach(async () => {
 });
 
 const HEADER =
-  'team,id,jersey,firstName,lastName,displayName,position,classYear,hometown,height,headshot';
+  'team,id,jersey,firstName,lastName,displayName,position,classYear,hometown,height,headshot,remove';
 
 const setup = async (sport: 'mbb' | 'volleyball', csv: string | null) => {
   if (csv !== null) await writeFile(path.join(manualDir, `${sport}.csv`), csv);
