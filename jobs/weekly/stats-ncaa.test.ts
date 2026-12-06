@@ -113,7 +113,13 @@ describe('season stats and leaders in the weekly snapshot', () => {
     const warning = issues(result).find((i) => i.code === 'stats_incomplete');
     expect(warning?.severity).toBe('warning');
     expect(warning?.message).toMatch(/failed for \d+ of \d+ players/);
-    expect((await snapshot()).stats.some((s) => s.subject.id === 'wku-mbb-5460050')).toBe(false);
+    // No season line for the player whose request failed. A game line from a box score is a
+    // different request and may still be there.
+    expect(
+      (await snapshot()).stats.some(
+        (s) => s.scope === 'season' && s.subject.id === 'wku-mbb-5460050',
+      ),
+    ).toBe(false);
   });
 
   it('is quiet about players who have not played', async () => {

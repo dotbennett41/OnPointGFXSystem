@@ -78,6 +78,34 @@ describe('the Phase 2 data check', () => {
     expect(text).toContain('No leader lists');
   });
 
+  it("checks the game stats: present, tied to games and players, and covering WKU's latest games", async () => {
+    const text = formatChecks(await checkData(dir, mbbOnly));
+    expect(text).toMatch(/mbb: Game stats: \d+ player lines for \d+ games/);
+  });
+
+  it('fails when game stats are gone, or point at a game that is not in the snapshot', async () => {
+    const latest = Manifest.parse(
+      JSON.parse(await readFile(path.join(dir, 'latest.json'), 'utf8')),
+    );
+    const file = path.join(dir, latest.snapshot);
+    const snapshot = Snapshot.parse(JSON.parse(await readFile(file, 'utf8')));
+    const bad = structuredClone(snapshot);
+    bad.stats = bad.stats.filter((s) => s.scope !== 'game');
+    await writeFile(file, JSON.stringify(bad));
+    expect(
+      (await checkData(dir, mbbOnly)).filter((c) => c.level === 'fail').map((c) => c.text),
+    ).toContain('No game stats, but this sport is set up for them');
+    const orphan = structuredClone(snapshot);
+    orphan.stats = orphan.stats.map((s) => (s.scope === 'game' ? { ...s, gameId: 'nope' } : s));
+    await writeFile(file, JSON.stringify(orphan));
+    expect(
+      (await checkData(dir, mbbOnly))
+        .filter((c) => c.level === 'fail')
+        .map((c) => c.text)
+        .join('\n'),
+    ).toContain('point at a game or player the snapshot does not have');
+  });
+
   it('fails when a sport in season has no games, and asks for the baseball roster', async () => {
     const wider: Scope = {
       ...scope,

@@ -18,6 +18,10 @@ const SportScope = z.object({
   upcomingGames: z.number().int().positive(),
   // Leader lists to build, named in config/stats/<sport>.json. Empty means no stats for the sport.
   statCategories: z.array(z.string()),
+  // How many of WKU's most recent finished games get box scores (player stats for that game, for
+  // both teams), plus each conference team's latest game. 0 means none. Needs gameStats in
+  // config/stats/<sport>.json. Each game is one request.
+  gameStatsGames: z.number().int().nonnegative().default(0),
   // Where ncaa.com has this sport's conference standings: the path ncaa-api uses and ncaa.com's
   // name for the conference. Leave out for a sport ncaa-api cannot serve.
   ncaa: z.object({ path: z.string(), conference: z.string() }).optional(),

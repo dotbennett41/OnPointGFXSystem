@@ -8,6 +8,7 @@ import {
   countIssues,
   type Issue,
   type Leaders,
+  type Player,
   type StatLine,
   type Report,
   type Sport,
@@ -27,6 +28,7 @@ import { readJsonFile, writeJsonFile } from '../shared/files.ts';
 import { buildStandings, rankStandings, trimGames } from './build.ts';
 import { runCutout, type CutoutFn } from '../season/cutout.ts';
 import { checkHeadshots } from './headshot-check.ts';
+import { collectGameStats, pickBoxScoreGames } from './gamestats.ts';
 import { buildLeaders } from './leaders.ts';
 import { validateStandings, validateWeekly } from './validate.ts';
 import { fileStamp, scoreboardDates, weekId } from './week.ts';
@@ -70,6 +72,7 @@ interface SportPull {
   standings: Standings | null;
   stats: StatLine[];
   leaders: Leaders[];
+  guestPlayers: Record<string, Player>;
   /** Null when this sport does not use NCAA standings. */
   ncaaOk: boolean | null;
   issues: Issue[];
@@ -266,12 +269,61 @@ async function pullSport(
     );
   }
 
+  // One game's stats for any player, from box scores: WKU's latest games and each conference
+  // team's latest. After the leader lists, which are built from season lines only.
+  let guestPlayers: Record<string, Player> = {};
+  if (
+    statsConfig &&
+    sportScope.gameStatsGames > 0 &&
+    Object.keys(statsConfig.gameStats).length > 0
+  ) {
+    const school = (id: string) => season.teams[id]?.school ?? id;
+    const conferenceTeamIds = new Set(
+      Object.values(season.teams)
+        .filter((t) => t.conference === sportScope.conference && t.sourceIds[sport])
+        .map((t) => t.id),
+    );
+    const gameIds = pickBoxScoreGames({
+      games,
+      homeTeamId: scope.homeTeamId,
+      conferenceTeamIds,
+      count: sportScope.gameStatsGames,
+    });
+    const result = await collectGameStats(client, {
+      sport,
+      season: scope.season,
+      gameIds,
+      games,
+      eventIds: collected.eventIds,
+      crosswalk,
+      config: statsConfig,
+      knownPlayers: season.players,
+      teamName: school,
+      fetchedAt,
+    });
+    stats = [...stats, ...result.lines];
+    guestPlayers = result.guests;
+    for (const problem of result.problems) {
+      issues.push({
+        severity: 'warning',
+        code: problem.code,
+        message: problem.message,
+        sport,
+        entity: problem.entity,
+      });
+    }
+    notes.push(
+      `game stats from ${result.read} of ${gameIds.length} box scores, ${result.lines.length} player lines, ${Object.keys(result.guests).length} players not on a loaded roster`,
+    );
+  }
+
   return {
     games,
     records: collected.records,
     standings,
     stats,
     leaders,
+    guestPlayers,
     ncaaOk,
     issues,
     notes: notes.map((note) => `${sportScope.label}: ${note}`),
@@ -342,6 +394,7 @@ export async function runWeekly(options: WeeklyRunOptions): Promise<WeeklyRunRes
     const standings: Standings[] = [];
     const stats: StatLine[] = [];
     const leaders: Leaders[] = [];
+    const guestPlayers: Record<string, Player> = {};
     const ncaaResults: boolean[] = [];
     for (const sport of sports) {
       let pulled: SportPull;
@@ -356,6 +409,7 @@ export async function runWeekly(options: WeeklyRunOptions): Promise<WeeklyRunRes
       if (pulled.standings) standings.push(pulled.standings);
       stats.push(...pulled.stats);
       leaders.push(...pulled.leaders);
+      Object.assign(guestPlayers, pulled.guestPlayers);
       if (pulled.ncaaOk !== null) ncaaResults.push(pulled.ncaaOk);
       issues.push(...pulled.issues);
       notes.push(...pulled.notes);
@@ -381,7 +435,7 @@ export async function runWeekly(options: WeeklyRunOptions): Promise<WeeklyRunRes
       standings,
       stats,
       leaders,
-      guestPlayers: {},
+      guestPlayers,
     });
     const report: Report = {
       kind: 'weekly',

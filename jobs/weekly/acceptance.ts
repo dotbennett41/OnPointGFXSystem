@@ -143,6 +143,32 @@ export async function checkData(dataDir: string, scope: Scope): Promise<DataChec
       add('note', sport, 'No season stats or leaders (no source reachable for this sport yet)');
     }
 
+    if (sportScope.gameStatsGames > 0) {
+      const lines = snap.stats.filter((l) => l.sport === sport && l.scope === 'game');
+      const known = (id: string) =>
+        season.players[id] !== undefined || snap.guestPlayers[id] !== undefined;
+      const orphan = lines.filter((l) => !snap.games[l.gameId ?? ''] || !known(l.subject.id));
+      const finals = homeGames
+        .filter((g) => g.status === 'final')
+        .sort((a, b) => b.date.localeCompare(a.date))
+        .slice(0, sportScope.gameStatsGames);
+      const without = finals.filter((g) => !lines.some((l) => l.gameId === g.id));
+      if (lines.length === 0) fail(sport, 'No game stats, but this sport is set up for them');
+      else if (orphan.length > 0) {
+        fail(
+          sport,
+          `${orphan.length} game stat lines point at a game or player the snapshot does not have`,
+        );
+      } else if (without.length > 0) {
+        fail(sport, `${without.length} of WKU's last ${finals.length} games have no box score`);
+      } else {
+        ok(
+          sport,
+          `Game stats: ${lines.length} player lines for ${new Set(lines.map((l) => l.gameId)).size} games, WKU's last ${finals.length} included`,
+        );
+      }
+    }
+
     const roster = Object.values(season.players).filter(
       (p) => p.sport === sport && p.teamId === home,
     );

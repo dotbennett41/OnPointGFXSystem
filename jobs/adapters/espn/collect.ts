@@ -43,6 +43,8 @@ export interface CollectOptions {
 
 export interface CollectResult {
   games: Record<string, Game>;
+  /** ESPN's event id for each game, which is how its box score is asked for. */
+  eventIds: Record<string, string>;
   records: TeamRecord[];
   /** Teams in the home team's own schedule that are not in the crosswalk. Their games are left out. */
   unmapped: { espnId: string; name: string }[];
@@ -87,6 +89,7 @@ export async function collect(client: Client, options: CollectOptions): Promise<
     fetchedAt: options.fetchedAt,
   };
   const games: Record<string, Game> = {};
+  const eventIds: Record<string, string> = {};
   const unmapped = new Map<string, string>();
   let outOfScope = 0;
 
@@ -94,8 +97,10 @@ export async function collect(client: Client, options: CollectOptions): Promise<
     const list = parseOrThrow(EspnEventList, raw, endpoint);
     for (const event of list.events) {
       const result = mapEvent(event, ctx);
-      if (result.kind === 'game') games[result.game.id] = result.game;
-      else if (fromHomeSchedule) for (const t of result.teams) unmapped.set(t.espnId, t.name);
+      if (result.kind === 'game') {
+        games[result.game.id] = result.game;
+        eventIds[result.game.id] = event.id;
+      } else if (fromHomeSchedule) for (const t of result.teams) unmapped.set(t.espnId, t.name);
       else outOfScope++;
     }
   }
@@ -117,6 +122,7 @@ export async function collect(client: Client, options: CollectOptions): Promise<
 
   return {
     games,
+    eventIds,
     records,
     unmapped: [...unmapped].map(([espnId, name]) => ({ espnId, name })),
     outOfScope,

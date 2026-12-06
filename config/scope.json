@@ -18,7 +18,8 @@
       "ncaa": {
         "path": "basketball-men/d1",
         "conference": "CUSA"
-      }
+      },
+      "gameStatsGames": 3
     },
     "wbb": {
       "label": "Women's basketball",
@@ -34,7 +35,8 @@
       "ncaa": {
         "path": "basketball-women/d1",
         "conference": "CUSA"
-      }
+      },
+      "gameStatsGames": 3
     },
     "football": {
       "label": "Football",
@@ -65,7 +67,8 @@
       "ncaa": {
         "path": "football/fbs",
         "conference": "CUSA"
-      }
+      },
+      "gameStatsGames": 3
     },
     "baseball": {
       "label": "Baseball",

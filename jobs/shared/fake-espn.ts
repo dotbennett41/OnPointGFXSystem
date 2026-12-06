@@ -37,6 +37,7 @@ const entry = (
   pastGames: 8,
   upcomingGames: 8,
   statCategories: [],
+  gameStatsGames: 0,
   standingsBy: 'conference',
   // Off here: the picture step needs Python, and only the headshot tests want it.
   headshots: 'none',
@@ -57,15 +58,18 @@ export const scope: Scope = {
   sports: {
     mbb: entry("Men's basketball", '98', '11', {
       inSeason: true,
+      gameStatsGames: 3,
       statCategories: LEADERS,
       ncaa: { path: 'basketball-men/d1', conference: 'CUSA' },
     }),
     wbb: entry("Women's basketball", '98', '11', {
       inSeason: true,
+      gameStatsGames: 3,
       statCategories: LEADERS,
       ncaa: { path: 'basketball-women/d1', conference: 'CUSA' },
     }),
     football: entry('Football', '98', '12', {
+      gameStatsGames: 3,
       statCategories: FOOTBALL_LEADERS,
       ncaa: { path: 'football/fbs', conference: 'CUSA' },
     }),
@@ -132,6 +136,107 @@ export interface FakeOptions {
   noStatsFor?: string[];
   /** ESPN athlete ids whose season stats request fails. */
   failStatsFor?: string[];
+  /** ESPN event ids whose box score request fails. */
+  failBoxScoreFor?: string[];
+  /** Every box score comes back with no players, as for games ESPN has not filled in yet. */
+  emptyBoxScores?: boolean;
+}
+
+interface BoxScorePage {
+  boxscore: {
+    players: {
+      team: { id: string };
+      statistics: {
+        name?: string;
+        labels: string[];
+        athletes: { athlete: { id: string }; stats?: string[] }[];
+      }[];
+    }[];
+  };
+  header: unknown;
+}
+
+// The competitors (ESPN team id and final score) of every recorded event for a sport.
+function recordedEvents(sport: EspnSport): Map<string, { id: string; score: number | null }[]> {
+  const plan = RECORDING_PLANS[sport]!;
+  const out = new Map<string, { id: string; score: number | null }[]>();
+  const files = [
+    `${sport}-schedule-${plan.home}.json`,
+    `${sport}-scoreboard-${plan.day}-g${plan.groupId}.json`,
+  ];
+  for (const file of files) {
+    const page = fixture(file) as {
+      events?: {
+        id: string;
+        competitions: {
+          competitors: { team: { id: string }; score?: string | number | { value?: number } }[];
+        }[];
+      }[];
+    };
+    for (const event of page.events ?? []) {
+      out.set(
+        event.id,
+        (event.competitions[0]?.competitors ?? []).map((c) => {
+          const raw = c.score;
+          const value = typeof raw === 'object' ? raw?.value : raw;
+          const score = value === undefined ? Number.NaN : Number(value);
+          return { id: c.team.id, score: Number.isNaN(score) ? null : score };
+        }),
+      );
+    }
+  }
+  return out;
+}
+
+// A box score for a game we did not record: the recorded one with the teams swapped for the
+// event's, the opposing players renamed so they are guests, and basketball points scaled so the
+// two sides add up to the final score. WKU's side keeps the recorded players.
+function syntheticBoxScore(sport: EspnSport, eventId: string): unknown {
+  const plan = RECORDING_PLANS[sport]!;
+  const recorded = plan.boxScores?.[0];
+  if (!recorded) return { boxscore: {}, header: {} };
+  const page = structuredClone(fixture(`${sport}-boxscore-${recorded}.json`)) as BoxScorePage;
+  const competitors = recordedEvents(sport).get(eventId);
+  if (!competitors || competitors.length !== 2) return page;
+  const homeCompetitor = competitors.find((c) => c.id === plan.home);
+  const other = competitors.find((c) => c !== homeCompetitor)!;
+  for (const side of page.boxscore.players) {
+    const isHome = side.team.id === plan.home;
+    const competitor = isHome ? (homeCompetitor ?? competitors[0]!) : other;
+    const renames = new Map<string, string>();
+    side.team.id = competitor.id;
+    for (const group of side.statistics) {
+      for (const row of group.athletes) {
+        if (isHome && homeCompetitor) continue;
+        const id = row.athlete.id;
+        if (id.startsWith('-')) continue;
+        if (!renames.has(id)) renames.set(id, `${competitor.id}${renames.size + 1}`);
+        row.athlete.id = renames.get(id)!;
+      }
+    }
+    const first = side.statistics[0];
+    const pointsAt = first?.labels.indexOf('PTS') ?? -1;
+    if (
+      (sport === 'mbb' || sport === 'wbb') &&
+      first &&
+      pointsAt >= 0 &&
+      competitor.score !== null
+    ) {
+      const played = first.athletes.filter((a) => a.stats && a.stats.length > 0);
+      const was = played.reduce((n, a) => n + Number(a.stats![pointsAt]), 0);
+      let given = 0;
+      for (const a of played) {
+        const points =
+          was === 0 ? 0 : Math.floor((Number(a.stats![pointsAt]) * competitor.score) / was);
+        a.stats![pointsAt] = String(points);
+        given += points;
+      }
+      const top = played[0];
+      if (top)
+        top.stats![pointsAt] = String(Number(top.stats![pointsAt]) + competitor.score - given);
+    }
+  }
+  return page;
 }
 
 // A season-stats page for a player we did not record: a recorded one with some numbers changed,
@@ -206,6 +311,18 @@ export function fakeClient(options: FakeOptions = {}): Client & { byteRequests: 
       if (options.failSport === sport) return Promise.reject(new Error(`503 for ${sport}`));
       const { home, groupId } = plan;
 
+      const boxFor = /\/summary\?event=(\d+)/.exec(url)?.[1];
+      if (boxFor) {
+        if (options.failBoxScoreFor?.includes(boxFor)) {
+          return Promise.reject(new Error('503 for box score'));
+        }
+        if (options.emptyBoxScores) return Promise.resolve({ boxscore: {}, header: {} });
+        return Promise.resolve(
+          plan.boxScores?.includes(boxFor)
+            ? fixture(`${sport}-boxscore-${boxFor}.json`)
+            : syntheticBoxScore(sport, boxFor),
+        );
+      }
       const statsFor = /athletes\/(\d+)\/statistics/.exec(url)?.[1];
       if (statsFor) {
         if (options.failStatsFor?.includes(statsFor))
