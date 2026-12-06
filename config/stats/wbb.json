@@ -1,5 +1,5 @@
 {
-  "_about": "Which ESPN season stats the weekly pull keeps (stats), and which leader lists it builds (leaders). 'from' is ESPN's category.name. 'qualify' keeps a player out of a percentage list until they attempt at least 'min' per game. Which leader lists are built is set per sport in config/scope.json under statCategories.",
+  "_about": "Which ESPN season stats the weekly pull keeps (stats), and which leader lists it builds (leaders). 'from' is ESPN's category.name. 'qualify' keeps a player out of a percentage list until they attempt at least 'min' per game. Which leader lists are built is set per sport in config/scope.json under statCategories. 'gameStats' are the per-game stats read from ESPN's box score ('from' is the box score's group and column label, 'text' prints as ESPN gives it, such as 7-14). 'better' says whether a higher or lower value wins in Head to head, and is high when left out. 'cards' lists the key stats for the Player card and Head to head in priority order: a template shows as many from the top as it has room for, and only stats the player has.",
   "stats": {
     "gp": {
       "label": "Games played",
@@ -53,7 +53,8 @@
       "label": "Turnovers per game",
       "short": "TOPG",
       "format": "dec1",
-      "from": "offensive.avgTurnovers"
+      "from": "offensive.avgTurnovers",
+      "better": "low"
     },
     "fgPct": {
       "label": "Field goal percentage",
@@ -107,7 +108,8 @@
       "label": "Turnovers",
       "short": "TO",
       "format": "int",
-      "from": "offensive.turnovers"
+      "from": "offensive.turnovers",
+      "better": "low"
     },
     "fgm": {
       "label": "Field goals made",
@@ -208,6 +210,95 @@
         "stat": "ftaPg",
         "min": 1
       }
+    }
+  },
+  "gameStats": {
+    "min": {
+      "label": "Minutes",
+      "short": "MIN",
+      "format": "int",
+      "from": "stats.MIN"
+    },
+    "pts": {
+      "label": "Points",
+      "short": "PTS",
+      "format": "int",
+      "from": "stats.PTS"
+    },
+    "fg": {
+      "label": "Field goals, made-attempted",
+      "short": "FG",
+      "format": "text",
+      "from": "stats.FG"
+    },
+    "tp": {
+      "label": "Three-pointers, made-attempted",
+      "short": "3P",
+      "format": "text",
+      "from": "stats.3PT"
+    },
+    "ft": {
+      "label": "Free throws, made-attempted",
+      "short": "FT",
+      "format": "text",
+      "from": "stats.FT"
+    },
+    "reb": {
+      "label": "Rebounds",
+      "short": "REB",
+      "format": "int",
+      "from": "stats.REB"
+    },
+    "oreb": {
+      "label": "Offensive rebounds",
+      "short": "OREB",
+      "format": "int",
+      "from": "stats.OREB"
+    },
+    "dreb": {
+      "label": "Defensive rebounds",
+      "short": "DREB",
+      "format": "int",
+      "from": "stats.DREB"
+    },
+    "ast": {
+      "label": "Assists",
+      "short": "AST",
+      "format": "int",
+      "from": "stats.AST"
+    },
+    "stl": {
+      "label": "Steals",
+      "short": "STL",
+      "format": "int",
+      "from": "stats.STL"
+    },
+    "blk": {
+      "label": "Blocks",
+      "short": "BLK",
+      "format": "int",
+      "from": "stats.BLK"
+    },
+    "tov": {
+      "label": "Turnovers",
+      "short": "TO",
+      "format": "int",
+      "from": "stats.TO",
+      "better": "low"
+    },
+    "pf": {
+      "label": "Personal fouls",
+      "short": "PF",
+      "format": "int",
+      "from": "stats.PF",
+      "better": "low"
+    }
+  },
+  "groups": {},
+  "cards": {
+    "all": {
+      "season": ["ppg", "rpg", "apg", "fgPct", "tpPct", "spg", "bpg", "topg"],
+      "game": ["pts", "reb", "ast", "fg", "tp", "stl", "blk", "tov"]
     }
   }
 }

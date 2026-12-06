@@ -1,0 +1,243 @@
+{
+ "$ref": "http://sports.core.api.espn.com/v2/sports/football/leagues/college-football/seasons/2026/types/2/athletes/4806380/statistics/0?lang=en&region=us",
+ "season": {
+  "$ref": "http://sports.core.api.espn.com/v2/sports/football/leagues/college-football/seasons/2026?lang=en&region=us"
+ },
+ "athlete": {
+  "$ref": "http://sports.core.api.espn.com/v2/sports/football/leagues/college-football/seasons/2026/athletes/4806380?lang=en&region=us"
+ },
+ "splits": {
+  "id": "0",
+  "name": "Season",
+  "abbreviation": "Season",
+  "type": "season",
+  "categories": [
+   {
+    "name": "general",
+    "displayName": "General",
+    "shortDisplayName": "General",
+    "abbreviation": "gen",
+    "summary": "",
+    "stats": [
+     {
+      "name": "fumblesTouchdowns",
+      "displayName": "Fumbles Touchdowns",
+      "shortDisplayName": "FTD",
+      "description": "The number of times a fumbles is recovered and returned for a touchdown.",
+      "abbreviation": "FTD",
+      "value": 0,
+      "displayValue": "0"
+     },
+     {
+      "name": "gamesPlayed",
+      "displayName": "Games Played",
+      "shortDisplayName": "GP",
+      "description": "Games Played",
+      "abbreviation": "GP",
+      "value": 12,
+      "displayValue": "12"
+     },
+     {
+      "name": "defensiveFumblesTouchdowns",
+      "displayName": "Fumbles Touchdowns",
+      "shortDisplayName": "DFTD",
+      "description": "The number of times a fumbles is recovered and returned for a touchdown by the defense.",
+      "abbreviation": "DFTD",
+      "value": 0,
+      "displayValue": "0"
+     }
+    ]
+   },
+   {
+    "name": "punting",
+    "displayName": "Punting",
+    "shortDisplayName": "Punting",
+    "abbreviation": "punt",
+    "summary": "",
+    "stats": [
+     {
+      "name": "avgPuntReturnYards",
+      "displayName": "Average Punt Return Yards",
+      "shortDisplayName": "YDS/PPR",
+      "description": "The average number of yards per punt return.",
+      "abbreviation": "AVG",
+      "value": 8,
+      "displayValue": "8.0"
+     },
+     {
+      "name": "fairCatches",
+      "displayName": "Fair Catches",
+      "shortDisplayName": "FC",
+      "description": "The number of fair catches.",
+      "abbreviation": "FC",
+      "value": 19,
+      "displayValue": "19"
+     },
+     {
+      "name": "grossAvgPuntYards",
+      "displayName": "Gross Average Punt Yards",
+      "shortDisplayName": "GYDS/P",
+      "description": "The average gross number of yards per punt.",
+      "abbreviation": "AVG",
+      "value": 43.21699905395508,
+      "displayValue": "43.2",
+      "perGameValue": 42.729000091552734,
+      "perGameDisplayValue": "42.729"
+     },
+     {
+      "name": "longPunt",
+      "displayName": "Long Punt",
+      "shortDisplayName": "LP",
+      "description": "The distance of the longest punt.",
+      "abbreviation": "LNG",
+      "value": 64,
+      "displayValue": "64",
+      "perGameValue": 51,
+      "perGameDisplayValue": "51"
+     },
+     {
+      "name": "netAvgPuntYards",
+      "displayName": "Net Average Punt Yards",
+      "shortDisplayName": "NYDS/P",
+      "description": "The average net number of yards per punt.",
+      "abbreviation": "NET",
+      "value": 38.81700134277344,
+      "displayValue": "38.8",
+      "perGameValue": 47,
+      "perGameDisplayValue": "47"
+     },
+     {
+      "name": "puntReturns",
+      "displayName": "Punt Returns",
+      "shortDisplayName": "PR",
+      "description": "The number of times a punt was returned.",
+      "abbreviation": "ATT",
+      "value": 18,
+      "displayValue": "18"
+     },
+     {
+      "name": "puntReturnYards",
+      "displayName": "Punt Return Yards",
+      "shortDisplayName": "PRYDS",
+      "description": "The total amount of yardage of punt returns.",
+      "abbreviation": "YDS",
+      "value": 144,
+      "displayValue": "144"
+     },
+     {
+      "name": "punts",
+      "displayName": "Punts",
+      "shortDisplayName": "P",
+      "description": "The number of punts taken.",
+      "abbreviation": "PUNTS",
+      "value": 60,
+      "displayValue": "60",
+      "perGameValue": 5,
+      "perGameDisplayValue": "5"
+     },
+     {
+      "name": "puntsBlocked",
+      "displayName": "Punts Blocked",
+      "shortDisplayName": "PBLK",
+      "description": "The number of times a punt was blocked.",
+      "abbreviation": "PBLK",
+      "value": 0,
+      "displayValue": "0"
+     },
+     {
+      "name": "puntsBlockedPct",
+      "displayName": "Punts Blocked Percentage",
+      "shortDisplayName": "PBLK%",
+      "description": "The percentage of punts that are blocked.",
+      "abbreviation": "PBLK%",
+      "value": 0,
+      "displayValue": "0.00"
+     },
+     {
+      "name": "puntsInside10",
+      "displayName": "Punts Inside 10",
+      "shortDisplayName": "P 10",
+      "description": "The number of times a punt is downed inside the 10.",
+      "abbreviation": "P 10",
+      "value": 7,
+      "displayValue": "7"
+     },
+     {
+      "name": "puntsInside10Pct",
+      "displayName": "Punts Inside 10 Percentage",
+      "shortDisplayName": "P 10%",
+      "description": "The percentage of punts that end up inside the 10.",
+      "abbreviation": "P 10%",
+      "value": 11.666999816894531,
+      "displayValue": "11.67"
+     },
+     {
+      "name": "puntsInside20",
+      "displayName": "Punts Inside 20",
+      "shortDisplayName": "P 20",
+      "description": "The number of times a punt is downed inside the 20.",
+      "abbreviation": "IN20",
+      "value": 13,
+      "displayValue": "13",
+      "perGameValue": 1,
+      "perGameDisplayValue": "1"
+     },
+     {
+      "name": "puntsInside20Pct",
+      "displayName": "Punts Inside 20 Percentage",
+      "shortDisplayName": "P 10%",
+      "description": "The percentage of punts that end up inside the 10.",
+      "abbreviation": "IN20%",
+      "value": 21.66699981689453,
+      "displayValue": "21.67",
+      "perGameValue": 25.18199920654297,
+      "perGameDisplayValue": "25.182"
+     },
+     {
+      "name": "puntYards",
+      "displayName": "Punt Yards",
+      "shortDisplayName": "PYDS",
+      "description": "The total amount of yardage of punts.",
+      "abbreviation": "YDS",
+      "value": 2593,
+      "displayValue": "2,593",
+      "perGameValue": 235,
+      "perGameDisplayValue": "235"
+     },
+     {
+      "name": "teamGamesPlayed",
+      "displayName": "Team Games Played",
+      "shortDisplayName": "GP",
+      "description": "The numbers of team games played.",
+      "abbreviation": "GP",
+      "value": 12,
+      "displayValue": "12"
+     },
+     {
+      "name": "touchbackPct",
+      "displayName": "Touchback Percentage",
+      "shortDisplayName": "TB%",
+      "description": "The percentage of punts that are touchbacks.",
+      "abbreviation": "TB%",
+      "value": 10,
+      "displayValue": "10.00",
+      "perGameValue": 9.480999946594238,
+      "perGameDisplayValue": "9.481"
+     },
+     {
+      "name": "touchbacks",
+      "displayName": "Touchbacks",
+      "shortDisplayName": "TB",
+      "description": "The number of kickoffs that result in touchbacks.",
+      "abbreviation": "TB",
+      "value": 6,
+      "displayValue": "6"
+     }
+    ]
+   }
+  ]
+ },
+ "seasonType": {
+  "$ref": "http://sports.core.api.espn.com/v2/sports/football/leagues/college-football/seasons/2026/types/2?lang=en&region=us"
+ }
+}

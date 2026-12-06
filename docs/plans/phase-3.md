@@ -22,7 +22,7 @@ ESPN's `summary?event=<id>` returned a full box score for a WKU men's basketball
 
 ### A. Data: game stats (before any template that needs them)
 
-1. **Schema and stat config.** Needs your approval, see "Schema change" below.
+1. **Schema and stat config.** Done. Approved schema change below.
    - `Snapshot.guestPlayers` (new, defaults to `{}`, so every existing snapshot still parses).
    - `config/stats/<sport>.json` gets `gameStats` (the per-game stats and how they print, e.g. basketball `fg` as "7-14", football `passCmpAtt` as "22/34"), `better` (high or low) on each stat that can be compared, and `cards` (the key stats for the Player card and Head to head, per position group for football).
    - Football position groups (QB, RB, WR and TE, DEF, K, P, other) in config, with the ESPN position codes that map to each.

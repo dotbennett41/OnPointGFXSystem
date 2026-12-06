@@ -88,6 +88,8 @@ Both run inside the weekly pull. Neither can stop it: a problem becomes a warnin
 
 Football's stats are passing, rushing, receiving, tackling, sacks, interceptions and points; its leader lists skip anyone with none of the stat. **Volleyball has no player stats yet**: ESPN has no volleyball roster, so there are no player ids to look up. They wait for the manual roster (Phase 2 step 5/6). Not built yet: soccer, baseball and softball stats, and national leaders.
 
+**Key stats for cards.** `config/stats/<sport>.json` also says which stats the Player card and Head to head show (`cards`, most important first, for the season and for one game), how one game's stats print (`gameStats`, read from ESPN's box score), and which way is better when two players are compared (`better`, high unless it says low: turnovers, interceptions thrown, fumbles). Football sorts players by roster position (`groups`): quarterbacks, running backs, receivers and tight ends, defense, kickers and punters. A lineman or long snapper is in no group and gets a card with no stat row. ESPN lists some punters as `PK`: put the right position for that player in `config/manual/football.csv`. A mistyped key in any of this stops the job with a message naming it.
+
 **How much of the season is kept.** The snapshot holds each sport's last `pastGames` finals and next `upcomingGames` for WKU (`config/scope.json`). Football and volleyball are set to keep the whole season (20 and 40) so the demo shows everything this year. Basketball keeps 8.
 
 ## The weekly pull (automatic, Friday 10:00 UTC)

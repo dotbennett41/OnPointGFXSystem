@@ -177,3 +177,20 @@ describe('report, manifest and run status', () => {
     ).toBe(false);
   });
 });
+
+describe('guestPlayers on the snapshot', () => {
+  it('reads as empty in a snapshot written before the field existed', () => {
+    const old = { ...(load('snapshot-basic.json') as Record<string, unknown>) };
+    delete old['guestPlayers'];
+    expect(Snapshot.parse(old).guestPlayers).toEqual({});
+  });
+
+  it('keeps a player from a box score, and rejects one that is not a valid player', () => {
+    const base = load('snapshot-basic.json') as Record<string, unknown>;
+    const player = Object.values(SeasonData.parse(load('season-basic.json')).players)[0]!;
+    const guest = { ...player, id: 'belmont-mbb-5241333', teamId: 'belmont' };
+    const withGuest = { ...base, guestPlayers: { [guest.id]: guest } };
+    expect(Snapshot.parse(withGuest).guestPlayers[guest.id]?.teamId).toBe('belmont');
+    expect(Snapshot.safeParse({ ...base, guestPlayers: { x: { id: 'x' } } }).success).toBe(false);
+  });
+});

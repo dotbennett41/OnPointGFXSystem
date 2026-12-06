@@ -381,6 +381,7 @@ export async function runWeekly(options: WeeklyRunOptions): Promise<WeeklyRunRes
       standings,
       stats,
       leaders,
+      guestPlayers: {},
     });
     const report: Report = {
       kind: 'weekly',

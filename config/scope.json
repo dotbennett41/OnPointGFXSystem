@@ -58,7 +58,9 @@
         "tfl",
         "sacks",
         "ints",
-        "points"
+        "points",
+        "fgMade",
+        "puntAvg"
       ],
       "ncaa": {
         "path": "football/fbs",

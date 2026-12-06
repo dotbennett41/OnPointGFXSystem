@@ -9,4 +9,4 @@ Raw responses recorded on 2026-12-05 by `jobs/adapters/espn/record.ts`. Tests re
 
 All seven sports are recorded, one set per sport, listed in `jobs/adapters/espn/recording-plans.ts` (the same list the tests use). Each set has WKU's team page, schedule and roster, two other team pages, one conference scoreboard day with a final WKU game, and either the conference standings or (baseball, softball, women's soccer) the core-API member lists by season. Record one sport with `node jobs/adapters/espn/record.ts <sport>`.
 
-`<sport>-athlete-stats-<id>.json` are single players' season statistics (basketball and football), recorded for the players listed under `statAthletes` in the recording plans. Every other player in the tests gets a made-up line.
+`<sport>-athlete-stats-<id>.json` are single players' season statistics (basketball and football), recorded for the players listed under `statAthletes` in the recording plans. Football has a quarterback, a linebacker, a receiver, a kicker (5394214) and a punter (4806380), recorded 2026-12-06 for the key-stat lists. Every other player in the tests gets a made-up line.

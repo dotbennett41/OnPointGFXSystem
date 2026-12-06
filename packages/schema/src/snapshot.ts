@@ -22,6 +22,10 @@ export const Snapshot = z.object({
   standings: z.array(Standings),
   stats: z.array(StatLine),
   leaders: z.array(Leaders),
+  // Players who are in a box score but not in the season data: the roster of a non-conference
+  // opponent is never loaded. Same shape as any player, with no headshot. Absent in older
+  // snapshots, so it reads as empty.
+  guestPlayers: z.record(Id, Player).default({}),
 });
 export type Snapshot = z.infer<typeof Snapshot>;
 

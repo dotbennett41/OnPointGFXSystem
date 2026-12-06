@@ -1,5 +1,5 @@
 {
-  "_about": "Football season stats the weekly pull keeps (stats) and the leader lists it can build (leaders). 'from' is ESPN's category.name. A leader list only shows players with at least 'min' of its stat, so a list is not padded with zeros. Which lists are built is set in config/scope.json under statCategories.",
+  "_about": "Football season stats the weekly pull keeps (stats) and the leader lists it can build (leaders). 'from' is ESPN's category.name. A leader list only shows players with at least 'min' of its stat, so a list is not padded with zeros. Which lists are built is set in config/scope.json under statCategories. 'gameStats', 'better' and 'cards' are described in config/stats/mbb.json. 'groups' sorts players by their roster position so a Player card shows the stats that fit (a quarterback's passing, a linebacker's tackles). A player whose position is in no group (a lineman, a long snapper) has no stat row. ESPN lists some punters as PK: fix that player's position in config/manual/football.csv.",
   "stats": {
     "gp": {
       "label": "Games played",
@@ -47,7 +47,8 @@
       "label": "Interceptions thrown",
       "short": "INT",
       "format": "int",
-      "from": "passing.interceptions"
+      "from": "passing.interceptions",
+      "better": "low"
     },
     "qbRating": {
       "label": "Passer rating",
@@ -162,6 +163,78 @@
       "short": "PTS",
       "format": "int",
       "from": "scoring.totalPoints"
+    },
+    "fgMade": {
+      "label": "Field goals made",
+      "short": "FGM",
+      "format": "int",
+      "from": "kicking.fieldGoalsMade"
+    },
+    "fgAtt": {
+      "label": "Field goals attempted",
+      "short": "FGA",
+      "format": "int",
+      "from": "kicking.fieldGoalAttempts"
+    },
+    "fgPct": {
+      "label": "Field goal percentage",
+      "short": "FG%",
+      "format": "pct1",
+      "from": "kicking.fieldGoalPct"
+    },
+    "fgLong": {
+      "label": "Longest field goal",
+      "short": "LNG",
+      "format": "int",
+      "from": "kicking.longFieldGoalMade"
+    },
+    "xpMade": {
+      "label": "Extra points made",
+      "short": "XPM",
+      "format": "int",
+      "from": "kicking.extraPointsMade"
+    },
+    "xpAtt": {
+      "label": "Extra points attempted",
+      "short": "XPA",
+      "format": "int",
+      "from": "kicking.extraPointAttempts"
+    },
+    "kickPts": {
+      "label": "Kicking points",
+      "short": "PTS",
+      "format": "int",
+      "from": "kicking.totalKickingPoints"
+    },
+    "punts": {
+      "label": "Punts",
+      "short": "PUNTS",
+      "format": "int",
+      "from": "punting.punts"
+    },
+    "puntYds": {
+      "label": "Punt yards",
+      "short": "YDS",
+      "format": "int",
+      "from": "punting.puntYards"
+    },
+    "puntAvg": {
+      "label": "Yards per punt",
+      "short": "AVG",
+      "format": "dec1",
+      "from": "punting.grossAvgPuntYards"
+    },
+    "puntIn20": {
+      "label": "Punts inside the 20",
+      "short": "IN20",
+      "format": "int",
+      "from": "punting.puntsInside20"
+    },
+    "puntLong": {
+      "label": "Longest punt",
+      "short": "LNG",
+      "format": "int",
+      "from": "punting.longPunt"
     }
   },
   "leaders": {
@@ -260,6 +333,289 @@
         "stat": "points",
         "min": 1
       }
+    },
+    "fgMade": {
+      "label": "Field goals made",
+      "stat": "fgMade",
+      "qualify": {
+        "stat": "fgMade",
+        "min": 1
+      }
+    },
+    "puntAvg": {
+      "label": "Yards per punt",
+      "stat": "puntAvg",
+      "qualify": {
+        "stat": "punts",
+        "min": 10
+      }
+    }
+  },
+  "gameStats": {
+    "passCmpAtt": {
+      "label": "Completions and attempts",
+      "short": "C/ATT",
+      "format": "text",
+      "from": "passing.C/ATT"
+    },
+    "passYds": {
+      "label": "Passing yards",
+      "short": "YDS",
+      "format": "int",
+      "from": "passing.YDS"
+    },
+    "passTd": {
+      "label": "Passing touchdowns",
+      "short": "TD",
+      "format": "int",
+      "from": "passing.TD"
+    },
+    "passInt": {
+      "label": "Interceptions thrown",
+      "short": "INT",
+      "format": "int",
+      "from": "passing.INT",
+      "better": "low"
+    },
+    "qbr": {
+      "label": "ESPN's QBR (not passer rating)",
+      "short": "QBR",
+      "format": "dec1",
+      "from": "passing.QBR"
+    },
+    "rushAtt": {
+      "label": "Rushing attempts",
+      "short": "CAR",
+      "format": "int",
+      "from": "rushing.CAR"
+    },
+    "rushYds": {
+      "label": "Rushing yards",
+      "short": "YDS",
+      "format": "int",
+      "from": "rushing.YDS"
+    },
+    "rushYpc": {
+      "label": "Yards per carry",
+      "short": "AVG",
+      "format": "dec1",
+      "from": "rushing.AVG"
+    },
+    "rushTd": {
+      "label": "Rushing touchdowns",
+      "short": "TD",
+      "format": "int",
+      "from": "rushing.TD"
+    },
+    "rushLong": {
+      "label": "Longest rush",
+      "short": "LNG",
+      "format": "int",
+      "from": "rushing.LONG"
+    },
+    "rec": {
+      "label": "Receptions",
+      "short": "REC",
+      "format": "int",
+      "from": "receiving.REC"
+    },
+    "recYds": {
+      "label": "Receiving yards",
+      "short": "YDS",
+      "format": "int",
+      "from": "receiving.YDS"
+    },
+    "recYpr": {
+      "label": "Yards per reception",
+      "short": "AVG",
+      "format": "dec1",
+      "from": "receiving.AVG"
+    },
+    "recTd": {
+      "label": "Receiving touchdowns",
+      "short": "TD",
+      "format": "int",
+      "from": "receiving.TD"
+    },
+    "recLong": {
+      "label": "Longest reception",
+      "short": "LNG",
+      "format": "int",
+      "from": "receiving.LONG"
+    },
+    "fumbles": {
+      "label": "Fumbles",
+      "short": "FUM",
+      "format": "int",
+      "from": "fumbles.FUM",
+      "better": "low"
+    },
+    "fumLost": {
+      "label": "Fumbles lost",
+      "short": "LOST",
+      "format": "int",
+      "from": "fumbles.LOST",
+      "better": "low"
+    },
+    "tackles": {
+      "label": "Total tackles",
+      "short": "TOT",
+      "format": "int",
+      "from": "defensive.TOT"
+    },
+    "solo": {
+      "label": "Solo tackles",
+      "short": "SOLO",
+      "format": "int",
+      "from": "defensive.SOLO"
+    },
+    "sacks": {
+      "label": "Sacks",
+      "short": "SACKS",
+      "format": "dec1",
+      "from": "defensive.SACKS"
+    },
+    "tfl": {
+      "label": "Tackles for loss",
+      "short": "TFL",
+      "format": "dec1",
+      "from": "defensive.TFL"
+    },
+    "pbu": {
+      "label": "Passes defended",
+      "short": "PD",
+      "format": "int",
+      "from": "defensive.PD"
+    },
+    "qbHurries": {
+      "label": "Quarterback hurries",
+      "short": "QB HUR",
+      "format": "int",
+      "from": "defensive.QB HUR"
+    },
+    "defTd": {
+      "label": "Defensive touchdowns",
+      "short": "TD",
+      "format": "int",
+      "from": "defensive.TD"
+    },
+    "ints": {
+      "label": "Interceptions",
+      "short": "INT",
+      "format": "int",
+      "from": "interceptions.INT"
+    },
+    "fgMadeAtt": {
+      "label": "Field goals, made-attempted",
+      "short": "FG",
+      "format": "text",
+      "from": "kicking.FG"
+    },
+    "fgPct": {
+      "label": "Field goal percentage",
+      "short": "FG%",
+      "format": "pct1",
+      "from": "kicking.PCT"
+    },
+    "fgLong": {
+      "label": "Longest field goal",
+      "short": "LNG",
+      "format": "int",
+      "from": "kicking.LONG"
+    },
+    "xpMadeAtt": {
+      "label": "Extra points, made-attempted",
+      "short": "XP",
+      "format": "text",
+      "from": "kicking.XP"
+    },
+    "kickPts": {
+      "label": "Kicking points",
+      "short": "PTS",
+      "format": "int",
+      "from": "kicking.PTS"
+    },
+    "punts": {
+      "label": "Punts",
+      "short": "PUNTS",
+      "format": "int",
+      "from": "punting.NO"
+    },
+    "puntYds": {
+      "label": "Punt yards",
+      "short": "YDS",
+      "format": "int",
+      "from": "punting.YDS"
+    },
+    "puntAvg": {
+      "label": "Yards per punt",
+      "short": "AVG",
+      "format": "dec1",
+      "from": "punting.AVG"
+    },
+    "puntIn20": {
+      "label": "Punts inside the 20",
+      "short": "IN20",
+      "format": "int",
+      "from": "punting.In 20"
+    },
+    "puntLong": {
+      "label": "Longest punt",
+      "short": "LNG",
+      "format": "int",
+      "from": "punting.LONG"
+    }
+  },
+  "groups": {
+    "QB": {
+      "label": "Quarterbacks",
+      "positions": ["QB"]
+    },
+    "RB": {
+      "label": "Running backs",
+      "positions": ["RB", "FB"]
+    },
+    "WR_TE": {
+      "label": "Receivers and tight ends",
+      "positions": ["WR", "TE"]
+    },
+    "DEF": {
+      "label": "Defense",
+      "positions": ["DL", "DE", "DT", "NT", "LB", "OLB", "ILB", "MLB", "CB", "S", "FS", "SS", "DB"]
+    },
+    "K": {
+      "label": "Kickers",
+      "positions": ["PK", "K"]
+    },
+    "P": {
+      "label": "Punters",
+      "positions": ["P"]
+    }
+  },
+  "cards": {
+    "QB": {
+      "season": ["passYds", "passTd", "passInt", "passPct", "qbRating", "rushYds", "rushTd"],
+      "game": ["passCmpAtt", "passYds", "passTd", "passInt", "rushYds", "rushTd"]
+    },
+    "RB": {
+      "season": ["rushYds", "rushAtt", "rushYpc", "rushTd", "rec", "recYds"],
+      "game": ["rushAtt", "rushYds", "rushYpc", "rushTd", "rec", "recYds"]
+    },
+    "WR_TE": {
+      "season": ["rec", "recYds", "recYpr", "recTd", "recYpg"],
+      "game": ["rec", "recYds", "recYpr", "recTd"]
+    },
+    "DEF": {
+      "season": ["tackles", "tfl", "sacks", "ints", "pbu", "ffum"],
+      "game": ["tackles", "solo", "tfl", "sacks", "ints", "pbu"]
+    },
+    "K": {
+      "season": ["fgMade", "fgAtt", "fgPct", "fgLong", "xpMade", "kickPts"],
+      "game": ["fgMadeAtt", "fgLong", "xpMadeAtt", "kickPts"]
+    },
+    "P": {
+      "season": ["punts", "puntYds", "puntAvg", "puntIn20", "puntLong"],
+      "game": ["punts", "puntYds", "puntAvg", "puntIn20", "puntLong"]
     }
   }
 }
