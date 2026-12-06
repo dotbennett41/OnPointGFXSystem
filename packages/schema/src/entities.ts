@@ -73,6 +73,9 @@ export const Game = z.object({
   venue: NullableText,
   broadcast: NullableText,
   conferenceGame: z.boolean().nullable(),
+  // True when the source has not set a start time yet, so `date` carries a placeholder time.
+  // Absent means the time is known, which is every game in snapshots written before this field.
+  timeTbd: z.boolean().optional(),
   prov: Provenance,
 });
 export type Game = z.infer<typeof Game>;

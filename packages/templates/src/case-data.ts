@@ -1,4 +1,4 @@
-import type { Team } from '@extra-point/schema';
+import type { Game, Team } from '@extra-point/schema';
 
 // Edge-case fixtures for the screenshot and layout tests. Made-up scores and colors, with real
 // school names where the point is the longest names in the conference. Each case is plain JSON
@@ -73,3 +73,22 @@ export const teams: Record<string, Team> = Object.fromEntries(
     team('del', 'Delaware', 'DEL', '00539f', 'ffd200', '/fixtures/logos/b.svg'),
   ].map((t) => [t.id, t]),
 );
+
+export function game(over: Partial<Game> & Pick<Game, 'homeTeamId' | 'awayTeamId'>): Game {
+  return {
+    id: 'g',
+    sport: 'mbb',
+    date: '2026-12-05T00:00:00.000Z',
+    status: 'final',
+    score: { home: 78, away: 71 },
+    periods: [
+      { home: 40, away: 33 },
+      { home: 38, away: 38 },
+    ],
+    venue: 'E.A. Diddle Arena',
+    broadcast: null,
+    conferenceGame: true,
+    prov,
+    ...over,
+  };
+}

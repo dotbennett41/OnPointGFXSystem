@@ -104,6 +104,7 @@ export function mapEvent(event: EspnEvent, ctx: MapContext): MapResult {
     venue: competition.venue?.fullName ?? null,
     broadcast,
     conferenceGame: conferenceGame(competition.conferenceCompetition, homeId, awayId, ctx.groupOf),
+    ...(competition.timeValid === false ? { timeTbd: true } : {}),
     prov: { source: SOURCE, fetchedAt: ctx.fetchedAt },
   };
   return { kind: 'game', game };

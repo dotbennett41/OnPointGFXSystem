@@ -61,6 +61,19 @@ describe('mapStatus', () => {
   });
 });
 
+describe('mapEvent and the start time', () => {
+  it('leaves timeTbd off when ESPN has set the time, as in every recorded game', () => {
+    expect(mapGame(firstScheduled())).not.toHaveProperty('timeTbd');
+    expect(mapGame(firstFinal())).not.toHaveProperty('timeTbd');
+  });
+
+  it('marks a game whose time ESPN has not set', () => {
+    const copy = structuredClone(firstScheduled());
+    copy.competitions[0]!.timeValid = false;
+    expect(mapGame(copy).timeTbd).toBe(true);
+  });
+});
+
 describe('mapEvent on the recorded schedule', () => {
   it('maps every event to a valid game with a unique id', () => {
     const games = schedule.events.map((e) => mapGame(e));

@@ -36,6 +36,8 @@ const Competition = z.object({
     .array(z.object({ media: z.object({ shortName: z.string().optional() }).optional() }))
     .optional(),
   conferenceCompetition: z.boolean().optional(),
+  // False when ESPN has not set a start time yet.
+  timeValid: z.boolean().optional(),
 });
 
 export const EspnEvent = z.object({

@@ -1,6 +1,8 @@
 import type { Game, TeamRecord } from '@extra-point/schema';
 import { finalScoreFromGame } from './final-score/from-schema.ts';
-import { prov, teams, type TemplateCase } from './case-data.ts';
+import { game, prov, teams, type TemplateCase } from './case-data.ts';
+import { aroundCases } from './around-the-conference/cases.ts';
+import { scheduleCases } from './upcoming-schedule/cases.ts';
 import { standingsCases } from './standings/cases.ts';
 
 export type { TemplateCase } from './case-data.ts';
@@ -30,25 +32,6 @@ const records: TeamRecord[] = [
   record('wku', 'wsoccer', 9, 4),
   record('liberty', 'wsoccer', 8, 5),
 ];
-
-function game(over: Partial<Game> & Pick<Game, 'homeTeamId' | 'awayTeamId'>): Game {
-  return {
-    id: 'g',
-    sport: 'mbb',
-    date: '2026-12-05T00:00:00.000Z',
-    status: 'final',
-    score: { home: 78, away: 71 },
-    periods: [
-      { home: 40, away: 33 },
-      { home: 38, away: 38 },
-    ],
-    venue: 'E.A. Diddle Arena',
-    broadcast: null,
-    conferenceGame: true,
-    prov,
-    ...over,
-  };
-}
 
 const score = (g: Game, headline: string | null = null) =>
   finalScoreFromGame({ game: g, teams, records, headline, timezone: 'America/New_York' });
@@ -238,5 +221,11 @@ export const lowerThirdCases: TemplateCase[] = [
   },
 ];
 
-export const allCases: TemplateCase[] = [...finalScoreCases, ...lowerThirdCases, ...standingsCases];
+export const allCases: TemplateCase[] = [
+  ...finalScoreCases,
+  ...lowerThirdCases,
+  ...standingsCases,
+  ...aroundCases,
+  ...scheduleCases,
+];
 export const caseTeams = teams;

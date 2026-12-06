@@ -1,0 +1,29 @@
+{
+  "id": "around-the-conference",
+  "number": 5,
+  "name": "Around the conference",
+  "layer": "full",
+  "boundTo": "List of games",
+  "sports": "all",
+  "required": ["title", "games"],
+  "optional": [
+    "sportLabel",
+    "games.away.score",
+    "games.home.score",
+    "games.away.team.logo",
+    "games.home.team.logo",
+    "games.away.team.colors",
+    "games.home.team.colors",
+    "headline"
+  ],
+  "editable": [{ "field": "headline", "label": "Headline", "maxLines": 2, "softMaxChars": 34 }],
+  "fallbacks": [
+    "headline: the band is not drawn and the games take its space",
+    "fewer games: fewer rows, one column up to 4 games and two above",
+    "a game not played: the date and time in place of the scores",
+    "postponed or canceled: that status in place of the scores",
+    "logo: the school's abbreviation in a plate",
+    "team color: a neutral stripe",
+    "no home team game in the list: no game is picked out"
+  ]
+}

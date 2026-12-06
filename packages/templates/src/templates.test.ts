@@ -42,7 +42,13 @@ const slotEl = (root: HTMLElement, slot: string) =>
 
 describe('every template folder', () => {
   it('is registered, and its manifest id is its folder name', () => {
-    expect(folders.sort()).toEqual(['final-score', 'lower-third-name', 'standings']);
+    expect(folders.sort()).toEqual([
+      'around-the-conference',
+      'final-score',
+      'lower-third-name',
+      'standings',
+      'upcoming-schedule',
+    ]);
     for (const folder of folders) expect(templates[folder]?.manifest.id).toBe(folder);
   });
   for (const folder of folders) {

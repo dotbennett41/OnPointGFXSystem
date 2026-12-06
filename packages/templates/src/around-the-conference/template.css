@@ -1,0 +1,130 @@
+/* Around the conference: full screen. Every color, font and duration is a theme token. */
+
+.xp-t-around {
+  --plate-size: 64px;
+  --ac-name-size: 44px;
+  --ac-score-size: 58px;
+}
+.xp-t-around[data-two] {
+  --plate-size: 56px;
+  --ac-name-size: 38px;
+  --ac-score-size: 50px;
+}
+
+.xp-t-around .ac-backdrop {
+  position: absolute;
+  inset: 0;
+  background: var(--backdrop);
+}
+.xp-t-around .ac-frame {
+  position: absolute;
+  inset: var(--safe-y) var(--safe-x);
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.xp-t-around .ac-title {
+  flex: none;
+  display: flex;
+  align-items: baseline;
+  gap: 24px;
+  font-family: var(--font-display);
+  font-weight: var(--weight-display);
+  text-transform: uppercase;
+  letter-spacing: var(--tracking-display);
+}
+.xp-t-around .ac-title-main {
+  font-size: 64px;
+  line-height: 1;
+  color: var(--text-primary);
+}
+.xp-t-around .ac-title-sub {
+  font-size: 40px;
+  line-height: 1;
+  color: var(--text-secondary);
+}
+.xp-t-around .ac-title-sub:empty {
+  display: none;
+}
+
+/* The games share whatever height the headline and title leave, in one column or two. */
+.xp-t-around .ac-games {
+  flex: 1 1 0;
+  min-height: 0;
+  display: flex;
+  gap: 40px;
+}
+.xp-t-around .ac-col {
+  flex: 1 1 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.xp-t-around .ac-game {
+  flex: 1 1 0;
+  min-height: 0;
+  max-height: 210px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 10px 0 10px;
+  background: var(--panel);
+  border: var(--border-width) solid var(--panel-line);
+  border-radius: var(--radius);
+}
+.xp-t-around .ac-game[data-home] {
+  background: var(--panel-raised);
+  border-color: var(--highlight);
+}
+.xp-t-around .ac-team {
+  flex: 1 1 0;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: var(--plate-size) minmax(0, 1fr) auto;
+  align-items: center;
+  column-gap: 18px;
+  padding: 0 24px 0 16px;
+  border-left: 14px solid var(--row-color, var(--neutral));
+  color: var(--text-secondary);
+}
+.xp-t-around .ac-team[data-winner] {
+  color: var(--text-primary);
+}
+.xp-t-around .ac-name {
+  min-width: 0;
+  font-family: var(--font-display);
+  font-weight: var(--weight-display);
+  font-size: var(--ac-name-size);
+  line-height: 1.05;
+  letter-spacing: var(--tracking-display);
+  text-transform: uppercase;
+  white-space: nowrap;
+  overflow: hidden;
+}
+.xp-t-around .ac-score {
+  min-width: 2.2ch;
+  text-align: right;
+  font-family: var(--font-numeral);
+  font-weight: var(--weight-display);
+  font-variant-numeric: tabular-nums;
+  font-size: var(--ac-score-size);
+  line-height: 1;
+}
+.xp-t-around .ac-status {
+  flex: none;
+  padding: 4px 24px 0 44px;
+  font-family: var(--font-body);
+  font-weight: var(--weight-body);
+  font-size: 26px;
+  line-height: 1.1;
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  color: var(--text-muted);
+  white-space: nowrap;
+  overflow: hidden;
+}
+.xp-t-around .ac-game[data-home] .ac-status {
+  color: var(--accent);
+}
