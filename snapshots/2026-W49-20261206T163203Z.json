@@ -1,0 +1,4161 @@
+{
+  "meta": {
+    "schemaVersion": 1,
+    "week": "2026-W49",
+    "generatedAt": "2026-12-06T16:32:03.602Z",
+    "homeTeamId": "wku",
+    "seasonDataVersion": "2026-27-r7",
+    "sources": [
+      {
+        "name": "espn",
+        "ok": true
+      }
+    ],
+    "errors": 0,
+    "warnings": 2
+  },
+  "games": {
+    "mbb-2026-11-08-tennessee-tech-wku": {
+      "id": "mbb-2026-11-08-tennessee-tech-wku",
+      "sport": "mbb",
+      "date": "2026-11-08T20:00:00.000Z",
+      "homeTeamId": "tennessee-tech",
+      "awayTeamId": "wku",
+      "status": "final",
+      "score": {
+        "home": 97,
+        "away": 94
+      },
+      "periods": null,
+      "venue": "Hooper Eblen Center",
+      "broadcast": "ESPN+",
+      "conferenceGame": false,
+      "prov": {
+        "source": "espn",
+        "fetchedAt": "2026-12-06T16:32:03.602Z"
+      }
+    },
+    "mbb-2026-11-11-wku-campbellsville": {
+      "id": "mbb-2026-11-11-wku-campbellsville",
+      "sport": "mbb",
+      "date": "2026-11-12T00:30:00.000Z",
+      "homeTeamId": "wku",
+      "awayTeamId": "campbellsville",
+      "status": "final",
+      "score": {
+        "home": 78,
+        "away": 51
+      },
+      "periods": null,
+      "venue": "E.A. Diddle Arena",
+      "broadcast": "ESPN+",
+      "conferenceGame": false,
+      "prov": {
+        "source": "espn",
+        "fetchedAt": "2026-12-06T16:32:03.602Z"
+      }
+    },
+    "mbb-2026-11-16-tulsa-wku": {
+      "id": "mbb-2026-11-16-tulsa-wku",
+      "sport": "mbb",
+      "date": "2026-11-17T00:00:00.000Z",
+      "homeTeamId": "tulsa",
+      "awayTeamId": "wku",
+      "status": "final",
+      "score": {
+        "home": 67,
+        "away": 64
+      },
+      "periods": null,
+      "venue": "Reynolds Center",
+      "broadcast": "ESPNU",
+      "conferenceGame": false,
+      "prov": {
+        "source": "espn",
+        "fetchedAt": "2026-12-06T16:32:03.602Z"
+      }
+    },
+    "mbb-2026-11-20-richmond-wku": {
+      "id": "mbb-2026-11-20-richmond-wku",
+      "sport": "mbb",
+      "date": "2026-11-21T00:00:00.000Z",
+      "homeTeamId": "richmond",
+      "awayTeamId": "wku",
+      "status": "final",
+      "score": {
+        "home": 68,
+        "away": 82
+      },
+      "periods": null,
+      "venue": "Colonial Hall",
+      "broadcast": "PTB Live",
+      "conferenceGame": false,
+      "prov": {
+        "source": "espn",
+        "fetchedAt": "2026-12-06T16:32:03.602Z"
+      }
+    },
+    "mbb-2026-11-22-wku-george-washington": {
+      "id": "mbb-2026-11-22-wku-george-washington",
+      "sport": "mbb",
+      "date": "2026-11-22T19:00:00.000Z",
+      "homeTeamId": "wku",
+      "awayTeamId": "george-washington",
+      "status": "final",
+      "score": {
+        "home": 86,
+        "away": 78
+      },
+      "periods": null,
+      "venue": "Colonial Hall",
+      "broadcast": "CBSSN",
+      "conferenceGame": false,
+      "prov": {
+        "source": "espn",
+        "fetchedAt": "2026-12-06T16:32:03.602Z"
+      }
+    },
+    "mbb-2026-11-27-illinois-wku": {
+      "id": "mbb-2026-11-27-illinois-wku",
+      "sport": "mbb",
+      "date": "2026-11-27T23:00:00.000Z",
+      "homeTeamId": "illinois",
+      "awayTeamId": "wku",
+      "status": "final",
+      "score": {
+        "home": 116,
+        "away": 76
+      },
+      "periods": null,
+      "venue": "State Farm Center",
+      "broadcast": "FS1",
+      "conferenceGame": false,
+      "prov": {
+        "source": "espn",
+        "fetchedAt": "2026-12-06T16:32:03.602Z"
+      }
+    },
+    "mbb-2026-12-01-wku-belmont": {
+      "id": "mbb-2026-12-01-wku-belmont",
+      "sport": "mbb",
+      "date": "2026-12-02T00:30:00.000Z",
+      "homeTeamId": "wku",
+      "awayTeamId": "belmont",
+      "status": "final",
+      "score": {
+        "home": 74,
+        "away": 62
+      },
+      "periods": [
+        {
+          "home": 26,
+          "away": 38
+        },
+        {
+          "home": 48,
+          "away": 24
+        }
+      ],
+      "venue": "E.A. Diddle Arena",
+      "broadcast": null,
+      "conferenceGame": false,
+      "prov": {
+        "source": "espn",
+        "fetchedAt": "2026-12-06T16:32:03.602Z"
+      }
+    },
+    "mbb-2026-12-05-evansville-wku": {
+      "id": "mbb-2026-12-05-evansville-wku",
+      "sport": "mbb",
+      "date": "2026-12-05T19:00:00.000Z",
+      "homeTeamId": "evansville",
+      "awayTeamId": "wku",
+      "status": "final",
+      "score": {
+        "home": 79,
+        "away": 65
+      },
+      "periods": [
+        {
+          "home": 34,
+          "away": 30
+        },
+        {
+          "home": 45,
+          "away": 35
+        }
+      ],
+      "venue": "Ford Center",
+      "broadcast": null,
+      "conferenceGame": false,
+      "prov": {
+        "source": "espn",
+        "fetchedAt": "2026-12-06T16:32:03.602Z"
+      }
+    },
+    "mbb-2026-12-12-wku-uab": {
+      "id": "mbb-2026-12-12-wku-uab",
+      "sport": "mbb",
+      "date": "2026-12-13T00:00:00.000Z",
+      "homeTeamId": "wku",
+      "awayTeamId": "uab",
+      "status": "scheduled",
+      "score": null,
+      "periods": null,
+      "venue": "E.A. Diddle Arena",
+      "broadcast": "ESPN+",
+      "conferenceGame": false,
+      "prov": {
+        "source": "espn",
+        "fetchedAt": "2026-12-06T16:32:03.602Z"
+      }
+    },
+    "mbb-2026-12-16-wku-lipscomb": {
+      "id": "mbb-2026-12-16-wku-lipscomb",
+      "sport": "mbb",
+      "date": "2026-12-17T00:30:00.000Z",
+      "homeTeamId": "wku",
+      "awayTeamId": "lipscomb",
+      "status": "scheduled",
+      "score": null,
+      "periods": null,
+      "venue": "E.A. Diddle Arena",
+      "broadcast": "ESPN+",
+      "conferenceGame": false,
+      "prov": {
+        "source": "espn",
+        "fetchedAt": "2026-12-06T16:32:03.602Z"
+      }
+    },
+    "mbb-2026-12-22-tulane-wku": {
+      "id": "mbb-2026-12-22-tulane-wku",
+      "sport": "mbb",
+      "date": "2026-12-22T17:00:00.000Z",
+      "homeTeamId": "tulane",
+      "awayTeamId": "wku",
+      "status": "scheduled",
+      "score": null,
+      "periods": null,
+      "venue": "Amerant Bank Arena",
+      "broadcast": null,
+      "conferenceGame": false,
+      "prov": {
+        "source": "espn",
+        "fetchedAt": "2026-12-06T16:32:03.602Z"
+      }
+    },
+    "mbb-2026-12-28-wku-bethel-tn": {
+      "id": "mbb-2026-12-28-wku-bethel-tn",
+      "sport": "mbb",
+      "date": "2026-12-29T00:30:00.000Z",
+      "homeTeamId": "wku",
+      "awayTeamId": "bethel-tn",
+      "status": "scheduled",
+      "score": null,
+      "periods": null,
+      "venue": "E.A. Diddle Arena",
+      "broadcast": "ESPN+",
+      "conferenceGame": false,
+      "prov": {
+        "source": "espn",
+        "fetchedAt": "2026-12-06T16:32:03.602Z"
+      }
+    },
+    "mbb-2026-12-31-kennesaw-state-wku": {
+      "id": "mbb-2026-12-31-kennesaw-state-wku",
+      "sport": "mbb",
+      "date": "2026-12-31T23:00:00.000Z",
+      "homeTeamId": "kennesaw-state",
+      "awayTeamId": "wku",
+      "status": "scheduled",
+      "score": null,
+      "periods": null,
+      "venue": "VyStar Arena",
+      "broadcast": "ESPN2",
+      "conferenceGame": true,
+      "prov": {
+        "source": "espn",
+        "fetchedAt": "2026-12-06T16:32:03.602Z"
+      }
+    },
+    "mbb-2027-01-02-jacksonville-state-wku": {
+      "id": "mbb-2027-01-02-jacksonville-state-wku",
+      "sport": "mbb",
+      "date": "2027-01-02T22:00:00.000Z",
+      "homeTeamId": "jacksonville-state",
+      "awayTeamId": "wku",
+      "status": "scheduled",
+      "score": null,
+      "periods": null,
+      "venue": "Pete Mathews Coliseum",
+      "broadcast": "ESPN+",
+      "conferenceGame": true,
+      "prov": {
+        "source": "espn",
+        "fetchedAt": "2026-12-06T16:32:03.602Z"
+      }
+    },
+    "mbb-2027-01-07-wku-new-mexico-state": {
+      "id": "mbb-2027-01-07-wku-new-mexico-state",
+      "sport": "mbb",
+      "date": "2027-01-08T00:30:00.000Z",
+      "homeTeamId": "wku",
+      "awayTeamId": "new-mexico-state",
+      "status": "scheduled",
+      "score": null,
+      "periods": null,
+      "venue": "E.A. Diddle Arena",
+      "broadcast": "ESPN+",
+      "conferenceGame": true,
+      "prov": {
+        "source": "espn",
+        "fetchedAt": "2026-12-06T16:32:03.602Z"
+      }
+    },
+    "mbb-2027-01-09-wku-sam-houston": {
+      "id": "mbb-2027-01-09-wku-sam-houston",
+      "sport": "mbb",
+      "date": "2027-01-09T21:00:00.000Z",
+      "homeTeamId": "wku",
+      "awayTeamId": "sam-houston",
+      "status": "scheduled",
+      "score": null,
+      "periods": null,
+      "venue": "E.A. Diddle Arena",
+      "broadcast": null,
+      "conferenceGame": true,
+      "prov": {
+        "source": "espn",
+        "fetchedAt": "2026-12-06T16:32:03.602Z"
+      }
+    },
+    "mbb-2026-12-01-middle-tennessee-tennessee-tech": {
+      "id": "mbb-2026-12-01-middle-tennessee-tennessee-tech",
+      "sport": "mbb",
+      "date": "2026-12-02T00:30:00.000Z",
+      "homeTeamId": "middle-tennessee",
+      "awayTeamId": "tennessee-tech",
+      "status": "final",
+      "score": {
+        "home": 73,
+        "away": 81
+      },
+      "periods": [
+        {
+          "home": 31,
+          "away": 41
+        },
+        {
+          "home": 42,
+          "away": 40
+        }
+      ],
+      "venue": "Murphy Center",
+      "broadcast": null,
+      "conferenceGame": false,
+      "prov": {
+        "source": "espn",
+        "fetchedAt": "2026-12-06T16:32:03.602Z"
+      }
+    },
+    "mbb-2026-12-05-belmont-middle-tennessee": {
+      "id": "mbb-2026-12-05-belmont-middle-tennessee",
+      "sport": "mbb",
+      "date": "2026-12-06T01:00:00.000Z",
+      "homeTeamId": "belmont",
+      "awayTeamId": "middle-tennessee",
+      "status": "final",
+      "score": {
+        "home": 71,
+        "away": 65
+      },
+      "periods": [
+        {
+          "home": 38,
+          "away": 31
+        },
+        {
+          "home": 33,
+          "away": 34
+        }
+      ],
+      "venue": "Curb Event Center Arena",
+      "broadcast": null,
+      "conferenceGame": false,
+      "prov": {
+        "source": "espn",
+        "fetchedAt": "2026-12-06T16:32:03.602Z"
+      }
+    },
+    "mbb-2026-12-06-missouri-state-tulsa": {
+      "id": "mbb-2026-12-06-missouri-state-tulsa",
+      "sport": "mbb",
+      "date": "2026-12-07T00:00:00.000Z",
+      "homeTeamId": "missouri-state",
+      "awayTeamId": "tulsa",
+      "status": "scheduled",
+      "score": null,
+      "periods": null,
+      "venue": "Great Southern Bank Arena",
+      "broadcast": null,
+      "conferenceGame": false,
+      "prov": {
+        "source": "espn",
+        "fetchedAt": "2026-12-06T16:32:03.602Z"
+      }
+    },
+    "wbb-2026-11-04-wku-chattanooga": {
+      "id": "wbb-2026-11-04-wku-chattanooga",
+      "sport": "wbb",
+      "date": "2026-11-05T00:30:00.000Z",
+      "homeTeamId": "wku",
+      "awayTeamId": "chattanooga",
+      "status": "final",
+      "score": {
+        "home": 61,
+        "away": 50
+      },
+      "periods": null,
+      "venue": "E.A. Diddle Arena",
+      "broadcast": "ESPN+",
+      "conferenceGame": false,
+      "prov": {
+        "source": "espn",
+        "fetchedAt": "2026-12-06T16:32:03.602Z"
+      }
+    },
+    "wbb-2026-11-08-wku-christian-brothers": {
+      "id": "wbb-2026-11-08-wku-christian-brothers",
+      "sport": "wbb",
+      "date": "2026-11-08T20:00:00.000Z",
+      "homeTeamId": "wku",
+      "awayTeamId": "christian-brothers",
+      "status": "final",
+      "score": {
+        "home": 94,
+        "away": 43
+      },
+      "periods": null,
+      "venue": "E.A. Diddle Arena",
+      "broadcast": "ESPN+",
+      "conferenceGame": false,
+      "prov": {
+        "source": "espn",
+        "fetchedAt": "2026-12-06T16:32:03.602Z"
+      }
+    },
+    "wbb-2026-11-11-vanderbilt-wku": {
+      "id": "wbb-2026-11-11-vanderbilt-wku",
+      "sport": "wbb",
+      "date": "2026-11-12T00:30:00.000Z",
+      "homeTeamId": "vanderbilt",
+      "awayTeamId": "wku",
+      "status": "final",
+      "score": {
+        "home": 101,
+        "away": 59
+      },
+      "periods": null,
+      "venue": "Memorial Gymnasium (TN)",
+      "broadcast": "SECN+",
+      "conferenceGame": false,
+      "prov": {
+        "source": "espn",
+        "fetchedAt": "2026-12-06T16:32:03.602Z"
+      }
+    },
+    "wbb-2026-11-16-wku-kentucky-state": {
+      "id": "wbb-2026-11-16-wku-kentucky-state",
+      "sport": "wbb",
+      "date": "2026-11-17T00:30:00.000Z",
+      "homeTeamId": "wku",
+      "awayTeamId": "kentucky-state",
+      "status": "final",
+      "score": {
+        "home": 85,
+        "away": 49
+      },
+      "periods": null,
+      "venue": "E.A. Diddle Arena",
+      "broadcast": "ESPN+",
+      "conferenceGame": false,
+      "prov": {
+        "source": "espn",
+        "fetchedAt": "2026-12-06T16:32:03.602Z"
+      }
+    },
+    "wbb-2026-11-24-wku-southern-illinois": {
+      "id": "wbb-2026-11-24-wku-southern-illinois",
+      "sport": "wbb",
+      "date": "2026-11-25T00:30:00.000Z",
+      "homeTeamId": "wku",
+      "awayTeamId": "southern-illinois",
+      "status": "final",
+      "score": {
+        "home": 71,
+        "away": 79
+      },
+      "periods": null,
+      "venue": "E.A. Diddle Arena",
+      "broadcast": "ESPN+",
+      "conferenceGame": false,
+      "prov": {
+        "source": "espn",
+        "fetchedAt": "2026-12-06T16:32:03.602Z"
+      }
+    },
+    "wbb-2026-11-27-florida-atlantic-wku": {
+      "id": "wbb-2026-11-27-florida-atlantic-wku",
+      "sport": "wbb",
+      "date": "2026-11-27T19:00:00.000Z",
+      "homeTeamId": "florida-atlantic",
+      "awayTeamId": "wku",
+      "status": "final",
+      "score": {
+        "home": 56,
+        "away": 65
+      },
+      "periods": null,
+      "venue": "Abessinio Court at Eleanor R. Baldwin Arena",
+      "broadcast": "ESPN+",
+      "conferenceGame": false,
+      "prov": {
+        "source": "espn",
+        "fetchedAt": "2026-12-06T16:32:03.602Z"
+      }
+    },
+    "wbb-2026-11-28-wku-morehead-state": {
+      "id": "wbb-2026-11-28-wku-morehead-state",
+      "sport": "wbb",
+      "date": "2026-11-28T17:00:00.000Z",
+      "homeTeamId": "wku",
+      "awayTeamId": "morehead-state",
+      "status": "final",
+      "score": {
+        "home": 76,
+        "away": 58
+      },
+      "periods": null,
+      "venue": "Abessinio Court at Eleanor R. Baldwin Arena",
+      "broadcast": "FloSports",
+      "conferenceGame": false,
+      "prov": {
+        "source": "espn",
+        "fetchedAt": "2026-12-06T16:32:03.602Z"
+      }
+    },
+    "wbb-2026-12-02-campbell-wku": {
+      "id": "wbb-2026-12-02-campbell-wku",
+      "sport": "wbb",
+      "date": "2026-12-02T23:00:00.000Z",
+      "homeTeamId": "campbell",
+      "awayTeamId": "wku",
+      "status": "final",
+      "score": {
+        "home": 82,
+        "away": 79
+      },
+      "periods": [
+        {
+          "home": 14,
+          "away": 14
+        },
+        {
+          "home": 15,
+          "away": 17
+        },
+        {
+          "home": 20,
+          "away": 17
+        },
+        {
+          "home": 16,
+          "away": 17
+        },
+        {
+          "home": 17,
+          "away": 14
+        }
+      ],
+      "venue": "John W. Pope Jr. Convocation Center",
+      "broadcast": null,
+      "conferenceGame": false,
+      "prov": {
+        "source": "espn",
+        "fetchedAt": "2026-12-06T16:32:03.602Z"
+      }
+    },
+    "wbb-2026-12-06-evansville-wku": {
+      "id": "wbb-2026-12-06-evansville-wku",
+      "sport": "wbb",
+      "date": "2026-12-06T20:00:00.000Z",
+      "homeTeamId": "evansville",
+      "awayTeamId": "wku",
+      "status": "scheduled",
+      "score": null,
+      "periods": null,
+      "venue": "Meeks Family Fieldhouse",
+      "broadcast": null,
+      "conferenceGame": false,
+      "prov": {
+        "source": "espn",
+        "fetchedAt": "2026-12-06T16:32:03.602Z"
+      }
+    },
+    "wbb-2026-12-13-wku-miami-oh": {
+      "id": "wbb-2026-12-13-wku-miami-oh",
+      "sport": "wbb",
+      "date": "2026-12-13T20:00:00.000Z",
+      "homeTeamId": "wku",
+      "awayTeamId": "miami-oh",
+      "status": "scheduled",
+      "score": null,
+      "periods": null,
+      "venue": "E.A. Diddle Arena",
+      "broadcast": "ESPN+",
+      "conferenceGame": false,
+      "prov": {
+        "source": "espn",
+        "fetchedAt": "2026-12-06T16:32:03.602Z"
+      }
+    },
+    "wbb-2026-12-16-holy-cross-wku": {
+      "id": "wbb-2026-12-16-holy-cross-wku",
+      "sport": "wbb",
+      "date": "2026-12-16T23:00:00.000Z",
+      "homeTeamId": "holy-cross",
+      "awayTeamId": "wku",
+      "status": "scheduled",
+      "score": null,
+      "periods": null,
+      "venue": "Hart Center Arena",
+      "broadcast": "ESPN+",
+      "conferenceGame": false,
+      "prov": {
+        "source": "espn",
+        "fetchedAt": "2026-12-06T16:32:03.602Z"
+      }
+    },
+    "wbb-2026-12-19-yale-wku": {
+      "id": "wbb-2026-12-19-yale-wku",
+      "sport": "wbb",
+      "date": "2026-12-19T18:00:00.000Z",
+      "homeTeamId": "yale",
+      "awayTeamId": "wku",
+      "status": "scheduled",
+      "score": null,
+      "periods": null,
+      "venue": "John J. Lee Amphitheater",
+      "broadcast": "ESPN+",
+      "conferenceGame": false,
+      "prov": {
+        "source": "espn",
+        "fetchedAt": "2026-12-06T16:32:03.602Z"
+      }
+    },
+    "wbb-2026-12-29-wku-arkansas-tech": {
+      "id": "wbb-2026-12-29-wku-arkansas-tech",
+      "sport": "wbb",
+      "date": "2026-12-30T00:30:00.000Z",
+      "homeTeamId": "wku",
+      "awayTeamId": "arkansas-tech",
+      "status": "scheduled",
+      "score": null,
+      "periods": null,
+      "venue": "E.A. Diddle Arena",
+      "broadcast": "ESPN+",
+      "conferenceGame": false,
+      "prov": {
+        "source": "espn",
+        "fetchedAt": "2026-12-06T16:32:03.602Z"
+      }
+    },
+    "wbb-2027-01-02-wku-kennesaw-state": {
+      "id": "wbb-2027-01-02-wku-kennesaw-state",
+      "sport": "wbb",
+      "date": "2027-01-02T20:00:00.000Z",
+      "homeTeamId": "wku",
+      "awayTeamId": "kennesaw-state",
+      "status": "scheduled",
+      "score": null,
+      "periods": null,
+      "venue": "E.A. Diddle Arena",
+      "broadcast": "ESPN+",
+      "conferenceGame": true,
+      "prov": {
+        "source": "espn",
+        "fetchedAt": "2026-12-06T16:32:03.602Z"
+      }
+    },
+    "wbb-2027-01-04-wku-jacksonville-state": {
+      "id": "wbb-2027-01-04-wku-jacksonville-state",
+      "sport": "wbb",
+      "date": "2027-01-05T00:30:00.000Z",
+      "homeTeamId": "wku",
+      "awayTeamId": "jacksonville-state",
+      "status": "scheduled",
+      "score": null,
+      "periods": null,
+      "venue": "E.A. Diddle Arena",
+      "broadcast": "ESPN+",
+      "conferenceGame": true,
+      "prov": {
+        "source": "espn",
+        "fetchedAt": "2026-12-06T16:32:03.602Z"
+      }
+    },
+    "wbb-2027-01-08-new-mexico-state-wku": {
+      "id": "wbb-2027-01-08-new-mexico-state-wku",
+      "sport": "wbb",
+      "date": "2027-01-09T01:00:00.000Z",
+      "homeTeamId": "new-mexico-state",
+      "awayTeamId": "wku",
+      "status": "scheduled",
+      "score": null,
+      "periods": null,
+      "venue": "Pan American Center",
+      "broadcast": "ESPN+",
+      "conferenceGame": true,
+      "prov": {
+        "source": "espn",
+        "fetchedAt": "2026-12-06T16:32:03.602Z"
+      }
+    },
+    "wbb-2026-12-05-florida-international-florida-atlantic": {
+      "id": "wbb-2026-12-05-florida-international-florida-atlantic",
+      "sport": "wbb",
+      "date": "2026-12-05T18:00:00.000Z",
+      "homeTeamId": "florida-international",
+      "awayTeamId": "florida-atlantic",
+      "status": "final",
+      "score": {
+        "home": 74,
+        "away": 76
+      },
+      "periods": [
+        {
+          "home": 11,
+          "away": 24
+        },
+        {
+          "home": 23,
+          "away": 19
+        },
+        {
+          "home": 18,
+          "away": 15
+        },
+        {
+          "home": 22,
+          "away": 18
+        }
+      ],
+      "venue": "Ocean Bank Convocation Center",
+      "broadcast": null,
+      "conferenceGame": false,
+      "prov": {
+        "source": "espn",
+        "fetchedAt": "2026-12-06T16:32:03.602Z"
+      }
+    },
+    "football-2026-09-05-nevada-wku": {
+      "id": "football-2026-09-05-nevada-wku",
+      "sport": "football",
+      "date": "2026-09-06T02:30:00.000Z",
+      "homeTeamId": "nevada",
+      "awayTeamId": "wku",
+      "status": "final",
+      "score": {
+        "home": 49,
+        "away": 14
+      },
+      "periods": null,
+      "venue": "Mackay Stadium",
+      "broadcast": "CBSSN",
+      "conferenceGame": false,
+      "prov": {
+        "source": "espn",
+        "fetchedAt": "2026-12-06T16:32:03.602Z"
+      }
+    },
+    "football-2026-09-12-georgia-wku": {
+      "id": "football-2026-09-12-georgia-wku",
+      "sport": "football",
+      "date": "2026-09-12T16:45:00.000Z",
+      "homeTeamId": "georgia",
+      "awayTeamId": "wku",
+      "status": "final",
+      "score": {
+        "home": 70,
+        "away": 20
+      },
+      "periods": null,
+      "venue": "Sanford Stadium",
+      "broadcast": "SEC Network",
+      "conferenceGame": false,
+      "prov": {
+        "source": "espn",
+        "fetchedAt": "2026-12-06T16:32:03.602Z"
+      }
+    },
+    "football-2026-09-19-indiana-wku": {
+      "id": "football-2026-09-19-indiana-wku",
+      "sport": "football",
+      "date": "2026-09-19T20:00:00.000Z",
+      "homeTeamId": "indiana",
+      "awayTeamId": "wku",
+      "status": "final",
+      "score": {
+        "home": 38,
+        "away": 0
+      },
+      "periods": null,
+      "venue": "Memorial Stadium (Bloomington, IN)",
+      "broadcast": "Peacock",
+      "conferenceGame": false,
+      "prov": {
+        "source": "espn",
+        "fetchedAt": "2026-12-06T16:32:03.602Z"
+      }
+    },
+    "football-2026-09-26-wku-mercyhurst": {
+      "id": "football-2026-09-26-wku-mercyhurst",
+      "sport": "football",
+      "date": "2026-09-26T23:00:00.000Z",
+      "homeTeamId": "wku",
+      "awayTeamId": "mercyhurst",
+      "status": "final",
+      "score": {
+        "home": 52,
+        "away": 7
+      },
+      "periods": null,
+      "venue": "Houchens Industries-L.T. Smith Stadium",
+      "broadcast": "ESPN+",
+      "conferenceGame": false,
+      "prov": {
+        "source": "espn",
+        "fetchedAt": "2026-12-06T16:32:03.602Z"
+      }
+    },
+    "football-2026-10-01-new-mexico-state-wku": {
+      "id": "football-2026-10-01-new-mexico-state-wku",
+      "sport": "football",
+      "date": "2026-10-02T00:00:00.000Z",
+      "homeTeamId": "new-mexico-state",
+      "awayTeamId": "wku",
+      "status": "final",
+      "score": {
+        "home": 34,
+        "away": 13
+      },
+      "periods": null,
+      "venue": "Aggie Memorial Stadium",
+      "broadcast": "CBSSN",
+      "conferenceGame": true,
+      "prov": {
+        "source": "espn",
+        "fetchedAt": "2026-12-06T16:32:03.602Z"
+      }
+    },
+    "football-2026-10-08-wku-missouri-state": {
+      "id": "football-2026-10-08-wku-missouri-state",
+      "sport": "football",
+      "date": "2026-10-08T23:00:00.000Z",
+      "homeTeamId": "wku",
+      "awayTeamId": "missouri-state",
+      "status": "final",
+      "score": {
+        "home": 34,
+        "away": 13
+      },
+      "periods": null,
+      "venue": "Houchens Industries-L.T. Smith Stadium",
+      "broadcast": "CBSSN",
+      "conferenceGame": true,
+      "prov": {
+        "source": "espn",
+        "fetchedAt": "2026-12-06T16:32:03.602Z"
+      }
+    },
+    "football-2026-10-14-sam-houston-wku": {
+      "id": "football-2026-10-14-sam-houston-wku",
+      "sport": "football",
+      "date": "2026-10-15T00:00:00.000Z",
+      "homeTeamId": "sam-houston",
+      "awayTeamId": "wku",
+      "status": "final",
+      "score": {
+        "home": 3,
+        "away": 16
+      },
+      "periods": null,
+      "venue": "Elliott T. Bowers Stadium",
+      "broadcast": "ESPN",
+      "conferenceGame": true,
+      "prov": {
+        "source": "espn",
+        "fetchedAt": "2026-12-06T16:32:03.602Z"
+      }
+    },
+    "football-2026-10-27-wku-delaware": {
+      "id": "football-2026-10-27-wku-delaware",
+      "sport": "football",
+      "date": "2026-10-27T23:00:00.000Z",
+      "homeTeamId": "wku",
+      "awayTeamId": "delaware",
+      "status": "final",
+      "score": {
+        "home": 21,
+        "away": 35
+      },
+      "periods": null,
+      "venue": "Houchens Industries-L.T. Smith Stadium",
+      "broadcast": "CBSSN",
+      "conferenceGame": true,
+      "prov": {
+        "source": "espn",
+        "fetchedAt": "2026-12-06T16:32:03.602Z"
+      }
+    },
+    "football-2026-11-07-middle-tennessee-wku": {
+      "id": "football-2026-11-07-middle-tennessee-wku",
+      "sport": "football",
+      "date": "2026-11-07T20:30:00.000Z",
+      "homeTeamId": "middle-tennessee",
+      "awayTeamId": "wku",
+      "status": "final",
+      "score": {
+        "home": 51,
+        "away": 42
+      },
+      "periods": null,
+      "venue": "Johnny \"Red\" Floyd Stadium",
+      "broadcast": "ESPN+",
+      "conferenceGame": true,
+      "prov": {
+        "source": "espn",
+        "fetchedAt": "2026-12-06T16:32:03.602Z"
+      }
+    },
+    "football-2026-11-14-wku-jacksonville-state": {
+      "id": "football-2026-11-14-wku-jacksonville-state",
+      "sport": "football",
+      "date": "2026-11-14T20:30:00.000Z",
+      "homeTeamId": "wku",
+      "awayTeamId": "jacksonville-state",
+      "status": "final",
+      "score": {
+        "home": 34,
+        "away": 24
+      },
+      "periods": null,
+      "venue": "Houchens Industries-L.T. Smith Stadium",
+      "broadcast": "ESPN+",
+      "conferenceGame": true,
+      "prov": {
+        "source": "espn",
+        "fetchedAt": "2026-12-06T16:32:03.602Z"
+      }
+    },
+    "football-2026-11-21-liberty-wku": {
+      "id": "football-2026-11-21-liberty-wku",
+      "sport": "football",
+      "date": "2026-11-21T18:00:00.000Z",
+      "homeTeamId": "liberty",
+      "awayTeamId": "wku",
+      "status": "final",
+      "score": {
+        "home": 45,
+        "away": 14
+      },
+      "periods": null,
+      "venue": "Williams Stadium (VA)",
+      "broadcast": "ESPN+",
+      "conferenceGame": true,
+      "prov": {
+        "source": "espn",
+        "fetchedAt": "2026-12-06T16:32:03.602Z"
+      }
+    },
+    "football-2026-11-28-wku-kennesaw-state": {
+      "id": "football-2026-11-28-wku-kennesaw-state",
+      "sport": "football",
+      "date": "2026-11-28T18:00:00.000Z",
+      "homeTeamId": "wku",
+      "awayTeamId": "kennesaw-state",
+      "status": "final",
+      "score": {
+        "home": 31,
+        "away": 35
+      },
+      "periods": null,
+      "venue": "Houchens Industries-L.T. Smith Stadium",
+      "broadcast": "ESPN+",
+      "conferenceGame": true,
+      "prov": {
+        "source": "espn",
+        "fetchedAt": "2026-12-06T16:32:03.602Z"
+      }
+    },
+    "football-2026-12-04-liberty-jacksonville-state": {
+      "id": "football-2026-12-04-liberty-jacksonville-state",
+      "sport": "football",
+      "date": "2026-12-04T23:00:00.000Z",
+      "homeTeamId": "liberty",
+      "awayTeamId": "jacksonville-state",
+      "status": "final",
+      "score": {
+        "home": 17,
+        "away": 20
+      },
+      "periods": [
+        {
+          "home": 0,
+          "away": 0
+        },
+        {
+          "home": 10,
+          "away": 3
+        },
+        {
+          "home": 7,
+          "away": 7
+        },
+        {
+          "home": 0,
+          "away": 10
+        }
+      ],
+      "venue": "Williams Stadium (VA)",
+      "broadcast": null,
+      "conferenceGame": false,
+      "prov": {
+        "source": "espn",
+        "fetchedAt": "2026-12-06T16:32:03.602Z"
+      }
+    },
+    "volleyball-2026-10-30-florida-international-wku": {
+      "id": "volleyball-2026-10-30-florida-international-wku",
+      "sport": "volleyball",
+      "date": "2026-10-30T22:00:00.000Z",
+      "homeTeamId": "florida-international",
+      "awayTeamId": "wku",
+      "status": "final",
+      "score": {
+        "home": 2,
+        "away": 3
+      },
+      "periods": null,
+      "venue": "Ocean Bank Convocation Center",
+      "broadcast": "ESPN+",
+      "conferenceGame": true,
+      "prov": {
+        "source": "espn",
+        "fetchedAt": "2026-12-06T16:32:03.602Z"
+      }
+    },
+    "volleyball-2026-10-31-florida-international-wku": {
+      "id": "volleyball-2026-10-31-florida-international-wku",
+      "sport": "volleyball",
+      "date": "2026-10-31T16:00:00.000Z",
+      "homeTeamId": "florida-international",
+      "awayTeamId": "wku",
+      "status": "final",
+      "score": {
+        "home": 0,
+        "away": 3
+      },
+      "periods": null,
+      "venue": "Ocean Bank Convocation Center",
+      "broadcast": "ESPN+",
+      "conferenceGame": true,
+      "prov": {
+        "source": "espn",
+        "fetchedAt": "2026-12-06T16:32:03.602Z"
+      }
+    },
+    "volleyball-2026-11-06-wku-liberty": {
+      "id": "volleyball-2026-11-06-wku-liberty",
+      "sport": "volleyball",
+      "date": "2026-11-07T00:00:00.000Z",
+      "homeTeamId": "wku",
+      "awayTeamId": "liberty",
+      "status": "final",
+      "score": {
+        "home": 3,
+        "away": 0
+      },
+      "periods": null,
+      "venue": "E.A. Diddle Arena",
+      "broadcast": "ESPN+",
+      "conferenceGame": true,
+      "prov": {
+        "source": "espn",
+        "fetchedAt": "2026-12-06T16:32:03.602Z"
+      }
+    },
+    "volleyball-2026-11-07-wku-liberty": {
+      "id": "volleyball-2026-11-07-wku-liberty",
+      "sport": "volleyball",
+      "date": "2026-11-07T19:00:00.000Z",
+      "homeTeamId": "wku",
+      "awayTeamId": "liberty",
+      "status": "final",
+      "score": {
+        "home": 3,
+        "away": 0
+      },
+      "periods": null,
+      "venue": "E.A. Diddle Arena",
+      "broadcast": "ESPN+",
+      "conferenceGame": true,
+      "prov": {
+        "source": "espn",
+        "fetchedAt": "2026-12-06T16:32:03.602Z"
+      }
+    },
+    "volleyball-2026-11-12-sam-houston-wku": {
+      "id": "volleyball-2026-11-12-sam-houston-wku",
+      "sport": "volleyball",
+      "date": "2026-11-13T00:00:00.000Z",
+      "homeTeamId": "sam-houston",
+      "awayTeamId": "wku",
+      "status": "final",
+      "score": {
+        "home": 1,
+        "away": 3
+      },
+      "periods": null,
+      "venue": "Bernard G. Johnson Coliseum",
+      "broadcast": "ESPN+",
+      "conferenceGame": true,
+      "prov": {
+        "source": "espn",
+        "fetchedAt": "2026-12-06T16:32:03.602Z"
+      }
+    },
+    "volleyball-2026-11-13-sam-houston-wku": {
+      "id": "volleyball-2026-11-13-sam-houston-wku",
+      "sport": "volleyball",
+      "date": "2026-11-13T19:00:00.000Z",
+      "homeTeamId": "sam-houston",
+      "awayTeamId": "wku",
+      "status": "final",
+      "score": {
+        "home": 0,
+        "away": 3
+      },
+      "periods": null,
+      "venue": "Bernard G. Johnson Coliseum",
+      "broadcast": "ESPN+",
+      "conferenceGame": true,
+      "prov": {
+        "source": "espn",
+        "fetchedAt": "2026-12-06T16:32:03.602Z"
+      }
+    },
+    "volleyball-2026-11-20-wku-florida-international": {
+      "id": "volleyball-2026-11-20-wku-florida-international",
+      "sport": "volleyball",
+      "date": "2026-11-20T18:00:00.000Z",
+      "homeTeamId": "wku",
+      "awayTeamId": "florida-international",
+      "status": "final",
+      "score": {
+        "home": 3,
+        "away": 1
+      },
+      "periods": null,
+      "venue": "E.A. Diddle Arena",
+      "broadcast": "ESPN+",
+      "conferenceGame": true,
+      "prov": {
+        "source": "espn",
+        "fetchedAt": "2026-12-06T16:32:03.602Z"
+      }
+    },
+    "volleyball-2026-11-21-wku-new-mexico-state": {
+      "id": "volleyball-2026-11-21-wku-new-mexico-state",
+      "sport": "volleyball",
+      "date": "2026-11-21T18:00:00.000Z",
+      "homeTeamId": "wku",
+      "awayTeamId": "new-mexico-state",
+      "status": "final",
+      "score": {
+        "home": 3,
+        "away": 0
+      },
+      "periods": null,
+      "venue": "E.A. Diddle Arena",
+      "broadcast": "ESPN+",
+      "conferenceGame": true,
+      "prov": {
+        "source": "espn",
+        "fetchedAt": "2026-12-06T16:32:03.602Z"
+      }
+    },
+    "volleyball-2026-11-22-wku-liberty": {
+      "id": "volleyball-2026-11-22-wku-liberty",
+      "sport": "volleyball",
+      "date": "2026-11-22T18:00:00.000Z",
+      "homeTeamId": "wku",
+      "awayTeamId": "liberty",
+      "status": "final",
+      "score": {
+        "home": 3,
+        "away": 0
+      },
+      "periods": null,
+      "venue": "E.A. Diddle Arena",
+      "broadcast": "ESPN+",
+      "conferenceGame": true,
+      "prov": {
+        "source": "espn",
+        "fetchedAt": "2026-12-06T16:32:03.602Z"
+      }
+    },
+    "volleyball-2026-12-04-wku-yale": {
+      "id": "volleyball-2026-12-04-wku-yale",
+      "sport": "volleyball",
+      "date": "2026-12-04T22:00:00.000Z",
+      "homeTeamId": "wku",
+      "awayTeamId": "yale",
+      "status": "final",
+      "score": {
+        "home": 1,
+        "away": 3
+      },
+      "periods": [
+        {
+          "home": 21,
+          "away": 25
+        },
+        {
+          "home": 25,
+          "away": 23
+        },
+        {
+          "home": 17,
+          "away": 25
+        },
+        {
+          "home": 27,
+          "away": 29
+        }
+      ],
+      "venue": "Rec Hall",
+      "broadcast": null,
+      "conferenceGame": false,
+      "prov": {
+        "source": "espn",
+        "fetchedAt": "2026-12-06T16:32:03.602Z"
+      }
+    },
+    "wsoccer-2026-11-13-liberty-wku": {
+      "id": "wsoccer-2026-11-13-liberty-wku",
+      "sport": "wsoccer",
+      "date": "2026-11-13T17:00:00.000Z",
+      "homeTeamId": "liberty",
+      "awayTeamId": "wku",
+      "status": "final",
+      "score": {
+        "home": 3,
+        "away": 1
+      },
+      "periods": null,
+      "venue": "Stuart & Suzanne Grant Stadium",
+      "broadcast": "ESPN+",
+      "conferenceGame": true,
+      "prov": {
+        "source": "espn",
+        "fetchedAt": "2026-12-06T16:32:03.602Z"
+      }
+    },
+    "wsoccer-2026-11-10-wku-delaware": {
+      "id": "wsoccer-2026-11-10-wku-delaware",
+      "sport": "wsoccer",
+      "date": "2026-11-10T21:00:00.000Z",
+      "homeTeamId": "wku",
+      "awayTeamId": "delaware",
+      "status": "final",
+      "score": {
+        "home": 2,
+        "away": 1
+      },
+      "periods": null,
+      "venue": "Stuart & Suzanne Grant Stadium",
+      "broadcast": "ESPN+",
+      "conferenceGame": true,
+      "prov": {
+        "source": "espn",
+        "fetchedAt": "2026-12-06T16:32:03.602Z"
+      }
+    },
+    "wsoccer-2026-11-08-wku-kennesaw-state": {
+      "id": "wsoccer-2026-11-08-wku-kennesaw-state",
+      "sport": "wsoccer",
+      "date": "2026-11-08T16:00:00.000Z",
+      "homeTeamId": "wku",
+      "awayTeamId": "kennesaw-state",
+      "status": "final",
+      "score": {
+        "home": 1,
+        "away": 0
+      },
+      "periods": null,
+      "venue": "Stuart & Suzanne Grant Stadium",
+      "broadcast": "ESPN+",
+      "conferenceGame": true,
+      "prov": {
+        "source": "espn",
+        "fetchedAt": "2026-12-06T16:32:03.602Z"
+      }
+    },
+    "wsoccer-2026-11-01-middle-tennessee-wku": {
+      "id": "wsoccer-2026-11-01-middle-tennessee-wku",
+      "sport": "wsoccer",
+      "date": "2026-11-01T23:00:00.000Z",
+      "homeTeamId": "middle-tennessee",
+      "awayTeamId": "wku",
+      "status": "final",
+      "score": {
+        "home": 1,
+        "away": 3
+      },
+      "periods": null,
+      "venue": "Dean A. Hayes Track & Soccer Stadium",
+      "broadcast": "ESPN+",
+      "conferenceGame": true,
+      "prov": {
+        "source": "espn",
+        "fetchedAt": "2026-12-06T16:32:03.602Z"
+      }
+    },
+    "wsoccer-2026-10-25-wku-new-mexico-state": {
+      "id": "wsoccer-2026-10-25-wku-new-mexico-state",
+      "sport": "wsoccer",
+      "date": "2026-10-25T18:00:00.000Z",
+      "homeTeamId": "wku",
+      "awayTeamId": "new-mexico-state",
+      "status": "final",
+      "score": {
+        "home": 2,
+        "away": 1
+      },
+      "periods": null,
+      "venue": "WKU Soccer Complex",
+      "broadcast": "ESPN+",
+      "conferenceGame": true,
+      "prov": {
+        "source": "espn",
+        "fetchedAt": "2026-12-06T16:32:03.602Z"
+      }
+    },
+    "wsoccer-2026-10-22-wku-jacksonville-state": {
+      "id": "wsoccer-2026-10-22-wku-jacksonville-state",
+      "sport": "wsoccer",
+      "date": "2026-10-22T23:00:00.000Z",
+      "homeTeamId": "wku",
+      "awayTeamId": "jacksonville-state",
+      "status": "final",
+      "score": {
+        "home": 7,
+        "away": 1
+      },
+      "periods": null,
+      "venue": "WKU Soccer Complex",
+      "broadcast": "ESPN+",
+      "conferenceGame": true,
+      "prov": {
+        "source": "espn",
+        "fetchedAt": "2026-12-06T16:32:03.602Z"
+      }
+    },
+    "wsoccer-2026-10-18-florida-international-wku": {
+      "id": "wsoccer-2026-10-18-florida-international-wku",
+      "sport": "wsoccer",
+      "date": "2026-10-18T17:00:00.000Z",
+      "homeTeamId": "florida-international",
+      "awayTeamId": "wku",
+      "status": "final",
+      "score": {
+        "home": 1,
+        "away": 1
+      },
+      "periods": null,
+      "venue": "Leyva Family Field at FIU Soccer Stadium",
+      "broadcast": "ESPN+",
+      "conferenceGame": true,
+      "prov": {
+        "source": "espn",
+        "fetchedAt": "2026-12-06T16:32:03.602Z"
+      }
+    },
+    "wsoccer-2026-10-11-delaware-wku": {
+      "id": "wsoccer-2026-10-11-delaware-wku",
+      "sport": "wsoccer",
+      "date": "2026-10-11T17:00:00.000Z",
+      "homeTeamId": "delaware",
+      "awayTeamId": "wku",
+      "status": "final",
+      "score": {
+        "home": 2,
+        "away": 2
+      },
+      "periods": null,
+      "venue": "Stuart & Suzanne Grant Stadium",
+      "broadcast": "ESPN+",
+      "conferenceGame": true,
+      "prov": {
+        "source": "espn",
+        "fetchedAt": "2026-12-06T16:32:03.602Z"
+      }
+    }
+  },
+  "records": [
+    {
+      "teamId": "uab",
+      "sport": "mbb",
+      "overall": {
+        "wins": 6,
+        "losses": 4,
+        "ties": null
+      },
+      "conference": {
+        "wins": 0,
+        "losses": 0,
+        "ties": null
+      },
+      "home": {
+        "wins": 4,
+        "losses": 1,
+        "ties": null
+      },
+      "away": {
+        "wins": 1,
+        "losses": 1,
+        "ties": null
+      },
+      "streak": "W1",
+      "prov": {
+        "source": "espn",
+        "fetchedAt": "2026-12-06T16:32:03.602Z"
+      }
+    },
+    {
+      "teamId": "george-washington",
+      "sport": "mbb",
+      "overall": {
+        "wins": 8,
+        "losses": 2,
+        "ties": null
+      },
+      "conference": {
+        "wins": 0,
+        "losses": 0,
+        "ties": null
+      },
+      "home": {
+        "wins": 8,
+        "losses": 0,
+        "ties": null
+      },
+      "away": {
+        "wins": 0,
+        "losses": 0,
+        "ties": null
+      },
+      "streak": "W3",
+      "prov": {
+        "source": "espn",
+        "fetchedAt": "2026-12-06T16:32:03.602Z"
+      }
+    },
+    {
+      "teamId": "delaware",
+      "sport": "mbb",
+      "overall": {
+        "wins": 6,
+        "losses": 4,
+        "ties": null
+      },
+      "conference": {
+        "wins": 0,
+        "losses": 0,
+        "ties": null
+      },
+      "home": {
+        "wins": 5,
+        "losses": 1,
+        "ties": null
+      },
+      "away": {
+        "wins": 1,
+        "losses": 3,
+        "ties": null
+      },
+      "streak": "W2",
+      "prov": {
+        "source": "espn",
+        "fetchedAt": "2026-12-06T16:32:03.602Z"
+      }
+    },
+    {
+      "teamId": "jacksonville-state",
+      "sport": "mbb",
+      "overall": {
+        "wins": 5,
+        "losses": 5,
+        "ties": null
+      },
+      "conference": {
+        "wins": 0,
+        "losses": 0,
+        "ties": null
+      },
+      "home": {
+        "wins": 4,
+        "losses": 0,
+        "ties": null
+      },
+      "away": {
+        "wins": 0,
+        "losses": 3,
+        "ties": null
+      },
+      "streak": "W1",
+      "prov": {
+        "source": "espn",
+        "fetchedAt": "2026-12-06T16:32:03.602Z"
+      }
+    },
+    {
+      "teamId": "wku",
+      "sport": "mbb",
+      "overall": {
+        "wins": 6,
+        "losses": 4,
+        "ties": null
+      },
+      "conference": {
+        "wins": 0,
+        "losses": 0,
+        "ties": null
+      },
+      "home": {
+        "wins": 4,
+        "losses": 0,
+        "ties": null
+      },
+      "away": {
+        "wins": 0,
+        "losses": 4,
+        "ties": null
+      },
+      "streak": "L1",
+      "prov": {
+        "source": "espn",
+        "fetchedAt": "2026-12-06T16:32:03.602Z"
+      }
+    },
+    {
+      "teamId": "new-mexico-state",
+      "sport": "mbb",
+      "overall": {
+        "wins": 2,
+        "losses": 7,
+        "ties": null
+      },
+      "conference": {
+        "wins": 0,
+        "losses": 0,
+        "ties": null
+      },
+      "home": {
+        "wins": 2,
+        "losses": 1,
+        "ties": null
+      },
+      "away": {
+        "wins": 0,
+        "losses": 3,
+        "ties": null
+      },
+      "streak": "L1",
+      "prov": {
+        "source": "espn",
+        "fetchedAt": "2026-12-06T16:32:03.602Z"
+      }
+    },
+    {
+      "teamId": "tulsa",
+      "sport": "mbb",
+      "overall": {
+        "wins": 6,
+        "losses": 3,
+        "ties": null
+      },
+      "conference": {
+        "wins": 0,
+        "losses": 0,
+        "ties": null
+      },
+      "home": {
+        "wins": 6,
+        "losses": 0,
+        "ties": null
+      },
+      "away": {
+        "wins": 0,
+        "losses": 0,
+        "ties": null
+      },
+      "streak": "W2",
+      "prov": {
+        "source": "espn",
+        "fetchedAt": "2026-12-06T16:32:03.602Z"
+      }
+    },
+    {
+      "teamId": "richmond",
+      "sport": "mbb",
+      "overall": {
+        "wins": 7,
+        "losses": 4,
+        "ties": null
+      },
+      "conference": {
+        "wins": 0,
+        "losses": 0,
+        "ties": null
+      },
+      "home": {
+        "wins": 4,
+        "losses": 0,
+        "ties": null
+      },
+      "away": {
+        "wins": 1,
+        "losses": 3,
+        "ties": null
+      },
+      "streak": "L1",
+      "prov": {
+        "source": "espn",
+        "fetchedAt": "2026-12-06T16:32:03.602Z"
+      }
+    },
+    {
+      "teamId": "lipscomb",
+      "sport": "mbb",
+      "overall": {
+        "wins": 5,
+        "losses": 7,
+        "ties": null
+      },
+      "conference": {
+        "wins": 0,
+        "losses": 0,
+        "ties": null
+      },
+      "home": {
+        "wins": 4,
+        "losses": 1,
+        "ties": null
+      },
+      "away": {
+        "wins": 1,
+        "losses": 6,
+        "ties": null
+      },
+      "streak": "W1",
+      "prov": {
+        "source": "espn",
+        "fetchedAt": "2026-12-06T16:32:03.602Z"
+      }
+    },
+    {
+      "teamId": "kennesaw-state",
+      "sport": "mbb",
+      "overall": {
+        "wins": 7,
+        "losses": 3,
+        "ties": null
+      },
+      "conference": {
+        "wins": 0,
+        "losses": 0,
+        "ties": null
+      },
+      "home": {
+        "wins": 6,
+        "losses": 0,
+        "ties": null
+      },
+      "away": {
+        "wins": 1,
+        "losses": 1,
+        "ties": null
+      },
+      "streak": "W2",
+      "prov": {
+        "source": "espn",
+        "fetchedAt": "2026-12-06T16:32:03.602Z"
+      }
+    },
+    {
+      "teamId": "evansville",
+      "sport": "mbb",
+      "overall": {
+        "wins": 5,
+        "losses": 4,
+        "ties": null
+      },
+      "conference": {
+        "wins": 0,
+        "losses": 0,
+        "ties": null
+      },
+      "home": {
+        "wins": 5,
+        "losses": 1,
+        "ties": null
+      },
+      "away": {
+        "wins": 0,
+        "losses": 3,
+        "ties": null
+      },
+      "streak": "W2",
+      "prov": {
+        "source": "espn",
+        "fetchedAt": "2026-12-06T16:32:03.602Z"
+      }
+    },
+    {
+      "teamId": "illinois",
+      "sport": "mbb",
+      "overall": {
+        "wins": 8,
+        "losses": 1,
+        "ties": null
+      },
+      "conference": {
+        "wins": 0,
+        "losses": 0,
+        "ties": null
+      },
+      "home": {
+        "wins": 6,
+        "losses": 0,
+        "ties": null
+      },
+      "away": {
+        "wins": 1,
+        "losses": 1,
+        "ties": null
+      },
+      "streak": "W6",
+      "prov": {
+        "source": "espn",
+        "fetchedAt": "2026-12-06T16:32:03.602Z"
+      }
+    },
+    {
+      "teamId": "belmont",
+      "sport": "mbb",
+      "overall": {
+        "wins": 6,
+        "losses": 4,
+        "ties": null
+      },
+      "conference": {
+        "wins": 0,
+        "losses": 0,
+        "ties": null
+      },
+      "home": {
+        "wins": 5,
+        "losses": 0,
+        "ties": null
+      },
+      "away": {
+        "wins": 0,
+        "losses": 2,
+        "ties": null
+      },
+      "streak": "W1",
+      "prov": {
+        "source": "espn",
+        "fetchedAt": "2026-12-06T16:32:03.602Z"
+      }
+    },
+    {
+      "teamId": "florida-international",
+      "sport": "mbb",
+      "overall": {
+        "wins": 6,
+        "losses": 3,
+        "ties": null
+      },
+      "conference": {
+        "wins": 0,
+        "losses": 0,
+        "ties": null
+      },
+      "home": {
+        "wins": 4,
+        "losses": 2,
+        "ties": null
+      },
+      "away": {
+        "wins": 2,
+        "losses": 1,
+        "ties": null
+      },
+      "streak": "W1",
+      "prov": {
+        "source": "espn",
+        "fetchedAt": "2026-12-06T16:32:03.602Z"
+      }
+    },
+    {
+      "teamId": "liberty",
+      "sport": "mbb",
+      "overall": {
+        "wins": 6,
+        "losses": 4,
+        "ties": null
+      },
+      "conference": {
+        "wins": 0,
+        "losses": 0,
+        "ties": null
+      },
+      "home": {
+        "wins": 3,
+        "losses": 0,
+        "ties": null
+      },
+      "away": {
+        "wins": 0,
+        "losses": 1,
+        "ties": null
+      },
+      "streak": "W1",
+      "prov": {
+        "source": "espn",
+        "fetchedAt": "2026-12-06T16:32:03.602Z"
+      }
+    },
+    {
+      "teamId": "middle-tennessee",
+      "sport": "mbb",
+      "overall": {
+        "wins": 7,
+        "losses": 4,
+        "ties": null
+      },
+      "conference": {
+        "wins": 0,
+        "losses": 0,
+        "ties": null
+      },
+      "home": {
+        "wins": 4,
+        "losses": 1,
+        "ties": null
+      },
+      "away": {
+        "wins": 1,
+        "losses": 2,
+        "ties": null
+      },
+      "streak": "L2",
+      "prov": {
+        "source": "espn",
+        "fetchedAt": "2026-12-06T16:32:03.602Z"
+      }
+    },
+    {
+      "teamId": "morehead-state",
+      "sport": "mbb",
+      "overall": {
+        "wins": 4,
+        "losses": 7,
+        "ties": null
+      },
+      "conference": {
+        "wins": 0,
+        "losses": 0,
+        "ties": null
+      },
+      "home": {
+        "wins": 4,
+        "losses": 1,
+        "ties": null
+      },
+      "away": {
+        "wins": 0,
+        "losses": 5,
+        "ties": null
+      },
+      "streak": "W1",
+      "prov": {
+        "source": "espn",
+        "fetchedAt": "2026-12-06T16:32:03.602Z"
+      }
+    },
+    {
+      "teamId": "sam-houston",
+      "sport": "mbb",
+      "overall": {
+        "wins": 4,
+        "losses": 5,
+        "ties": null
+      },
+      "conference": {
+        "wins": 0,
+        "losses": 0,
+        "ties": null
+      },
+      "home": {
+        "wins": 3,
+        "losses": 0,
+        "ties": null
+      },
+      "away": {
+        "wins": 1,
+        "losses": 5,
+        "ties": null
+      },
+      "streak": "L1",
+      "prov": {
+        "source": "espn",
+        "fetchedAt": "2026-12-06T16:32:03.602Z"
+      }
+    },
+    {
+      "teamId": "missouri-state",
+      "sport": "mbb",
+      "overall": {
+        "wins": 5,
+        "losses": 3,
+        "ties": null
+      },
+      "conference": {
+        "wins": 0,
+        "losses": 0,
+        "ties": null
+      },
+      "home": {
+        "wins": 5,
+        "losses": 1,
+        "ties": null
+      },
+      "away": {
+        "wins": 0,
+        "losses": 2,
+        "ties": null
+      },
+      "streak": "L3",
+      "prov": {
+        "source": "espn",
+        "fetchedAt": "2026-12-06T16:32:03.602Z"
+      }
+    },
+    {
+      "teamId": "tennessee-tech",
+      "sport": "mbb",
+      "overall": {
+        "wins": 9,
+        "losses": 2,
+        "ties": null
+      },
+      "conference": {
+        "wins": 1,
+        "losses": 0,
+        "ties": null
+      },
+      "home": {
+        "wins": 6,
+        "losses": 0,
+        "ties": null
+      },
+      "away": {
+        "wins": 3,
+        "losses": 2,
+        "ties": null
+      },
+      "streak": "W7",
+      "prov": {
+        "source": "espn",
+        "fetchedAt": "2026-12-06T16:32:03.602Z"
+      }
+    },
+    {
+      "teamId": "tulane",
+      "sport": "mbb",
+      "overall": {
+        "wins": 4,
+        "losses": 5,
+        "ties": null
+      },
+      "conference": {
+        "wins": 0,
+        "losses": 0,
+        "ties": null
+      },
+      "home": {
+        "wins": 3,
+        "losses": 1,
+        "ties": null
+      },
+      "away": {
+        "wins": 1,
+        "losses": 2,
+        "ties": null
+      },
+      "streak": "W2",
+      "prov": {
+        "source": "espn",
+        "fetchedAt": "2026-12-06T16:32:03.602Z"
+      }
+    },
+    {
+      "teamId": "yale",
+      "sport": "wbb",
+      "overall": {
+        "wins": 7,
+        "losses": 3,
+        "ties": null
+      },
+      "conference": {
+        "wins": 0,
+        "losses": 0,
+        "ties": null
+      },
+      "home": {
+        "wins": 5,
+        "losses": 1,
+        "ties": null
+      },
+      "away": {
+        "wins": 2,
+        "losses": 2,
+        "ties": null
+      },
+      "streak": "L1",
+      "prov": {
+        "source": "espn",
+        "fetchedAt": "2026-12-06T16:32:03.602Z"
+      }
+    },
+    {
+      "teamId": "delaware",
+      "sport": "wbb",
+      "overall": {
+        "wins": 3,
+        "losses": 6,
+        "ties": null
+      },
+      "conference": {
+        "wins": 0,
+        "losses": 0,
+        "ties": null
+      },
+      "home": {
+        "wins": 2,
+        "losses": 2,
+        "ties": null
+      },
+      "away": {
+        "wins": 0,
+        "losses": 4,
+        "ties": null
+      },
+      "streak": "L1",
+      "prov": {
+        "source": "espn",
+        "fetchedAt": "2026-12-06T16:32:03.602Z"
+      }
+    },
+    {
+      "teamId": "jacksonville-state",
+      "sport": "wbb",
+      "overall": {
+        "wins": 3,
+        "losses": 5,
+        "ties": null
+      },
+      "conference": {
+        "wins": 0,
+        "losses": 0,
+        "ties": null
+      },
+      "home": {
+        "wins": 2,
+        "losses": 1,
+        "ties": null
+      },
+      "away": {
+        "wins": 1,
+        "losses": 3,
+        "ties": null
+      },
+      "streak": "L3",
+      "prov": {
+        "source": "espn",
+        "fetchedAt": "2026-12-06T16:32:03.602Z"
+      }
+    },
+    {
+      "teamId": "southern-illinois",
+      "sport": "wbb",
+      "overall": {
+        "wins": 6,
+        "losses": 3,
+        "ties": null
+      },
+      "conference": {
+        "wins": 0,
+        "losses": 0,
+        "ties": null
+      },
+      "home": {
+        "wins": 2,
+        "losses": 1,
+        "ties": null
+      },
+      "away": {
+        "wins": 2,
+        "losses": 2,
+        "ties": null
+      },
+      "streak": "W6",
+      "prov": {
+        "source": "espn",
+        "fetchedAt": "2026-12-06T16:32:03.602Z"
+      }
+    },
+    {
+      "teamId": "wku",
+      "sport": "wbb",
+      "overall": {
+        "wins": 5,
+        "losses": 3,
+        "ties": null
+      },
+      "conference": {
+        "wins": 0,
+        "losses": 0,
+        "ties": null
+      },
+      "home": {
+        "wins": 3,
+        "losses": 1,
+        "ties": null
+      },
+      "away": {
+        "wins": 1,
+        "losses": 2,
+        "ties": null
+      },
+      "streak": "L1",
+      "prov": {
+        "source": "espn",
+        "fetchedAt": "2026-12-06T16:32:03.602Z"
+      }
+    },
+    {
+      "teamId": "holy-cross",
+      "sport": "wbb",
+      "overall": {
+        "wins": 4,
+        "losses": 4,
+        "ties": null
+      },
+      "conference": {
+        "wins": 0,
+        "losses": 0,
+        "ties": null
+      },
+      "home": {
+        "wins": 1,
+        "losses": 3,
+        "ties": null
+      },
+      "away": {
+        "wins": 3,
+        "losses": 1,
+        "ties": null
+      },
+      "streak": "W1",
+      "prov": {
+        "source": "espn",
+        "fetchedAt": "2026-12-06T16:32:03.602Z"
+      }
+    },
+    {
+      "teamId": "new-mexico-state",
+      "sport": "wbb",
+      "overall": {
+        "wins": 6,
+        "losses": 4,
+        "ties": null
+      },
+      "conference": {
+        "wins": 0,
+        "losses": 0,
+        "ties": null
+      },
+      "home": {
+        "wins": 4,
+        "losses": 1,
+        "ties": null
+      },
+      "away": {
+        "wins": 2,
+        "losses": 2,
+        "ties": null
+      },
+      "streak": "W2",
+      "prov": {
+        "source": "espn",
+        "fetchedAt": "2026-12-06T16:32:03.602Z"
+      }
+    },
+    {
+      "teamId": "miami-oh",
+      "sport": "wbb",
+      "overall": {
+        "wins": 7,
+        "losses": 1,
+        "ties": null
+      },
+      "conference": {
+        "wins": 0,
+        "losses": 0,
+        "ties": null
+      },
+      "home": {
+        "wins": 4,
+        "losses": 0,
+        "ties": null
+      },
+      "away": {
+        "wins": 2,
+        "losses": 0,
+        "ties": null
+      },
+      "streak": "L1",
+      "prov": {
+        "source": "espn",
+        "fetchedAt": "2026-12-06T16:32:03.602Z"
+      }
+    },
+    {
+      "teamId": "chattanooga",
+      "sport": "wbb",
+      "overall": {
+        "wins": 7,
+        "losses": 3,
+        "ties": null
+      },
+      "conference": {
+        "wins": 0,
+        "losses": 0,
+        "ties": null
+      },
+      "home": {
+        "wins": 3,
+        "losses": 1,
+        "ties": null
+      },
+      "away": {
+        "wins": 4,
+        "losses": 1,
+        "ties": null
+      },
+      "streak": "W3",
+      "prov": {
+        "source": "espn",
+        "fetchedAt": "2026-12-06T16:32:03.602Z"
+      }
+    },
+    {
+      "teamId": "vanderbilt",
+      "sport": "wbb",
+      "overall": {
+        "wins": 8,
+        "losses": 2,
+        "ties": null
+      },
+      "conference": {
+        "wins": 0,
+        "losses": 0,
+        "ties": null
+      },
+      "home": {
+        "wins": 6,
+        "losses": 1,
+        "ties": null
+      },
+      "away": {
+        "wins": 0,
+        "losses": 0,
+        "ties": null
+      },
+      "streak": "L1",
+      "prov": {
+        "source": "espn",
+        "fetchedAt": "2026-12-06T16:32:03.602Z"
+      }
+    },
+    {
+      "teamId": "kennesaw-state",
+      "sport": "wbb",
+      "overall": {
+        "wins": 4,
+        "losses": 5,
+        "ties": null
+      },
+      "conference": {
+        "wins": 0,
+        "losses": 0,
+        "ties": null
+      },
+      "home": {
+        "wins": 4,
+        "losses": 1,
+        "ties": null
+      },
+      "away": {
+        "wins": 0,
+        "losses": 4,
+        "ties": null
+      },
+      "streak": "L2",
+      "prov": {
+        "source": "espn",
+        "fetchedAt": "2026-12-06T16:32:03.602Z"
+      }
+    },
+    {
+      "teamId": "evansville",
+      "sport": "wbb",
+      "overall": {
+        "wins": 1,
+        "losses": 8,
+        "ties": null
+      },
+      "conference": {
+        "wins": 0,
+        "losses": 0,
+        "ties": null
+      },
+      "home": {
+        "wins": 1,
+        "losses": 2,
+        "ties": null
+      },
+      "away": {
+        "wins": 0,
+        "losses": 6,
+        "ties": null
+      },
+      "streak": "L3",
+      "prov": {
+        "source": "espn",
+        "fetchedAt": "2026-12-06T16:32:03.602Z"
+      }
+    },
+    {
+      "teamId": "campbell",
+      "sport": "wbb",
+      "overall": {
+        "wins": 2,
+        "losses": 8,
+        "ties": null
+      },
+      "conference": {
+        "wins": 0,
+        "losses": 0,
+        "ties": null
+      },
+      "home": {
+        "wins": 2,
+        "losses": 4,
+        "ties": null
+      },
+      "away": {
+        "wins": 0,
+        "losses": 4,
+        "ties": null
+      },
+      "streak": "W1",
+      "prov": {
+        "source": "espn",
+        "fetchedAt": "2026-12-06T16:32:03.602Z"
+      }
+    },
+    {
+      "teamId": "florida-atlantic",
+      "sport": "wbb",
+      "overall": {
+        "wins": 4,
+        "losses": 5,
+        "ties": null
+      },
+      "conference": {
+        "wins": 0,
+        "losses": 0,
+        "ties": null
+      },
+      "home": {
+        "wins": 3,
+        "losses": 1,
+        "ties": null
+      },
+      "away": {
+        "wins": 1,
+        "losses": 3,
+        "ties": null
+      },
+      "streak": "W2",
+      "prov": {
+        "source": "espn",
+        "fetchedAt": "2026-12-06T16:32:03.602Z"
+      }
+    },
+    {
+      "teamId": "florida-international",
+      "sport": "wbb",
+      "overall": {
+        "wins": 2,
+        "losses": 5,
+        "ties": null
+      },
+      "conference": {
+        "wins": 0,
+        "losses": 0,
+        "ties": null
+      },
+      "home": {
+        "wins": 2,
+        "losses": 3,
+        "ties": null
+      },
+      "away": {
+        "wins": 0,
+        "losses": 2,
+        "ties": null
+      },
+      "streak": "L1",
+      "prov": {
+        "source": "espn",
+        "fetchedAt": "2026-12-06T16:32:03.602Z"
+      }
+    },
+    {
+      "teamId": "liberty",
+      "sport": "wbb",
+      "overall": {
+        "wins": 5,
+        "losses": 4,
+        "ties": null
+      },
+      "conference": {
+        "wins": 0,
+        "losses": 0,
+        "ties": null
+      },
+      "home": {
+        "wins": 2,
+        "losses": 1,
+        "ties": null
+      },
+      "away": {
+        "wins": 2,
+        "losses": 3,
+        "ties": null
+      },
+      "streak": "L1",
+      "prov": {
+        "source": "espn",
+        "fetchedAt": "2026-12-06T16:32:03.602Z"
+      }
+    },
+    {
+      "teamId": "middle-tennessee",
+      "sport": "wbb",
+      "overall": {
+        "wins": 6,
+        "losses": 3,
+        "ties": null
+      },
+      "conference": {
+        "wins": 0,
+        "losses": 0,
+        "ties": null
+      },
+      "home": {
+        "wins": 4,
+        "losses": 0,
+        "ties": null
+      },
+      "away": {
+        "wins": 0,
+        "losses": 3,
+        "ties": null
+      },
+      "streak": "W4",
+      "prov": {
+        "source": "espn",
+        "fetchedAt": "2026-12-06T16:32:03.602Z"
+      }
+    },
+    {
+      "teamId": "morehead-state",
+      "sport": "wbb",
+      "overall": {
+        "wins": 1,
+        "losses": 9,
+        "ties": null
+      },
+      "conference": {
+        "wins": 0,
+        "losses": 0,
+        "ties": null
+      },
+      "home": {
+        "wins": 1,
+        "losses": 3,
+        "ties": null
+      },
+      "away": {
+        "wins": 0,
+        "losses": 4,
+        "ties": null
+      },
+      "streak": "L4",
+      "prov": {
+        "source": "espn",
+        "fetchedAt": "2026-12-06T16:32:03.602Z"
+      }
+    },
+    {
+      "teamId": "sam-houston",
+      "sport": "wbb",
+      "overall": {
+        "wins": 5,
+        "losses": 2,
+        "ties": null
+      },
+      "conference": {
+        "wins": 0,
+        "losses": 0,
+        "ties": null
+      },
+      "home": {
+        "wins": 4,
+        "losses": 0,
+        "ties": null
+      },
+      "away": {
+        "wins": 1,
+        "losses": 2,
+        "ties": null
+      },
+      "streak": "W3",
+      "prov": {
+        "source": "espn",
+        "fetchedAt": "2026-12-06T16:32:03.602Z"
+      }
+    },
+    {
+      "teamId": "missouri-state",
+      "sport": "wbb",
+      "overall": {
+        "wins": 6,
+        "losses": 3,
+        "ties": null
+      },
+      "conference": {
+        "wins": 0,
+        "losses": 0,
+        "ties": null
+      },
+      "home": {
+        "wins": 1,
+        "losses": 1,
+        "ties": null
+      },
+      "away": {
+        "wins": 3,
+        "losses": 1,
+        "ties": null
+      },
+      "streak": "L1",
+      "prov": {
+        "source": "espn",
+        "fetchedAt": "2026-12-06T16:32:03.602Z"
+      }
+    },
+    {
+      "teamId": "delaware",
+      "sport": "football",
+      "overall": {
+        "wins": 6,
+        "losses": 6,
+        "ties": null
+      },
+      "conference": null,
+      "home": null,
+      "away": null,
+      "streak": "L1",
+      "prov": {
+        "source": "espn",
+        "fetchedAt": "2026-12-06T16:32:03.602Z"
+      }
+    },
+    {
+      "teamId": "jacksonville-state",
+      "sport": "football",
+      "overall": {
+        "wins": 10,
+        "losses": 3,
+        "ties": null
+      },
+      "conference": null,
+      "home": null,
+      "away": null,
+      "streak": "W3",
+      "prov": {
+        "source": "espn",
+        "fetchedAt": "2026-12-06T16:32:03.602Z"
+      }
+    },
+    {
+      "teamId": "georgia",
+      "sport": "football",
+      "overall": {
+        "wins": 12,
+        "losses": 1,
+        "ties": null
+      },
+      "conference": null,
+      "home": null,
+      "away": null,
+      "streak": "W6",
+      "prov": {
+        "source": "espn",
+        "fetchedAt": "2026-12-06T16:32:03.602Z"
+      }
+    },
+    {
+      "teamId": "indiana",
+      "sport": "football",
+      "overall": {
+        "wins": 11,
+        "losses": 2,
+        "ties": null
+      },
+      "conference": null,
+      "home": null,
+      "away": null,
+      "streak": "W2",
+      "prov": {
+        "source": "espn",
+        "fetchedAt": "2026-12-06T16:32:03.602Z"
+      }
+    },
+    {
+      "teamId": "wku",
+      "sport": "football",
+      "overall": {
+        "wins": 4,
+        "losses": 8,
+        "ties": null
+      },
+      "conference": null,
+      "home": null,
+      "away": null,
+      "streak": "L2",
+      "prov": {
+        "source": "espn",
+        "fetchedAt": "2026-12-06T16:32:03.602Z"
+      }
+    },
+    {
+      "teamId": "new-mexico-state",
+      "sport": "football",
+      "overall": {
+        "wins": 3,
+        "losses": 9,
+        "ties": null
+      },
+      "conference": null,
+      "home": null,
+      "away": null,
+      "streak": "L5",
+      "prov": {
+        "source": "espn",
+        "fetchedAt": "2026-12-06T16:32:03.602Z"
+      }
+    },
+    {
+      "teamId": "kennesaw-state",
+      "sport": "football",
+      "overall": {
+        "wins": 6,
+        "losses": 6,
+        "ties": null
+      },
+      "conference": null,
+      "home": null,
+      "away": null,
+      "streak": "W5",
+      "prov": {
+        "source": "espn",
+        "fetchedAt": "2026-12-06T16:32:03.602Z"
+      }
+    },
+    {
+      "teamId": "florida-international",
+      "sport": "football",
+      "overall": {
+        "wins": 5,
+        "losses": 7,
+        "ties": null
+      },
+      "conference": null,
+      "home": null,
+      "away": null,
+      "streak": "W1",
+      "prov": {
+        "source": "espn",
+        "fetchedAt": "2026-12-06T16:32:03.602Z"
+      }
+    },
+    {
+      "teamId": "liberty",
+      "sport": "football",
+      "overall": {
+        "wins": 11,
+        "losses": 2,
+        "ties": null
+      },
+      "conference": null,
+      "home": null,
+      "away": null,
+      "streak": "L1",
+      "prov": {
+        "source": "espn",
+        "fetchedAt": "2026-12-06T16:32:03.602Z"
+      }
+    },
+    {
+      "teamId": "mercyhurst",
+      "sport": "football",
+      "overall": {
+        "wins": 2,
+        "losses": 10,
+        "ties": null
+      },
+      "conference": null,
+      "home": null,
+      "away": null,
+      "streak": "W1",
+      "prov": {
+        "source": "espn",
+        "fetchedAt": "2026-12-06T16:32:03.602Z"
+      }
+    },
+    {
+      "teamId": "middle-tennessee",
+      "sport": "football",
+      "overall": {
+        "wins": 7,
+        "losses": 5,
+        "ties": null
+      },
+      "conference": null,
+      "home": null,
+      "away": null,
+      "streak": "W2",
+      "prov": {
+        "source": "espn",
+        "fetchedAt": "2026-12-06T16:32:03.602Z"
+      }
+    },
+    {
+      "teamId": "nevada",
+      "sport": "football",
+      "overall": {
+        "wins": 5,
+        "losses": 7,
+        "ties": null
+      },
+      "conference": null,
+      "home": null,
+      "away": null,
+      "streak": "L1",
+      "prov": {
+        "source": "espn",
+        "fetchedAt": "2026-12-06T16:32:03.602Z"
+      }
+    },
+    {
+      "teamId": "sam-houston",
+      "sport": "football",
+      "overall": {
+        "wins": 1,
+        "losses": 11,
+        "ties": null
+      },
+      "conference": null,
+      "home": null,
+      "away": null,
+      "streak": "L9",
+      "prov": {
+        "source": "espn",
+        "fetchedAt": "2026-12-06T16:32:03.602Z"
+      }
+    },
+    {
+      "teamId": "missouri-state",
+      "sport": "football",
+      "overall": {
+        "wins": 4,
+        "losses": 8,
+        "ties": null
+      },
+      "conference": null,
+      "home": null,
+      "away": null,
+      "streak": "L2",
+      "prov": {
+        "source": "espn",
+        "fetchedAt": "2026-12-06T16:32:03.602Z"
+      }
+    },
+    {
+      "teamId": "yale",
+      "sport": "volleyball",
+      "overall": {
+        "wins": 19,
+        "losses": 5,
+        "ties": null
+      },
+      "conference": null,
+      "home": {
+        "wins": 9,
+        "losses": 1,
+        "ties": null
+      },
+      "away": {
+        "wins": 7,
+        "losses": 4,
+        "ties": null
+      },
+      "streak": null,
+      "prov": {
+        "source": "espn",
+        "fetchedAt": "2026-12-06T16:32:03.602Z"
+      }
+    },
+    {
+      "teamId": "delaware",
+      "sport": "volleyball",
+      "overall": {
+        "wins": 8,
+        "losses": 18,
+        "ties": null
+      },
+      "conference": null,
+      "home": {
+        "wins": 5,
+        "losses": 7,
+        "ties": null
+      },
+      "away": {
+        "wins": 1,
+        "losses": 9,
+        "ties": null
+      },
+      "streak": null,
+      "prov": {
+        "source": "espn",
+        "fetchedAt": "2026-12-06T16:32:03.602Z"
+      }
+    },
+    {
+      "teamId": "jacksonville-state",
+      "sport": "volleyball",
+      "overall": {
+        "wins": 3,
+        "losses": 25,
+        "ties": null
+      },
+      "conference": null,
+      "home": {
+        "wins": 1,
+        "losses": 10,
+        "ties": null
+      },
+      "away": {
+        "wins": 0,
+        "losses": 10,
+        "ties": null
+      },
+      "streak": null,
+      "prov": {
+        "source": "espn",
+        "fetchedAt": "2026-12-06T16:32:03.602Z"
+      }
+    },
+    {
+      "teamId": "louisville",
+      "sport": "volleyball",
+      "overall": {
+        "wins": 28,
+        "losses": 4,
+        "ties": null
+      },
+      "conference": null,
+      "home": {
+        "wins": 14,
+        "losses": 0,
+        "ties": null
+      },
+      "away": {
+        "wins": 10,
+        "losses": 3,
+        "ties": null
+      },
+      "streak": null,
+      "prov": {
+        "source": "espn",
+        "fetchedAt": "2026-12-06T16:32:03.602Z"
+      }
+    },
+    {
+      "teamId": "wku",
+      "sport": "volleyball",
+      "overall": {
+        "wins": 25,
+        "losses": 6,
+        "ties": null
+      },
+      "conference": null,
+      "home": {
+        "wins": 12,
+        "losses": 3,
+        "ties": null
+      },
+      "away": {
+        "wins": 11,
+        "losses": 0,
+        "ties": null
+      },
+      "streak": null,
+      "prov": {
+        "source": "espn",
+        "fetchedAt": "2026-12-06T16:32:03.602Z"
+      }
+    },
+    {
+      "teamId": "new-mexico-state",
+      "sport": "volleyball",
+      "overall": {
+        "wins": 17,
+        "losses": 14,
+        "ties": null
+      },
+      "conference": null,
+      "home": {
+        "wins": 7,
+        "losses": 6,
+        "ties": null
+      },
+      "away": {
+        "wins": 7,
+        "losses": 6,
+        "ties": null
+      },
+      "streak": null,
+      "prov": {
+        "source": "espn",
+        "fetchedAt": "2026-12-06T16:32:03.602Z"
+      }
+    },
+    {
+      "teamId": "oklahoma",
+      "sport": "volleyball",
+      "overall": {
+        "wins": 13,
+        "losses": 13,
+        "ties": null
+      },
+      "conference": null,
+      "home": {
+        "wins": 5,
+        "losses": 6,
+        "ties": null
+      },
+      "away": {
+        "wins": 5,
+        "losses": 6,
+        "ties": null
+      },
+      "streak": null,
+      "prov": {
+        "source": "espn",
+        "fetchedAt": "2026-12-06T16:32:03.602Z"
+      }
+    },
+    {
+      "teamId": "james-madison",
+      "sport": "volleyball",
+      "overall": {
+        "wins": 12,
+        "losses": 15,
+        "ties": null
+      },
+      "conference": null,
+      "home": {
+        "wins": 9,
+        "losses": 4,
+        "ties": null
+      },
+      "away": {
+        "wins": 3,
+        "losses": 7,
+        "ties": null
+      },
+      "streak": null,
+      "prov": {
+        "source": "espn",
+        "fetchedAt": "2026-12-06T16:32:03.602Z"
+      }
+    },
+    {
+      "teamId": "kennesaw-state",
+      "sport": "volleyball",
+      "overall": {
+        "wins": 13,
+        "losses": 16,
+        "ties": null
+      },
+      "conference": null,
+      "home": {
+        "wins": 4,
+        "losses": 6,
+        "ties": null
+      },
+      "away": {
+        "wins": 6,
+        "losses": 6,
+        "ties": null
+      },
+      "streak": null,
+      "prov": {
+        "source": "espn",
+        "fetchedAt": "2026-12-06T16:32:03.602Z"
+      }
+    },
+    {
+      "teamId": "ball-state",
+      "sport": "volleyball",
+      "overall": {
+        "wins": 20,
+        "losses": 8,
+        "ties": null
+      },
+      "conference": null,
+      "home": {
+        "wins": 7,
+        "losses": 3,
+        "ties": null
+      },
+      "away": {
+        "wins": 8,
+        "losses": 4,
+        "ties": null
+      },
+      "streak": null,
+      "prov": {
+        "source": "espn",
+        "fetchedAt": "2026-12-06T16:32:03.602Z"
+      }
+    },
+    {
+      "teamId": "dayton",
+      "sport": "volleyball",
+      "overall": {
+        "wins": 25,
+        "losses": 8,
+        "ties": null
+      },
+      "conference": null,
+      "home": {
+        "wins": 11,
+        "losses": 1,
+        "ties": null
+      },
+      "away": {
+        "wins": 9,
+        "losses": 4,
+        "ties": null
+      },
+      "streak": null,
+      "prov": {
+        "source": "espn",
+        "fetchedAt": "2026-12-06T16:32:03.602Z"
+      }
+    },
+    {
+      "teamId": "east-tennessee-state",
+      "sport": "volleyball",
+      "overall": {
+        "wins": 15,
+        "losses": 16,
+        "ties": null
+      },
+      "conference": null,
+      "home": {
+        "wins": 8,
+        "losses": 5,
+        "ties": null
+      },
+      "away": {
+        "wins": 5,
+        "losses": 7,
+        "ties": null
+      },
+      "streak": null,
+      "prov": {
+        "source": "espn",
+        "fetchedAt": "2026-12-06T16:32:03.602Z"
+      }
+    },
+    {
+      "teamId": "eastern-kentucky",
+      "sport": "volleyball",
+      "overall": {
+        "wins": 28,
+        "losses": 2,
+        "ties": null
+      },
+      "conference": null,
+      "home": {
+        "wins": 12,
+        "losses": 0,
+        "ties": null
+      },
+      "away": {
+        "wins": 9,
+        "losses": 1,
+        "ties": null
+      },
+      "streak": null,
+      "prov": {
+        "source": "espn",
+        "fetchedAt": "2026-12-06T16:32:03.602Z"
+      }
+    },
+    {
+      "teamId": "florida-international",
+      "sport": "volleyball",
+      "overall": {
+        "wins": 16,
+        "losses": 14,
+        "ties": null
+      },
+      "conference": null,
+      "home": {
+        "wins": 6,
+        "losses": 5,
+        "ties": null
+      },
+      "away": {
+        "wins": 6,
+        "losses": 6,
+        "ties": null
+      },
+      "streak": null,
+      "prov": {
+        "source": "espn",
+        "fetchedAt": "2026-12-06T16:32:03.602Z"
+      }
+    },
+    {
+      "teamId": "liberty",
+      "sport": "volleyball",
+      "overall": {
+        "wins": 19,
+        "losses": 12,
+        "ties": null
+      },
+      "conference": null,
+      "home": {
+        "wins": 9,
+        "losses": 3,
+        "ties": null
+      },
+      "away": {
+        "wins": 6,
+        "losses": 6,
+        "ties": null
+      },
+      "streak": null,
+      "prov": {
+        "source": "espn",
+        "fetchedAt": "2026-12-06T16:32:03.602Z"
+      }
+    },
+    {
+      "teamId": "middle-tennessee",
+      "sport": "volleyball",
+      "overall": {
+        "wins": 18,
+        "losses": 11,
+        "ties": null
+      },
+      "conference": null,
+      "home": {
+        "wins": 8,
+        "losses": 3,
+        "ties": null
+      },
+      "away": {
+        "wins": 4,
+        "losses": 6,
+        "ties": null
+      },
+      "streak": null,
+      "prov": {
+        "source": "espn",
+        "fetchedAt": "2026-12-06T16:32:03.602Z"
+      }
+    },
+    {
+      "teamId": "oregon",
+      "sport": "volleyball",
+      "overall": {
+        "wins": 23,
+        "losses": 5,
+        "ties": null
+      },
+      "conference": null,
+      "home": {
+        "wins": 12,
+        "losses": 1,
+        "ties": null
+      },
+      "away": {
+        "wins": 8,
+        "losses": 3,
+        "ties": null
+      },
+      "streak": null,
+      "prov": {
+        "source": "espn",
+        "fetchedAt": "2026-12-06T16:32:03.602Z"
+      }
+    },
+    {
+      "teamId": "pepperdine",
+      "sport": "volleyball",
+      "overall": {
+        "wins": 23,
+        "losses": 6,
+        "ties": null
+      },
+      "conference": null,
+      "home": {
+        "wins": 10,
+        "losses": 3,
+        "ties": null
+      },
+      "away": {
+        "wins": 10,
+        "losses": 2,
+        "ties": null
+      },
+      "streak": null,
+      "prov": {
+        "source": "espn",
+        "fetchedAt": "2026-12-06T16:32:03.602Z"
+      }
+    },
+    {
+      "teamId": "sam-houston",
+      "sport": "volleyball",
+      "overall": {
+        "wins": 17,
+        "losses": 13,
+        "ties": null
+      },
+      "conference": null,
+      "home": {
+        "wins": 8,
+        "losses": 4,
+        "ties": null
+      },
+      "away": {
+        "wins": 5,
+        "losses": 6,
+        "ties": null
+      },
+      "streak": null,
+      "prov": {
+        "source": "espn",
+        "fetchedAt": "2026-12-06T16:32:03.602Z"
+      }
+    },
+    {
+      "teamId": "southeast-missouri-state",
+      "sport": "volleyball",
+      "overall": {
+        "wins": 24,
+        "losses": 8,
+        "ties": null
+      },
+      "conference": null,
+      "home": {
+        "wins": 8,
+        "losses": 4,
+        "ties": null
+      },
+      "away": {
+        "wins": 9,
+        "losses": 3,
+        "ties": null
+      },
+      "streak": null,
+      "prov": {
+        "source": "espn",
+        "fetchedAt": "2026-12-06T16:32:03.602Z"
+      }
+    },
+    {
+      "teamId": "missouri-state",
+      "sport": "volleyball",
+      "overall": {
+        "wins": 22,
+        "losses": 8,
+        "ties": null
+      },
+      "conference": null,
+      "home": {
+        "wins": 10,
+        "losses": 1,
+        "ties": null
+      },
+      "away": {
+        "wins": 7,
+        "losses": 4,
+        "ties": null
+      },
+      "streak": null,
+      "prov": {
+        "source": "espn",
+        "fetchedAt": "2026-12-06T16:32:03.602Z"
+      }
+    },
+    {
+      "teamId": "wright-state",
+      "sport": "volleyball",
+      "overall": {
+        "wins": 22,
+        "losses": 6,
+        "ties": null
+      },
+      "conference": null,
+      "home": {
+        "wins": 11,
+        "losses": 2,
+        "ties": null
+      },
+      "away": {
+        "wins": 7,
+        "losses": 2,
+        "ties": null
+      },
+      "streak": null,
+      "prov": {
+        "source": "espn",
+        "fetchedAt": "2026-12-06T16:32:03.602Z"
+      }
+    },
+    {
+      "teamId": "uic",
+      "sport": "wsoccer",
+      "overall": {
+        "wins": 2,
+        "losses": 11,
+        "ties": 4
+      },
+      "conference": null,
+      "home": {
+        "wins": 2,
+        "losses": 6,
+        "ties": 2
+      },
+      "away": null,
+      "streak": null,
+      "prov": {
+        "source": "espn",
+        "fetchedAt": "2026-12-06T16:32:03.602Z"
+      }
+    },
+    {
+      "teamId": "wku",
+      "sport": "wsoccer",
+      "overall": {
+        "wins": 13,
+        "losses": 2,
+        "ties": 6
+      },
+      "conference": null,
+      "home": {
+        "wins": 7,
+        "losses": 0,
+        "ties": 3
+      },
+      "away": null,
+      "streak": null,
+      "prov": {
+        "source": "espn",
+        "fetchedAt": "2026-12-06T16:32:03.602Z"
+      }
+    },
+    {
+      "teamId": "missouri-state",
+      "sport": "wsoccer",
+      "overall": {
+        "wins": 4,
+        "losses": 9,
+        "ties": 4
+      },
+      "conference": null,
+      "home": {
+        "wins": 4,
+        "losses": 2,
+        "ties": 3
+      },
+      "away": null,
+      "streak": null,
+      "prov": {
+        "source": "espn",
+        "fetchedAt": "2026-12-06T16:32:03.602Z"
+      }
+    },
+    {
+      "teamId": "uab",
+      "sport": "wsoccer",
+      "overall": {
+        "wins": 12,
+        "losses": 9,
+        "ties": 1
+      },
+      "conference": null,
+      "home": {
+        "wins": 4,
+        "losses": 5,
+        "ties": 0
+      },
+      "away": null,
+      "streak": null,
+      "prov": {
+        "source": "espn",
+        "fetchedAt": "2026-12-06T16:32:03.602Z"
+      }
+    },
+    {
+      "teamId": "depaul",
+      "sport": "wsoccer",
+      "overall": {
+        "wins": 5,
+        "losses": 7,
+        "ties": 6
+      },
+      "conference": null,
+      "home": {
+        "wins": 2,
+        "losses": 4,
+        "ties": 4
+      },
+      "away": null,
+      "streak": null,
+      "prov": {
+        "source": "espn",
+        "fetchedAt": "2026-12-06T16:32:03.602Z"
+      }
+    },
+    {
+      "teamId": "florida-international",
+      "sport": "wsoccer",
+      "overall": {
+        "wins": 6,
+        "losses": 7,
+        "ties": 5
+      },
+      "conference": null,
+      "home": {
+        "wins": 3,
+        "losses": 3,
+        "ties": 3
+      },
+      "away": null,
+      "streak": null,
+      "prov": {
+        "source": "espn",
+        "fetchedAt": "2026-12-06T16:32:03.602Z"
+      }
+    },
+    {
+      "teamId": "delaware",
+      "sport": "wsoccer",
+      "overall": {
+        "wins": 11,
+        "losses": 4,
+        "ties": 5
+      },
+      "conference": null,
+      "home": {
+        "wins": 6,
+        "losses": 1,
+        "ties": 5
+      },
+      "away": null,
+      "streak": null,
+      "prov": {
+        "source": "espn",
+        "fetchedAt": "2026-12-06T16:32:03.602Z"
+      }
+    },
+    {
+      "teamId": "liberty",
+      "sport": "wsoccer",
+      "overall": {
+        "wins": 16,
+        "losses": 3,
+        "ties": 3
+      },
+      "conference": null,
+      "home": {
+        "wins": 9,
+        "losses": 0,
+        "ties": 0
+      },
+      "away": null,
+      "streak": null,
+      "prov": {
+        "source": "espn",
+        "fetchedAt": "2026-12-06T16:32:03.602Z"
+      }
+    },
+    {
+      "teamId": "missouri",
+      "sport": "wsoccer",
+      "overall": {
+        "wins": 5,
+        "losses": 9,
+        "ties": 3
+      },
+      "conference": null,
+      "home": {
+        "wins": 3,
+        "losses": 4,
+        "ties": 1
+      },
+      "away": null,
+      "streak": null,
+      "prov": {
+        "source": "espn",
+        "fetchedAt": "2026-12-06T16:32:03.602Z"
+      }
+    },
+    {
+      "teamId": "kennesaw-state",
+      "sport": "wsoccer",
+      "overall": {
+        "wins": 5,
+        "losses": 10,
+        "ties": 4
+      },
+      "conference": null,
+      "home": {
+        "wins": 2,
+        "losses": 5,
+        "ties": 1
+      },
+      "away": null,
+      "streak": null,
+      "prov": {
+        "source": "espn",
+        "fetchedAt": "2026-12-06T16:32:03.602Z"
+      }
+    },
+    {
+      "teamId": "middle-tennessee",
+      "sport": "wsoccer",
+      "overall": {
+        "wins": 9,
+        "losses": 7,
+        "ties": 4
+      },
+      "conference": null,
+      "home": {
+        "wins": 3,
+        "losses": 4,
+        "ties": 2
+      },
+      "away": null,
+      "streak": null,
+      "prov": {
+        "source": "espn",
+        "fetchedAt": "2026-12-06T16:32:03.602Z"
+      }
+    },
+    {
+      "teamId": "sam-houston",
+      "sport": "wsoccer",
+      "overall": {
+        "wins": 5,
+        "losses": 6,
+        "ties": 7
+      },
+      "conference": null,
+      "home": {
+        "wins": 5,
+        "losses": 2,
+        "ties": 1
+      },
+      "away": null,
+      "streak": null,
+      "prov": {
+        "source": "espn",
+        "fetchedAt": "2026-12-06T16:32:03.602Z"
+      }
+    },
+    {
+      "teamId": "southeast-missouri-state",
+      "sport": "wsoccer",
+      "overall": {
+        "wins": 5,
+        "losses": 9,
+        "ties": 4
+      },
+      "conference": null,
+      "home": {
+        "wins": 3,
+        "losses": 1,
+        "ties": 3
+      },
+      "away": null,
+      "streak": null,
+      "prov": {
+        "source": "espn",
+        "fetchedAt": "2026-12-06T16:32:03.602Z"
+      }
+    },
+    {
+      "teamId": "lipscomb",
+      "sport": "wsoccer",
+      "overall": {
+        "wins": 9,
+        "losses": 5,
+        "ties": 7
+      },
+      "conference": null,
+      "home": {
+        "wins": 5,
+        "losses": 2,
+        "ties": 4
+      },
+      "away": null,
+      "streak": null,
+      "prov": {
+        "source": "espn",
+        "fetchedAt": "2026-12-06T16:32:03.602Z"
+      }
+    },
+    {
+      "teamId": "ball-state",
+      "sport": "wsoccer",
+      "overall": {
+        "wins": 8,
+        "losses": 7,
+        "ties": 5
+      },
+      "conference": null,
+      "home": {
+        "wins": 4,
+        "losses": 3,
+        "ties": 1
+      },
+      "away": null,
+      "streak": null,
+      "prov": {
+        "source": "espn",
+        "fetchedAt": "2026-12-06T16:32:03.602Z"
+      }
+    },
+    {
+      "teamId": "indiana-state",
+      "sport": "wsoccer",
+      "overall": {
+        "wins": 8,
+        "losses": 4,
+        "ties": 7
+      },
+      "conference": null,
+      "home": {
+        "wins": 5,
+        "losses": 3,
+        "ties": 1
+      },
+      "away": null,
+      "streak": null,
+      "prov": {
+        "source": "espn",
+        "fetchedAt": "2026-12-06T16:32:03.602Z"
+      }
+    },
+    {
+      "teamId": "jacksonville-state",
+      "sport": "wsoccer",
+      "overall": {
+        "wins": 4,
+        "losses": 10,
+        "ties": 4
+      },
+      "conference": null,
+      "home": {
+        "wins": 3,
+        "losses": 3,
+        "ties": 2
+      },
+      "away": null,
+      "streak": null,
+      "prov": {
+        "source": "espn",
+        "fetchedAt": "2026-12-06T16:32:03.602Z"
+      }
+    },
+    {
+      "teamId": "new-mexico-state",
+      "sport": "wsoccer",
+      "overall": {
+        "wins": 5,
+        "losses": 11,
+        "ties": 4
+      },
+      "conference": null,
+      "home": {
+        "wins": 2,
+        "losses": 4,
+        "ties": 3
+      },
+      "away": null,
+      "streak": null,
+      "prov": {
+        "source": "espn",
+        "fetchedAt": "2026-12-06T16:32:03.602Z"
+      }
+    },
+    {
+      "teamId": "lindenwood",
+      "sport": "wsoccer",
+      "overall": {
+        "wins": 8,
+        "losses": 8,
+        "ties": 2
+      },
+      "conference": null,
+      "home": {
+        "wins": 6,
+        "losses": 4,
+        "ties": 0
+      },
+      "away": null,
+      "streak": null,
+      "prov": {
+        "source": "espn",
+        "fetchedAt": "2026-12-06T16:32:03.602Z"
+      }
+    },
+    {
+      "teamId": "union-tn",
+      "sport": "wsoccer",
+      "overall": {
+        "wins": 0,
+        "losses": 1,
+        "ties": 0
+      },
+      "conference": null,
+      "home": {
+        "wins": 0,
+        "losses": 0,
+        "ties": 0
+      },
+      "away": null,
+      "streak": null,
+      "prov": {
+        "source": "espn",
+        "fetchedAt": "2026-12-06T16:32:03.602Z"
+      }
+    }
+  ],
+  "standings": [
+    {
+      "sport": "mbb",
+      "conference": "Conference USA",
+      "asOf": "2026-12-06T16:32:03.602Z",
+      "rows": [
+        {
+          "teamId": "kennesaw-state",
+          "rank": 1,
+          "overall": {
+            "wins": 7,
+            "losses": 3,
+            "ties": null
+          },
+          "conference": {
+            "wins": 0,
+            "losses": 0,
+            "ties": null
+          },
+          "gamesBack": null,
+          "points": null
+        },
+        {
+          "teamId": "florida-international",
+          "rank": 2,
+          "overall": {
+            "wins": 6,
+            "losses": 3,
+            "ties": null
+          },
+          "conference": {
+            "wins": 0,
+            "losses": 0,
+            "ties": null
+          },
+          "gamesBack": null,
+          "points": null
+        },
+        {
+          "teamId": "middle-tennessee",
+          "rank": 3,
+          "overall": {
+            "wins": 7,
+            "losses": 4,
+            "ties": null
+          },
+          "conference": {
+            "wins": 0,
+            "losses": 0,
+            "ties": null
+          },
+          "gamesBack": null,
+          "points": null
+        },
+        {
+          "teamId": "missouri-state",
+          "rank": 4,
+          "overall": {
+            "wins": 5,
+            "losses": 3,
+            "ties": null
+          },
+          "conference": {
+            "wins": 0,
+            "losses": 0,
+            "ties": null
+          },
+          "gamesBack": null,
+          "points": null
+        },
+        {
+          "teamId": "delaware",
+          "rank": 5,
+          "overall": {
+            "wins": 6,
+            "losses": 4,
+            "ties": null
+          },
+          "conference": {
+            "wins": 0,
+            "losses": 0,
+            "ties": null
+          },
+          "gamesBack": null,
+          "points": null
+        },
+        {
+          "teamId": "liberty",
+          "rank": 5,
+          "overall": {
+            "wins": 6,
+            "losses": 4,
+            "ties": null
+          },
+          "conference": {
+            "wins": 0,
+            "losses": 0,
+            "ties": null
+          },
+          "gamesBack": null,
+          "points": null
+        },
+        {
+          "teamId": "wku",
+          "rank": 5,
+          "overall": {
+            "wins": 6,
+            "losses": 4,
+            "ties": null
+          },
+          "conference": {
+            "wins": 0,
+            "losses": 0,
+            "ties": null
+          },
+          "gamesBack": null,
+          "points": null
+        },
+        {
+          "teamId": "jacksonville-state",
+          "rank": 8,
+          "overall": {
+            "wins": 5,
+            "losses": 5,
+            "ties": null
+          },
+          "conference": {
+            "wins": 0,
+            "losses": 0,
+            "ties": null
+          },
+          "gamesBack": null,
+          "points": null
+        },
+        {
+          "teamId": "sam-houston",
+          "rank": 9,
+          "overall": {
+            "wins": 4,
+            "losses": 5,
+            "ties": null
+          },
+          "conference": {
+            "wins": 0,
+            "losses": 0,
+            "ties": null
+          },
+          "gamesBack": null,
+          "points": null
+        },
+        {
+          "teamId": "new-mexico-state",
+          "rank": 10,
+          "overall": {
+            "wins": 2,
+            "losses": 7,
+            "ties": null
+          },
+          "conference": {
+            "wins": 0,
+            "losses": 0,
+            "ties": null
+          },
+          "gamesBack": null,
+          "points": null
+        }
+      ],
+      "prov": {
+        "source": "espn",
+        "fetchedAt": "2026-12-06T16:32:03.602Z"
+      }
+    },
+    {
+      "sport": "wbb",
+      "conference": "Conference USA",
+      "asOf": "2026-12-06T16:32:03.602Z",
+      "rows": [
+        {
+          "teamId": "sam-houston",
+          "rank": 1,
+          "overall": {
+            "wins": 5,
+            "losses": 2,
+            "ties": null
+          },
+          "conference": {
+            "wins": 0,
+            "losses": 0,
+            "ties": null
+          },
+          "gamesBack": null,
+          "points": null
+        },
+        {
+          "teamId": "middle-tennessee",
+          "rank": 2,
+          "overall": {
+            "wins": 6,
+            "losses": 3,
+            "ties": null
+          },
+          "conference": {
+            "wins": 0,
+            "losses": 0,
+            "ties": null
+          },
+          "gamesBack": null,
+          "points": null
+        },
+        {
+          "teamId": "missouri-state",
+          "rank": 2,
+          "overall": {
+            "wins": 6,
+            "losses": 3,
+            "ties": null
+          },
+          "conference": {
+            "wins": 0,
+            "losses": 0,
+            "ties": null
+          },
+          "gamesBack": null,
+          "points": null
+        },
+        {
+          "teamId": "wku",
+          "rank": 4,
+          "overall": {
+            "wins": 5,
+            "losses": 3,
+            "ties": null
+          },
+          "conference": {
+            "wins": 0,
+            "losses": 0,
+            "ties": null
+          },
+          "gamesBack": null,
+          "points": null
+        },
+        {
+          "teamId": "new-mexico-state",
+          "rank": 5,
+          "overall": {
+            "wins": 6,
+            "losses": 4,
+            "ties": null
+          },
+          "conference": {
+            "wins": 0,
+            "losses": 0,
+            "ties": null
+          },
+          "gamesBack": null,
+          "points": null
+        },
+        {
+          "teamId": "liberty",
+          "rank": 6,
+          "overall": {
+            "wins": 5,
+            "losses": 4,
+            "ties": null
+          },
+          "conference": {
+            "wins": 0,
+            "losses": 0,
+            "ties": null
+          },
+          "gamesBack": null,
+          "points": null
+        },
+        {
+          "teamId": "kennesaw-state",
+          "rank": 7,
+          "overall": {
+            "wins": 4,
+            "losses": 5,
+            "ties": null
+          },
+          "conference": {
+            "wins": 0,
+            "losses": 0,
+            "ties": null
+          },
+          "gamesBack": null,
+          "points": null
+        },
+        {
+          "teamId": "jacksonville-state",
+          "rank": 8,
+          "overall": {
+            "wins": 3,
+            "losses": 5,
+            "ties": null
+          },
+          "conference": {
+            "wins": 0,
+            "losses": 0,
+            "ties": null
+          },
+          "gamesBack": null,
+          "points": null
+        },
+        {
+          "teamId": "delaware",
+          "rank": 9,
+          "overall": {
+            "wins": 3,
+            "losses": 6,
+            "ties": null
+          },
+          "conference": {
+            "wins": 0,
+            "losses": 0,
+            "ties": null
+          },
+          "gamesBack": null,
+          "points": null
+        },
+        {
+          "teamId": "florida-international",
+          "rank": 10,
+          "overall": {
+            "wins": 2,
+            "losses": 5,
+            "ties": null
+          },
+          "conference": {
+            "wins": 0,
+            "losses": 0,
+            "ties": null
+          },
+          "gamesBack": null,
+          "points": null
+        }
+      ],
+      "prov": {
+        "source": "espn",
+        "fetchedAt": "2026-12-06T16:32:03.602Z"
+      }
+    }
+  ],
+  "stats": [],
+  "leaders": []
+}
