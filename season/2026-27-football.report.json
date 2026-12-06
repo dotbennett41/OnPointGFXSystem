@@ -1,11 +1,21 @@
 {
   "kind": "season",
-  "generatedAt": "2026-12-05T18:01:35.926Z",
+  "generatedAt": "2026-12-06T18:24:32.394Z",
   "week": null,
   "season": "2026-27",
-  "issues": [],
+  "issues": [
+    {
+      "severity": "warning",
+      "code": "headshots_missing",
+      "message": "2 of 100 Western Kentucky players have no headshot: Elin Jones (#50), Sharlandiin Strange (#59)",
+      "entity": "teams.wku",
+      "sport": "football"
+    }
+  ],
   "notes": [
-    "Added 4 teams: nevada (Nevada Wolf Pack), georgia (Georgia Bulldogs), indiana (Indiana Hoosiers), mercyhurst (Mercyhurst Lakers)",
-    "Logos: 8 downloaded, 20 unchanged"
+    "Headshots: 98 cut out, 0 unchanged, 98 photos downloaded",
+    "Crosswalk: 1 of 14 teams confirmed. To confirm the rest, check season/2026-27-crosswalk.csv and add the \"confirm as\" keys to \"confirmed\" in config/teams.json",
+    "Headshots: 98 of 100 players have one",
+    "Logos: 0 downloaded, 28 unchanged"
   ]
 }

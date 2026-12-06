@@ -1,0 +1,155 @@
+sport,our id,school,conference,ESPN id,confirm as,confirmed
+baseball,austin-peay,Austin Peay,,156,baseball:156,no
+baseball,belmont,Belmont,,262,baseball:262,no
+baseball,byu,BYU,,127,baseball:127,no
+baseball,cincinnati,Cincinnati,,161,baseball:161,no
+baseball,dallas-baptist,Dallas Baptist,Conference USA,263,baseball:263,no
+baseball,delaware,Delaware,Conference USA,339,baseball:339,no
+baseball,eastern-kentucky,Eastern Kentucky,,348,baseball:348,no
+baseball,florida-international,Florida International,Conference USA,164,baseball:164,no
+baseball,indiana,Indiana,,294,baseball:294,no
+baseball,indiana-state,Indiana State,,308,baseball:308,no
+baseball,jacksonville-state,Jacksonville State,Conference USA,73,baseball:73,no
+baseball,kennesaw-state,Kennesaw State,Conference USA,307,baseball:307,no
+baseball,kentucky,Kentucky,,82,baseball:82,no
+baseball,liberty,Liberty,Conference USA,172,baseball:172,no
+baseball,louisiana-tech,Louisiana Tech,Conference USA,173,baseball:173,no
+baseball,louisville,Louisville,,83,baseball:83,no
+baseball,middle-tennessee,Middle Tennessee,Conference USA,177,baseball:177,no
+baseball,missouri-state,Missouri State,Conference USA,197,baseball:197,no
+baseball,new-mexico-state,New Mexico State,Conference USA,103,baseball:103,no
+baseball,sam-houston,Sam Houston,Conference USA,190,baseball:190,no
+baseball,southeast-missouri-state,Southeast Missouri State,,191,baseball:191,no
+baseball,tennessee-tech,Tennessee Tech,,441,baseball:441,no
+baseball,wku,Western Kentucky,Conference USA,84,baseball:84,yes
+football,delaware,Delaware,Conference USA,48,football:48,no
+football,florida-international,Florida International,Conference USA,2229,football:2229,no
+football,georgia,Georgia,,61,football:61,no
+football,indiana,Indiana,,84,football:84,no
+football,jacksonville-state,Jacksonville State,Conference USA,55,football:55,no
+football,kennesaw-state,Kennesaw State,Conference USA,338,football:338,no
+football,liberty,Liberty,Conference USA,2335,football:2335,no
+football,mercyhurst,Mercyhurst,,2385,football:2385,no
+football,middle-tennessee,Middle Tennessee,Conference USA,2393,football:2393,no
+football,missouri-state,Missouri State,Conference USA,2623,football:2623,no
+football,nevada,Nevada,,2440,football:2440,no
+football,new-mexico-state,New Mexico State,Conference USA,166,football:166,no
+football,sam-houston,Sam Houston,Conference USA,2534,football:2534,no
+football,wku,Western Kentucky,Conference USA,98,football:98,yes
+mbb,belmont,Belmont,,2057,mbb:2057,no
+mbb,bethel-tn,Bethel (TN),,2064,mbb:2064,no
+mbb,campbellsville,Campbellsville,,2098,mbb:2098,no
+mbb,delaware,Delaware,Conference USA,48,mbb:48,no
+mbb,evansville,Evansville,,339,mbb:339,no
+mbb,florida-international,Florida International,Conference USA,2229,mbb:2229,no
+mbb,george-washington,George Washington,,45,mbb:45,no
+mbb,illinois,Illinois,,356,mbb:356,no
+mbb,jacksonville-state,Jacksonville State,Conference USA,55,mbb:55,no
+mbb,kennesaw-state,Kennesaw State,Conference USA,338,mbb:338,no
+mbb,kentucky-wesleyan,Kentucky Wesleyan,,2316,mbb:2316,no
+mbb,liberty,Liberty,Conference USA,2335,mbb:2335,no
+mbb,lipscomb,Lipscomb,,288,mbb:288,no
+mbb,middle-tennessee,Middle Tennessee,Conference USA,2393,mbb:2393,no
+mbb,missouri-state,Missouri State,Conference USA,2623,mbb:2623,no
+mbb,morehead-state,Morehead State,,2413,mbb:2413,no
+mbb,new-mexico-state,New Mexico State,Conference USA,166,mbb:166,no
+mbb,richmond,Richmond,,257,mbb:257,no
+mbb,sam-houston,Sam Houston,Conference USA,2534,mbb:2534,no
+mbb,tennessee-tech,Tennessee Tech,,2635,mbb:2635,no
+mbb,tulane,Tulane,,2655,mbb:2655,no
+mbb,tulsa,Tulsa,,202,mbb:202,no
+mbb,uab,UAB,,5,mbb:5,no
+mbb,wku,Western Kentucky,Conference USA,98,mbb:98,yes
+softball,army,Army,,563,softball:563,no
+softball,ball-state,Ball State,,569,softball:569,no
+softball,butler,Butler,,680,softball:680,no
+softball,delaware,Delaware,Conference USA,693,softball:693,no
+softball,detroit-mercy,Detroit Mercy,,697,softball:697,no
+softball,eastern-illinois,Eastern Illinois,,701,softball:701,no
+softball,eastern-kentucky,Eastern Kentucky,,702,softball:702,no
+softball,evansville,Evansville,,561,softball:561,no
+softball,florida-international,Florida International,Conference USA,576,softball:576,no
+softball,georgia-southern,Georgia Southern,,550,softball:550,no
+softball,illinois,Illinois,,565,softball:565,no
+softball,iowa,Iowa,,579,softball:579,no
+softball,iu-indianapolis,IU Indianapolis,,729,softball:729,no
+softball,jacksonville-state,Jacksonville State,Conference USA,485,softball:485,no
+softball,kennesaw-state,Kennesaw State,Conference USA,661,softball:661,no
+softball,liberty,Liberty,Conference USA,584,softball:584,no
+softball,lipscomb,Lipscomb,,732,softball:732,no
+softball,louisiana-tech,Louisiana Tech,Conference USA,585,softball:585,no
+softball,louisville,Louisville,,495,softball:495,no
+softball,mercer,Mercer,,649,softball:649,no
+softball,middle-tennessee,Middle Tennessee,Conference USA,589,softball:589,no
+softball,missouri-state,Missouri State,Conference USA,609,softball:609,no
+softball,new-mexico-state,New Mexico State,Conference USA,515,softball:515,no
+softball,sam-houston,Sam Houston,Conference USA,602,softball:602,no
+softball,unc-greensboro,UNC Greensboro,,593,softball:593,no
+softball,utep,UTEP,Conference USA,810,softball:810,no
+softball,wku,Western Kentucky,Conference USA,496,softball:496,yes
+softball,western-michigan,Western Michigan,,817,softball:817,no
+volleyball,ball-state,Ball State,,2050,volleyball:2050,no
+volleyball,dayton,Dayton,,2168,volleyball:2168,no
+volleyball,delaware,Delaware,Conference USA,48,volleyball:48,no
+volleyball,east-tennessee-state,East Tennessee State,,2193,volleyball:2193,no
+volleyball,eastern-kentucky,Eastern Kentucky,,2198,volleyball:2198,no
+volleyball,florida-international,Florida International,Conference USA,2229,volleyball:2229,no
+volleyball,jacksonville-state,Jacksonville State,Conference USA,55,volleyball:55,no
+volleyball,james-madison,James Madison,,256,volleyball:256,no
+volleyball,kennesaw-state,Kennesaw State,Conference USA,338,volleyball:338,no
+volleyball,liberty,Liberty,Conference USA,2335,volleyball:2335,no
+volleyball,louisville,Louisville,,97,volleyball:97,no
+volleyball,middle-tennessee,Middle Tennessee,Conference USA,2393,volleyball:2393,no
+volleyball,missouri-state,Missouri State,Conference USA,2623,volleyball:2623,no
+volleyball,new-mexico-state,New Mexico State,Conference USA,166,volleyball:166,no
+volleyball,oklahoma,Oklahoma,,201,volleyball:201,no
+volleyball,oregon,Oregon,,2483,volleyball:2483,no
+volleyball,pepperdine,Pepperdine,,2492,volleyball:2492,no
+volleyball,sam-houston,Sam Houston,Conference USA,2534,volleyball:2534,no
+volleyball,southeast-missouri-state,Southeast Missouri State,,2546,volleyball:2546,no
+volleyball,wku,Western Kentucky,Conference USA,98,volleyball:98,yes
+volleyball,wright-state,Wright State,,2750,volleyball:2750,no
+volleyball,yale,Yale,,43,volleyball:43,no
+wbb,arkansas-tech,Arkansas Tech,,2033,wbb:2033,no
+wbb,campbell,Campbell,,2097,wbb:2097,no
+wbb,chattanooga,Chattanooga,,236,wbb:236,no
+wbb,christian-brothers,Christian Brothers,,2131,wbb:2131,no
+wbb,delaware,Delaware,Conference USA,48,wbb:48,no
+wbb,evansville,Evansville,,339,wbb:339,no
+wbb,florida-atlantic,Florida Atlantic,,2226,wbb:2226,no
+wbb,florida-international,Florida International,Conference USA,2229,wbb:2229,no
+wbb,holy-cross,Holy Cross,,107,wbb:107,no
+wbb,jacksonville-state,Jacksonville State,Conference USA,55,wbb:55,no
+wbb,kennesaw-state,Kennesaw State,Conference USA,338,wbb:338,no
+wbb,kentucky-state,Kentucky State,,2310,wbb:2310,no
+wbb,liberty,Liberty,Conference USA,2335,wbb:2335,no
+wbb,miami-oh,Miami (OH),,193,wbb:193,no
+wbb,middle-tennessee,Middle Tennessee,Conference USA,2393,wbb:2393,no
+wbb,missouri-state,Missouri State,Conference USA,2623,wbb:2623,no
+wbb,morehead-state,Morehead State,,2413,wbb:2413,no
+wbb,new-mexico-state,New Mexico State,Conference USA,166,wbb:166,no
+wbb,sam-houston,Sam Houston,Conference USA,2534,wbb:2534,no
+wbb,southern-illinois,Southern Illinois,,79,wbb:79,no
+wbb,vanderbilt,Vanderbilt,,238,wbb:238,no
+wbb,wku,Western Kentucky,Conference USA,98,wbb:98,yes
+wbb,yale,Yale,,43,wbb:43,no
+wsoccer,ball-state,Ball State,,20599,wsoccer:20599,no
+wsoccer,delaware,Delaware,Conference USA,20450,wsoccer:20450,no
+wsoccer,depaul,DePaul,,20402,wsoccer:20402,no
+wsoccer,florida-international,Florida International,Conference USA,20415,wsoccer:20415,no
+wsoccer,indiana-state,Indiana State,,20613,wsoccer:20613,no
+wsoccer,jacksonville-state,Jacksonville State,Conference USA,20615,wsoccer:20615,no
+wsoccer,kennesaw-state,Kennesaw State,Conference USA,20555,wsoccer:20555,no
+wsoccer,liberty,Liberty,Conference USA,20474,wsoccer:20474,no
+wsoccer,lindenwood,Lindenwood,,126595,wsoccer:126595,no
+wsoccer,lipscomb,Lipscomb,,20594,wsoccer:20594,no
+wsoccer,middle-tennessee,Middle Tennessee,Conference USA,20563,wsoccer:20563,no
+wsoccer,missouri,Missouri,,20523,wsoccer:20523,no
+wsoccer,missouri-state,Missouri State,Conference USA,20375,wsoccer:20375,no
+wsoccer,new-mexico-state,New Mexico State,Conference USA,20619,wsoccer:20619,no
+wsoccer,sam-houston,Sam Houston,Conference USA,20567,wsoccer:20567,no
+wsoccer,southeast-missouri-state,Southeast Missouri State,,20582,wsoccer:20582,no
+wsoccer,uab,UAB,,20395,wsoccer:20395,no
+wsoccer,uic,UIC,,18849,wsoccer:18849,no
+wsoccer,union-tn,Union (TN),,131330,wsoccer:131330,no
+wsoccer,wku,Western Kentucky,Conference USA,20324,wsoccer:20324,yes

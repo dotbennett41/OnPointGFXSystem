@@ -698,5 +698,495 @@
     "url": "https://a.espncdn.com/i/teamlogos/ncaa/500-dark/142.png",
     "version": null,
     "sha256": "4a81f03c66036adbf0bf14c11934a47996a5e4dde358a7018caea200139b5d6e"
+  },
+  "headshots/wku-football-4878394.webp": {
+    "url": "from:6131ba9f4304c7475d222006539ad166cb33c641b65019efa64e1487a213e0b2",
+    "version": "crop-4x3-u2net_human_seg-1",
+    "sha256": "92463a0e1b63108c6a903878b0eecea29e548eb5a97f0cc0b8f73738372dc455"
+  },
+  "headshots/wku-football-5159815.webp": {
+    "url": "from:1a3a44eb0f22330a5c2510cde16980887fa7cbc3e9cc3af7f5b69ba65e70be93",
+    "version": "crop-4x3-u2net_human_seg-1",
+    "sha256": "a9e50aa016dbcc665b543e5b091f4240e08dc81ed7359a8ef5ed594de90211ba"
+  },
+  "headshots/wku-football-5300775.webp": {
+    "url": "from:a7e99f1978a86cf333bfef51b26af9deabb5d81445702951ac60b47b45b29908",
+    "version": "crop-4x3-u2net_human_seg-1",
+    "sha256": "0cf8504f807b8ee30332c06706fbe31bdb271c9671559a7c19ac6532c0c275cb"
+  },
+  "headshots/wku-football-5095915.webp": {
+    "url": "from:252e12779c9c360b9dcc11e055fc1095a74ffee179e84411379305315ea83760",
+    "version": "crop-4x3-u2net_human_seg-1",
+    "sha256": "fbb8f69dc36210605fb3b1dd8c7a422957324d537da14cb2962f76e4895136e9"
+  },
+  "headshots/wku-football-5295664.webp": {
+    "url": "from:8ec122274572e2b9bcc6e7ea0dba05fffe1aa244ba75fdce117a76abd7b225c5",
+    "version": "crop-4x3-u2net_human_seg-1",
+    "sha256": "38a1157efea2f93881087224025c7e9937ee20c2d956477a942b40df73a7573f"
+  },
+  "headshots/wku-football-4716507.webp": {
+    "url": "from:5fdc028d017e3f17e39089fe48c9be12bb3253b5435430c7c1560fba54fc5faa",
+    "version": "crop-4x3-u2net_human_seg-1",
+    "sha256": "70be5d64a151f0cc2031b1056979ab634bafbcec4ff9582bee072cf56a239040"
+  },
+  "headshots/wku-football-5164039.webp": {
+    "url": "from:6e91fd0d5537fe1a829de1cf42cd7a19137f6d234a75eb8bd6865f4fb913cd64",
+    "version": "crop-4x3-u2net_human_seg-1",
+    "sha256": "a21be028beee866b4ca38e4a538addba921ba4b4c6daad960db3616fdace8da1"
+  },
+  "headshots/wku-football-5193475.webp": {
+    "url": "from:022dbe18a5640fd8b121f6e4ba7cafdfa3568b70a7f76586a687076beb0e0a47",
+    "version": "crop-4x3-u2net_human_seg-1",
+    "sha256": "2b9b7d76187ddd0f350c20d5f09e7ebd01524964764fffe2d11aed9d3387c4b8"
+  },
+  "headshots/wku-football-5291805.webp": {
+    "url": "from:8df7d7809ecb241a054c593faf82a39f00d632a32f22807f1e560c6b5be642f6",
+    "version": "crop-4x3-u2net_human_seg-1",
+    "sha256": "855e31138659e33685f91718d35232aba181a6856a9d670130eccd49b7d81123"
+  },
+  "headshots/wku-football-5278125.webp": {
+    "url": "from:603df12a24083cb15d885d91099fb2a86f4d1610fe96fbb0289d56a552cccb46",
+    "version": "crop-4x3-u2net_human_seg-1",
+    "sha256": "bae92218163e93561fcab06bec311b1185bf6c4aea9327766bf9b711e6568113"
+  },
+  "headshots/wku-football-5209932.webp": {
+    "url": "from:25c8fa3ec8794615a6605f5c084c16e8bd7e0c57be649e5f92a6992424b10628",
+    "version": "crop-4x3-u2net_human_seg-1",
+    "sha256": "c17698945806292cf063c75c31f8fdf09675eae463c08e73a4f9c291f3183d49"
+  },
+  "headshots/wku-football-5125726.webp": {
+    "url": "from:3d75ae47f561474a8877c80966991e62d855b20a299c5623737bf38c0e36498b",
+    "version": "crop-4x3-u2net_human_seg-1",
+    "sha256": "915d7d688e2dc8251af2d25ef0df8e231b99add1ed7949308f04f86b57b6f3e1"
+  },
+  "headshots/wku-football-5155579.webp": {
+    "url": "from:bf251c4ecc40d6f23087616b1b0e119b640d62e6babd4009e86763ad632d8be7",
+    "version": "crop-4x3-u2net_human_seg-1",
+    "sha256": "6e5d69197247aff02736fe262e94bba8e62c11761a1294381b8c9d7b01397f68"
+  },
+  "headshots/wku-football-4920158.webp": {
+    "url": "from:8a143f5dd94732f0748d7064e9278cbc46430a54a54dc1f8b75a262dd54141cc",
+    "version": "crop-4x3-u2net_human_seg-1",
+    "sha256": "f86525bf8ff079d533d379fb8dc8bf6f814823bb754df5ba6323ac32cbb27a8d"
+  },
+  "headshots/wku-football-5291156.webp": {
+    "url": "from:55c8f0825deda3546b664759d0cd17362c5dae217bc3fbabade91b4ead76113d",
+    "version": "crop-4x3-u2net_human_seg-1",
+    "sha256": "cb1a3392cef809d182198cbe0f7d7b7124d2bfcd7c30bf38c34f105e354f32d0"
+  },
+  "headshots/wku-football-4920135.webp": {
+    "url": "from:e1af5e1c3bd4bdfd966f8b05879f1cf7e0dca7073713e6a62c4ae608ce474b01",
+    "version": "crop-4x3-u2net_human_seg-1",
+    "sha256": "6bdd0f9ec1649b119edd4ed4a1828db800492004687833e5ea53865eb830757f"
+  },
+  "headshots/wku-football-5290445.webp": {
+    "url": "from:dc94567ecaec99877c2ea5a7f08521e003ea19abe6e8d451fc447d0a8c099291",
+    "version": "crop-4x3-u2net_human_seg-1",
+    "sha256": "1ffbb1205c3748e5bd992dcdc5f6cb33862cd2257bd6153822f17d2e9fb0d360"
+  },
+  "headshots/wku-football-5091828.webp": {
+    "url": "from:885524d3371e4e350f5fd96baf4fcc92855ec20cdcc9520e8c6adb76316661f1",
+    "version": "crop-4x3-u2net_human_seg-1",
+    "sha256": "a38f3c9bea3b961f60eb4c86314be59fe789d6cf9ef9100387428327fd4c30ed"
+  },
+  "headshots/wku-football-5151200.webp": {
+    "url": "from:e29ad30cccea71ec31a19ba97c61896125a2ee7cead792b7f5790c9ea59a68dd",
+    "version": "crop-4x3-u2net_human_seg-1",
+    "sha256": "dfe72e2ac185cc2fd5f48084cf31b8fe354a7f79b9ca063cb042c83e841ad630"
+  },
+  "headshots/wku-football-4705859.webp": {
+    "url": "from:5e5e0fdc9074561e470c8554b352330b986c2079cfe79cf865868ea769461d06",
+    "version": "crop-4x3-u2net_human_seg-1",
+    "sha256": "fb355f1c904975c32273cc0b18414ec08acc58093d5c321c5294ea918b85c280"
+  },
+  "headshots/wku-football-4872725.webp": {
+    "url": "from:5912dd29421f03680f16f72acf553ea31e6cafdc71e7f3216f7103668818b6fe",
+    "version": "crop-4x3-u2net_human_seg-1",
+    "sha256": "764725a2c4f80cf56319ec31f4a99d55d2eb31373ece1be275d7c467d951f4af"
+  },
+  "headshots/wku-football-5159234.webp": {
+    "url": "from:04d64caa9bc42d53c6193f90e99ba7f3835339a168dd2fb0eb0311f3c84b68e2",
+    "version": "crop-4x3-u2net_human_seg-1",
+    "sha256": "7ae536e2124d813a9ba9115dd3037c12e61615418254a253b7acbf51e731bf31"
+  },
+  "headshots/wku-football-4900024.webp": {
+    "url": "from:248291c9b8eb00d0d6360cbef647ed8aa1d65acaac80814f03f1faacfdf5c008",
+    "version": "crop-4x3-u2net_human_seg-1",
+    "sha256": "74d970fa7a41920c86b2ae6fdc65ac0a3b3d75d5dc4a79a49b17adad9e2efbb4"
+  },
+  "headshots/wku-football-5218826.webp": {
+    "url": "from:2234ddb99ffcc20c762dc0c1befd5d0d3ebd7515202afbfdfb94366f74cc1acf",
+    "version": "crop-4x3-u2net_human_seg-1",
+    "sha256": "cd50f3bd606c0eb1b7609a536e9035cb5f760cc8bf726df898220c0d847d8b2e"
+  },
+  "headshots/wku-football-5147844.webp": {
+    "url": "from:34a933f14e2056f02408ca65320cc0887354d3fde8bc28c07a0a244d68335b3d",
+    "version": "crop-4x3-u2net_human_seg-1",
+    "sha256": "992bcad37585eeb83a27a1b15ee21a99b5c9df524769023c4fe99b612f8ed017"
+  },
+  "headshots/wku-football-5225936.webp": {
+    "url": "from:701d37f06b4ed10a0a1e8047dead9f59a3c6b1c13412071d75c60ae108d2ab36",
+    "version": "crop-4x3-u2net_human_seg-1",
+    "sha256": "89d5aa01e9b847adbd9418219c8655e9b3adca8e750b84a1100c9465edc81592"
+  },
+  "headshots/wku-football-5290575.webp": {
+    "url": "from:2c943cc8522568cb729ac4c308afeb0c74e53fc26eb9f02a5f6b3c29cf3b24c6",
+    "version": "crop-4x3-u2net_human_seg-1",
+    "sha256": "d0e4ffda23812f51f78441d524241bce2b3930e6c7dcb79f83704a846375d3b4"
+  },
+  "headshots/wku-football-5077114.webp": {
+    "url": "from:6501dc516ef3011f4c672eb0f0fe59a39715b5fbabd60572bb88a959f60d549a",
+    "version": "crop-4x3-u2net_human_seg-1",
+    "sha256": "6882df61f118d3be5c7c5107de6829366bf7639f8a6a1143486fbc97ae526ac1"
+  },
+  "headshots/wku-football-5290447.webp": {
+    "url": "from:d9d5762bd511efd48df494704a3182e4ef5fe18d1694e2edbef09b3bc9142741",
+    "version": "crop-4x3-u2net_human_seg-1",
+    "sha256": "a697cdf8d2768d4b413b7c0fd2480890602167cbe9247623e6c205a7e1c5331a"
+  },
+  "headshots/wku-football-5151137.webp": {
+    "url": "from:a190815f60f20e865ea45177ce83b2e0f803458a7a9d95ac032c7d6cbdc29bae",
+    "version": "crop-4x3-u2net_human_seg-1",
+    "sha256": "81ad03df09ad3e899b441fc950f984365079a7f6aba57310bec3c3e62c714862"
+  },
+  "headshots/wku-football-5150250.webp": {
+    "url": "from:05c77cbd54eacc13564b78409f55b70f9fb8b678b6ae328111cd2d046521af86",
+    "version": "crop-4x3-u2net_human_seg-1",
+    "sha256": "fd622d577905afd9ef42ab797237efa9b152dae65a9faacc17e32eecc226097c"
+  },
+  "headshots/wku-football-5209596.webp": {
+    "url": "from:c9367bf54d2715969d2274bcf05756e6a6df3c513c434ed91516de27be81a718",
+    "version": "crop-4x3-u2net_human_seg-1",
+    "sha256": "06c5b9f322b0981581d22fc1343f08fc27bbaf704de473853645195fff056d1e"
+  },
+  "headshots/wku-football-5209963.webp": {
+    "url": "from:8e56dc168e21fc21a12457cbe54c92c2ff2fb51aa3040bda6bc730999928623c",
+    "version": "crop-4x3-u2net_human_seg-1",
+    "sha256": "8dd27e5ffd8e948aff284bd2c69ddba1d1fa3dbc24621f0d0512b1e83bafda38"
+  },
+  "headshots/wku-football-5093983.webp": {
+    "url": "from:26f9447738ea06f81f99b21708633c05e6c5fe82a84f619fae89a504886759b2",
+    "version": "crop-4x3-u2net_human_seg-1",
+    "sha256": "980d03255455f83099e8d95ec7ee6b217fe3edc87f35a5c7581ef6d28cbf1961"
+  },
+  "headshots/wku-football-5078145.webp": {
+    "url": "from:d6ba1b2fa3c289787072c619150ae811069c2638feeca1da009ebb466a85fec5",
+    "version": "crop-4x3-u2net_human_seg-1",
+    "sha256": "908909faf3874c4df4a042a38ed2db086705d84f589b73a1b482c294ef0a470a"
+  },
+  "headshots/wku-football-5151802.webp": {
+    "url": "from:f70682cf446ce4f2712830369526251108dbdd4c42b8620793c6615a75a1c869",
+    "version": "crop-4x3-u2net_human_seg-1",
+    "sha256": "81b6911809339a9d849f9de09d2350d63424c129f6ccea7ad001fbbf845ad91c"
+  },
+  "headshots/wku-football-5154311.webp": {
+    "url": "from:6558778b67875caf528bd113cfaba64fb3bce6c2e9b09472c06150e3279a049e",
+    "version": "crop-4x3-u2net_human_seg-1",
+    "sha256": "e187d074cf1a366c3a986b7d651aec202387680225d2ea7c9a5c3df8b7404502"
+  },
+  "headshots/wku-football-4689118.webp": {
+    "url": "from:7e7d052dc78a89b8e69fd4c8f3469713c9cea29a916b50164cb7b4315d590d5d",
+    "version": "crop-4x3-u2net_human_seg-1",
+    "sha256": "9f46c3663f6826f251f7f62ac424bf234b02850d9b957226ff8e14c5eae20198"
+  },
+  "headshots/wku-football-5291022.webp": {
+    "url": "from:2aca93dc81fbf66e5de37f4a2e057ac1d66d3638850b83a3a639290178164898",
+    "version": "crop-4x3-u2net_human_seg-1",
+    "sha256": "007ca31903cdf8f208a2a6ad3ee8a86483b3049454667e7d99eb99caf2bd9f97"
+  },
+  "headshots/wku-football-5214450.webp": {
+    "url": "from:adf7149bd7b90b4f5874774ae1a81246d1df36985286f7702794c3776bab7815",
+    "version": "crop-4x3-u2net_human_seg-1",
+    "sha256": "75f7d054efd301c440f21cc1de424d5127a3d261011a1c54c4b0e1b047c8b438"
+  },
+  "headshots/wku-football-5394213.webp": {
+    "url": "from:af8830bdcc1b98710bc3ad55dfb0e2b7ef8f7e708c47213d037d097a5b074991",
+    "version": "crop-4x3-u2net_human_seg-1",
+    "sha256": "6286dba754fb12f504c583424a57dd10c607de3e2879c70e76a38f24bc7dcf26"
+  },
+  "headshots/wku-football-5290902.webp": {
+    "url": "from:f871d312dab2f5e5eac1698434ee959f9fbec5005bcbdfecab376383e2650944",
+    "version": "crop-4x3-u2net_human_seg-1",
+    "sha256": "3fb90b4f1b059b77f353173ef6e4cf91b1c773589a7e3b3ad579a6418911e983"
+  },
+  "headshots/wku-football-5222578.webp": {
+    "url": "from:6032f8702d3cceadba156e0ea6542f7a1a7cd334cb6ffbd495ec3f56495d3ab5",
+    "version": "crop-4x3-u2net_human_seg-1",
+    "sha256": "067aff8b44bbde33b7f1668fcbe3deb00fad9b19d84fe116ffaf47bef418955f"
+  },
+  "headshots/wku-football-4921322.webp": {
+    "url": "from:857b03f9cd9352f1fa747d60f28ab005e8afef56dc7b814537b6c71849d359fa",
+    "version": "crop-4x3-u2net_human_seg-1",
+    "sha256": "333d6114c6fc41ead6adf33f8222da785769ecee701255f806fae5625045675f"
+  },
+  "headshots/wku-football-5295672.webp": {
+    "url": "from:d1b3ceafad5099da11ff2ca1a6ff8f9243a52c4fd0b2ad6d62c7f16e69a51f5f",
+    "version": "crop-4x3-u2net_human_seg-1",
+    "sha256": "2a70d4bb9bec40cfe11f1923358811f4cdc6b11cf70738798a5f2d92be30ca25"
+  },
+  "headshots/wku-football-5193652.webp": {
+    "url": "from:f8434a15fba674e5d3a773deef561fc15c68a62d421aedddcd99a7de24eb6290",
+    "version": "crop-4x3-u2net_human_seg-1",
+    "sha256": "fdc429df24fe24119dee2ff8e8b5cccb2d4c3bb310a862c805a9111108e8f322"
+  },
+  "headshots/wku-football-5266918.webp": {
+    "url": "from:f6476d82197952949c67e0eb4e9fffce84941e58ad05a02cda307a60d946acd2",
+    "version": "crop-4x3-u2net_human_seg-1",
+    "sha256": "6313b95a4830956a454a309cddd9da3042f4202a08ca9de55a001ba0e3db79d4"
+  },
+  "headshots/wku-football-5295663.webp": {
+    "url": "from:7035f8642e45c1303cdbe644fe6368cb7bc2a412b6c8ce4bb4f9cdafb78db944",
+    "version": "crop-4x3-u2net_human_seg-1",
+    "sha256": "e0a72b2724aebd237ce924796378e9ba1d97b5cebb01b4b6b858073269302abf"
+  },
+  "headshots/wku-football-5279142.webp": {
+    "url": "from:ef573cea456680cf583a57c5067508b37d9189b64c7fc78145664c4ea4a51935",
+    "version": "crop-4x3-u2net_human_seg-1",
+    "sha256": "7a01c54b3a0cfb0be5918559e279dad6e063a51b86fdbbf439da3e85adbaabb8"
+  },
+  "headshots/wku-football-5151028.webp": {
+    "url": "from:530efd332af5ca71814f91be0989fb36fa09f084fbc89058294cdaf634532874",
+    "version": "crop-4x3-u2net_human_seg-1",
+    "sha256": "d02acbbded1d2de5f1acf01b2d5c05fe139274216eadb91867f28f26d68c8a35"
+  },
+  "headshots/wku-football-5153687.webp": {
+    "url": "from:f54771928070c9c7142b0ff27b13499d4f0135f483d9ffc2d1db50040cd9ac80",
+    "version": "crop-4x3-u2net_human_seg-1",
+    "sha256": "b0c6bf00210f6ea928cff726d6fe9f0e89e83d70a2cd41e4856e28bf3d82be74"
+  },
+  "headshots/wku-football-5169434.webp": {
+    "url": "from:2513ff6dcb872103c258957aa5bb3c1881842d3170965f621769d9d4c1ead371",
+    "version": "crop-4x3-u2net_human_seg-1",
+    "sha256": "b0b1519094b4ada2f89ec227110958e77c3330320fa59a8047be2884c435996f"
+  },
+  "headshots/wku-football-5200099.webp": {
+    "url": "from:c86dc1ba00f1dca85f225ff757a7fa50e2794006de00e384b5daedeb1115d395",
+    "version": "crop-4x3-u2net_human_seg-1",
+    "sha256": "f011b41aa0c942e4b502d060fe967601db610bc55ed1d583a4851f338f03eeae"
+  },
+  "headshots/wku-football-5302797.webp": {
+    "url": "from:63bef4667717315256bc3f2c75fcb60cf96c070ab07065cdc94796f18b2296db",
+    "version": "crop-4x3-u2net_human_seg-1",
+    "sha256": "3436ab290e335ce8c59de7d2ff8a750381ca22d241463fffb0bff6a2f78527cd"
+  },
+  "headshots/wku-football-5291130.webp": {
+    "url": "from:c1dff63e329aa839e70c169334deacc077de9e5deadad8ff67ee6de2f8094a60",
+    "version": "crop-4x3-u2net_human_seg-1",
+    "sha256": "5976910bb463e45d8bf19a2ffca2089edd76350c6b65cb34c893672c8b32e7d8"
+  },
+  "headshots/wku-football-5231178.webp": {
+    "url": "from:2b6053da2a62384b0f12c8ae2e4ccee28cb8673f1b92e70ff82f704ecfacd322",
+    "version": "crop-4x3-u2net_human_seg-1",
+    "sha256": "da4de096cedcf350e620321efb6728074ec4b23b2d0f84465c1c7cfef4e5d17c"
+  },
+  "headshots/wku-football-5089051.webp": {
+    "url": "from:50a7544bc5f7c2635351f820b7a546db66bb847521392f41bd895263a969c684",
+    "version": "crop-4x3-u2net_human_seg-1",
+    "sha256": "e77e279db094159947592c5db8d18b1025bf19f5e8c7cc4e9b54457a4b3a6ae5"
+  },
+  "headshots/wku-football-5290444.webp": {
+    "url": "from:0845063dafc5b9f978cfb1063ed660d9131e5d9cecd776f19b31ead95c09fa2a",
+    "version": "crop-4x3-u2net_human_seg-1",
+    "sha256": "0939781fb0e91df940fdc2e1af59725b026397284ccb9a351472b2ddd96c6ecc"
+  },
+  "headshots/wku-football-5394210.webp": {
+    "url": "from:d77241a9dcdaaf5b02425eb3b8b5300fc9e25e2f6f569a513424638e9c9044c1",
+    "version": "crop-4x3-u2net_human_seg-1",
+    "sha256": "99a42fc1fe89560790ca19747ce831310e161043e6ed12774101e7d26d2ba771"
+  },
+  "headshots/wku-football-5227731.webp": {
+    "url": "from:4dc6375bc8c1d49e4b275335927d545cbfae0e5b2a8d3beab90aff3b5fd277a9",
+    "version": "crop-4x3-u2net_human_seg-1",
+    "sha256": "b6b060d9feda31aa62a7f8eba8c2f4eda6a8e678372aed58c1b57552a7296917"
+  },
+  "headshots/wku-football-4682770.webp": {
+    "url": "from:ba723992e2ead9906358a78acdb3e7d23d6ac8125e63dd5dedfb64eab6e90025",
+    "version": "crop-4x3-u2net_human_seg-1",
+    "sha256": "fe86b657781510bb17de020ef9f2967fbf747533609b95793c854e323ea75025"
+  },
+  "headshots/wku-football-5103124.webp": {
+    "url": "from:eb3d29e6dfaadb288d50c58bcea28ec5ec08472f82e560e23a97cfd3896e0c40",
+    "version": "crop-4x3-u2net_human_seg-1",
+    "sha256": "9d92b884648c3e9bbec7f97c0a53e511fd7245e67e83af0e817973498857f0bf"
+  },
+  "headshots/wku-football-5193268.webp": {
+    "url": "from:44d12af2d89020b533ba7192769478a1b767fd91470eac720defdacd34e3ba5d",
+    "version": "crop-4x3-u2net_human_seg-1",
+    "sha256": "f10892dec93b5d05fc2e54f56daeeda8dfc706fe145e6390b362131e8ae942ed"
+  },
+  "headshots/wku-football-5100625.webp": {
+    "url": "from:e4b81554a4cc7a2ac8bcaa02660d0c3ad733bdc9fc3aaba756a863be189e059e",
+    "version": "crop-4x3-u2net_human_seg-1",
+    "sha256": "2186bada9144c3386e151b99a53db4acde1cf5c2136e7bb28b48b0ff5cbaf235"
+  },
+  "headshots/wku-football-4565536.webp": {
+    "url": "from:88f278f48452d0175a43cec9c60cef808922767568ef30e480317d95116fa618",
+    "version": "crop-4x3-u2net_human_seg-1",
+    "sha256": "c8bc26aa1386177ea6af6d6b61314a8155c742c1ae9f86232ff8884fcfb9fd4f"
+  },
+  "headshots/wku-football-5144446.webp": {
+    "url": "from:662471bc1f445c4a58f19654bb917aa4457542dd6bd8a11361abbe62661a1398",
+    "version": "crop-4x3-u2net_human_seg-1",
+    "sha256": "ebdf64d4614c6769b9ff9710ec60cf96db0bdc3f84d96900ec7bf76f02634ed4"
+  },
+  "headshots/wku-football-4432726.webp": {
+    "url": "from:658048631c1609bf60607386e48d57930c957626cc3d001726c112a6eaf0799c",
+    "version": "crop-4x3-u2net_human_seg-1",
+    "sha256": "7d86370ba8a09615f0bb354ec8b4f4cde58b18dd35e1464b64e73e9d8e257015"
+  },
+  "headshots/wku-football-4701950.webp": {
+    "url": "from:7c8a2760d8c695879063f7ec676d38d712a72896a605c8ec5bdbcc1c53001e46",
+    "version": "crop-4x3-u2net_human_seg-1",
+    "sha256": "29cf798daf2633a7fb3609cf300e269f68129cd9ca2d226cdd157f4f6413b9df"
+  },
+  "headshots/wku-football-4832790.webp": {
+    "url": "from:de841a50714d47cc2d14163fec76dbc5bfb2ea06c06ef8803bf85fb3e0b6d5d5",
+    "version": "crop-4x3-u2net_human_seg-1",
+    "sha256": "ba1f3f2be2426a342e9cec6bbab6aa145961e1b06788bae1254d9370ccec2bb2"
+  },
+  "headshots/wku-football-5088939.webp": {
+    "url": "from:4e6f1aedcdce1c7ecee7c2bb306e669d715ad6974b67bd9a0ff97176818239aa",
+    "version": "crop-4x3-u2net_human_seg-1",
+    "sha256": "30c777149b3070791df0239b90d037ac8ee20c48fd82dacd790db071e119b3ae"
+  },
+  "headshots/wku-football-5394208.webp": {
+    "url": "from:ad3186cab166825973d70ca0f43da5b1862ca0b8271eb56645354f820dc4d06b",
+    "version": "crop-4x3-u2net_human_seg-1",
+    "sha256": "692e6d7baa11412ec7f76c5ea63f95892dddb64b3a5f6bfbc50a21d5f4bbbeca"
+  },
+  "headshots/wku-football-5151129.webp": {
+    "url": "from:a3d8271b8a4b1a7fff32ff7b0f0344ad7fc4de54280f18c6fb465685e56c7c46",
+    "version": "crop-4x3-u2net_human_seg-1",
+    "sha256": "7894b6c0ffa49c00003ffbaf2fc089c1e13d4fda201f58d7d19b8c253bc39957"
+  },
+  "headshots/wku-football-5223087.webp": {
+    "url": "from:3a8d703daab71503173a2a4d31d608b0fa9fde32a8491bf9e30208b6e3d49549",
+    "version": "crop-4x3-u2net_human_seg-1",
+    "sha256": "bd9c32135cdb5bacadcb6778f64741290729e5d96baf8719aefb96582484cbcd"
+  },
+  "headshots/wku-football-5222583.webp": {
+    "url": "from:e60ebaa437183d718f24a6892e62ce9a21505bfc926f00bf493ae2c6fe4d198c",
+    "version": "crop-4x3-u2net_human_seg-1",
+    "sha256": "5550f2dba5bcd9800bf0291df6d043d806a6450b5902b4b32293efd54e14696c"
+  },
+  "headshots/wku-football-5194660.webp": {
+    "url": "from:21c7cd862ebd567aa25be7c0b91d01175e83859b9acd21b9063af4a2aefe7819",
+    "version": "crop-4x3-u2net_human_seg-1",
+    "sha256": "0b989f76d0b745a6e790e6035c676a7bec0e91d7bc39c82a7c6cca500a9a547e"
+  },
+  "headshots/wku-football-4917623.webp": {
+    "url": "from:a08480dee2133a3b4e330691ad436bfab908b08882d078c38583bf8b8501447c",
+    "version": "crop-4x3-u2net_human_seg-1",
+    "sha256": "c323a44d37efc1b4ddd904430477a82c4e3a9c222e4fdf8ba34aa68be31c4875"
+  },
+  "headshots/wku-football-4917400.webp": {
+    "url": "from:07153333609cf29ce0e1804f72130e01d8f20f72c75446c9ce6e283d58359f92",
+    "version": "crop-4x3-u2net_human_seg-1",
+    "sha256": "d7623388c642a1c77c0b7c04c73566011bd55b31df24ec61cc3843f67f352a56"
+  },
+  "headshots/wku-football-4870863.webp": {
+    "url": "from:04325743bbc4eccc78efa02661eff7f86a534cf903f1ca759bbaaba43c618ef8",
+    "version": "crop-4x3-u2net_human_seg-1",
+    "sha256": "15a48ab44efbb7b0ef49a47ce34f7687ecad54e8af2b3db00be821c16339c0bc"
+  },
+  "headshots/wku-football-5394206.webp": {
+    "url": "from:2b1a7e5fcb78b6fb141477bbda8d12671e0a7155fbc0f932c0a7759bcd8dde48",
+    "version": "crop-4x3-u2net_human_seg-1",
+    "sha256": "3780e99901990c52944ddcf7dfd2fa52fb4b27b8a8e050d90a2233c536ff7040"
+  },
+  "headshots/wku-football-5290943.webp": {
+    "url": "from:50542a36dd2f41355a34e6f14818b18beb45cc4e2e0129b525a74cbd49e5aebb",
+    "version": "crop-4x3-u2net_human_seg-1",
+    "sha256": "2364c1763513f6e82dfc17a3ce1c971c3a4103155d33fc65cdbc620a0c121e38"
+  },
+  "headshots/wku-football-5236326.webp": {
+    "url": "from:b124ade706407fa63671b53b0a7705bfce00c24e6225bc47783d7876b54f4465",
+    "version": "crop-4x3-u2net_human_seg-1",
+    "sha256": "b2b3b553c6f9a67bd432a3280707c20b66e8eccfcb98275d7bdb1dd1e26f4c29"
+  },
+  "headshots/wku-football-5278424.webp": {
+    "url": "from:aa271305656f024c40714642fd6d7b927a0e02ec26cbb1ea7f2e11ddd323978d",
+    "version": "crop-4x3-u2net_human_seg-1",
+    "sha256": "b4964722ba3d7fa666a1e90f48d18e989be32c545466aa83d5d713b763167578"
+  },
+  "headshots/wku-football-5256613.webp": {
+    "url": "from:0965fa78b31ef837d7b6a25b5bef6a06d3faf2f628bc55ec45dfae58008203fb",
+    "version": "crop-4x3-u2net_human_seg-1",
+    "sha256": "9e3304836737ee24892df372f3ccf73bb63cf97a26d6a69c475dacbb027d592b"
+  },
+  "headshots/wku-football-5290351.webp": {
+    "url": "from:dc0a408bf2635249c7d74e49555d4d43d8669b0a26ae1b3ec299806a7841a968",
+    "version": "crop-4x3-u2net_human_seg-1",
+    "sha256": "550267d98df762af12c268a0f4114c752c64c56599bc1e8494c5ba1a8c3f8aee"
+  },
+  "headshots/wku-football-5149364.webp": {
+    "url": "from:07732f1b373233b82334b9dd96ec99cf3618fc1b93aae5839ec153099c57a6e8",
+    "version": "crop-4x3-u2net_human_seg-1",
+    "sha256": "ea6c4b28e5f231c2130b49563a03961be786dc57613301857d059f013109b7b0"
+  },
+  "headshots/wku-football-4808750.webp": {
+    "url": "from:45c6358e6eb6f8723750ea2f6b4dcdfc1b18f60252e7181e7942eaba6ccfd38a",
+    "version": "crop-4x3-u2net_human_seg-1",
+    "sha256": "ab5957e7b16d8606a313c7ed90d3591ffa4202efc03bbafe24e29265725a3797"
+  },
+  "headshots/wku-football-5327574.webp": {
+    "url": "from:59979faffbe98e4908f1de15a0a8ec4451d80f5d08c815f32b74077882da3a48",
+    "version": "crop-4x3-u2net_human_seg-1",
+    "sha256": "f20af79f2a8d43826f1f0c1c4172cb2cdb3d734181a05664a53e703de26c4167"
+  },
+  "headshots/wku-football-5093756.webp": {
+    "url": "from:b7c98b003d36468bbf542aaefce9bfa5309581dd316c0512419c3cccd60741bf",
+    "version": "crop-4x3-u2net_human_seg-1",
+    "sha256": "ec566040c6b2d498f3eda1ddb2f6cd7b31bdb53778dc0a630b963dbdcb98e3fb"
+  },
+  "headshots/wku-football-5278086.webp": {
+    "url": "from:9963093dab8d32ddec832b5708c3175d829fab91cc42ea41d6d011a6d3196752",
+    "version": "crop-4x3-u2net_human_seg-1",
+    "sha256": "0c99acfe339a2edfc90b53d31fef027dc8d7f0a3aa2ea42e776e0a37afcb21a7"
+  },
+  "headshots/wku-football-5141716.webp": {
+    "url": "from:450fe7aa0d9edfc57c7e8051806a6312e43d603b3b25a44d081e8c9e963f5489",
+    "version": "crop-4x3-u2net_human_seg-1",
+    "sha256": "f49f6d77e366d26f48d9138a31649023a8b268b2b0d24b7c025f50bfa1e0c6f9"
+  },
+  "headshots/wku-football-5083777.webp": {
+    "url": "from:944df657f62679c9885a432f095c9ada5b7ade68a37fb38fe6839a5daea1bb2f",
+    "version": "crop-4x3-u2net_human_seg-1",
+    "sha256": "31ca5c919d16385884a100fd39bbb8dc5d5691b2cdc4a39f72ef3ffae1a4554a"
+  },
+  "headshots/wku-football-5221146.webp": {
+    "url": "from:ca8ae31b13794c18c14db3f7d120a75463c05dfa5418e6a54b446381d18858f7",
+    "version": "crop-4x3-u2net_human_seg-1",
+    "sha256": "1cfe7fd8d0e1e8e7c193ed3060aa20beafa1e56edf58d814f7ab3f429aa3a1d2"
+  },
+  "headshots/wku-football-5394214.webp": {
+    "url": "from:64e08ba3810deacde2b63380e3d9e19234fa9ba1dfc6b2241006c53d37b6affb",
+    "version": "crop-4x3-u2net_human_seg-1",
+    "sha256": "ed571fdbf4a2aa47a5ced2d5033fab0b3f32a3eab034afe04617d7773bcc7f05"
+  },
+  "headshots/wku-football-5394212.webp": {
+    "url": "from:31fd29ef214e27c8714f1fc4055120199bc187d7f81950ed673591f76d62b144",
+    "version": "crop-4x3-u2net_human_seg-1",
+    "sha256": "6a634587d162e65e0cb9d742df801698fda84784d84f7a908a8e47abc59421cf"
+  },
+  "headshots/wku-football-5394211.webp": {
+    "url": "from:0d981f6a297edc3c2de0ad0fc4ed3eb475561ed62dae7034f82de7c3961c9c5c",
+    "version": "crop-4x3-u2net_human_seg-1",
+    "sha256": "abb72e07b95974e8ac2a7863e262323e524346108fad72dce5401dabdfe1b4fd"
+  },
+  "headshots/wku-football-5220032.webp": {
+    "url": "from:f26b261757a62504564768d48b37bff1b90c2cb9ebbd4c302b79a494c1f8a1a2",
+    "version": "crop-4x3-u2net_human_seg-1",
+    "sha256": "1407de4eb212ec64597cd563d406f7d16c8a18e9395e9952064109924ea8bd93"
+  },
+  "headshots/wku-football-4806380.webp": {
+    "url": "from:cbdaf60f303d9759fef683be07949073fda7726865ed2bcda214f8190449a3f2",
+    "version": "crop-4x3-u2net_human_seg-1",
+    "sha256": "b9e38b5cb617ac1fa47cc7ec64d7e77447f0070a1ae6709d6b74a32d9a285d30"
+  },
+  "headshots/wku-football-5154386.webp": {
+    "url": "from:bb8395eb7be015d3009a6b8d112a9f1420a5ee23d7015b45ecbd0cc48b7d6ecf",
+    "version": "crop-4x3-u2net_human_seg-1",
+    "sha256": "73973d42322d424fb462b04cc74eb86aed4337aa3253999754993f75ef25034c"
   }
 }
