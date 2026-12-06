@@ -4,6 +4,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { build } from 'vite';
 import { writeDemoData } from './demo-data.ts';
+import { publishable } from './publish-filter.ts';
 
 // Builds the whole site into dist/site:
 //   index.html, control/, output/   the apps
@@ -62,7 +63,7 @@ async function main(): Promise<void> {
   if (!flag('--demo') && (await exists(path.join(dataDir, 'latest.json')))) {
     await cp(dataDir, path.join(site, 'data'), {
       recursive: true,
-      filter: (src) => !src.split(path.sep).includes('.git'),
+      filter: (src) => publishable(dataDir, src),
     });
     console.log(`Data: copied from ${path.relative(root, dataDir) || '.'}`);
   } else if (flag('--demo') || flag('--demo-if-missing')) {

@@ -50,6 +50,17 @@ Team ids and conference groups come from ESPN and were checked in December 2026.
 
 `config/manual/volleyball.csv` and `wsoccer.csv` are in the repo with only the column names. Nobody has filled in WKU's players: they come from WKU Athletics or the team (Phase 2 step 6).
 
+## Headshots
+
+Season setup makes a cutout for each of **WKU's** players (`headshots` in `config/scope.json` is `home`; `conference` would do every conference player, `none` turns it off). Each cutout is `assets/headshots/<player id>.webp`, 400 x 300, cropped from the top of the player, and the player's `headshot.cutout` points at it. The player card and leader templates (Phase 3) will use it where there is one and fall back to a jersey number and logo where there is not.
+
+- **ESPN's photos** are already cut out (transparent background), so they are only cropped. ESPN has them for men's and women's basketball and football. Baseball, softball, volleyball and soccer have none, so those players have no headshot until you add photos by hand (above, or Phase 2 step 6).
+- **Your own photo** (`config/manual/headshots/`, named in the CSV) wins over ESPN's. If it has a background, rembg removes it. The Season setup workflow installs rembg only when that folder has files.
+- **A rerun downloads and cuts nothing** for a photo that has not changed. The photos as downloaded are kept on the data branch in `originals/` (not published with the site). ESPN gives no change date for a photo, so a new photo ESPN puts at the same address is not noticed; if one looks wrong, put a better one in `config/manual/headshots/`.
+- **The picture step is Python** (`jobs/season/headshot.py`, with Pillow, and rembg for photos with a background). To run it on your own computer: `python3 -m pip install pillow`. Change the crop and the cutouts are all made again, because `CUTOUT_VERSION` in `jobs/season/headshots.ts` goes up with it.
+- rembg's default model is a 1 GB download with a non-commercial license, so `headshot.py` names a small Apache-licensed one (`u2net_human_seg`, 176 MB) instead.
+- A photo that cannot be downloaded or read is a warning in the season report and that player has no cutout. It never fails the run.
+
 ## Season stats, leaders and NCAA.com standings
 
 Both run inside the weekly pull. Neither can stop it: a problem becomes a warning in the report.

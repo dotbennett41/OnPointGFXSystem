@@ -108,6 +108,7 @@ export const EspnAthlete = z.object({
   position: z.object({ abbreviation: z.string().optional() }).optional(),
   experience: z.object({ abbreviation: z.string().optional() }).optional(),
   birthPlace: z.object({ displayText: z.string().optional() }).optional(),
+  headshot: z.object({ href: z.string().optional() }).optional(),
 });
 export type EspnAthlete = z.infer<typeof EspnAthlete>;
 

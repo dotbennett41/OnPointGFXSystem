@@ -24,6 +24,9 @@ const SportScope = z.object({
   // How the standings table is ordered when it is built from team records. 'overall' is for a
   // sport whose ESPN team pages have no conference record (volleyball): the table is ordered by
   // overall record and says so.
+  // Whose headshots season setup makes cutouts for: WKU's own players, every conference player,
+  // or nobody. WKU only is the default because each cutout is a download and a picture step.
+  headshots: z.enum(['home', 'conference', 'none']).default('home'),
   standingsBy: z.enum(['conference', 'overall']).default('conference'),
 });
 

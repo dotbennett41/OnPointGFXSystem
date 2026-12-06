@@ -38,6 +38,8 @@ const entry = (
   upcomingGames: 8,
   statCategories: [],
   standingsBy: 'conference',
+  // Off here: the picture step needs Python, and only the headshot tests want it.
+  headshots: 'none',
   ...extra,
 });
 

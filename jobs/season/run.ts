@@ -31,6 +31,8 @@ import type { Client } from '../adapters/shared/http.ts';
 import type { Scope, TeamConfig } from '../shared/config.ts';
 import { readJsonFile, writeJsonFile } from '../shared/files.ts';
 import { downloadAsset, loadManifest, saveManifest } from './assets.ts';
+import { runCutout, type CutoutFn } from './cutout.ts';
+import { processHeadshots } from './headshots.ts';
 import { mapRoster } from './roster.ts';
 import { assignTeamId, buildTeam, pickLogos } from './teams.ts';
 
@@ -45,6 +47,8 @@ export interface SeasonRunOptions {
   dataDir: string;
   /** Where config/manual/<sport>.csv lives. Tests point this at a fixture folder. */
   manualDir?: string;
+  /** Makes a cutout from a photo. Tests replace it so they need no Python. */
+  cutout?: CutoutFn;
   now: () => Date;
 }
 
@@ -222,6 +226,7 @@ export async function runSeason(options: SeasonRunOptions): Promise<SeasonRunRes
   // a sport ESPN has none for.
   const manual = await readManualRoster(options.manualDir ?? MANUAL_DIR, sport);
   warnings.push(...manual.warnings);
+  let manualHeadshots: Record<string, string> = {};
   if (manual.rows.length > 0) {
     const applied = applyManualRoster({
       rows: manual.rows,
@@ -233,9 +238,29 @@ export async function runSeason(options: SeasonRunOptions): Promise<SeasonRunRes
       fetchedAt,
     });
     players = applied.players;
+    manualHeadshots = applied.headshotFiles;
     warnings.push(...applied.warnings);
     notes.push(
       `Manual CSV (config/manual/${sport}.csv): ${applied.added} players added, ${applied.changed} changed`,
+    );
+  }
+
+  // Cutouts for the players the sport's `headshots` setting names.
+  if (sportScope.headshots !== 'none') {
+    const inScope = new Set(sportScope.headshots === 'home' ? [scope.homeTeamId] : replaced);
+    const result = await processHeadshots({
+      client,
+      cutout: options.cutout ?? runCutout,
+      players,
+      who: Object.values(players).filter((p) => p.sport === sport && inScope.has(p.teamId)),
+      manualFiles: manualHeadshots,
+      manualDir: options.manualDir ?? MANUAL_DIR,
+      dataDir,
+    });
+    players = result.players;
+    warnings.push(...result.warnings);
+    notes.push(
+      `Headshots: ${result.cutOut} cut out, ${result.unchanged} unchanged, ${result.downloaded} photos downloaded`,
     );
   }
 

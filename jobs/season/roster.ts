@@ -57,8 +57,10 @@ export function mapRoster(options: {
       classYear: orNull(a.experience?.abbreviation),
       hometown: orNull(a.birthPlace?.displayText),
       height: orNull(a.displayHeight),
-      // Headshots are downloaded and cut out in Phase 2.
-      headshot: { cutout: null, original: null, source: null },
+      // Where ESPN keeps the photo. The headshot step downloads it and makes the cutout.
+      headshot: a.headshot?.href
+        ? { cutout: null, original: a.headshot.href, source: 'espn' }
+        : { cutout: null, original: null, source: null },
       prov: { source: 'espn' as const, fetchedAt: options.fetchedAt },
     };
     // One player the schema rejects is skipped and counted, never allowed to fail the whole run.

@@ -30,6 +30,19 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
+      # Python is only for the headshot cutouts (jobs/season/headshot.py).
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install pillow
+      # rembg removes the background from a photo that has one, such as a photo added to
+      # config/manual/headshots. ESPN's photos are already cut out, so without a photo of
+      # our own the run skips this download.
+      - name: Install rembg if there are photos of our own
+        run: |
+          if compgen -G "config/manual/headshots/*" > /dev/null; then
+            python -m pip install "rembg[cpu]"
+          fi
       - name: Fetch the data branch
         env:
           GITHUB_TOKEN: ${{ github.token }}
