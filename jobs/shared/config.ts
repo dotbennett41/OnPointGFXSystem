@@ -48,13 +48,16 @@ const HexColor = z
 
 export const TeamConfig = z.object({
   pins: z.record(z.string(), z.string()),
-  // Hand-set team colors, by our team id. A color given here replaces the feed's color for that
-  // slot on every run, so a bad feed color is fixed once and stays fixed. Leave a slot out to
-  // keep the feed's value for it.
   // School names as ncaa.com prints them, for a school the automatic match gets wrong or cannot
   // find. For example "Western Ky.": "wku". The season report and the weekly report list the ones
   // that need it.
   ncaaNames: z.record(z.string(), z.string()).default({}),
+  // Crosswalk entries a person has checked, as "sport:espnId" (the same key a pin uses, and the
+  // "confirm as" column of season/<season>-crosswalk.csv). A pin counts as confirmed too.
+  confirmed: z.array(z.string()).default([]),
+  // Hand-set team colors, by our team id. A color given here replaces the feed's color for that
+  // slot on every run, so a bad feed color is fixed once and stays fixed. Leave a slot out to
+  // keep the feed's value for it.
   colors: z
     .record(z.string(), z.object({ primary: HexColor.optional(), secondary: HexColor.optional() }))
     .default({}),

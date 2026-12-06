@@ -31,6 +31,7 @@ import type { Client } from '../adapters/shared/http.ts';
 import type { Scope, TeamConfig } from '../shared/config.ts';
 import { readJsonFile, writeJsonFile } from '../shared/files.ts';
 import { downloadAsset, loadManifest, saveManifest } from './assets.ts';
+import { crosswalkReport, crosswalkRows, headshotGaps, writeCrosswalk } from './crosswalk.ts';
 import { runCutout, type CutoutFn } from './cutout.ts';
 import { processHeadshots } from './headshots.ts';
 import { mapRoster } from './roster.ts';
@@ -277,6 +278,27 @@ export async function runSeason(options: SeasonRunOptions): Promise<SeasonRunRes
     skippedPlayers,
     warnings,
   });
+  // The gap list and the crosswalk table, for a person to check.
+  const crosswalk = crosswalkRows(teams, teamConfig);
+  const walk = crosswalkReport({ sport, rows: crosswalk, config: teamConfig, season });
+  issues.push(...walk.issues.map((issue) => ({ ...issue, sport })));
+  notes.push(...walk.notes);
+  if (sportScope.headshots !== 'none') {
+    const gapTeams = sportScope.headshots === 'home' ? new Set([scope.homeTeamId]) : replaced;
+    const gapPlayers = Object.values(players).filter(
+      (p) => p.sport === sport && gapTeams.has(p.teamId),
+    );
+    if (gapPlayers.length > 0) {
+      const gaps = headshotGaps({
+        sport,
+        players: gapPlayers,
+        schoolOf: (id) => teams[id]?.school ?? id,
+        homeTeamId: scope.homeTeamId,
+      });
+      notes.push(gaps.note);
+      if (gaps.issue) issues.push({ ...gaps.issue, sport });
+    }
+  }
   if (added.length > 0) notes.push(`Added ${added.length} teams: ${added.join(', ')}`);
   notes.push(`Logos: ${downloaded} downloaded, ${unchanged} unchanged`);
 
@@ -301,6 +323,7 @@ export async function runSeason(options: SeasonRunOptions): Promise<SeasonRunRes
     notes,
   };
   await writeJsonFile(seasonFile, data);
+  await writeCrosswalk(dataDir, season, crosswalk);
   await writeJsonFile(path.join(dataDir, 'season', `${season}-${sport}.report.json`), report);
   return { data, report, downloaded, unchanged };
 }

@@ -223,6 +223,7 @@ describe('teams and rosters', () => {
         names: { x: { abbrev: 'XX', mascot: 'Yaks' } },
         colors: {},
         ncaaNames: {},
+        confirmed: [],
       },
       fetchedAt: '2026-12-05T15:00:00.000Z',
       logoPaths: { primary: null, onDark: null },

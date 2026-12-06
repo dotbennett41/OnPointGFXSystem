@@ -88,6 +88,7 @@ export const config: TeamConfig = {
   names: {},
   colors: {},
   ncaaNames: {},
+  confirmed: [],
 };
 export const NOW = () => new Date('2026-12-05T15:00:00.000Z');
 /** A time inside the recorded scoreboard day's pull window for a sport. */

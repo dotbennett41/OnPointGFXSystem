@@ -37,3 +37,10 @@ export function parseCsv(text: string): string[][] {
   if (cell !== '' || row.length > 0) endRow();
   return rows;
 }
+
+// The other direction: rows to CSV text that Excel opens, quoting any cell that needs it.
+export function toCsv(rows: readonly (readonly string[])[]): string {
+  const cell = (value: string) =>
+    /[",\r\n]/.test(value) ? `"${value.replace(/"/g, '""')}"` : value;
+  return rows.map((row) => row.map(cell).join(',')).join('\r\n') + '\r\n';
+}

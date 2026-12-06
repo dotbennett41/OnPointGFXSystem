@@ -61,6 +61,13 @@ Season setup makes a cutout for each of **WKU's** players (`headshots` in `confi
 - rembg's default model is a 1 GB download with a non-commercial license, so `headshot.py` names a small Apache-licensed one (`u2net_human_seg`, 176 MB) instead.
 - A photo that cannot be downloaded or read is a warning in the season report and that player has no cutout. It never fails the run.
 
+## The season report: gaps and the crosswalk
+
+Each Season setup run ends with a report (`season/<season>-<sport>.report.json` on the data branch, and the run's summary). Two parts are for a person to act on.
+
+- **Headshot gaps.** One warning per sport, `headshots_missing`, names every WKU player with no headshot ("2 of 100 Western Kentucky players have no headshot: ..."). The note above it counts them. Fix a gap by putting a photo in `config/manual/headshots/` and naming it in the sport's CSV. A sport with no photo source at all (baseball, softball) shows every player in that one line.
+- **Crosswalk confirmation.** The crosswalk ties ESPN's team ids to our own team ids, and a wrong tie puts one school's games or players on another. Season setup writes `season/<season>-crosswalk.csv` (open it in Excel): one row per team and sport, with ESPN's id, our id, the school and a `confirm as` key such as `football:48`. Check that each school is right, then add the keys you checked to `"confirmed"` in `config/teams.json`. The report counts the teams still unconfirmed. Pinned teams (WKU) count as confirmed. The report also warns when two of our teams share one ESPN id, and when a confirmed key matches no team.
+
 ## Season stats, leaders and NCAA.com standings
 
 Both run inside the weekly pull. Neither can stop it: a problem becomes a warning in the report.
