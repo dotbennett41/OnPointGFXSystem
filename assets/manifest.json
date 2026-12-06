@@ -1188,5 +1188,75 @@
     "url": "from:bb8395eb7be015d3009a6b8d112a9f1420a5ee23d7015b45ecbd0cc48b7d6ecf",
     "version": "crop-4x3-u2net_human_seg-1",
     "sha256": "73973d42322d424fb462b04cc74eb86aed4337aa3253999754993f75ef25034c"
+  },
+  "headshots/wku-mbb-5460050.webp": {
+    "url": "from:9eec524ccbde7f24e9d4c0ead9d7cfeecb0673ef82c234c0eebdee0aeb284701",
+    "version": "crop-4x3-u2net_human_seg-1",
+    "sha256": "483416c80a44e643f46105a39b864191b161cae40ed82b8b98d7b4cdfb77dfa1"
+  },
+  "headshots/wku-mbb-5313164.webp": {
+    "url": "from:7209eefaa5e06541a9ca6d599ddce58d3161ca9b26e8e2929e9147e9f0b42029",
+    "version": "crop-4x3-u2net_human_seg-1",
+    "sha256": "a778d385077cfdb2ff677de5a4f917221a9900fd84be7e78febf3bd8cb9f3da9"
+  },
+  "headshots/wku-mbb-5312342.webp": {
+    "url": "from:226d8cd62a4a0728fdbc1ad72116b37dc9324e703b4954c5544566eed2161453",
+    "version": "crop-4x3-u2net_human_seg-1",
+    "sha256": "6976c9ac417f7e021814ecc607fc40cb76395e6b3fb7582286d730311a797435"
+  },
+  "headshots/wku-mbb-5313163.webp": {
+    "url": "from:8151f7a60522e864082dcbf267354196e8d186559f08d983bd2012a9204e952e",
+    "version": "crop-4x3-u2net_human_seg-1",
+    "sha256": "935e1451d0367e0352777bc595506bf33f588a655c3fd39d4b25bce3af602f08"
+  },
+  "headshots/wku-mbb-5460049.webp": {
+    "url": "from:89471ef992a343bfee4d9d80d763fb629a1cec5bb096b3edb047244c8bd23c7a",
+    "version": "crop-4x3-u2net_human_seg-1",
+    "sha256": "adae01e63b28b66b49097e7ad58e531e50b7d6b992d899f9ddcb4a8be6bda0d0"
+  },
+  "headshots/wku-mbb-5239835.webp": {
+    "url": "from:811e1c361dad2d666c5dcb52fe5c8d23f48e2d13fe4e262c35cd0d4aba477dd9",
+    "version": "crop-4x3-u2net_human_seg-1",
+    "sha256": "6e9c3bbbb32ed9316b242d38bf5885b0bd20022f9354f06e7ae97c13b66bc90c"
+  },
+  "headshots/wku-mbb-5176780.webp": {
+    "url": "from:9fdcaa56f3ea36ba112cf85dc00a4e44428627eea5d581a392e27dabd75d41f5",
+    "version": "crop-4x3-u2net_human_seg-1",
+    "sha256": "4551168b61f7dc57a48fd9515fc40e00f42a61a6c13e99518cb5994b01f376ea"
+  },
+  "headshots/wku-mbb-5460047.webp": {
+    "url": "from:ad29c5088830a047be5eb0be4eecbf16941015ccbaac9c366d4791d7d19d6ffc",
+    "version": "crop-4x3-u2net_human_seg-1",
+    "sha256": "c72fbce26d9230a2294a0a6d3b071a5f4438fe32492ba58872b5aa81f92e14f0"
+  },
+  "headshots/wku-mbb-5314570.webp": {
+    "url": "from:3d76575283d6c2e382007811163720a6de4871ab3ddf3ca646e8082ebfe184ea",
+    "version": "crop-4x3-u2net_human_seg-1",
+    "sha256": "be2a2dece52d122add42bf7219a1e6461a07d5309479aa5c266466fa80571a84"
+  },
+  "headshots/wku-mbb-5313165.webp": {
+    "url": "from:8c520b6c560d4a6ebaabac7a14f0f5e2abdd4574051dbd3345228f572b469eb4",
+    "version": "crop-4x3-u2net_human_seg-1",
+    "sha256": "f3c1751b18bda60824465fc270dffd5b3756e41094e73ce06a506fcedccad913"
+  },
+  "headshots/wku-mbb-5242615.webp": {
+    "url": "from:1daeb9f34327fd3fcd7204246335490581ace6ff19fe6b0b27116cd793035b0d",
+    "version": "crop-4x3-u2net_human_seg-1",
+    "sha256": "ce318fe81494b34789694df64c0be5fd69497333ba16cd77f60623ec91b1b138"
+  },
+  "headshots/wku-mbb-5101846.webp": {
+    "url": "from:e51c42de9d41c7bdfbd77b321c2a10399d7f14ba9aac5b98f362e1ee2cc75336",
+    "version": "crop-4x3-u2net_human_seg-1",
+    "sha256": "3989d9647329e1f967d3e99d4936f26a71ed42c5ea9084047967cc21fddf47d3"
+  },
+  "headshots/wku-mbb-5460048.webp": {
+    "url": "from:30bb820eddb05b06059fac1fb7b1964b8f8697e8d03dd65be9f77007a2a3de29",
+    "version": "crop-4x3-u2net_human_seg-1",
+    "sha256": "ad056686e7aa2e18582928bc812859ebcdc1d21fedeab196ff97e2b10b4502f1"
+  },
+  "headshots/wku-mbb-5241470.webp": {
+    "url": "from:ce26cbfaa5e77ab8752b798e566fbb449ae242605248bb9a7430f532dd0b780d",
+    "version": "crop-4x3-u2net_human_seg-1",
+    "sha256": "eec1856f36e19b79300cf19956420705765a72915d6401d46051d794cb1aeea0"
   }
 }
