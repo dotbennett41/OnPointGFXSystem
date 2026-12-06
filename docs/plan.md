@@ -249,7 +249,7 @@ The show template uses resolvers only. A producer can pin any item to a concrete
 
 ## V1 graphics templates
 
-V1 ships 11 templates at 1920 by 1080. Each is an HTML template bound to entities and must look right with full data, with missing data, and with the longest names in the conference. The Phase 0 episode inventory adjusts this list to what the show actually uses.
+V1 ships 12 templates at 1920 by 1080. Each is an HTML template bound to entities and must look right with full data, with missing data, and with the longest names in the conference. The Phase 0 episode inventory adjusts this list to what the show actually uses.
 
 | # | Template | Bound to | Shows | Fallback when data is missing |
 | --- | --- | --- | --- | --- |
@@ -261,13 +261,14 @@ V1 ships 11 templates at 1920 by 1080. Each is an HTML template bound to entitie
 | 6 | Upcoming schedule | Team and sport | Next 3 to 6 opponents, dates, home or away, times, TV | Time shows TBA |
 | 7 | Standings | Standings table | Rank, team, conference record, overall record, sport-specific column | Two columns above 8 rows. Highlights WKU. |
 | 8 | Matchup preview | Two teams and sport | Logos, records, 3 to 4 comparison stats, date and venue | Drops any stat either team lacks. Records only if no stats. |
-| 9 | Player card | Player | Headshot cutout, name, number, position, class, 3 to 4 season stats | No headshot: large jersey number over team logo and color |
+| 9 | Player card | Player | Headshot cutout, name, number, position, class, 3 to 6 key stats from the season, the team's most recent game or a chosen game | No headshot: large jersey number over team logo and color |
 | 10 | Stat leaders | Leaders list | Top 5 with headshots or logos and the stat value | Logo in place of a missing headshot |
 | 11 | Full-screen text | Manual text | Quote, stat or note, optional attribution and team | None needed |
+| 12 | Head to head | Two players | Two player blocks (photo, name, team), up to 6 rows of the stats both have, the better value highlighted. Each player can be shown for the season or one game, from any team in the box scores | Only shared stats. No shared stats: not built, never goes to air |
 
 **Stat scope per sport in V1**
 
-| Sport | Templates 1 to 7 and 11 | Templates 8, 9 and 10 |
+| Sport | Templates 1 to 7 and 11 | Templates 8, 9, 10 and 12 |
 | --- | --- | --- |
 | Football | Yes | Yes |
 | Men's basketball | Yes | Yes |
@@ -277,7 +278,7 @@ V1 ships 11 templates at 1920 by 1080. Each is an HTML template bound to entitie
 | Volleyball | Yes | V1.5 |
 | Women's soccer | Yes | V1.5 |
 
-For the three V1.5 sports, Matchup preview falls back to records only, and Player card renders with no stat row. Nothing in the templates changes when their stats arrive.
+For the three V1.5 sports, Matchup preview falls back to records only, Player card renders with no stat row, and Head to head cannot be built. Nothing in the templates changes when their stats arrive.
 
 **Rules every template follows**
 

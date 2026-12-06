@@ -10,7 +10,7 @@ import { playerCardFromParts } from './from-schema.ts';
 const mbb = mbbConfig as unknown as CardStatsConfig;
 const football = footballConfig as unknown as CardStatsConfig;
 
-const player = (over: Partial<Player> = {}): Player => ({
+export const player = (over: Partial<Player> = {}): Player => ({
   id: 'wku-mbb-0012',
   teamId: 'wku',
   sport: 'mbb',
@@ -27,7 +27,7 @@ const player = (over: Partial<Player> = {}): Player => ({
   prov,
   ...over,
 });
-const line = (p: Player, scope: 'season' | 'game', stats: StatLine['stats']): StatLine => ({
+export const line = (p: Player, scope: 'season' | 'game', stats: StatLine['stats']): StatLine => ({
   subject: { kind: 'player', id: p.id },
   sport: p.sport,
   scope,
@@ -36,11 +36,16 @@ const line = (p: Player, scope: 'season' | 'game', stats: StatLine['stats']): St
   prov,
 });
 
-const season = (p: Player, stats: StatLine['stats']) => ({
+export const seasonOf = (p: Player, stats: StatLine['stats']) => ({
   scope: 'season' as const,
   line: line(p, 'season', stats),
 });
-const gameLine = (p: Player, stats: StatLine['stats'] | null, opponentId: string, home = true) => ({
+export const gameLine = (
+  p: Player,
+  stats: StatLine['stats'] | null,
+  opponentId: string,
+  home = true,
+) => ({
   scope: 'game' as const,
   line: stats ? line(p, 'game', stats) : null,
   game: {
@@ -95,7 +100,7 @@ const qb = player({
 });
 
 export const playerCardCases: TemplateCase[] = [
-  make('basketball-season', player(), { config: mbb, ...season(player(), seasonStats) }),
+  make('basketball-season', player(), { config: mbb, ...seasonOf(player(), seasonStats) }),
   make('basketball-last-game-win', player(), {
     config: mbb,
     ...gameLine(player(), gameStats, 'liberty'),
@@ -107,7 +112,7 @@ export const playerCardCases: TemplateCase[] = [
   make('football-qb-six-stats', qb, {
     config: football,
     count: 6,
-    ...season(qb, {
+    ...seasonOf(qb, {
       passYds: 2841,
       passTd: 21,
       passInt: 6,
@@ -141,9 +146,9 @@ export const playerCardCases: TemplateCase[] = [
   ),
   make('some-stats-missing', player(), {
     config: mbb,
-    ...season(player(), { ppg: 9.1, rpg: 3.3, apg: null, fgPct: 41, tpPct: null, spg: 0.8 }),
+    ...seasonOf(player(), { ppg: 9.1, rpg: 3.3, apg: null, fgPct: 41, tpPct: null, spg: 0.8 }),
   }),
-  make('three-stats', player(), { config: mbb, count: 3, ...season(player(), seasonStats) }),
+  make('three-stats', player(), { config: mbb, count: 3, ...seasonOf(player(), seasonStats) }),
   make(
     'opponent-no-headshot',
     player({
@@ -168,7 +173,7 @@ export const playerCardCases: TemplateCase[] = [
       position: null,
       classYear: null,
     }),
-    { config: mbb, ...season(player(), seasonStats) },
+    { config: mbb, ...seasonOf(player(), seasonStats) },
   ),
   make(
     'broken-headshot',
@@ -177,7 +182,7 @@ export const playerCardCases: TemplateCase[] = [
     }),
     {
       config: mbb,
-      ...season(player(), seasonStats),
+      ...seasonOf(player(), seasonStats),
     },
   ),
   make('sat-out-the-game', player(), { config: mbb, ...gameLine(player(), null, 'liberty') }),
@@ -210,7 +215,7 @@ export const playerCardCases: TemplateCase[] = [
       lastName: 'Featherstone',
       jersey: '00',
     }),
-    { config: mbb, ...season(player({ id: 'fiu-mbb-0001' }), seasonStats) },
+    { config: mbb, ...seasonOf(player({ id: 'fiu-mbb-0001' }), seasonStats) },
   ),
   make(
     'no-logo-no-colors',
@@ -219,6 +224,6 @@ export const playerCardCases: TemplateCase[] = [
       teamId: 'plain',
       headshot: { cutout: null, original: null, source: null },
     }),
-    { config: mbb, ...season(player({ id: 'plain-mbb-0001' }), seasonStats) },
+    { config: mbb, ...seasonOf(player({ id: 'plain-mbb-0001' }), seasonStats) },
   ),
 ];

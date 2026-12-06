@@ -73,6 +73,31 @@ export function playerCardFromParts(parts: PlayerCardParts): PlayerCardData {
   };
 }
 
+/** The player, their team and the stats chosen for a card or a comparison. */
+export type PickedStats = Pick<PlayerCardParts, 'player' | 'team' | 'scope' | 'line' | 'game'>;
+
+/**
+ * Finds a player and the stats a card should show: "season", "last" for the team's most recent
+ * game with a box score, or a game id. Throws a message the control app can show.
+ */
+export function pickPlayerStats(ctx: ResolveContext, playerId: string, which: string): PickedStats {
+  const player = playerFor(ctx, playerId);
+  if (!player) throw new Error(`Player ${playerId} is not in the season data or the box scores`);
+  const team = ctx.season.teams[player.teamId];
+  if (!team) throw new Error(`Team ${player.teamId} is not in the season data`);
+
+  if (which === 'season') {
+    return { player, team, scope: 'season', line: playerSeasonStats(ctx, playerId) };
+  }
+  const found = playerGameStats(ctx, playerId, which);
+  if (!found) throw new Error(`${player.displayName} has no box score for game "${which}"`);
+  const opponentId =
+    found.game.homeTeamId === team.id ? found.game.awayTeamId : found.game.homeTeamId;
+  const opponent = ctx.season.teams[opponentId];
+  if (!opponent) throw new Error(`Team ${opponentId} is not in the season data`);
+  return { player, team, scope: 'game', line: found.line, game: { game: found.game, opponent } };
+}
+
 export interface PlayerCardInput {
   ctx: ResolveContext;
   playerId: string;
@@ -85,37 +110,11 @@ export interface PlayerCardInput {
 }
 
 export function playerCardFromContext(input: PlayerCardInput): PlayerCardData {
-  const { ctx, playerId } = input;
-  const player = playerFor(ctx, playerId);
-  if (!player) throw new Error(`Player ${playerId} is not in the season data or the box scores`);
-  const team = ctx.season.teams[player.teamId];
-  if (!team) throw new Error(`Team ${player.teamId} is not in the season data`);
-  const shared = {
-    player,
-    team,
+  return playerCardFromParts({
+    ...pickPlayerStats(input.ctx, input.playerId, input.which),
     config: input.config,
     count: input.count,
     timezone: input.timezone,
     assetUrl: input.assetUrl,
-  };
-
-  if (input.which === 'season') {
-    return playerCardFromParts({
-      ...shared,
-      scope: 'season',
-      line: playerSeasonStats(ctx, playerId),
-    });
-  }
-  const found = playerGameStats(ctx, playerId, input.which);
-  if (!found) throw new Error(`${player.displayName} has no box score for game "${input.which}"`);
-  const opponentId =
-    found.game.homeTeamId === team.id ? found.game.awayTeamId : found.game.homeTeamId;
-  const opponent = ctx.season.teams[opponentId];
-  if (!opponent) throw new Error(`Team ${opponentId} is not in the season data`);
-  return playerCardFromParts({
-    ...shared,
-    scope: 'game',
-    line: found.line,
-    game: { game: found.game, opponent },
   });
 }

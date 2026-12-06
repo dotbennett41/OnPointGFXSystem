@@ -1,0 +1,34 @@
+{
+  "id": "head-to-head",
+  "number": 12,
+  "name": "Head to head",
+  "layer": "full",
+  "boundTo": "Two players",
+  "sports": "all",
+  "required": ["left", "right", "rows"],
+  "optional": [
+    "left.player.headshot",
+    "right.player.headshot",
+    "left.player.number",
+    "right.player.number",
+    "left.player.position",
+    "right.player.position",
+    "left.player.team.logo",
+    "right.player.team.logo",
+    "left.player.team.colors",
+    "right.player.team.colors",
+    "sportLabel",
+    "left.detail",
+    "right.detail"
+  ],
+  "editable": [],
+  "fallbacks": [
+    "headshot missing or failed to load: the team color with the jersey number large over the logo",
+    "jersey number, position or class missing: left out of the line under the name",
+    "different positions: only the stats both players have are drawn",
+    "no stats in common (or one player has no stats): the graphic is not built, so it never goes to air",
+    "a tie, or a stat that is not a number (made-attempted): neither side is highlighted",
+    "fewer than 6 shared stats: fewer rows, no empty ones",
+    "team color: a neutral block"
+  ]
+}

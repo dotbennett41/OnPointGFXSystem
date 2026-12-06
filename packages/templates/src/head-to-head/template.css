@@ -1,0 +1,207 @@
+/* Head to head: full screen. Every color, font and duration is a theme token. */
+
+.xp-t-h2h {
+  --plate-size: 56px;
+  --h2h-photo-width: 320px;
+  --h2h-photo-height: 240px;
+  --h2h-row-height: 80px;
+  --h2h-value-size: 60px;
+  --h2h-label-size: 40px;
+}
+/* Four rows or fewer have room to be larger. */
+.xp-t-h2h[data-rows='1'],
+.xp-t-h2h[data-rows='2'],
+.xp-t-h2h[data-rows='3'],
+.xp-t-h2h[data-rows='4'] {
+  --h2h-row-height: 110px;
+  --h2h-value-size: 80px;
+  --h2h-label-size: 46px;
+}
+
+.xp-t-h2h .h2h-backdrop {
+  position: absolute;
+  inset: 0;
+  background: var(--backdrop);
+}
+.xp-t-h2h .h2h-frame {
+  position: absolute;
+  inset: var(--safe-y) var(--safe-x);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 36px;
+}
+
+.xp-t-h2h .h2h-sides {
+  flex: none;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 160px minmax(0, 1fr);
+  align-items: start;
+}
+.xp-t-h2h .h2h-vs {
+  align-self: center;
+  text-align: center;
+  font-family: var(--font-display);
+  font-weight: var(--weight-display);
+  font-size: 64px;
+  letter-spacing: var(--tracking-label);
+  color: var(--accent);
+}
+
+.xp-t-h2h .h2h-side {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.xp-t-h2h .h2h-name {
+  width: 100%;
+  font-family: var(--font-display);
+  font-weight: var(--weight-display);
+  font-size: 88px;
+  line-height: 1.02;
+  letter-spacing: var(--tracking-display);
+  text-transform: uppercase;
+  color: var(--text-primary);
+  white-space: nowrap;
+  overflow: hidden;
+}
+.xp-t-h2h .h2h-card {
+  display: flex;
+  gap: 28px;
+}
+.xp-t-h2h .h2h-photo {
+  flex: none;
+  width: var(--h2h-photo-width);
+  height: var(--h2h-photo-height);
+  border: var(--border-width) solid var(--panel-line);
+}
+.xp-t-h2h .xp-photo > .xp-photo-number {
+  font-size: 150px;
+}
+.xp-t-h2h .h2h-info {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 10px;
+}
+.xp-t-h2h .h2h-team {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.xp-t-h2h .h2h-team-name {
+  min-width: 0;
+  font-family: var(--font-display);
+  font-weight: var(--weight-body);
+  font-size: 30px;
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  color: var(--text-secondary);
+  white-space: nowrap;
+  overflow: hidden;
+}
+.xp-t-h2h .h2h-meta {
+  font-family: var(--font-display);
+  font-weight: var(--weight-body);
+  font-size: 38px;
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  color: var(--text-primary);
+}
+.xp-t-h2h .h2h-caption {
+  padding-top: 10px;
+  border-top: var(--rule-width) solid var(--accent);
+  font-family: var(--font-display);
+  font-weight: var(--weight-body);
+  font-size: 34px;
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  color: var(--text-primary);
+  white-space: nowrap;
+  overflow: hidden;
+}
+.xp-t-h2h .h2h-detail {
+  font-family: var(--font-display);
+  font-weight: var(--weight-body);
+  font-size: 28px;
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+/* The right player mirrors the left: photo on the outside, text lined up to the right. */
+.xp-t-h2h .h2h-side[data-side='right'] .h2h-card {
+  flex-direction: row-reverse;
+}
+.xp-t-h2h .h2h-side[data-side='right'] .h2h-name,
+.xp-t-h2h .h2h-side[data-side='right'] .h2h-info {
+  text-align: right;
+}
+.xp-t-h2h .h2h-side[data-side='right'] .h2h-team {
+  justify-content: flex-end;
+  flex-direction: row-reverse;
+}
+
+/* One row per stat: left value, the stat's name, right value. The better value is lit. */
+.xp-t-h2h .h2h-rows {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.xp-t-h2h .h2h-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 360px minmax(0, 1fr);
+  gap: 16px;
+  height: var(--h2h-row-height);
+}
+.xp-t-h2h .h2h-value,
+.xp-t-h2h .h2h-label {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius);
+}
+.xp-t-h2h .h2h-value {
+  background: var(--panel);
+  border: var(--border-width) solid var(--panel-line);
+  font-family: var(--font-numeral);
+  font-weight: var(--weight-display);
+  font-variant-numeric: tabular-nums;
+  font-size: var(--h2h-value-size);
+  line-height: 1;
+  color: var(--text-primary);
+  white-space: nowrap;
+}
+.xp-t-h2h .h2h-value[data-better] {
+  background: var(--highlight);
+  border-color: var(--highlight);
+  color: var(--on-plate);
+}
+.xp-t-h2h .h2h-label {
+  font-family: var(--font-display);
+  font-weight: var(--weight-body);
+  font-size: var(--h2h-label-size);
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  color: var(--text-secondary);
+}
+
+.xp-t-h2h [hidden] {
+  display: none;
+}
+.xp-t-h2h.xp-update .h2h-sides,
+.xp-t-h2h.xp-update .h2h-rows {
+  animation: h2h-update var(--update-ms) var(--ease);
+}
+@keyframes h2h-update {
+  from {
+    opacity: 0.3;
+  }
+  to {
+    opacity: 1;
+  }
+}

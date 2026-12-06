@@ -47,6 +47,7 @@ describe('every template folder', () => {
       'corner-bug',
       'final-score',
       'full-screen-text',
+      'head-to-head',
       'lower-third-name',
       'lower-third-topic',
       'player-card',

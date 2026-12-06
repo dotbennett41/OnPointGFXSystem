@@ -28,28 +28,31 @@ draw it from a message alone.
 
 Every optional field has a defined fallback, written in `manifest.json` and tested:
 
-| Missing                                            | Drawn instead                                        |
-| -------------------------------------------------- | ---------------------------------------------------- |
-| headline                                           | no band, the teams take the room                     |
-| logo, or one that fails                            | the abbreviation in the plate, and a line in the log |
-| record                                             | nothing                                              |
-| team colors                                        | a neutral block, and a line in the log               |
-| score (not played)                                 | the status chip alone                                |
-| lower-third title                                  | nothing, no empty bar                                |
-| standings: conference record, games back or points | the column is not drawn                              |
-| standings: more than 8 rows                        | two columns                                          |
-| around the conference: game not played             | the status (date and time, or POSTPONED), no score   |
-| around the conference: more than 4 games           | two columns                                          |
-| schedule: start time not set                       | TBA                                                  |
-| schedule: no game has a TV channel                 | the TV column is not drawn                           |
-| schedule: opponent record                          | nothing                                              |
-| topic lower third, full-screen text: no team       | a neutral color bar and no logo                      |
-| corner bug: no logo, or one that fails             | the show's name in text, and a line in the log       |
-| corner bug: no label                               | the bug closes up around the logo                    |
-| full-screen text: no attribution                   | the line under the text is not drawn                 |
-| player card: no headshot                           | team color, jersey number large over the logo        |
-| player card: no stats (sat out, no line, no group) | one plain line says why, no empty tiles              |
-| player card: a stat the player does not have       | skipped, the next key stat takes its place           |
+| Missing                                                             | Drawn instead                                             |
+| ------------------------------------------------------------------- | --------------------------------------------------------- |
+| headline                                                            | no band, the teams take the room                          |
+| logo, or one that fails                                             | the abbreviation in the plate, and a line in the log      |
+| record                                                              | nothing                                                   |
+| team colors                                                         | a neutral block, and a line in the log                    |
+| score (not played)                                                  | the status chip alone                                     |
+| lower-third title                                                   | nothing, no empty bar                                     |
+| standings: conference record, games back or points                  | the column is not drawn                                   |
+| standings: more than 8 rows                                         | two columns                                               |
+| around the conference: game not played                              | the status (date and time, or POSTPONED), no score        |
+| around the conference: more than 4 games                            | two columns                                               |
+| schedule: start time not set                                        | TBA                                                       |
+| schedule: no game has a TV channel                                  | the TV column is not drawn                                |
+| schedule: opponent record                                           | nothing                                                   |
+| topic lower third, full-screen text: no team                        | a neutral color bar and no logo                           |
+| corner bug: no logo, or one that fails                              | the show's name in text, and a line in the log            |
+| corner bug: no label                                                | the bug closes up around the logo                         |
+| full-screen text: no attribution                                    | the line under the text is not drawn                      |
+| player card: no headshot                                            | team color, jersey number large over the logo             |
+| player card: no stats (sat out, no line, no group)                  | one plain line says why, no empty tiles                   |
+| player card: a stat the player does not have                        | skipped, the next key stat takes its place                |
+| head to head: different positions                                   | only the stats both players have                          |
+| head to head: no shared stats, no stats, or a season against a game | not built: the control app says why, it never goes to air |
+| head to head: a tie, or a made-attempted stat                       | neither side is highlighted                               |
 
 ## Rules
 

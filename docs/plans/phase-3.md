@@ -43,7 +43,7 @@ Order is chosen so the data Phase 2 produced is used first. Each template is a f
 7. **#5 Around the conference** and **#6 Upcoming schedule.** Done. Up to 8 results in two columns with WKU's game highlighted; the next 3 to 6 opponents with date, home or away, time (TBA when missing) and TV. ESPN's `timeValid: false` becomes `Game.timeTbd` (additive, optional). More than 8 games keep the earliest and always WKU's.
 8. Done. **#3 Lower third: topic**, **#1 Corner bug** and **#11 Full-screen text.** The manual-text templates. Corner bug uses a placeholder show logo in Studio Gray until Phase 5 supplies the real one.
 9. **#9 Player card.** Done. Headshot cutout (or the jersey fallback), name, number, position, class, key stats. Stat source: season, most recent game, or a chosen game; the game version names the game ("vs. Louisiana Tech, W 78-71"). A player with no line in the chosen game is a "missing data" case, not an empty card.
-10. **#12 Head to head** (new, number 12 in the template list). Two player blocks, 4 to 6 rows of the stats both players have, the better value highlighted using `better`, ties highlighted on neither. Different position groups show only shared stats; none shared, and it will not go to air. Sport must match.
+10. **#12 Head to head** (new, number 12 in the template list). Done. Two player blocks, 4 to 6 rows of the stats both players have, the better value highlighted using `better`, ties highlighted on neither. Different position groups show only shared stats; none shared, and it will not go to air. Sport must match.
 11. **#10 Stat leaders** and **#8 Matchup preview.** Top 5 with headshot or logo; two teams with records, 3 to 4 comparison stats, date and venue, dropping any stat either team lacks.
 
 ### D. Proof

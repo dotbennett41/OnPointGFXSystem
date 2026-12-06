@@ -8,6 +8,7 @@ import { topicCases } from './lower-third-topic/cases.ts';
 import { bugCases } from './corner-bug/cases.ts';
 import { textCases } from './full-screen-text/cases.ts';
 import { playerCardCases } from './player-card/cases.ts';
+import { headToHeadCases } from './head-to-head/cases.ts';
 
 export type { TemplateCase } from './case-data.ts';
 
@@ -235,5 +236,6 @@ export const allCases: TemplateCase[] = [
   ...bugCases,
   ...textCases,
   ...playerCardCases,
+  ...headToHeadCases,
 ];
 export const caseTeams = teams;
