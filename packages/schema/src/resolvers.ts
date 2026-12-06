@@ -1,6 +1,6 @@
 import { z } from 'zod';
 import { Id, Sport, Text } from './common.ts';
-import type { Game, Leaders, Standings } from './entities.ts';
+import type { Game, Leaders, Player, Standings, StatLine } from './entities.ts';
 import type { SeasonData, Snapshot } from './snapshot.ts';
 
 // A rundown item's subject is a concrete id or a resolver evaluated against the current snapshot,
@@ -17,6 +17,8 @@ export const Resolver = z.discriminatedUnion('name', [
     scope: z.enum(['team', 'conference', 'national']),
   }),
   z.object({ name: z.literal('topPlayer'), team: Id, sport: Sport, category: Text }),
+  // One player's stats for a game: "last" is the most recent game with a box score, or a game id.
+  z.object({ name: z.literal('playerGameStats'), player: Id, game: Text }),
 ]);
 export type Resolver = z.infer<typeof Resolver>;
 
@@ -100,10 +102,70 @@ export function topPlayer(
 ): string | null {
   for (const scope of ['team', 'conference', 'national'] as const) {
     const leaders = leadersFor(ctx, sport, category, scope);
-    const hit = leaders?.rows.find((r) => ctx.season.players[r.subjectId]?.teamId === team);
+    const hit = leaders?.rows.find((r) => playerFor(ctx, r.subjectId)?.teamId === team);
     if (hit) return hit.subjectId;
   }
   return null;
+}
+
+// A player from the season data, or a guest from a box score (an opponent's player the season
+// data never loaded).
+export function playerFor(ctx: ResolveContext, id: string): Player | null {
+  return ctx.season.players[id] ?? ctx.snapshot.guestPlayers[id] ?? null;
+}
+
+/** The player's season line, or null when they have none (they have not played). */
+export function playerSeasonStats(ctx: ResolveContext, playerId: string): StatLine | null {
+  return (
+    ctx.snapshot.stats.find(
+      (l) => l.scope === 'season' && l.subject.kind === 'player' && l.subject.id === playerId,
+    ) ?? null
+  );
+}
+
+/** One game of a player's team, and the player's line in it, null when they did not play. */
+export interface PlayerGame {
+  game: Game;
+  line: StatLine | null;
+}
+
+// The games a card can show for a player: their team's finished games that have a box score,
+// newest first. The line is null for a game the player sat out.
+export function playerGames(ctx: ResolveContext, playerId: string): PlayerGame[] {
+  const player = playerFor(ctx, playerId);
+  if (!player) return [];
+  const withBox = new Set(
+    ctx.snapshot.stats.filter((l) => l.scope === 'game' && l.gameId).map((l) => l.gameId),
+  );
+  return Object.values(ctx.snapshot.games)
+    .filter(
+      (g) =>
+        g.sport === player.sport &&
+        involves(g, player.teamId) &&
+        g.status === 'final' &&
+        withBox.has(g.id),
+    )
+    .sort((a, b) => Date.parse(b.date) - Date.parse(a.date))
+    .map((game) => ({
+      game,
+      line:
+        ctx.snapshot.stats.find(
+          (l) => l.scope === 'game' && l.gameId === game.id && l.subject.id === playerId,
+        ) ?? null,
+    }));
+}
+
+// A player's stats for "last" (their team's most recent game with a box score) or a game id.
+// The most recent game is the team's, not the player's: a player who sat out the last game gets
+// that game with no line, so a Player card says so instead of quietly showing an older game.
+// Null when the player is unknown or the game is not one of their team's box-score games.
+export function playerGameStats(
+  ctx: ResolveContext,
+  playerId: string,
+  which: string,
+): PlayerGame | null {
+  const games = playerGames(ctx, playerId);
+  return which === 'last' ? (games[0] ?? null) : (games.find((g) => g.game.id === which) ?? null);
 }
 
 export function resolve(ctx: ResolveContext, r: Resolver) {
@@ -120,5 +182,7 @@ export function resolve(ctx: ResolveContext, r: Resolver) {
       return leadersFor(ctx, r.sport, r.category, r.scope);
     case 'topPlayer':
       return topPlayer(ctx, r.team, r.sport, r.category);
+    case 'playerGameStats':
+      return playerGameStats(ctx, r.player, r.game);
   }
 }

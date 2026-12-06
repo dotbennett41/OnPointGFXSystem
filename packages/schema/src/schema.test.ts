@@ -1,6 +1,8 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import {
+  type Player,
+  type StatLine,
   Manifest,
   Overrides,
   Report,
@@ -16,6 +18,10 @@ import {
   resolve,
   standingsFor,
   topPlayer,
+  playerFor,
+  playerGames,
+  playerGameStats,
+  playerSeasonStats,
   type ResolveContext,
 } from './index.ts';
 
@@ -192,5 +198,95 @@ describe('guestPlayers on the snapshot', () => {
     const withGuest = { ...base, guestPlayers: { [guest.id]: guest } };
     expect(Snapshot.parse(withGuest).guestPlayers[guest.id]?.teamId).toBe('belmont');
     expect(Snapshot.safeParse({ ...base, guestPlayers: { x: { id: 'x' } } }).success).toBe(false);
+  });
+});
+
+describe("a player's game stats", () => {
+  const line = (playerId: string, gameId: string, pts: number): StatLine => ({
+    subject: { kind: 'player', id: playerId },
+    sport: 'mbb',
+    scope: 'game',
+    gameId,
+    stats: { pts },
+    prov: { source: 'espn', fetchedAt: '2027-02-12T10:04:12Z' },
+  });
+  const guest: Player = {
+    ...Object.values(season.players)[0]!,
+    id: 'liberty-mbb-9999',
+    teamId: 'liberty',
+    displayName: 'Guest Player',
+  };
+  // WKU played Liberty on the 7th, and Liberty played MTSU on the 9th. Box scores for both.
+  const withBox: ResolveContext = {
+    season,
+    snapshot: {
+      ...snapshot,
+      guestPlayers: { [guest.id]: guest },
+      stats: [
+        ...snapshot.stats,
+        line('wku-mbb-0012', 'mbb-2027-02-07-wku-lib', 22),
+        line('wku-mbb-0000', 'mbb-2027-02-07-wku-lib', 4),
+        line('liberty-mbb-9999', 'mbb-2027-02-07-wku-lib', 15),
+        line('liberty-mbb-9999', 'mbb-2027-02-09-lib-mtsu', 18),
+      ],
+    },
+  };
+
+  it('finds a player in the season data or among the guests', () => {
+    expect(playerFor(withBox, 'wku-mbb-0012')?.id).toBe('wku-mbb-0012');
+    expect(playerFor(withBox, 'liberty-mbb-9999')?.displayName).toBe('Guest Player');
+    expect(playerFor(withBox, 'nobody')).toBeNull();
+  });
+
+  it('"last" is the team\'s most recent finished game with a box score', () => {
+    const last = playerGameStats(withBox, 'liberty-mbb-9999', 'last');
+    expect(last?.game.id).toBe('mbb-2027-02-09-lib-mtsu');
+    expect(last?.line?.stats['pts']).toBe(18);
+    // WKU's game on the 10th was postponed and the 14th is not played: neither counts.
+    expect(playerGameStats(withBox, 'wku-mbb-0012', 'last')?.game.id).toBe(
+      'mbb-2027-02-07-wku-lib',
+    );
+  });
+
+  it('a specific game id works, for either team in it', () => {
+    const got = playerGameStats(withBox, 'liberty-mbb-9999', 'mbb-2027-02-07-wku-lib');
+    expect(got?.line?.stats['pts']).toBe(15);
+    expect(
+      playerGameStats(withBox, 'wku-mbb-0012', 'mbb-2027-02-07-wku-lib')?.line?.stats['pts'],
+    ).toBe(22);
+  });
+
+  it('gives the game with no line for a player who did not play, instead of an older game', () => {
+    // wku-mbb-0024 has no line, and the team's last game is the 7th.
+    const sat = playerGameStats(withBox, 'wku-mbb-0024', 'last');
+    expect(sat?.game.id).toBe('mbb-2027-02-07-wku-lib');
+    expect(sat?.line).toBeNull();
+  });
+
+  it('is null for an unknown player, a game that is not theirs, or a game with no box score', () => {
+    expect(playerGameStats(withBox, 'nobody', 'last')).toBeNull();
+    expect(playerGameStats(withBox, 'wku-mbb-0012', 'mbb-2027-02-09-lib-mtsu')).toBeNull();
+    expect(playerGameStats({ season, snapshot }, 'wku-mbb-0012', 'last')).toBeNull();
+    expect(playerGameStats(withBox, 'wku-mbb-0012', 'no-such-game')).toBeNull();
+  });
+
+  it("lists a player's games newest first, for choosing one", () => {
+    expect(playerGames(withBox, 'liberty-mbb-9999').map((g) => g.game.id)).toEqual([
+      'mbb-2027-02-09-lib-mtsu',
+      'mbb-2027-02-07-wku-lib',
+    ]);
+    expect(playerGames(withBox, 'nobody')).toEqual([]);
+  });
+
+  it('season stats are the season line, and a game line is never mistaken for it', () => {
+    expect(playerSeasonStats(withBox, 'wku-mbb-0012')?.scope).toBe('season');
+    expect(playerSeasonStats(withBox, 'liberty-mbb-9999')).toBeNull();
+  });
+
+  it('topPlayer works for an opponent too, and the resolver validates', () => {
+    expect(topPlayer(ctx, 'liberty', 'mbb', 'ppg')).toBe('liberty-mbb-0003');
+    const r = Resolver.parse({ name: 'playerGameStats', player: 'wku-mbb-0012', game: 'last' });
+    expect(resolve(withBox, r)).toMatchObject({ game: { id: 'mbb-2027-02-07-wku-lib' } });
+    expect(Resolver.safeParse({ name: 'playerGameStats', player: 'x' }).success).toBe(false);
   });
 });
