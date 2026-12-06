@@ -131,3 +131,41 @@ export const EspnAthleteStats = z.object({
     ),
   }),
 });
+
+// One game's box score. Basketball has one unnamed group per team; football has one named group
+// per category (passing, rushing, receiving...). Each group has column labels, and each athlete's
+// stats are strings in the same order. Athletes are checked one at a time by the mapper.
+export const EspnBoxAthleteRow = z.object({
+  athlete: z.object({
+    id: z.string(),
+    displayName: z.string(),
+    firstName: z.string().optional(),
+    lastName: z.string().optional(),
+    jersey: z.string().optional(),
+    position: z.object({ abbreviation: z.string().optional() }).optional(),
+  }),
+  stats: z.array(z.string()).optional(),
+  didNotPlay: z.boolean().optional(),
+});
+export type EspnBoxAthleteRow = z.infer<typeof EspnBoxAthleteRow>;
+
+export const EspnBoxScore = z.object({
+  boxscore: z.object({
+    // Missing before a game is played.
+    players: z
+      .array(
+        z.object({
+          team: z.object({ id: z.string(), displayName: z.string().optional() }),
+          statistics: z.array(
+            z.object({
+              name: z.string().optional(),
+              labels: z.array(z.string()),
+              athletes: z.array(z.unknown()),
+            }),
+          ),
+        }),
+      )
+      .optional(),
+  }),
+});
+export type EspnBoxScore = z.infer<typeof EspnBoxScore>;

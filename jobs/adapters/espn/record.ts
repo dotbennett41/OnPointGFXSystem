@@ -6,6 +6,7 @@ import { mkdir, writeFile } from 'node:fs/promises';
 import { buildUserAgent, createClient } from '../shared/http.ts';
 import {
   athleteStatsUrl,
+  boxScoreUrl,
   espnSeasonYear,
   groupTeamsUrl,
   rosterUrl,
@@ -67,6 +68,9 @@ for (const [sport, plan] of plans) {
       athleteStatsUrl(sport, espnSeasonYear(sport, '2026-27'), id),
     ]);
   }
+  for (const id of plan.boxScores ?? []) {
+    files.push([`${sport}-boxscore-${id}.json`, boxScoreUrl(sport, id)]);
+  }
   for (const year of plan.memberYears) {
     files.push([
       `${sport}-members-g${plan.groupId}-${year}.json`,
@@ -77,7 +81,11 @@ for (const [sport, plan] of plans) {
 
 await mkdir(OUT, { recursive: true });
 for (const [name, url] of files) {
-  const data = await client.getJson(url);
+  let data = await client.getJson(url);
+  if (name.includes('-boxscore-')) {
+    const { boxscore, header } = data as { boxscore: unknown; header: unknown };
+    data = { boxscore, header };
+  }
   await writeFile(new URL(name, OUT), `${JSON.stringify(data, null, 1)}\n`);
   console.log(`recorded ${name}`);
 }

@@ -18,6 +18,11 @@ export interface RecordingPlan {
   memberYears: number[];
   /** ESPN athlete ids whose season stats are recorded. */
   statAthletes?: string[];
+  /**
+   * ESPN event ids whose box scores are recorded. Only the box score and header are kept: the
+   * rest of ESPN's summary (plays, odds, news) is half a megabyte nothing here reads.
+   */
+  boxScores?: string[];
 }
 
 export const RECORDING_PLANS: Partial<Record<EspnSport, RecordingPlan>> = {
@@ -30,6 +35,8 @@ export const RECORDING_PLANS: Partial<Record<EspnSport, RecordingPlan>> = {
     standings: true,
     memberYears: [],
     statAthletes: ['5460050', '5313164', '5312342'],
+    // WKU against Belmont, 2026-12-01.
+    boxScores: ['401920762'],
   },
   wbb: {
     groupId: '11',
@@ -40,6 +47,8 @@ export const RECORDING_PLANS: Partial<Record<EspnSport, RecordingPlan>> = {
     standings: true,
     memberYears: [],
     statAthletes: ['5313020', '5239999'],
+    // WKU against Morehead State.
+    boxScores: ['401927960'],
   },
   football: {
     groupId: '12',
@@ -51,6 +60,8 @@ export const RECORDING_PLANS: Partial<Record<EspnSport, RecordingPlan>> = {
     // Brock Glenn (QB), Geajorm Akpaloo (LB), Moussa Barry (WR), Karl Campbell (kicker) and
     // Jackson Smith (punter).
     statAthletes: ['4920158', '5193652', '5095915', '5394214', '4806380'],
+    // WKU against Kennesaw State, 2026-11-28.
+    boxScores: ['401870804'],
   },
   volleyball: {
     groupId: '57',

@@ -79,3 +79,9 @@ export function espnSeasonYear(sport: EspnSport, season: string): number {
 export function athleteStatsUrl(sport: EspnSport, year: number, athleteId: string): string {
   return `${CORE}/${CORE_LEAGUE[sport]}/seasons/${year}/types/2/athletes/${athleteId}/statistics/0?lang=en&region=us`;
 }
+
+// One game's box score: every player on both teams, with that game's stat lines. Answers with
+// empty groups for a game that has not been played.
+export function boxScoreUrl(sport: EspnSport, eventId: string): string {
+  return `${BASE}/${LEAGUE_PATH[sport]}/summary?event=${eventId}`;
+}
