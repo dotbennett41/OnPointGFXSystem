@@ -1,6 +1,6 @@
 {
   "kind": "season",
-  "generatedAt": "2026-12-05T17:22:18.765Z",
+  "generatedAt": "2026-12-06T18:51:59.304Z",
   "week": null,
   "season": "2026-27",
   "issues": [
@@ -13,7 +13,9 @@
     }
   ],
   "notes": [
-    "Added 11 teams: chattanooga (Chattanooga Mocs), christian-brothers (Christian Brothers Buccaneers), vanderbilt (Vanderbilt Commodores), kentucky-state (Kentucky State Thorobreds), southern-illinois (Southern Illinois Salukis), florida-atlantic (Florida Atlantic Owls), campbell (Campbell Fighting Camels), miami-oh (Miami (OH) RedHawks), holy-cross (Holy Cross Crusaders), yale (Yale Bulldogs), arkansas-tech (Arkansas Tech Wonder Boys)",
-    "Logos: 20 downloaded, 24 unchanged"
+    "Headshots: 14 cut out, 0 unchanged, 14 photos downloaded",
+    "Crosswalk: 1 of 23 teams confirmed. To confirm the rest, check season/2026-27-crosswalk.csv and add the \"confirm as\" keys to \"confirmed\" in config/teams.json",
+    "Headshots: 14 of 14 players have one",
+    "Logos: 0 downloaded, 44 unchanged"
   ]
 }
