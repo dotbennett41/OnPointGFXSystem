@@ -107,6 +107,45 @@ test('keys: Enter takes, U updates, Esc clears the last layer, Shift+Esc cuts ev
   await expect(out.page.locator('.xp-t-final-score')).toHaveCount(0);
 });
 
+test('review: a fix is saved, survives a reload, and Shift+Esc cuts air from the Review screen', async ({
+  browser,
+}) => {
+  const out = await openOutput(browser);
+  const ctl = await openControl(browser);
+  await connected(ctl.page);
+
+  // Take a graphic, then leave Live: the app asks, because something is on air.
+  await pickGame(ctl.page, WKU_FINAL);
+  await ctl.page.locator('body').click({ position: { x: 5, y: 5 } });
+  await ctl.page.keyboard.press('Enter');
+  await expect(out.page.locator('.xp-t-final-score')).toBeVisible();
+  ctl.page.once('dialog', (dialog) => void dialog.accept());
+  await ctl.page.getByRole('button', { name: 'Review' }).click();
+  await expect(ctl.page.getByTestId('review')).toBeVisible();
+
+  // Panic works from here, with the Live keys gone.
+  await ctl.page.keyboard.press('Shift+Escape');
+  await expect(out.page.locator('.xp-t-final-score')).toHaveCount(0);
+
+  // Find a player, fix the name for good, and see it saved.
+  await ctl.page.getByLabel('Search the data').fill('hale');
+  await ctl.page.getByTestId('hits').getByRole('button', { name: 'Marcus Hale' }).click();
+  const row = ctl.page.getByTestId('field-players.wku-mbb-0012.displayName');
+  await row.getByRole('button', { name: 'Edit' }).click();
+  await row.getByRole('textbox').fill('Marc Hale');
+  await row.getByRole('button', { name: 'Permanent' }).click();
+  await expect(row).toContainText('Marc Hale');
+  await expect(ctl.page.getByTestId('statebar')).toContainText('Saved');
+
+  // A reload keeps it: the state is in the browser's storage.
+  await ctl.page.reload();
+  await connected(ctl.page);
+  await ctl.page.getByRole('button', { name: 'Review' }).click();
+  await expect(ctl.page.getByTestId('override-list')).toContainText('Marc Hale');
+  await ctl.page.screenshot({ path: 'test-results/shots/site-review.png', fullPage: true });
+  expect(ctl.errors).toEqual([]);
+});
+
 test('an output that reloads gets what is on air back, without animating', async ({ browser }) => {
   const out = await openOutput(browser);
   const ctl = await openControl(browser);

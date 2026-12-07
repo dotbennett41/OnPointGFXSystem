@@ -51,7 +51,7 @@ reviewable on its own and starts on "go".
 
 ### B. Screens
 
-4. **App shell and Review screen.** Three screens with one nav, big targets, clear focus state. Review:
+4. **App shell and Review screen.** Done. Three screens with one nav, big targets, clear focus state. Review:
    the week, pull time, season data version, source status, every error and warning from
    `report.json` and `season-report.json` grouped by sport, a Fix button that opens the field, the
    unconfirmed crosswalk list, browse and search for any team, player, game or standings table, each
@@ -124,6 +124,11 @@ builders become shared with the Rundown), `apps/bridge` (episode files), `docs/r
 `CHANGELOG.md`.
 
 ## Departures from the plan
+
+- **A test-only dependency was added without asking first:** `fake-indexeddb` (devDependency), so the IndexedDB fallback of the state store is tested against a real IndexedDB API instead of a hand-made fake. Nothing ships in the app. Say so if you want it removed.
+- **Panic clear is on every screen**, not only Live: Shift+Esc (the existing key) and a Panic button in the nav. The plan says keys work only on the Live screen; a stuck graphic should not be out of reach because someone is on Review. Every other key still acts only on Live. This does not change the key map.
+- **Refresh data reloads the page**, after asking when something is on air. The overrides are in the state file, so they come back; the service worker fetches `latest.json` network-first, so the reload gets the newest data.
+- **Crosswalk confirmation is read-only in the app.** Confirming means adding keys to `config/teams.json` and committing, which the app cannot do. The screen lists the unconfirmed matches and copies the keys.
 
 - **Overrides reach four roots only**: `teams` and `players` in the season data, `games` and `guestPlayers` in the snapshot. Every one is keyed by id, so a path names one entity and one field. Standings rows, stat lines and leader lists are arrays and an index would point at the wrong row after the next pull, so they are not editable (a wrong stat is fixed at its source or by a manual CSV).
 - **A photo is an override whose value is a data URL**, kept in the state file. The browser crops it like season setup does (top of the person, 4:3, 400 x 300 WebP) but cannot remove a background; the cropper reports a photo with one so the screen can warn. Export gives the photo back as a file named `<player id>.webp` for `config/manual/headshots/`, not as JSON.
