@@ -74,7 +74,7 @@ reviewable on its own and starts on "go".
 
 ### C. Two rooms
 
-7. **Publish.** A numbered, locked episode file holding the rundown, typed text and headlines, this
+7. **Publish.** Done (with the shared-folder transport, see Departures). A numbered, locked episode file holding the rundown, typed text and headlines, this
    week's overrides, permanent overrides not yet committed, and the stamp (snapshot week and season
    data version). The button shows the last published version and whether the rundown has changed
    since.
@@ -149,3 +149,7 @@ builders become shared with the Rundown), `apps/bridge` (episode files), `docs/r
 - **Esc acts only on a take made from this screen.** If the last-taken layer is no longer on air (cleared elsewhere, panic, a reload) Esc says "nothing to clear" rather than guess; the Clear buttons and Shift+Esc are still there. B does not count as a take for Esc. Esc with digits half-typed drops the digits first.
 - **Quick fix fields.** Typed text (the manifest's editable fields: name, title, headline, text) or one text value of the drawn data, chosen from a list that leaves out pictures, colors, ids and addresses. Stored in the state file as `text.<name>` or `data.<dotted path>`. Fixes stay on this PC; accepting a published version (step 8) clears them.
 - **Program and Preview frames cannot take focus** (no pointer events, no tab stop), because a click on a frame would hand it the keyboard and the keys would silently stop.
+- **The shared-folder transport was built in step 7**, not step 8, because Publish has nowhere to write without one. Step 8 adds Load on top of it and the bridge as the second transport.
+- **Episode files live in `episodes/` inside the folder chosen for the state file**, one file per version, `episode-001.json` and up. A number is written once and never replaced, and a new number is above everything in the folder and everything this PC has published. Two PCs publishing at the same instant onto OneDrive could still make a conflict copy (`episode-004-<PC>.json`); those are ignored by name and the next publish goes above them.
+- **"Changed since" is a fingerprint**, not a diff: the rundown's items and name, the overrides that would be published, and the stamp. Quick fixes are not part of it.
+- **Publishing needs the shared folder** for now. With state kept in the browser only, the button is off and says to choose a folder. The bridge transport (step 8) will give the build room another way to publish.

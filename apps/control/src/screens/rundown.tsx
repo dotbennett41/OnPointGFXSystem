@@ -9,6 +9,7 @@ import { seedRundown, type ShowTemplate } from '../rundown/show-template.ts';
 import type { Store } from '../state/index.ts';
 import { useStoreDoc } from './hooks.ts';
 import { ItemEditor } from './item-editor.tsx';
+import { PublishPanel, type PublishPanelProps } from './publish.tsx';
 import { Thumb } from './thumb.tsx';
 
 // The Rundown screen: the list of what goes to air, in order. Each item shows a picture drawn from
@@ -25,6 +26,8 @@ export interface RundownProps {
   newId: () => string;
   /** Whether a URL is in this browser's offline cache. Null when the browser has no cache. */
   isCached: ((url: string) => Promise<boolean>) | null;
+  /** Publish: where episodes go and what they are stamped with. */
+  publish: Omit<PublishPanelProps, 'store' | 'blocked'>;
 }
 
 const STATUS_TEXT = { ready: 'Ready', warning: 'Warning', blocked: 'Blocked' } as const;
@@ -150,6 +153,7 @@ export function RundownScreen(props: RundownProps) {
           <span class="blocked">{counts.blocked} blocked</span>
         </p>
       )}
+      {active && <PublishPanel {...props.publish} store={store} blocked={counts.blocked} />}
       {!active && (
         <p class="muted">Start with the show template, or a blank rundown, then add items.</p>
       )}

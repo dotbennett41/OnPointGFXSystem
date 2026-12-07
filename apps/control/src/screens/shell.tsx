@@ -3,6 +3,7 @@ import type { AppProps } from '../app.tsx';
 import showTemplateJson from '../../../../config/show-template.json' with { type: 'json' };
 import { createDirector, liveBug, resolveLive } from '../live/index.ts';
 import { applyAll } from '../overrides/index.ts';
+import { folderTransport, type EpisodeDir } from '../publish/index.ts';
 import { createEditor } from '../rundown/editor.ts';
 import type { RundownEnv } from '../rundown/env.ts';
 import { makeAssetUrl } from '../overrides/index.ts';
@@ -88,6 +89,13 @@ export function Shell(props: ShellProps) {
     [link],
   );
   useChanges(director.subscribe);
+
+  // Where Publish puts episodes: beside the state file, in the shared folder.
+  const transport = useMemo(
+    () =>
+      props.connected.dir ? folderTransport(props.connected.dir as unknown as EpisodeDir) : null,
+    [props.connected.dir],
+  );
 
   const onAir = () => Object.values(link.state().layers).some((layer) => layer !== null);
 
@@ -182,6 +190,16 @@ export function Shell(props: ShellProps) {
             thumbSrc={outputStaticUrl(location.href)}
             newId={newId}
             isCached={props.isCached === undefined ? browserCache : props.isCached}
+            publish={{
+              transport,
+              whyNot:
+                'Publishing needs a shared folder (OneDrive or a network drive). Choose one in the bar above.',
+              stamp: {
+                week: data.snapshot.meta.week,
+                seasonDataVersion: data.snapshot.meta.seasonDataVersion,
+              },
+              confirm,
+            }}
           />
         ) : (
           <p class="banner error" role="alert">

@@ -83,6 +83,8 @@ export interface Connected {
   store: Store;
   /** Whether the state is in a folder, and if not, why not. */
   folder: FolderState;
+  /** The folder itself when the state is in one: published episodes go beside the state file. */
+  dir?: DirectoryHandleLike;
 }
 
 async function browserStore(deps: ConnectDeps, db: IDBDatabase, machine: MachineInfo) {
@@ -115,7 +117,7 @@ export async function connectState(deps: ConnectDeps): Promise<Connected> {
           ...(deps.now ? { now: deps.now } : {}),
           ...(deps.log ? { log: deps.log } : {}),
         });
-        return { store, folder: 'in-use' };
+        return { store, folder: 'in-use', dir: remembered };
       } catch (error) {
         deps.log?.(`state: the remembered folder could not be read: ${String(error)}`);
       }
@@ -145,7 +147,7 @@ async function adopt(
   // A new, empty folder takes what the person already did in the browser, so nothing is lost.
   if (existing === null) store.importText(current.exportText());
   await store.settled();
-  return { store, folder: 'in-use' };
+  return { store, folder: 'in-use', dir: handle };
 }
 
 /** The person picked a folder. Must be called from a click. */

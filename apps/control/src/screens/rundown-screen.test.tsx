@@ -34,6 +34,8 @@ const env: RundownEnv = {
   sports: { mbb: { label: "Men's basketball", config: mbbConfig as unknown as CardStatsConfig } },
 };
 
+const STAMP = { week: '2027-W06', seasonDataVersion: 'v1' };
+
 const mount = document.createElement('div');
 document.body.append(mount);
 afterEach(() => act(() => render(null, mount)));
@@ -68,6 +70,7 @@ async function screen(isCached: ((url: string) => Promise<boolean>) | null = nul
         thumbSrc="/output/?static=1"
         newId={newId}
         isCached={isCached}
+        publish={{ transport: null, whyNot: 'No folder.', stamp: STAMP }}
       />,
       mount,
     ),

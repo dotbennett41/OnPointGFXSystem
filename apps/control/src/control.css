@@ -752,3 +752,19 @@ label.button {
     grid-template-columns: 1fr;
   }
 }
+
+/* Publish */
+.publish {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+  align-items: center;
+  padding: 10px 0;
+}
+.publish .changed {
+  color: var(--warn);
+}
+.publish .message {
+  flex-basis: 100%;
+  margin: 0;
+}

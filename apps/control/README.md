@@ -14,6 +14,7 @@ take, update, clear, panic), a plain fallback.
 | `src/live/`         | The Live key map (`director.ts`) and quick fixes (`quickfix.ts`). No framework               |
 | `src/state/`        | The local state file: schema, store, folder and browser backends                             |
 | `src/rundown/`      | Rundown items, a kind per template, resolve (ready, warning, blocked), editor, show template |
+| `src/publish/`      | Episode files (numbered, written once), transports, publish, "changed since"                 |
 | `src/overrides/`    | Overrides applied to the data, checked before saving, exported; photo crop                   |
 | `src/review/`       | Reports, crosswalk, search and field lists for the Review screen                             |
 | `src/screens/`      | The shell (nav, state bar, panic), Review, Rundown, Live, thumbnails, the item editor        |

@@ -41,6 +41,16 @@ export const QuickFix = z.object({
 });
 export type QuickFix = z.infer<typeof QuickFix>;
 
+/** An episode this PC published, kept so the Publish button can say whether the rundown has changed. */
+export const PublishedRecord = z.object({
+  number: z.number().int().positive(),
+  publishedAt: z.string(),
+  rundownId: z.string().min(1),
+  /** Of the content that was published (see publish/episode.ts), to compare with the rundown now. */
+  fingerprint: z.string().min(1),
+});
+export type PublishedRecord = z.infer<typeof PublishedRecord>;
+
 /** A rundown as it was when an episode aired, kept for the record. */
 export const EpisodeRecord = z.object({
   id: z.string().min(1),
@@ -64,6 +74,8 @@ export const StateDoc = z.object({
   activeRundownId: z.string().nullable(),
   quickFixes: z.array(QuickFix),
   history: z.array(EpisodeRecord),
+  /** Older files have none. */
+  published: z.array(PublishedRecord).default([]),
 });
 export type StateDoc = z.infer<typeof StateDoc>;
 
@@ -78,6 +90,7 @@ export function emptyState(machine: MachineInfo, now: Date): StateDoc {
     activeRundownId: null,
     quickFixes: [],
     history: [],
+    published: [],
   };
 }
 
