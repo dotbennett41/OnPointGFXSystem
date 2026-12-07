@@ -659,9 +659,8 @@ label.button {
 .live-item .what {
   flex: 1;
   min-width: 0;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  /* The operator reads these under pressure: wrap a long title rather than cut it off. */
+  overflow-wrap: anywhere;
 }
 .live-item.preview {
   border-color: var(--accent);

@@ -104,11 +104,15 @@ test('done when: build, fix two errors, publish, load on a second PC, run from t
     'Marcus Hale',
   );
   await fixField(build.page, 'libertty', 'Libertty', 'teams.liberty.school', 'Liberty');
+  await build.page.screenshot({ path: 'test-results/shots/phase4-review.png', fullPage: true });
   await build.page.getByRole('button', { name: 'Rundown' }).click();
   await expect(rows.filter({ hasText: 'Marcus Hale' })).toHaveCount(1);
   await expect(rows.filter({ hasText: 'Markus Hail' })).toHaveCount(0);
   await expect(rows.filter({ hasText: 'Libertty' })).toHaveCount(0);
   const built = await rows.count();
+  await expect(build.page.locator('.item .thumb-frame').first()).toBeVisible();
+  await build.page.waitForTimeout(1500); // let the thumbnails draw
+  await build.page.screenshot({ path: 'test-results/shots/phase4-rundown.png', fullPage: true });
 
   // Publish. The version carries the two fixes.
   await build.page.getByRole('button', { name: 'Publish for the control room' }).click();
@@ -150,6 +154,10 @@ test('done when: build, fix two errors, publish, load on a second PC, run from t
   await key('Enter');
   await expect(out.page.locator('.xp-t-lower-name [data-slot="name"]')).toHaveText('Sam Rivera');
   expect(await onAir(control.page)).toEqual(['bug', 'full', 'lower']);
+
+  await out.page.waitForTimeout(1000);
+  await control.page.waitForTimeout(500);
+  await control.page.screenshot({ path: 'test-results/shots/phase4-live.png', fullPage: true });
 
   // One quick fix, made in this room: the lower third's name. Nothing changes on air until U.
   await control.page.getByTestId(`live-item-${lowerAt}`).click();

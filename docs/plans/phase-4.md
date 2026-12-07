@@ -93,7 +93,7 @@ reviewable on its own and starts on "go".
    data errors, publish from one, load on the other, run it to the output with keys only, make one
    quick fix, panic clear from every state (nothing on air, one layer, all three layers, mid
    transition, output disconnected). Offline after one visit still works.
-10. **Usability run and phase report.** A written script for a person who has not seen the app (the
+10. **Usability run and phase report.** Done, except the run itself, which is yours. A written script for a person who has not seen the app (the
     done-when says "without help") and `docs/phase-4-report.md`: what was built, each criterion and
     how it was verified, known gaps, screenshots of the three screens. The run with a real person is
     yours to do; I cannot do it.

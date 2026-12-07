@@ -367,7 +367,7 @@ Keys work only while the Live screen has focus. The focused window is always sho
 2. **Load.** In the control room the Live screen lists published versions. Load opens the newest one. If its snapshot week or season data version does not match what the control room has, Load warns and stops until the operator confirms.
 3. **Republish.** If the producer publishes again during the show, the control room shows a new-version notice and changes nothing. The operator accepts it between takes. Accepting never touches a graphic that is on air.
 4. **Quick fixes.** The operator or producer in the control room can fix typed text, a headline or a single data field on any item. A quick fix is saved locally in the control room, marked with a local badge, and survives until the next accepted version replaces it. Changing the graphic on air takes an explicit press of U. Bigger changes are made in the build room and published.
-5. **Transport.** The episode file travels by shared folder, by the bridge over the room network, or by Export and Import on a USB stick. The app uses whichever is configured and falls back to the next one. Phase 0 decides which is the default.
+5. **Transport.** The episode file travels by shared folder or by the bridge over the room network. The app tries the shared folder first and falls back to the bridge. The program lead ruled out a USB stick (2026-12-07); Export and Import of the state file remains as a manual recovery, not a transport.
 
 ## Output and switcher integration
 
@@ -549,7 +549,7 @@ Testing aims at the failures that hurt a live show: a graphic that breaks on a r
 **Before each launch, manual**
 
 - **Soak test.** Output page runs 4 hours with a graphic taken every 30 seconds. Memory stays flat and frames do not drop.
-- **Failure drills.** Unplug the network mid-show. Reload the output page. Close and reopen the control app. Restart the bridge. Reimage the browser and recover from the state file. Run with last week's snapshot. Publish a new version mid-show and confirm it never touches the on-air graphic. Lose the shared folder and load from a USB export. The show must continue in every case.
+- **Failure drills.** Unplug the network mid-show. Reload the output page. Close and reopen the control app. Restart the bridge. Reimage the browser and recover from the state file. Run with last week's snapshot. Publish a new version mid-show and confirm it never touches the on-air graphic. Lose the shared folder and load from the bridge, or from an Export of the state file. The show must continue in every case.
 - **New-operator test.** A student who has never used the system runs a rundown after the 30-minute training.
 - **Hardware check.** Run on the actual control-room PC and graphics PC, not the builder's laptop.
 

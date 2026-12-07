@@ -1,7 +1,8 @@
 # Running the graphics
 
-This is the walking-skeleton version: pick a game, take it to air, clear it. The full Live
-screen, rundowns and the state file come in later phases.
+The control app has three screens: **Review** (check and fix the data), **Rundown** (build the show)
+and **Live** (run it from the keys). The simple Phase 1 page, where you pick a game and take it, is
+still at `…/control/?bridge=auto&classic=1` as a plain fallback.
 
 ## Start it (any PC with Node 20 or newer)
 
@@ -50,29 +51,77 @@ With no `bridge`, the control and output pages talk over BroadcastChannel, which
 between two windows of the **same browser**. OBS's browser source is a different program, so OBS
 needs `bridge=auto`.
 
-## Keys
+## The three screens
 
-| Key         | Does                                                             |
-| ----------- | ---------------------------------------------------------------- |
-| Enter       | Take the graphic on the current tab                              |
-| U           | Update the graphic already on air with what is on the tab now    |
-| Esc         | Clear the layer of the most recent take, with its exit animation |
-| Shift + Esc | Panic: cut every layer at once                                   |
+**Review.** The week's data, every error and warning from the weekly pull grouped by sport (the Fix
+button opens the field), and a search for any team, player, game or standings table. Edit a field for
+this week only or permanently, or upload a photo. **Export permanent edits** gives the file for the
+student lead to commit as `config/overrides.json`.
+
+**Rundown.** Press **New from the show template**, then add items from the picker ("standings football",
+"player card smith"). Each row has a thumbnail drawn by the real output page, a status (ready, warning,
+blocked, with the reason) and whether its images are saved for offline. Click a row to change what it
+is about, type its text, hide optional pieces. Drag rows, or use the arrows, to reorder; Delete can be
+undone. **Publish for the control room** writes a numbered version and says whether the rundown has
+changed since the last one.
+
+**Live.** The rundown on the left, **Preview** (the item Enter will take next) and **Program** (what
+is on air) in the middle, **Quick fix** on the right. The top edge is green and the chip says
+**Keys on** while this window can hear the keyboard. If it says **Keys OFF**, click the page.
+
+## Two rooms
+
+The show can be built on one PC and run from another.
+
+1. In the **build room**, choose a shared folder in the bar at the top (OneDrive or a network drive),
+   or open the page from the bridge. Press **Publish**.
+2. In the **control room**, open Live. The Load panel lists the versions. Press **Load**. If the
+   version was built for a different week or season data, it says so and waits until you choose
+   **Load anyway**.
+3. If the producer publishes again during the show, a notice appears and **nothing changes** until you
+   press **Accept**. Accepting never touches what is on air. It does drop the quick fixes made on this
+   PC, and the notice says how many.
+
+The shared folder is tried first, then the bridge. Give each PC a name in the bar ("Build room",
+"Control room"): it appears on the versions. Loading copies the version onto the control-room PC, so
+the show keeps running if the folder or the bridge goes away.
+
+## Keys (Live screen only)
+
+| Key           | Does                                                                  |
+| ------------- | --------------------------------------------------------------------- |
+| Enter         | Take the preview item to air. The preview moves to the next item      |
+| Esc           | Clear the layer of the most recent take, with its exit animation      |
+| Shift + Esc   | Panic: cut every layer at once. Works on every screen                 |
+| Up / Down     | Move the preview                                                      |
+| Digits, Enter | Jump the preview to that item number. A bare Enter is a normal take   |
+| U             | Update what is on air, in place, from the rundown (after a quick fix) |
+| B             | Corner bug on or off                                                  |
+| G             | Title-safe guide on or off, in the preview only                       |
 
 Typing in a text box never takes, updates or clears anything. Shift+Esc works even inside a text
-box, so a cut can never be trapped behind a field. Esc in a text box leaves the box.
+box, so a cut can never be trapped behind a field. Esc in a text box leaves the box. Taking a
+full-screen graphic clears the lower third; a lower third over a full-screen graphic leaves it up.
+
+**Quick fix.** Pick an item, then change its typed text (a name, a headline) or one text value of its
+data. It is saved on this PC only and marked **Local**. It changes the next take; press **U** to
+change what is already on air. **Undo fix** removes it.
 
 ## What happens when something goes wrong
 
 - **The output page reloads, or OBS restarts:** it asks the bridge what is on air and redraws it with
   no animation. The bridge also remembers it across a restart.
-- **The bridge or the network drops:** both pages reconnect by themselves with no reload. The
-  control page's top pill shows the connection.
-- **A graphic cannot be drawn** (a missing logo, data in the wrong shape): the problem appears in
-  the control page's **Output log**, never on screen. A bad take leaves what was on air untouched.
-- **The control page cannot load data:** a red banner says why. Clear and Panic still work, and a
-  lower third (typed by hand) can still be taken.
+- **The bridge or the network drops:** both pages reconnect by themselves with no reload. The top
+  pill on Live shows the connection. A cut while it is down says it was **not sent**.
+- **The control page is closed or reloaded:** the loaded version and your quick fixes come back from
+  the state file. Leaving Live with something on air asks first.
+- **A graphic cannot be drawn** (a missing logo, data in the wrong shape): the problem appears in the
+  Output log on Live, never on screen. A bad take leaves what was on air untouched.
+- **The control page cannot load data:** a red banner says why and links to the basic page, which can
+  still take a lower third. Clear and Panic still work.
 - **The weekly pull failed:** an amber banner says so, and the previous week's data is shown.
+- **The state could not be saved:** the bar at the top says **Not saved**, and closing the tab asks
+  first. Choose a folder, or press Export to keep a copy.
 
 ## Offline
 
