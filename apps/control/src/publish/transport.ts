@@ -20,13 +20,13 @@ export interface Listing {
 }
 
 export interface EpisodeTransport {
-  readonly kind: 'folder' | 'bridge' | 'memory';
+  readonly kind: 'folder' | 'bridge' | 'memory' | 'combined';
   /** For the screen, for example "Shared folder Program". */
   readonly label: string;
   list(): Promise<Listing>;
   read(number: number): Promise<Episode>;
-  /** Throws EpisodeExists when that number is already there. */
-  write(episode: Episode): Promise<void>;
+  /** Throws EpisodeExists when that number is already there. Says where it was written. */
+  write(episode: Episode): Promise<{ label: string }>;
 }
 
 export class EpisodeExists extends EpisodeError {
@@ -69,6 +69,7 @@ export function memoryTransport(
     async write(episode) {
       if (files.has(episode.number)) throw new EpisodeExists(episode.number);
       files.set(episode.number, serializeEpisode(episode));
+      return { label };
     },
   };
 }
@@ -137,6 +138,7 @@ export function folderTransport(root: EpisodeDir): EpisodeTransport {
       const out = await handle.createWritable();
       await out.write(serializeEpisode(episode));
       await out.close();
+      return { label: `Shared folder ${root.name}` };
     },
   };
 }

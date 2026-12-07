@@ -78,7 +78,7 @@ reviewable on its own and starts on "go".
    week's overrides, permanent overrides not yet committed, and the stamp (snapshot week and season
    data version). The button shows the last published version and whether the rundown has changed
    since.
-8. **Load and transports.** Live lists published versions and loads the newest. A stamp mismatch warns
+8. **Load and transports.** Done. Live lists published versions and loads the newest. A stamp mismatch warns
    and stops until the operator confirms. A republish during the show shows a new-version notice and
    changes nothing until the operator accepts it between takes, and accepting never touches a
    graphic on air. Quick fixes survive until an accepted version replaces them. Three transports:
@@ -153,3 +153,9 @@ builders become shared with the Rundown), `apps/bridge` (episode files), `docs/r
 - **Episode files live in `episodes/` inside the folder chosen for the state file**, one file per version, `episode-001.json` and up. A number is written once and never replaced, and a new number is above everything in the folder and everything this PC has published. Two PCs publishing at the same instant onto OneDrive could still make a conflict copy (`episode-004-<PC>.json`); those are ignored by name and the next publish goes above them.
 - **"Changed since" is a fingerprint**, not a diff: the rundown's items and name, the overrides that would be published, and the stamp. Quick fixes are not part of it.
 - **Publishing needs the shared folder** for now. With state kept in the browser only, the button is off and says to choose a folder. The bridge transport (step 8) will give the build room another way to publish.
+- **Loading copies the episode into the state file.** The control room then runs from its own copy, not from the folder or the bridge, so the show survives a dropped bridge, an unplugged drive and a reload. `Use this PC's rundown instead` goes back to the PC's own rundown (single-PC mode) and drops its quick fixes.
+- **Accepting is a click, never a key and never automatic.** The plan says "between takes"; here that means the operator decides when. Accepting replaces the rundown the next Enter takes from and nothing else: what is on air stays (the output and the control link hold it, not the rundown), and U is still a separate, explicit press. The preview stays on the same item when it is still in the new version.
+- **Quick fixes are dropped on every load or accept**, including the first, because a fix names an item of the version it was made on. The notice says how many before the operator clicks.
+- **The episode's overrides apply on top of this PC's** for Live only. The Review and Rundown screens still show this PC's own data.
+- **The bridge and the folder are tried in that order**, and a number already taken on either stops a publish rather than falling through to the other. Without a token the bridge's episode calls answer only pages the bridge served; with one, any page may call them (the token is the credential).
+- **Not built:** publishing to both transports at once, deleting a version, and a page from GitHub Pages reaching a plain `http` bridge (the browser refuses mixed content, see docs/running-the-graphics.md).

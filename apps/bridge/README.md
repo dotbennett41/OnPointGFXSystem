@@ -1,11 +1,12 @@
 # The bridge
 
-A small Node script run on the graphics PC. It does four jobs:
+A small Node script run on the graphics PC. It does five jobs:
 
 1. Serves the app, theme and data from one folder, so nothing needs the internet on air.
 2. Relays every message from one client to all the others.
 3. Remembers what is on air, and answers an output that reloads.
 4. Saves that to `program.json` in the state folder, so restarting the bridge remembers it too.
+5. Keeps published episodes (below), so a rundown built on one PC can be loaded on another.
 
 ## Start it
 
@@ -27,6 +28,23 @@ node apps/bridge/src/main.ts --root dist/site --state bridge-state --token SECRE
 It prints the address to use from the other PC. `/health` reports how many control and output clients are connected.
 
 Connect to `ws://<address>:8787/bridge?role=control` (or `role=output`, plus `&token=` if set).
+
+## Published episodes
+
+The control app's Publish writes a numbered episode file, and Load reads it. When the two rooms share a
+folder (OneDrive, a network drive) that is the folder transport. When they only share the bridge, the
+bridge keeps the files in `episodes/` inside its state folder:
+
+| Call                | Does                                                                                                                     |
+| ------------------- | ------------------------------------------------------------------------------------------------------------------------ |
+| `GET /episodes`     | Lists versions, newest first, with each one's week and name                                                              |
+| `GET /episodes/<n>` | Returns version `n` exactly as it was sent                                                                               |
+| `PUT /episodes/<n>` | Stores version `n` once. `409` if it exists, `400` if the body is not an episode or says another number, `413` over 5 MB |
+
+A version is never replaced or deleted by the bridge. It does not read the rundown inside, so a newer
+episode format needs no change here. With a token set, every call needs `?token=…` and a page from
+another address may call it. With no token, only pages the bridge served may. Delete files from
+`episodes/` by hand if you need to start over.
 
 ## Security
 

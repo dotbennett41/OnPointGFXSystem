@@ -22,6 +22,8 @@ export interface Published {
   episode: Episode;
   /** Items that could not be read and were left out. */
   unreadable: number;
+  /** Where it was written, for example "Shared folder Program". */
+  label: string;
 }
 
 const ATTEMPTS = 5;
@@ -52,8 +54,9 @@ export async function publishEpisode(options: PublishOptions): Promise<Published
       rundown: current.content.rundown,
       overrides: current.content.overrides,
     };
+    let label: string;
     try {
-      await transport.write(episode);
+      ({ label } = await transport.write(episode));
     } catch (error) {
       // Another PC took that number between listing and writing: try the next.
       if (error instanceof EpisodeExists) continue;
@@ -67,7 +70,7 @@ export async function publishEpisode(options: PublishOptions): Promise<Published
         fingerprint: fingerprint(current.content),
       });
     });
-    return { episode, unreadable: current.unreadable };
+    return { episode, unreadable: current.unreadable, label };
   }
   throw new EpisodeError('Could not find a free version number. Try again.');
 }

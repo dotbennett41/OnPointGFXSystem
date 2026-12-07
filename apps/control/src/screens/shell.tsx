@@ -3,7 +3,8 @@ import type { AppProps } from '../app.tsx';
 import showTemplateJson from '../../../../config/show-template.json' with { type: 'json' };
 import { createDirector, liveBug, resolveLive } from '../live/index.ts';
 import { applyAll } from '../overrides/index.ts';
-import { folderTransport, type EpisodeDir } from '../publish/index.ts';
+import { liveSource } from '../load/index.ts';
+import { chooseTransport, type EpisodeDir } from '../publish/index.ts';
 import { createEditor } from '../rundown/editor.ts';
 import type { RundownEnv } from '../rundown/env.ts';
 import { makeAssetUrl } from '../overrides/index.ts';
@@ -42,6 +43,8 @@ export interface ShellProps extends Omit<AppProps, 'controller'> {
   page?: { hostname: string; pathname: string };
   newId?: () => string;
   isCached?: ((url: string) => Promise<boolean>) | null;
+  /** How often Live looks for a new published version (milliseconds). */
+  pollMs?: number;
 }
 
 const showTemplate = ShowTemplate.parse(showTemplateJson);
@@ -57,10 +60,10 @@ export function Shell(props: ShellProps) {
   const { store } = props.connected;
   const doc = useStoreDoc(store);
   const editor = useMemo(() => createEditor(store, { newId }), [store]);
-  // What every rundown item is built from: the data with this week's and permanent edits on it.
-  const env = useMemo<RundownEnv | null>(() => {
+  // What every rundown item is built from: the data with edits on it.
+  const buildEnv = (overrides: typeof doc.overrides): RundownEnv | null => {
     if (!data) return null;
-    const applied = applyAll(data.season, data.snapshot, doc.overrides, data.snapshot.meta.week);
+    const applied = applyAll(data.season, data.snapshot, overrides, data.snapshot.meta.week);
     return {
       season: applied.season,
       snapshot: applied.snapshot,
@@ -69,16 +72,29 @@ export function Shell(props: ShellProps) {
       showLogo: '../themes/studio-gray/assets/show-logo.svg',
       sports: sportsFromConfig(),
     };
-  }, [data, doc.overrides]);
-
-  // The rundown as Live plays it: each item resolved, with this PC's quick fixes on it. The director
-  // reads it through a ref, so a key press always acts on the rundown as it is now.
-  const liveItems = useMemo(
-    () => (env ? editor.items().map((item) => resolveLive(item, env, doc.quickFixes)) : []),
-    [env, editor, doc.rundowns, doc.activeRundownId, doc.quickFixes],
+  };
+  // The build room's view: this PC's overrides.
+  const env = useMemo(() => buildEnv(doc.overrides), [data, doc.overrides]);
+  // Live's view: this PC's overrides with the loaded episode's on top, so the show is drawn the way
+  // the producer saw it.
+  const liveEnv = useMemo(
+    () => buildEnv([...doc.overrides, ...(doc.loaded?.overrides ?? [])]),
+    [data, doc.overrides, doc.loaded],
   );
-  const live = useRef({ items: liveItems, env });
-  live.current = { items: liveItems, env };
+
+  // The rundown as Live plays it: the loaded episode, else this PC's own, each item resolved with
+  // this PC's quick fixes on it. The director reads it through a ref, so a key press always acts on
+  // the rundown as it is now.
+  const source = useMemo(
+    () => liveSource(doc).items,
+    [doc.rundowns, doc.activeRundownId, doc.loaded],
+  );
+  const liveItems = useMemo(
+    () => (liveEnv ? source.map((item) => resolveLive(item, liveEnv, doc.quickFixes)) : []),
+    [liveEnv, source, doc.quickFixes],
+  );
+  const live = useRef({ items: liveItems, env: liveEnv });
+  live.current = { items: liveItems, env: liveEnv };
   const director = useMemo(
     () =>
       createDirector({
@@ -90,12 +106,19 @@ export function Shell(props: ShellProps) {
   );
   useChanges(director.subscribe);
 
-  // Where Publish puts episodes: beside the state file, in the shared folder.
+  // Where episodes go and come from: the shared folder beside the state file, then the bridge.
   const transport = useMemo(
     () =>
-      props.connected.dir ? folderTransport(props.connected.dir as unknown as EpisodeDir) : null,
-    [props.connected.dir],
+      chooseTransport({
+        dir: (props.connected.dir as unknown as EpisodeDir | undefined) ?? null,
+        params: props.sharedParams,
+        page: location,
+      }),
+    [props.connected.dir, props.sharedParams],
   );
+  const stamp = data
+    ? { week: data.snapshot.meta.week, seasonDataVersion: data.snapshot.meta.seasonDataVersion }
+    : null;
 
   const onAir = () => Object.values(link.state().layers).some((layer) => layer !== null);
 
@@ -193,7 +216,7 @@ export function Shell(props: ShellProps) {
             publish={{
               transport,
               whyNot:
-                'Publishing needs a shared folder (OneDrive or a network drive). Choose one in the bar above.',
+                'Publishing needs a shared folder (OneDrive or a network drive), or the bridge. Choose a folder in the bar above, or open this page from the bridge.',
               stamp: {
                 week: data.snapshot.meta.week,
                 seasonDataVersion: data.snapshot.meta.seasonDataVersion,
@@ -211,7 +234,7 @@ export function Shell(props: ShellProps) {
           link={link}
           director={director}
           items={liveItems}
-          rundownItems={editor.items()}
+          rundownItems={source}
           data={data}
           dataError={props.dataError}
           store={store}
@@ -219,6 +242,10 @@ export function Shell(props: ShellProps) {
           sharedParams={props.sharedParams}
           previewSrc={outputStaticUrl(location.href)}
           newId={newId}
+          transport={transport}
+          here={stamp ?? { week: 'none', seasonDataVersion: 'none' }}
+          ownRundown={doc.rundowns.find((r) => r.id === doc.activeRundownId)?.name ?? null}
+          {...(props.pollMs ? { pollMs: props.pollMs } : {})}
           {...(props.now ? { now: props.now } : {})}
         />
       )}

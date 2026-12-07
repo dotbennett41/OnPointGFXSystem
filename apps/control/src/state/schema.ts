@@ -51,6 +51,24 @@ export const PublishedRecord = z.object({
 });
 export type PublishedRecord = z.infer<typeof PublishedRecord>;
 
+/**
+ * The published episode this PC is running, kept whole so the show runs with no folder or bridge
+ * (and survives a reload). The items are checked where they are used, like a rundown's.
+ */
+export const LoadedEpisode = z.object({
+  number: z.number().int().positive(),
+  loadedAt: z.string(),
+  publishedAt: z.string(),
+  /** The PC that published it, for the screen. */
+  publishedBy: z.string(),
+  name: z.string(),
+  stamp: z.object({ week: z.string(), seasonDataVersion: z.string() }),
+  rundownId: z.string().min(1),
+  items: z.array(z.unknown()),
+  overrides: z.array(OverrideEntry),
+});
+export type LoadedEpisode = z.infer<typeof LoadedEpisode>;
+
 /** A rundown as it was when an episode aired, kept for the record. */
 export const EpisodeRecord = z.object({
   id: z.string().min(1),
@@ -76,6 +94,8 @@ export const StateDoc = z.object({
   history: z.array(EpisodeRecord),
   /** Older files have none. */
   published: z.array(PublishedRecord).default([]),
+  /** The episode the Live screen runs. Null runs this PC's own active rundown. */
+  loaded: LoadedEpisode.nullable().default(null),
 });
 export type StateDoc = z.infer<typeof StateDoc>;
 
@@ -91,6 +111,7 @@ export function emptyState(machine: MachineInfo, now: Date): StateDoc {
     quickFixes: [],
     history: [],
     published: [],
+    loaded: null,
   };
 }
 

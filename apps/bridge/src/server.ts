@@ -21,6 +21,7 @@ import {
   type ProgramState,
   type Role,
 } from '@extra-point/messaging';
+import { handleEpisodes, handlesEpisodes } from './episodes.ts';
 import { serveStatic } from './static.ts';
 
 export interface BridgeOptions {
@@ -60,6 +61,7 @@ const MAX_MESSAGE_BYTES = 1_000_000;
  *   2. relays every message from one client to all the others, never back to the sender
  *   3. remembers what is on air, and answers an output that asks after a reload
  *   4. writes that program state to disk, so a restart of the bridge remembers it too
+ *   5. keeps published episodes (see episodes.ts), a second way to move a rundown between rooms
  * It never edits a message. It trusts the role in the URL only to the extent of checking that a
  * client does not claim to be someone else inside its messages.
  */
@@ -117,6 +119,14 @@ export async function startBridge(options: BridgeOptions): Promise<Bridge> {
           seq: state.seq,
         }),
       );
+      return;
+    }
+    if (handlesEpisodes(req.url)) {
+      void handleEpisodes(req, res, {
+        stateDir: options.stateDir,
+        token: options.token ?? null,
+        log,
+      });
       return;
     }
     if (!options.root) {

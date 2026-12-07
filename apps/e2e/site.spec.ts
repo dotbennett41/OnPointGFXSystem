@@ -408,6 +408,77 @@ test('publish: an episode file is written once with a number, and the button say
   expect(ctl.errors).toEqual([]);
 });
 
+test('two rooms: publish from one PC over the bridge, load on another, and a republish waits to be accepted', async ({
+  browser,
+}) => {
+  const out = await openOutput(browser);
+  const build = await openControl(browser);
+  const control = await openControl(browser);
+  await connected(build.page);
+  await connected(control.page);
+  build.page.on('dialog', (dialog) => void dialog.accept());
+  const liveCount = () => control.page.getByTestId('live-items').locator('.live-item').count();
+
+  // The build room: a rundown from the show template, published through the bridge.
+  await build.page.getByRole('button', { name: 'Rundown' }).click();
+  await build.page.getByRole('button', { name: 'New from the show template' }).click();
+  const built = await build.page.getByTestId('items').locator('.item').count();
+  await expect(build.page.getByTestId('publish-where')).toContainText('Bridge');
+  await build.page.getByRole('button', { name: 'Publish for the control room' }).click();
+  await expect(build.page.getByTestId('publish-result')).toContainText('Published version 1');
+
+  // The control room: another browser with its own state, nothing loaded yet.
+  await expect(control.page.getByTestId('live-empty')).toBeVisible();
+  await control.page.getByRole('button', { name: 'Check for new versions' }).click();
+  await expect(control.page.getByTestId('new-version')).toContainText('Version 1');
+  await control.page.getByRole('button', { name: 'Load version 1' }).click();
+  await expect(control.page.getByTestId('load-running')).toContainText('version 1');
+  expect(await liveCount()).toBe(built);
+
+  // Run it from the keys: jump to item 2 and take it.
+  await control.page.locator('body').click({ position: { x: 5, y: 5 } });
+  await control.page.keyboard.press('2');
+  await control.page.keyboard.press('Enter');
+  await control.page.keyboard.press('Enter');
+  await expect(out.page.locator('.xp-t-final-score')).toBeVisible();
+
+  // The producer publishes again. The control room is told and changes nothing.
+  await build.page.getByLabel('Add an item').fill('lower third: name');
+  await build.page.getByTestId('picker').getByRole('button', { name: 'Lower third: name' }).click();
+  await build.page.locator('.item-editor input[type="text"]').first().fill('Sam Rivera');
+  await build.page.getByRole('button', { name: 'Publish for the control room' }).click();
+  await expect(build.page.getByTestId('publish-result')).toContainText('Published version 2');
+  await control.page.getByRole('button', { name: 'Check for new versions' }).click();
+  await expect(control.page.getByTestId('new-version')).toContainText(
+    'A new version was published',
+  );
+  await expect(control.page.getByTestId('new-version')).toContainText(
+    'What is on air is not touched',
+  );
+  expect(await liveCount()).toBe(built);
+
+  // Accepting adds the new item, and the graphic on air is still on air.
+  await control.page.getByRole('button', { name: 'Accept version 2' }).click();
+  await expect(control.page.getByTestId('load-running')).toContainText('version 2');
+  expect(await liveCount()).toBe(built + 1);
+  await expect(out.page.locator('.xp-t-final-score')).toBeVisible();
+  await expect(control.page.getByTestId('layer-full')).toContainText('final-score');
+  await expect(control.page.getByTestId('new-version')).toHaveCount(0);
+
+  // The loaded version is kept on this PC: a reload still runs it.
+  await control.page.evaluate(() =>
+    (
+      window as unknown as { __control: { store: { settled(): Promise<void> } } }
+    ).__control.store.settled(),
+  );
+  await control.page.reload();
+  await connected(control.page);
+  await expect(control.page.getByTestId('load-running')).toContainText('version 2');
+  expect(await liveCount()).toBe(built + 1);
+  expect(build.errors).toEqual([]);
+  expect(control.errors).toEqual([]);
+});
+
 test('an output that reloads gets what is on air back, without animating', async ({ browser }) => {
   const out = await openOutput(browser);
   const ctl = await openClassic(browser);

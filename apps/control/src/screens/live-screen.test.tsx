@@ -106,6 +106,9 @@ async function live(options: { items?: RundownItem[]; focus?: boolean } = {}) {
           previewSrc="/output/?static=1"
           newId={() => `q${++n}`}
           hasFocus={() => options.focus ?? true}
+          transport={null}
+          here={{ week: '2027-W06', seasonDataVersion: 'v1' }}
+          ownRundown="Week 6"
         />,
         mount,
       ),

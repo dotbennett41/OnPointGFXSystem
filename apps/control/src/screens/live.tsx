@@ -10,9 +10,11 @@ import {
   type Director,
   type LiveItem,
 } from '../live/index.ts';
+import type { EpisodeStamp, EpisodeTransport } from '../publish/index.ts';
 import type { RundownItem } from '../rundown/item.ts';
 import type { Store } from '../state/index.ts';
 import { useChanges, useStoreDoc } from './hooks.ts';
+import { LoadPanel } from './load-panel.tsx';
 import { ProgramFrame, Thumb } from './thumb.tsx';
 
 // The Live screen: the rundown on the left, Preview and Program in the middle, Quick fix on the
@@ -34,6 +36,13 @@ export interface LiveScreenProps {
   /** The output page in static mode, for the preview. */
   previewSrc: string;
   newId: () => string;
+  /** Where published versions come from. Null when there is none. */
+  transport: EpisodeTransport | null;
+  /** The snapshot week and season data version this PC has, to check a version against. */
+  here: EpisodeStamp;
+  /** The name of this PC's own active rundown. */
+  ownRundown: string | null;
+  pollMs?: number;
   now?: () => number;
   /** Test seam: whether this window has focus. */
   hasFocus?: () => boolean;
@@ -141,6 +150,16 @@ export function LiveScreen(props: LiveScreenProps) {
           {focused ? 'Keys on' : 'Keys OFF: click this page'}
         </span>
       </div>
+
+      <LoadPanel
+        store={store}
+        transport={props.transport}
+        here={props.here}
+        director={director}
+        previewItemId={() => items[director.getState().index]?.itemId ?? null}
+        ownRundown={props.ownRundown}
+        {...(props.pollMs ? { pollMs: props.pollMs } : {})}
+      />
 
       {props.data === null && (
         <p class="banner error" role="alert">

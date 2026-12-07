@@ -57,7 +57,7 @@ export function PublishPanel(props: PublishPanelProps) {
       const n = done.episode.rundown.items.length;
       setResult({
         kind: 'ok',
-        text: `Published version ${done.episode.number} (${n} item${n === 1 ? '' : 's'}) to ${transport.label}.${
+        text: `Published version ${done.episode.number} (${n} item${n === 1 ? '' : 's'}) to ${done.label}.${
           done.unreadable > 0 ? ` ${done.unreadable} unreadable item(s) were left out.` : ''
         }`,
       });
