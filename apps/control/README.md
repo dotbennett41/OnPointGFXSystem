@@ -10,6 +10,7 @@ final score or a lower third, take, update, clear, panic, and watch what is on a
 | `src/games.ts`      | The game list: played newest first, upcoming soonest first             |
 | `src/controller.ts` | What the buttons and keys do. No framework, so it is tested directly   |
 | `src/app.tsx`       | The page. Thin: it shows the controller's state                        |
+| `src/state/`        | The local state file: schema, store, folder and browser backends       |
 
 Design rules kept here:
 

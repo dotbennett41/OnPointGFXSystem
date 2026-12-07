@@ -35,7 +35,7 @@ reviewable on its own and starts on "go".
 
 ### A. State and rundown model (no screens yet)
 
-1. **State file.** The one local state document (zod schema, versioned): overrides (this week and
+1. **State file.** Done. The one local state document (zod schema, versioned): overrides (this week and
    permanent), rundowns, episode history, the cached snapshot id, quick fixes. A store with two
    backends: a folder through the File System Access API, and IndexedDB as the fallback with a
    banner. Export and Import. Tests with an in-memory backend and a fake directory handle.
@@ -82,8 +82,9 @@ reviewable on its own and starts on "go".
    and stops until the operator confirms. A republish during the show shows a new-version notice and
    changes nothing until the operator accepts it between takes, and accepting never touches a
    graphic on air. Quick fixes survive until an accepted version replaces them. Three transports:
-   shared folder, the bridge over the room network, and Export and Import on a USB stick, each
-   falling back to the next.
+   shared folder, then the bridge over the room network as the fallback. The program lead ruled out
+   USB (2026-12-07), so there is no stick transport; Export and Import of the state file stays as a
+   manual recovery, not a transport.
 
 ### D. Proof
 
@@ -97,13 +98,17 @@ reviewable on its own and starts on "go".
     how it was verified, known gaps, screenshots of the three screens. The run with a real person is
     yours to do; I cannot do it.
 
+## Decided by the program lead (2026-12-07)
+
+- Go, keep going through the steps, stopping only when something needs you in GitHub.
+- Transport: no USB. Shared folder first, the bridge as the other. Step 8 builds those two.
+
 ## Questions for the program lead
 
 1. **Default transport for Publish and Load.** Phase 0 was meant to decide it and the spikes did not.
    My recommendation: a shared folder (OneDrive or a network drive) as the default, because the state
-   file already lives there, with the bridge as the second choice and USB as the last. Does the
-   control room PC have access to the same shared folder as the build room? If you do not know, the
-   plan still works: step 8 builds all three.
+   file already lives there, with the bridge as the second choice. Answered 2026-12-07: no USB, one
+   of the other two will work, so step 8 builds both.
 2. **Soft launch in February** uses the minimal page plus whatever has landed. The order above puts the
    Rundown and Live screens (steps 5 and 6) before Publish, so a single PC can run a show first.
    OK, or do you want Publish earlier?
@@ -120,4 +125,8 @@ builders become shared with the Rundown), `apps/bridge` (episode files), `docs/r
 
 ## Departures from the plan
 
-None yet.
+- **One state file per PC**, named `state-<machine id>.json`, not one file shared by every PC. Two PCs
+  on the same OneDrive folder would overwrite each other's file, and a quick fix is meant to be local
+  to its PC. What moves between PCs is the published episode file (step 7).
+- **No USB transport** (program lead, 2026-12-07). Export and Import of the state file remain as a
+  manual recovery.
