@@ -347,7 +347,11 @@ test('publish: an episode file is written once with a number, and the button say
   const ctl = await openControl(browser);
   await connected(ctl.page);
   await useOpfsAsFolder(ctl.page);
-  await connected(ctl.page);
+  await connected(ctl.page).catch((error: unknown) => {
+    throw new Error(
+      `${String(error)}\nPage log:\n${ctl.log.join('\n')}\nErrors: ${ctl.errors.join(' | ')}`,
+    );
+  });
   await expect(ctl.page.getByTestId('statebar')).toContainText('Folder');
 
   await ctl.page.getByRole('button', { name: 'Rundown' }).click();
