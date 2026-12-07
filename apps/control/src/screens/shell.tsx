@@ -1,6 +1,7 @@
-import { useEffect, useMemo, useState } from 'preact/hooks';
-import { App, type AppProps } from '../app.tsx';
+import { useEffect, useMemo, useRef, useState } from 'preact/hooks';
+import type { AppProps } from '../app.tsx';
 import showTemplateJson from '../../../../config/show-template.json' with { type: 'json' };
+import { createDirector, liveBug, resolveLive } from '../live/index.ts';
 import { applyAll } from '../overrides/index.ts';
 import { createEditor } from '../rundown/editor.ts';
 import type { RundownEnv } from '../rundown/env.ts';
@@ -11,6 +12,7 @@ import type { ConnectDeps, Connected } from '../state/index.ts';
 import type { ReviewReports } from '../review/reports.ts';
 import { actionsUrl } from './download.ts';
 import { useChanges, useStoreDoc } from './hooks.ts';
+import { LiveScreen } from './live.tsx';
 import { ReviewScreen } from './review.tsx';
 import { RundownScreen } from './rundown.tsx';
 import { outputStaticUrl } from './thumb.tsx';
@@ -27,7 +29,7 @@ const SCREENS: { id: Screen; label: string }[] = [
   { id: 'live', label: 'Live' },
 ];
 
-export interface ShellProps extends AppProps {
+export interface ShellProps extends Omit<AppProps, 'controller'> {
   connected: Connected;
   connectDeps: ConnectDeps;
   reports: ReviewReports | null;
@@ -47,9 +49,8 @@ const browserCache =
   typeof caches === 'undefined' ? null : (url: string) => caches.match(url).then(Boolean);
 
 export function Shell(props: ShellProps) {
-  const { link, controller, data } = props;
+  const { link, data } = props;
   const [screen, setScreen] = useState<Screen>(props.initialScreen ?? 'live');
-  useChanges(controller.subscribe);
   const confirm = props.confirm ?? ((m: string) => window.confirm(m));
   const newId = props.newId ?? defaultNewId;
   const { store } = props.connected;
@@ -68,6 +69,25 @@ export function Shell(props: ShellProps) {
       sports: sportsFromConfig(),
     };
   }, [data, doc.overrides]);
+
+  // The rundown as Live plays it: each item resolved, with this PC's quick fixes on it. The director
+  // reads it through a ref, so a key press always acts on the rundown as it is now.
+  const liveItems = useMemo(
+    () => (env ? editor.items().map((item) => resolveLive(item, env, doc.quickFixes)) : []),
+    [env, editor, doc.rundowns, doc.activeRundownId, doc.quickFixes],
+  );
+  const live = useRef({ items: liveItems, env });
+  live.current = { items: liveItems, env };
+  const director = useMemo(
+    () =>
+      createDirector({
+        link,
+        items: () => live.current.items,
+        bug: () => liveBug(live.current.items, live.current.env),
+      }),
+    [link],
+  );
+  useChanges(director.subscribe);
 
   const onAir = () => Object.values(link.state().layers).some((layer) => layer !== null);
 
@@ -102,13 +122,13 @@ export function Shell(props: ShellProps) {
     const onKey = (event: KeyboardEvent) => {
       // Live's own handler takes Shift+Esc there. Everywhere else it is handled here.
       if (screen !== 'live' && event.key === 'Escape' && event.shiftKey) {
-        controller.panic();
+        director.panic();
         event.preventDefault();
       }
     };
     addEventListener('keydown', onKey);
     return () => removeEventListener('keydown', onKey);
-  }, [screen, controller]);
+  }, [screen, director]);
 
   return (
     <>
@@ -124,7 +144,7 @@ export function Shell(props: ShellProps) {
             {s.label}
           </button>
         ))}
-        <button type="button" class="panic" onClick={() => controller.panic()}>
+        <button type="button" class="panic" onClick={() => director.panic()}>
           Panic clear
         </button>
       </nav>
@@ -168,7 +188,22 @@ export function Shell(props: ShellProps) {
             {props.dataError ?? 'No data is loaded.'}
           </p>
         ))}
-      {screen === 'live' && <App {...props} />}
+      {screen === 'live' && (
+        <LiveScreen
+          link={link}
+          director={director}
+          items={liveItems}
+          rundownItems={editor.items()}
+          data={data}
+          dataError={props.dataError}
+          store={store}
+          transportKind={props.transportKind}
+          sharedParams={props.sharedParams}
+          previewSrc={outputStaticUrl(location.href)}
+          newId={newId}
+          {...(props.now ? { now: props.now } : {})}
+        />
+      )}
     </>
   );
 }

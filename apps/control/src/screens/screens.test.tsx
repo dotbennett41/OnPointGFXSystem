@@ -6,7 +6,6 @@ import { createControlLink, createMemoryHub } from '@extra-point/messaging';
 import { SeasonData, Snapshot } from '@extra-point/schema';
 import seasonJson from '../../../../fixtures/season-basic.json' with { type: 'json' };
 import snapshotJson from '../../../../fixtures/snapshot-basic.json' with { type: 'json' };
-import { createController } from '../controller.ts';
 import type { LoadedData } from '../data.ts';
 import type { ReviewReports } from '../review/reports.ts';
 import { memoryBackend, openStore, type Connected, type ConnectDeps } from '../state/index.ts';
@@ -67,10 +66,10 @@ const reports: ReviewReports = {
   problems: [],
 };
 
-// The real Live screen draws preview iframes, which happy-dom cannot load. Its keys and buttons are
-// tested through the controller (control.test.ts) and the browser tests; here it is a stand-in, so
-// these tests are about the frame around it.
-vi.mock('../app.tsx', () => ({ App: () => <div data-testid="live" /> }));
+// The real Live screen draws preview iframes, which happy-dom cannot load. Its keys are tested
+// through the director (live/live.test.ts), the screen in live-screen.test.tsx and the browser
+// tests; here it is a stand-in, so these tests are about the frame around it.
+vi.mock('./live.tsx', () => ({ LiveScreen: () => <div data-testid="live" /> }));
 
 const mount = document.createElement('div');
 document.body.append(mount);
@@ -313,8 +312,7 @@ describe('the shell', () => {
   async function shell(extra: Record<string, unknown> = {}) {
     const hub = createMemoryHub();
     const link = createControlLink({ transport: hub.connect() });
-    const controller = createController(link, data);
-    const panic = vi.spyOn(controller, 'panic');
+    const panic = vi.spyOn(link, 'panic');
     const store = await open();
     const connected: Connected = { store, folder: 'none' };
     const deps = {
@@ -326,7 +324,6 @@ describe('the shell', () => {
       render(
         <Shell
           link={link}
-          controller={controller}
           data={data}
           dataError={null}
           transportKind="broadcast"
@@ -341,7 +338,7 @@ describe('the shell', () => {
         mount,
       ),
     );
-    return { link, controller, panic, store };
+    return { link, panic, store };
   }
 
   it('starts on Live, and the nav moves between the three screens', async () => {

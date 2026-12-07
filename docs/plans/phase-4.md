@@ -65,7 +65,7 @@ reviewable on its own and starts on "go".
    or chosen game; Head to head's two players; Stat leaders' category and scope), manual text,
    headline on full-screen items, hide optional pieces, layout variant. This is where the Phase 3
    fields get their controls.
-6. **Live screen.** The rundown on the left, Preview (next item) and Program (on air) in the centre
+6. **Live screen.** Done. The rundown on the left, Preview (next item) and Program (on air) in the centre
    from the same template code, a status bar (output connected, which transport, snapshot week,
    clock), the key map from the plan (Enter, Esc, Shift+Esc, arrows, digits then Enter, U, B, G),
    layers (bug, lower, full) with the plan's clearing rules, focus safety, and Quick fix (typed
@@ -143,3 +143,9 @@ builders become shared with the Rundown), `apps/bridge` (episode files), `docs/r
   to its PC. What moves between PCs is the published episode file (step 7).
 - **No USB transport** (program lead, 2026-12-07). Export and Import of the state file remain as a
   manual recovery.
+- **The Phase 1 page stays at `?classic=1`.** The full Live screen needs data to build items, so with no data it cannot take even a lower third. The classic page can, and the Live screen links to it when data is missing. It is also what the Phase 1 acceptance tests drive. It shares no state with the shell.
+- **Preview is a selection, not a queue.** Up, Down, a click or digits then Enter move it; Enter takes whatever it shows and moves it on one. It stops one past the last item ("End of the rundown") so Enter cannot take the last item twice by accident. Quick fix edits the item the preview is on, so to fix something already on air: pick it, fix it, press U.
+- **U updates what differs.** It compares each on-air graphic with the rundown's current version of the same item and sends only those that changed, and says so when nothing did. It never puts a new graphic on air.
+- **Esc acts only on a take made from this screen.** If the last-taken layer is no longer on air (cleared elsewhere, panic, a reload) Esc says "nothing to clear" rather than guess; the Clear buttons and Shift+Esc are still there. B does not count as a take for Esc. Esc with digits half-typed drops the digits first.
+- **Quick fix fields.** Typed text (the manifest's editable fields: name, title, headline, text) or one text value of the drawn data, chosen from a list that leaves out pictures, colors, ids and addresses. Stored in the state file as `text.<name>` or `data.<dotted path>`. Fixes stay on this PC; accepting a published version (step 8) clears them.
+- **Program and Preview frames cannot take focus** (no pointer events, no tab stop), because a click on a frame would hand it the keyboard and the keys would silently stop.

@@ -336,7 +336,7 @@ function GameList(props: {
   );
 }
 
-function OutputLinks(props: { shared: URLSearchParams; kind: 'bridge' | 'broadcast' }) {
+export function OutputLinks(props: { shared: URLSearchParams; kind: 'bridge' | 'broadcast' }) {
   const modes = [
     ['transparent', 'OBS browser source (transparent)'],
     ['green', 'Chroma green fallback'],

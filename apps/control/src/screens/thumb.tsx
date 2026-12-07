@@ -11,6 +11,8 @@ export interface ThumbProps {
   graphic: Graphic | null;
   layer: LayerName | null;
   width?: number;
+  /** The title-safe outline, for the Live preview. */
+  guide?: boolean;
 }
 
 export function outputStaticUrl(page: string): string {
@@ -20,7 +22,7 @@ export function outputStaticUrl(page: string): string {
   return url.href;
 }
 
-export function Thumb({ src, graphic, layer, width = 320 }: ThumbProps) {
+export function Thumb({ src, graphic, layer, width = 320, guide = false }: ThumbProps) {
   const frame = useRef<HTMLIFrameElement>(null);
   const [ready, setReady] = useState(false);
   const key = graphic && layer ? JSON.stringify([layer, graphic]) : '';
@@ -33,6 +35,11 @@ export function Thumb({ src, graphic, layer, width = 320 }: ThumbProps) {
     addEventListener('message', onMessage);
     return () => removeEventListener('message', onMessage);
   }, []);
+
+  useEffect(() => {
+    if (ready)
+      frame.current?.contentWindow?.postMessage({ xp: 'guide', on: guide }, location.origin);
+  }, [ready, guide]);
 
   useEffect(() => {
     const target = frame.current?.contentWindow;
@@ -54,4 +61,13 @@ export function Thumb({ src, graphic, layer, width = 320 }: ThumbProps) {
       height={Math.round((width * 9) / 16)}
     />
   );
+}
+
+/**
+ * The real output page, connected through the real transport, so it shows what is actually on air.
+ * Never focusable and never clickable: a click would give the frame the keyboard and the Live keys
+ * would stop reaching the page.
+ */
+export function ProgramFrame({ src }: { src: string }) {
+  return <iframe title="Program: what is on air" tabIndex={-1} src={src} />;
 }

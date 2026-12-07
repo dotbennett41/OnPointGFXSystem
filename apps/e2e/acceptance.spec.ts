@@ -81,7 +81,7 @@ test('a real WKU final goes to air, survives an output reload, and works with th
   const real = game.score ?? { home: -1, away: -1 };
 
   const out = await pages.openOutput(browser, origin);
-  const ctl = await pages.openControl(browser, origin);
+  const ctl = await pages.openClassic(browser, origin);
   await connected(ctl.page);
 
   // It is real data: no demo banner, and the week is the one the job published.
@@ -154,7 +154,7 @@ test('a game whose team has no logo or color still draws, and says why in the lo
   if (!game) return;
 
   const out = await pages.openOutput(browser, origin);
-  const ctl = await pages.openControl(browser, origin);
+  const ctl = await pages.openClassic(browser, origin);
   await connected(ctl.page);
   await ctl.page.getByLabel('Only WKU games').check();
   await radioFor(ctl.page, game, abbrev).check();

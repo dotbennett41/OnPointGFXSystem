@@ -59,7 +59,9 @@ function scaleToWindow(stage: Stage): void {
  * says `{ xp: 'ready' }` once it can hear. The graphic appears at once, with no entrance.
  */
 function startStatic(theme: ThemeConfig): void {
-  let current: { dispose(): void } | null = null;
+  let current: { dispose(): void; guide(on: boolean): void } | null = null;
+  // The title-safe outline, for the Live preview only: `{ xp: 'guide', on }` from the parent.
+  let guide = false;
   const clear = () => {
     current?.dispose();
     current = null;
@@ -75,7 +77,9 @@ function startStatic(theme: ThemeConfig): void {
     const app = startOutput({ host, transport: hub.connect(), templates, mode, theme });
     scaleToWindow(app.stage);
     addEventListener('resize', () => scaleToWindow(app.stage));
+    app.stage.setSafeGuide(guide);
     current = {
+      guide: (on) => app.stage.setSafeGuide(on),
       dispose() {
         app.dispose();
         control.dispose();
@@ -84,10 +88,19 @@ function startStatic(theme: ThemeConfig): void {
   };
   addEventListener('message', (event: MessageEvent) => {
     if (event.origin !== location.origin || event.source !== parent) return;
-    const message = event.data as { xp?: string; layer?: LayerName; graphic?: Graphic } | null;
+    const message = event.data as {
+      xp?: string;
+      layer?: LayerName;
+      graphic?: Graphic;
+      on?: boolean;
+    } | null;
     if (message?.xp === 'show' && message.layer && message.graphic)
       show(message.layer, message.graphic);
     else if (message?.xp === 'clear') clear();
+    else if (message?.xp === 'guide') {
+      guide = message.on === true;
+      current?.guide(guide);
+    }
   });
   document.body.dataset['ready'] = 'static';
   parent.postMessage({ xp: 'ready' }, location.origin);

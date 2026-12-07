@@ -27,10 +27,12 @@ const openOutput = (browser: Parameters<Contexts['openOutput']>[0], query?: stri
   pages.openOutput(browser, origin, query);
 const openControl = (browser: Parameters<Contexts['openControl']>[0], query?: string) =>
   pages.openControl(browser, origin, query);
+const openClassic = (browser: Parameters<Contexts['openControl']>[0]) =>
+  pages.openClassic(browser, origin);
 
 test('control page to output page through the bridge: take, update, clear', async ({ browser }) => {
   const out = await openOutput(browser);
-  const ctl = await openControl(browser);
+  const ctl = await openClassic(browser);
   await expect(out.page.locator('body')).toHaveAttribute('data-ready', 'bridge');
   await connected(ctl.page);
   await expect(ctl.page.getByText('Demo data')).toBeVisible();
@@ -77,7 +79,7 @@ test('keys: Enter takes, U updates, Esc clears the last layer, Shift+Esc cuts ev
   browser,
 }) => {
   const out = await openOutput(browser);
-  const ctl = await openControl(browser);
+  const ctl = await openClassic(browser);
   await connected(ctl.page);
   await pickGame(ctl.page, WKU_FINAL);
   await ctl.page.locator('body').click({ position: { x: 5, y: 5 } });
@@ -115,17 +117,32 @@ test('review: a fix is saved, survives a reload, and Shift+Esc cuts air from the
   await connected(ctl.page);
 
   // Take a graphic, then leave Live: the app asks, because something is on air.
-  await pickGame(ctl.page, WKU_FINAL);
+  await ctl.page.getByRole('button', { name: 'Rundown' }).click();
+  await ctl.page.getByRole('button', { name: 'New from the show template' }).click();
+  await ctl.page.getByRole('button', { name: 'Live' }).click();
   await ctl.page.locator('body').click({ position: { x: 5, y: 5 } });
   await ctl.page.keyboard.press('Enter');
-  await expect(out.page.locator('.xp-t-final-score')).toBeVisible();
+  const onAir = () =>
+    ctl.page.evaluate(
+      () =>
+        Object.values(
+          (
+            window as unknown as {
+              __control: { link: { state(): { layers: Record<string, unknown> } } };
+            }
+          ).__control.link.state().layers,
+        ).filter(Boolean).length,
+    );
+  await expect.poll(onAir).toBe(1);
+  await expect(out.page.locator('.xp-t-bug')).toBeVisible();
   ctl.page.once('dialog', (dialog) => void dialog.accept());
   await ctl.page.getByRole('button', { name: 'Review' }).click();
   await expect(ctl.page.getByTestId('review')).toBeVisible();
 
   // Panic works from here, with the Live keys gone.
   await ctl.page.keyboard.press('Shift+Escape');
-  await expect(out.page.locator('.xp-t-final-score')).toHaveCount(0);
+  await expect.poll(onAir).toBe(0);
+  await expect(out.page.locator('.xp-t-bug')).toHaveCount(0);
 
   // Find a player, fix the name for good, and see it saved.
   await ctl.page.getByLabel('Search the data').fill('hale');
@@ -193,9 +210,117 @@ test('rundown: items draw as thumbnails by the real output page, and the rundown
   expect(ctl.errors).toEqual([]);
 });
 
-test('an output that reloads gets what is on air back, without animating', async ({ browser }) => {
+test('live: a rundown runs to the output from the keys, with a quick fix and a panic', async ({
+  browser,
+}) => {
   const out = await openOutput(browser);
   const ctl = await openControl(browser);
+  await connected(ctl.page);
+  await ctl.page.getByRole('button', { name: 'Rundown' }).click();
+  await ctl.page.getByRole('button', { name: 'New from the show template' }).click();
+  await ctl.page.getByLabel('Add an item').fill('lower third: name');
+  await ctl.page.getByTestId('picker').getByRole('button', { name: 'Lower third: name' }).click();
+  await ctl.page.locator('.item-editor input[type="text"]').first().fill('Sam Rivera');
+  await expect(ctl.page.locator('.item.selected .status')).toHaveText('Ready');
+  await ctl.page.getByRole('button', { name: 'Live' }).click();
+
+  const rows = ctl.page.getByTestId('live-items').locator('.live-item');
+  const total = await rows.count();
+  const lowerAt = (await rows.allTextContents()).findIndex((t) => t.includes('Sam Rivera')) + 1;
+  expect(lowerAt).toBeGreaterThan(2);
+  await expect(ctl.page.getByTestId('keys-state')).toHaveText('Keys on');
+  const key = (k: string) => ctl.page.keyboard.press(k);
+  const layers = () =>
+    ctl.page.evaluate(() => {
+      const state = (
+        window as unknown as {
+          __control: { link: { state(): { layers: Record<string, { id: string } | null> } } };
+        }
+      ).__control.link.state();
+      return Object.entries(state.layers)
+        .filter(([, g]) => g)
+        .map(([layer, g]) => `${layer}:${g!.id.split(':')[0]}`)
+        .sort();
+    });
+
+  // Digits then Enter jump the preview and take nothing. The preview frame is the real output page.
+  await ctl.page.locator('body').click({ position: { x: 5, y: 5 } });
+  await key('2');
+  await key('Enter');
+  await expect(ctl.page.getByTestId('preview-title')).toHaveText(/^2\./);
+  expect(await layers()).toEqual([]);
+  const preview = ctl.page.frameLocator('.live-frame iframe').first();
+  await expect(preview.locator('.xp-t-final-score')).toBeVisible({ timeout: 10_000 });
+
+  // G shows the title-safe guide in the preview only.
+  await key('g');
+  await expect(preview.locator('.xp-safe-guide')).toBeVisible();
+  await key('g');
+  await expect(preview.locator('.xp-safe-guide')).toBeHidden();
+
+  // Enter takes: the output and the Program frame both draw it, and the preview moves on.
+  await key('Enter');
+  await expect(out.page.locator('.xp-t-final-score')).toBeVisible();
+  await expect(
+    ctl.page.frameLocator('.live-frame iframe').nth(1).locator('.xp-t-final-score'),
+  ).toBeVisible({
+    timeout: 10_000,
+  });
+  await expect(ctl.page.getByTestId('live-item-2')).toContainText('ON AIR');
+  await expect(ctl.page.getByTestId('preview-title')).toHaveText(/^3\./);
+
+  // B puts the corner bug up and takes it down again, whatever else is on air.
+  await key('b');
+  await expect.poll(layers).toEqual(['bug:corner-bug', 'full:final-score']);
+  await key('b');
+  await expect.poll(layers).toEqual(['full:final-score']);
+
+  // The lower third goes over the full-screen graphic.
+  for (const digit of String(lowerAt)) await key(digit);
+  await key('Enter');
+  await key('Enter');
+  await expect(out.page.locator('.xp-t-lower-name')).toBeVisible();
+  await expect(out.page.locator('.xp-t-final-score')).toBeVisible();
+  await expect(out.page.locator('[data-slot="name"]').last()).toHaveText('Sam Rivera');
+
+  // Quick fix: pick the lower third, change the name. Nothing changes on air until U.
+  await ctl.page.getByTestId(`live-item-${lowerAt}`).click();
+  await ctl.page
+    .locator('[data-testid="quickfix"] input[type="text"]')
+    .first()
+    .fill('Samuel Rivera');
+  await expect(ctl.page.getByTestId(`live-item-${lowerAt}`)).toContainText('Local');
+  await expect(out.page.locator('.xp-t-lower-name [data-slot="name"]')).toHaveText('Sam Rivera');
+  await key('Escape'); // leaves the box
+  await key('u');
+  await expect(out.page.locator('.xp-t-lower-name [data-slot="name"]')).toHaveText('Samuel Rivera');
+  await expect(ctl.page.getByTestId('message')).toHaveText('Updated 1 graphic on air');
+
+  // The fix is saved on this PC and survives a reload.
+  await ctl.page.evaluate(() =>
+    (
+      window as unknown as { __control: { store: { settled(): Promise<void> } } }
+    ).__control.store.settled(),
+  );
+  await ctl.page.reload();
+  await connected(ctl.page);
+  await expect(ctl.page.getByTestId(`live-item-${lowerAt}`)).toContainText('Local');
+  expect(await ctl.page.getByTestId('live-items').locator('.live-item').count()).toBe(total);
+
+  // Esc clears the layer of the last take; Shift+Esc cuts whatever is left.
+  await ctl.page.locator('body').click({ position: { x: 5, y: 5 } });
+  await key('Escape');
+  await expect(ctl.page.getByTestId('message')).toContainText(/Nothing to clear|Cleared/);
+  await key('Shift+Escape');
+  await expect(out.page.locator('.xp-t-final-score')).toHaveCount(0);
+  await expect(out.page.locator('.xp-t-lower-name')).toHaveCount(0);
+  await ctl.page.screenshot({ path: 'test-results/shots/site-live.png', fullPage: true });
+  expect(ctl.errors).toEqual([]);
+});
+
+test('an output that reloads gets what is on air back, without animating', async ({ browser }) => {
+  const out = await openOutput(browser);
+  const ctl = await openClassic(browser);
   await connected(ctl.page);
   await pickGame(ctl.page, WKU_FINAL);
   await take(ctl.page);
@@ -241,7 +366,11 @@ test('with no data the control page says so, and clear and panic still work', as
       width: 1920,
       height: 1080,
     });
-    const ctl = await pages.openPage(browser, `${url}/control/?bridge=auto`);
+    const full = await pages.openPage(browser, `${url}/control/?bridge=auto`);
+    // The full app says why, and points at the basic page.
+    await expect(full.page.getByRole('alert')).toContainText('latest-data pointer');
+    await expect(full.page.getByRole('link', { name: 'the basic page' })).toBeVisible();
+    const ctl = await pages.openPage(browser, `${url}/control/?bridge=auto&classic=1`);
     await expect(ctl.page.getByRole('alert')).toContainText('latest-data pointer');
     await connected(ctl.page);
     // A lower third needs no data, so the operator is never locked out.
@@ -260,7 +389,7 @@ test('after one visit the pages open with the server gone, and reconnect when it
   browser,
 }) => {
   const out = await openOutput(browser);
-  const ctl = await openControl(browser);
+  const ctl = await openClassic(browser);
   await connected(ctl.page);
   const kept = async (page: Page) =>
     page.evaluate(async () => {

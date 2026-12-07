@@ -2,6 +2,7 @@ import { connectFromParams, createControlLink } from '@extra-point/messaging';
 import { render } from 'preact';
 import { useState } from 'preact/hooks';
 import { registerOffline, warmCache } from '../../shared/offline.ts';
+import { App } from './app.tsx';
 import { createController } from './controller.ts';
 import { DataError, loadData, logoUrls, type LoadedData } from './data.ts';
 import { loadReports, type ReviewReports } from './review/reports.ts';
@@ -20,6 +21,8 @@ import './control.css';
 // The control page. Query parameters (see messaging connect):
 //   ?bridge=auto&token=SECRET   reach the output through the bridge that served this page
 //   (none)                      reach an output page open in this same browser
+//   ?classic=1                  the Phase 1 page on its own: pick a game, take, update, clear. No
+//                               rundown, no saved state. A plain fallback if the full app misbehaves.
 
 const params = new URLSearchParams(location.search);
 const root = document.getElementById('app') as HTMLElement;
@@ -62,6 +65,15 @@ function Root(props: Omit<ShellProps, 'connected' | 'onConnected'> & { initial: 
   return <Shell {...props} connected={connected} onConnected={setConnected} />;
 }
 
+// After one visit the app works with no network: the worker keeps the app, and these files.
+async function keepOffline(data: LoadedData | null): Promise<void> {
+  await registerOffline();
+  if (data) {
+    const assetUrl = (path: string) => new URL(`../data/${path}`, location.href).href;
+    await warmCache([...data.urls, ...logoUrls(data.season, assetUrl)]);
+  }
+}
+
 async function start(): Promise<void> {
   // Connect first. Clear and panic must work even if the data cannot be loaded.
   const { transport, kind } = connectFromParams(params, 'control', location);
@@ -79,6 +91,24 @@ async function start(): Promise<void> {
   }
 
   const controller = createController(link, data);
+  if (params.get('classic') === '1') {
+    root.replaceChildren();
+    render(
+      <App
+        link={link}
+        controller={controller}
+        data={data}
+        dataError={dataError}
+        transportKind={kind}
+        sharedParams={params}
+      />,
+      root,
+    );
+    document.body.dataset['ready'] = kind;
+    (window as unknown as { __control: unknown }).__control = { link, controller };
+    await keepOffline(data);
+    return;
+  }
   const initial = await openState();
   let reports: ReviewReports | null = null;
   if (data) {
@@ -101,7 +131,6 @@ async function start(): Promise<void> {
       connectDeps={connectDeps}
       reports={reports}
       link={link}
-      controller={controller}
       data={data}
       dataError={dataError}
       transportKind={kind}
@@ -110,18 +139,9 @@ async function start(): Promise<void> {
     root,
   );
   document.body.dataset['ready'] = kind;
-  (window as unknown as { __control: unknown }).__control = {
-    link,
-    controller,
-    store: initial.store,
-  };
+  (window as unknown as { __control: unknown }).__control = { link, store: initial.store };
 
-  // After one visit the app works with no network: the worker keeps the app, and these files.
-  await registerOffline();
-  if (data) {
-    const assetUrl = (path: string) => new URL(`../data/${path}`, location.href).href;
-    await warmCache([...data.urls, ...logoUrls(data.season, assetUrl)]);
-  }
+  await keepOffline(data);
 }
 
 start().catch((error: Error) => {

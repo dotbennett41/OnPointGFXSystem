@@ -37,6 +37,11 @@ export class Contexts {
     return this.openPage(browser, `${origin}/control/?${query}`);
   }
 
+  /** The Phase 1 page on its own (pick a game, take, update, clear). */
+  openClassic(browser: Browser, origin: string, query = 'bridge=auto') {
+    return this.openControl(browser, origin, `${query}&classic=1`);
+  }
+
   async closeAll(): Promise<void> {
     await Promise.all(this.#opened.splice(0).map((c) => c.close()));
   }
