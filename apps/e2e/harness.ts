@@ -25,14 +25,8 @@ export class Contexts {
     const page = await context.newPage();
     const errors: string[] = [];
     page.on('pageerror', (e) => errors.push(e.message));
-    // What the page said and did, for a failure message (not asserted on).
-    const log: string[] = [];
-    page.on('console', (m) => log.push(`console.${m.type()}: ${m.text()}`));
-    page.on('crash', () => log.push('page crashed'));
-    page.on('close', () => log.push('page closed'));
-    page.on('framenavigated', (f) => f === page.mainFrame() && log.push(`navigated: ${f.url()}`));
     await page.goto(url);
-    return { page, context, errors, log };
+    return { page, context, errors };
   }
 
   openOutput(browser: Browser, origin: string, query = 'bridge=auto&bg=checker') {

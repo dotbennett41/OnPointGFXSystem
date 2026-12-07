@@ -318,30 +318,20 @@ test('live: a rundown runs to the output from the keys, with a quick fix and a p
   expect(ctl.errors).toEqual([]);
 });
 
-/** Makes the browser's private folder the shared folder, the way choosing one would. */
-async function useOpfsAsFolder(page: Page): Promise<void> {
-  await page.evaluate(async () => {
-    // A folder inside the private file system, not its root: storing the root's handle crashed
-    // Chromium on the GitHub runner (SIGTRAP on reload).
-    const opfs = await navigator.storage.getDirectory();
-    const root = await opfs.getDirectoryHandle('xp-shared-folder', { create: true });
-    const db = await new Promise<IDBDatabase>((resolve, reject) => {
-      const open = indexedDB.open('extra-point', 1);
-      open.onupgradeneeded = () => {
-        if (!open.result.objectStoreNames.contains('state')) open.result.createObjectStore('state');
+/**
+ * Chooses a folder the way a person does, from the "Choose a folder" button. The picker is stood in
+ * for by a folder inside the browser's private file system, since a headless browser has no dialog.
+ * (The page is not reloaded over the stored handle: that crashed Chromium on the GitHub runner.)
+ */
+async function chooseOpfsFolder(page: Page): Promise<void> {
+  await page.evaluate(() => {
+    (window as unknown as { showDirectoryPicker: () => Promise<unknown> }).showDirectoryPicker =
+      async () => {
+        const opfs = await navigator.storage.getDirectory();
+        return opfs.getDirectoryHandle('xp-shared-folder', { create: true });
       };
-      open.onsuccess = () => resolve(open.result);
-      open.onerror = () => reject(open.error);
-    });
-    await new Promise<void>((resolve, reject) => {
-      const tx = db.transaction('state', 'readwrite');
-      tx.objectStore('state').put(root, 'folder-handle');
-      tx.oncomplete = () => resolve();
-      tx.onerror = () => reject(tx.error);
-    });
-    db.close();
   });
-  await page.reload();
+  await page.getByRole('button', { name: 'Choose a folder' }).click();
 }
 
 test('publish: an episode file is written once with a number, and the button says when the rundown changed', async ({
@@ -349,12 +339,7 @@ test('publish: an episode file is written once with a number, and the button say
 }) => {
   const ctl = await openControl(browser);
   await connected(ctl.page);
-  await useOpfsAsFolder(ctl.page);
-  await connected(ctl.page).catch((error: unknown) => {
-    throw new Error(
-      `${String(error)}\nPage log:\n${ctl.log.join('\n')}\nErrors: ${ctl.errors.join(' | ')}`,
-    );
-  });
+  await chooseOpfsFolder(ctl.page);
   await expect(ctl.page.getByTestId('statebar')).toContainText('Folder');
 
   await ctl.page.getByRole('button', { name: 'Rundown' }).click();
@@ -403,16 +388,6 @@ test('publish: an episode file is written once with a number, and the button say
   expect(second['episode-001.json']).toEqual(first['episode-001.json']);
   expect(second['episode-002.json']?.items).toBe((first['episode-001.json']?.items ?? 0) + 1);
 
-  // The button's memory is in the state file and survives a reload.
-  await ctl.page.evaluate(() =>
-    (
-      window as unknown as { __control: { store: { settled(): Promise<void> } } }
-    ).__control.store.settled(),
-  );
-  await ctl.page.reload();
-  await connected(ctl.page);
-  await ctl.page.getByRole('button', { name: 'Rundown' }).click();
-  await expect(ctl.page.getByTestId('publish-status')).toContainText('Last published: version 2');
   expect(ctl.errors).toEqual([]);
 });
 
