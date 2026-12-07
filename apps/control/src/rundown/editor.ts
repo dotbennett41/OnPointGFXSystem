@@ -1,0 +1,157 @@
+import type { Store } from '../state/index.ts';
+import type { RundownRecord } from '../state/index.ts';
+import { RundownItem } from './item.ts';
+
+// Editing the active rundown: add, duplicate, delete, reorder, change. Every edit that changes the
+// item list can be undone, one step at a time, which is what "delete with undo" needs and also
+// catches a slipped drag. The undo history lives in memory only: it is gone after a reload, which
+// is fine because the state file already holds the result.
+
+export interface Editor {
+  rundowns(): RundownRecord[];
+  activeId(): string | null;
+  /** The active rundown's items. Items that do not parse are left in the file and counted. */
+  items(): RundownItem[];
+  unreadable(): number;
+  create(name: string, items?: RundownItem[]): string;
+  setActive(id: string): void;
+  rename(id: string, name: string): void;
+  add(item: RundownItem, afterId?: string | null): void;
+  duplicate(id: string): string | null;
+  remove(id: string): boolean;
+  move(id: string, toIndex: number): boolean;
+  update(id: string, patch: Partial<Omit<RundownItem, 'id' | 'template'>>): boolean;
+  undo(): string | null;
+  /** What the next undo would undo, for the button label ("Undo delete"). */
+  undoLabel(): string | null;
+}
+
+export interface EditorOptions {
+  newId: () => string;
+  now?: () => Date;
+}
+
+const HISTORY = 50;
+
+export function createEditor(store: Store, options: EditorOptions): Editor {
+  const now = options.now ?? (() => new Date());
+  const history: { label: string; rundownId: string; items: unknown[] }[] = [];
+
+  const activeRecord = (): RundownRecord | null => {
+    const doc = store.get();
+    return doc.rundowns.find((r) => r.id === doc.activeRundownId) ?? null;
+  };
+
+  function edit(label: string, change: (items: unknown[]) => unknown[] | null): boolean {
+    const record = activeRecord();
+    if (!record) return false;
+    const next = change([...record.items]);
+    if (next === null) return false;
+    history.push({ label, rundownId: record.id, items: record.items });
+    if (history.length > HISTORY) history.shift();
+    store.update((doc) => {
+      const target = doc.rundowns.find((r) => r.id === record.id)!;
+      target.items = next;
+      target.updatedAt = now().toISOString();
+    });
+    return true;
+  }
+
+  const idOf = (raw: unknown) => (raw as { id?: unknown } | null)?.id;
+  const indexOf = (items: unknown[], id: string) => items.findIndex((i) => idOf(i) === id);
+
+  return {
+    rundowns: () => store.get().rundowns,
+    activeId: () => store.get().activeRundownId,
+    items() {
+      const out: RundownItem[] = [];
+      for (const raw of activeRecord()?.items ?? []) {
+        const parsed = RundownItem.safeParse(raw);
+        if (parsed.success) out.push(parsed.data);
+      }
+      return out;
+    },
+    unreadable() {
+      return (activeRecord()?.items ?? []).filter((raw) => !RundownItem.safeParse(raw).success)
+        .length;
+    },
+    create(name, items = []) {
+      const id = options.newId();
+      const at = now().toISOString();
+      store.update((doc) => {
+        doc.rundowns.push({ id, name, createdAt: at, updatedAt: at, items });
+        doc.activeRundownId = id;
+      });
+      return id;
+    },
+    setActive(id) {
+      if (!store.get().rundowns.some((r) => r.id === id)) return;
+      store.update((doc) => {
+        doc.activeRundownId = id;
+      });
+    },
+    rename(id, name) {
+      store.update((doc) => {
+        const target = doc.rundowns.find((r) => r.id === id);
+        if (target) target.name = name;
+      });
+    },
+    add(item, afterId = null) {
+      edit('add', (items) => {
+        const at = afterId ? indexOf(items, afterId) : -1;
+        items.splice(at === -1 ? items.length : at + 1, 0, item);
+        return items;
+      });
+    },
+    duplicate(id) {
+      const copyId = options.newId();
+      const done = edit('duplicate', (items) => {
+        const at = indexOf(items, id);
+        if (at === -1) return null;
+        items.splice(at + 1, 0, { ...structuredClone(items[at] as object), id: copyId });
+        return items;
+      });
+      return done ? copyId : null;
+    },
+    remove(id) {
+      return edit('delete', (items) => {
+        const at = indexOf(items, id);
+        if (at === -1) return null;
+        items.splice(at, 1);
+        return items;
+      });
+    },
+    move(id, toIndex) {
+      return edit('move', (items) => {
+        const from = indexOf(items, id);
+        if (from === -1) return null;
+        const to = Math.min(Math.max(toIndex, 0), items.length - 1);
+        if (to === from) return null;
+        const [moved] = items.splice(from, 1);
+        items.splice(to, 0, moved);
+        return items;
+      });
+    },
+    update(id, patch) {
+      return edit('change', (items) => {
+        const at = indexOf(items, id);
+        if (at === -1) return null;
+        items[at] = { ...(items[at] as object), ...patch };
+        return items;
+      });
+    },
+    undo() {
+      const last = history.pop();
+      if (!last) return null;
+      store.update((doc) => {
+        const target = doc.rundowns.find((r) => r.id === last.rundownId);
+        if (target) {
+          target.items = last.items;
+          target.updatedAt = now().toISOString();
+        }
+      });
+      return last.label;
+    },
+    undoLabel: () => history.at(-1)?.label ?? null,
+  };
+}

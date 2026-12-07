@@ -1,0 +1,16 @@
+{
+  "version": 1,
+  "name": "Weekly show",
+  "note": "A starting point, not the show's real order. Edit this file to change what each new rundown starts with. An entry for a sport only appears for sports that have games in the week's snapshot, and an entry that cannot be built this week is left out and listed.",
+  "entries": [
+    { "template": "corner-bug" },
+    { "template": "final-score", "each": "sport" },
+    { "template": "standings", "each": "sport" },
+    { "template": "around-the-conference", "each": "sport" },
+    { "template": "upcoming-schedule", "each": "sport" },
+    { "template": "matchup-preview", "each": "sport" },
+    { "template": "stat-leaders", "each": "sport" },
+    { "template": "player-card", "each": "sport" },
+    { "template": "lower-third-name" }
+  ]
+}

@@ -39,7 +39,7 @@ reviewable on its own and starts on "go".
    permanent), rundowns, episode history, the cached snapshot id, quick fixes. A store with two
    backends: a folder through the File System Access API, and IndexedDB as the fallback with a
    banner. Export and Import. Tests with an in-memory backend and a fake directory handle.
-2. **Rundown model and resolvers.** Item shape, add, duplicate, delete with undo, reorder. A
+2. **Rundown model and resolvers.** Done. Item shape, add, duplicate, delete with undo, reorder. A
    `resolveItem(item, snapshot, overrides)` that returns template data or a status:
    `ready`, `warning` (optional data missing), `blocked` (required data missing), with the reasons.
    One builder per template, taken from the smoke render's. The show template
@@ -125,6 +125,8 @@ builders become shared with the Rundown), `apps/bridge` (episode files), `docs/r
 
 ## Departures from the plan
 
+- **The smoke render keeps its own builders** (`packages/templates/src/smoke.ts`) rather than sharing the Rundown's. The Rundown's live in `apps/control` and the templates package cannot import the app. The Rundown's tests build every kind from the fixtures, and the smoke render still builds from real data in CI.
+- **`config/show-template.json` is a placeholder order**, not the show's real run of segments (I do not know it). It seeds one of each sport-bound template per sport in season. Edit it to match the show.
 - **One state file per PC**, named `state-<machine id>.json`, not one file shared by every PC. Two PCs
   on the same OneDrive folder would overwrite each other's file, and a quick fix is meant to be local
   to its PC. What moves between PCs is the published episode file (step 7).
