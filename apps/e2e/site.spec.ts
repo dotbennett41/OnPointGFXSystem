@@ -135,6 +135,13 @@ test('review: a fix is saved, survives a reload, and Shift+Esc cuts air from the
   await row.getByRole('textbox').fill('Marc Hale');
   await row.getByRole('button', { name: 'Permanent' }).click();
   await expect(row).toContainText('Marc Hale');
+  // Wait until the change is written, not just until the bar says "Saved" (it says so before the
+  // edit has even started to save).
+  await ctl.page.evaluate(() =>
+    (
+      window as unknown as { __control: { store: { settled(): Promise<void> } } }
+    ).__control.store.settled(),
+  );
   await expect(ctl.page.getByTestId('statebar')).toContainText('Saved');
 
   // A reload keeps it: the state is in the browser's storage.
@@ -172,6 +179,11 @@ test('rundown: items draw as thumbnails by the real output page, and the rundown
   await ctl.page.locator('.item-editor input[type="text"]').first().fill('Sam Rivera');
   await expect(ctl.page.locator('.item.selected .title')).toHaveText('Lower third: Sam Rivera');
   await expect(ctl.page.locator('.item.selected .status')).toHaveText('Ready');
+  await ctl.page.evaluate(() =>
+    (
+      window as unknown as { __control: { store: { settled(): Promise<void> } } }
+    ).__control.store.settled(),
+  );
 
   // A reload keeps the rundown.
   await ctl.page.reload();

@@ -84,6 +84,20 @@ export function Shell(props: ShellProps) {
     setScreen(next);
   };
 
+  // Closing the tab with a change not yet written (or a save that failed) loses work, so the
+  // browser is asked to confirm first. A normal save takes a few milliseconds and never triggers it.
+  useEffect(() => {
+    const onUnload = (event: BeforeUnloadEvent) => {
+      const status = store.status();
+      if (status.dirty || status.error) {
+        event.preventDefault();
+        event.returnValue = '';
+      }
+    };
+    addEventListener('beforeunload', onUnload);
+    return () => removeEventListener('beforeunload', onUnload);
+  }, [store]);
+
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => {
       // Live's own handler takes Shift+Esc there. Everywhere else it is handled here.
