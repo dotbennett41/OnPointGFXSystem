@@ -28,7 +28,7 @@ jobs:
           XP_COMPARE: '1'
         run: |
           rm -rf packages/templates/e2e/baselines
-          npx playwright test --trace off --update-snapshots
+          npx playwright test --project=templates --trace off --update-snapshots
       - uses: actions/upload-artifact@v4
         with:
           name: approved-screenshots

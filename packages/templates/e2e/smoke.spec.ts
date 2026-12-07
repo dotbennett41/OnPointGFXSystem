@@ -23,7 +23,8 @@ const ROOT = path.resolve('.');
 const DATA = path.join(ROOT, 'data');
 const OUT = path.join(ROOT, 'test-results', 'smoke');
 
-test.skip(!existsSync(path.join(DATA, 'latest.json')), 'No real data in ./data');
+const hasData = existsSync(path.join(DATA, 'latest.json'));
+test.skip(!hasData, 'No real data in ./data');
 
 const read = (file: string) => JSON.parse(readFileSync(file, 'utf8'));
 
@@ -51,15 +52,15 @@ function load() {
   };
 }
 
-const { season, snapshot, timezone, sports } = load();
-const cases = buildSmokeCases({
-  season,
-  snapshot,
-  sports,
-  timezone,
-  assetUrl: (p) => `/data/${p}`,
-  showLogo: '/themes/studio-gray/assets/show-logo.svg',
-});
+// Without data the file is only loaded (so every project can be listed and run), never built from.
+const loaded = hasData ? load() : null;
+const cases = loaded
+  ? buildSmokeCases({
+      ...loaded,
+      assetUrl: (p) => `/data/${p}`,
+      showLogo: '/themes/studio-gray/assets/show-logo.svg',
+    })
+  : [];
 
 interface Row {
   id: string;
