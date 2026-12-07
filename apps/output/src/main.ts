@@ -1,4 +1,10 @@
-import { connectFromParams } from '@extra-point/messaging';
+import {
+  connectFromParams,
+  createControlLink,
+  createMemoryHub,
+  type Graphic,
+  type LayerName,
+} from '@extra-point/messaging';
 import {
   defaultThemeConfig,
   loadTheme,
@@ -21,6 +27,8 @@ import { startOutput } from './output-app.ts';
 //   ?theme=studio-gray            which theme folder to load
 //   ?bg=checker                   a checkerboard behind a transparent output, for looking at it
 //   ?guide=1                      the title-safe outline, for previews only
+//   ?static=1                     no connection: the page that embeds this one posts a graphic to
+//                                 show, for a thumbnail or the Live preview (see startStatic)
 
 const params = new URLSearchParams(location.search);
 const MODES: readonly OutputMode[] = ['transparent', 'green', 'key'];
@@ -44,6 +52,47 @@ function scaleToWindow(stage: Stage): void {
   stage.root.style.transform = Math.abs(scale - 1) < 0.001 ? '' : `scale(${scale})`;
 }
 
+/**
+ * A page that draws one graphic when its parent asks, and nothing else. It is how the rundown draws
+ * a thumbnail and the Live screen draws Preview: the same output page, the same templates, no
+ * connection. The parent posts `{ xp: 'show', layer, graphic }` or `{ xp: 'clear' }`, and this page
+ * says `{ xp: 'ready' }` once it can hear. The graphic appears at once, with no entrance.
+ */
+function startStatic(theme: ThemeConfig): void {
+  let current: { dispose(): void } | null = null;
+  const clear = () => {
+    current?.dispose();
+    current = null;
+    host.replaceChildren();
+  };
+  const show = (layer: LayerName, graphic: Graphic) => {
+    clear();
+    const hub = createMemoryHub();
+    const control = createControlLink({ transport: hub.connect() });
+    // Taken before the output exists, so the output finds it when it asks what is on air and
+    // draws it without animating.
+    control.take(layer, graphic);
+    const app = startOutput({ host, transport: hub.connect(), templates, mode, theme });
+    scaleToWindow(app.stage);
+    addEventListener('resize', () => scaleToWindow(app.stage));
+    current = {
+      dispose() {
+        app.dispose();
+        control.dispose();
+      },
+    };
+  };
+  addEventListener('message', (event: MessageEvent) => {
+    if (event.origin !== location.origin || event.source !== parent) return;
+    const message = event.data as { xp?: string; layer?: LayerName; graphic?: Graphic } | null;
+    if (message?.xp === 'show' && message.layer && message.graphic)
+      show(message.layer, message.graphic);
+    else if (message?.xp === 'clear') clear();
+  });
+  document.body.dataset['ready'] = 'static';
+  parent.postMessage({ xp: 'ready' }, location.origin);
+}
+
 async function start(): Promise<void> {
   let theme: ThemeConfig = defaultThemeConfig;
   const name = params.get('theme') ?? 'studio-gray';
@@ -52,6 +101,11 @@ async function start(): Promise<void> {
   } catch (error) {
     // A broken theme must not keep the output off air. Log it and carry on with defaults.
     problems.push(`Theme "${name}" did not load: ${(error as Error).message}`);
+  }
+
+  if (params.get('static') === '1') {
+    startStatic(theme);
+    return;
   }
 
   const { transport, kind } = connectFromParams(params, 'output', location);

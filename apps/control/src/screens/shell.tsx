@@ -1,10 +1,19 @@
-import { useEffect, useState } from 'preact/hooks';
+import { useEffect, useMemo, useState } from 'preact/hooks';
 import { App, type AppProps } from '../app.tsx';
+import showTemplateJson from '../../../../config/show-template.json' with { type: 'json' };
+import { applyAll } from '../overrides/index.ts';
+import { createEditor } from '../rundown/editor.ts';
+import type { RundownEnv } from '../rundown/env.ts';
+import { makeAssetUrl } from '../overrides/index.ts';
+import { sportsFromConfig } from '../rundown/sports.ts';
+import { ShowTemplate } from '../rundown/show-template.ts';
 import type { ConnectDeps, Connected } from '../state/index.ts';
 import type { ReviewReports } from '../review/reports.ts';
 import { actionsUrl } from './download.ts';
-import { useChanges } from './hooks.ts';
+import { useChanges, useStoreDoc } from './hooks.ts';
 import { ReviewScreen } from './review.tsx';
+import { RundownScreen } from './rundown.tsx';
+import { outputStaticUrl } from './thumb.tsx';
 import { StateBar } from './state-bar.tsx';
 
 // The frame around the three screens: Review, Rundown, Live. Nav is big and plain. Panic clear
@@ -28,13 +37,37 @@ export interface ShellProps extends AppProps {
   confirm?: (message: string) => boolean;
   initialScreen?: Screen;
   page?: { hostname: string; pathname: string };
+  newId?: () => string;
+  isCached?: ((url: string) => Promise<boolean>) | null;
 }
+
+const showTemplate = ShowTemplate.parse(showTemplateJson);
+const defaultNewId = () => crypto.randomUUID().slice(0, 8);
+const browserCache =
+  typeof caches === 'undefined' ? null : (url: string) => caches.match(url).then(Boolean);
 
 export function Shell(props: ShellProps) {
   const { link, controller, data } = props;
   const [screen, setScreen] = useState<Screen>(props.initialScreen ?? 'live');
   useChanges(controller.subscribe);
   const confirm = props.confirm ?? ((m: string) => window.confirm(m));
+  const newId = props.newId ?? defaultNewId;
+  const { store } = props.connected;
+  const doc = useStoreDoc(store);
+  const editor = useMemo(() => createEditor(store, { newId }), [store]);
+  // What every rundown item is built from: the data with this week's and permanent edits on it.
+  const env = useMemo<RundownEnv | null>(() => {
+    if (!data) return null;
+    const applied = applyAll(data.season, data.snapshot, doc.overrides, data.snapshot.meta.week);
+    return {
+      season: applied.season,
+      snapshot: applied.snapshot,
+      timezone: data.timezone,
+      assetUrl: makeAssetUrl('../data/'),
+      showLogo: '../themes/studio-gray/assets/show-logo.svg',
+      sports: sportsFromConfig(),
+    };
+  }, [data, doc.overrides]);
 
   const onAir = () => Object.values(link.state().layers).some((layer) => layer !== null);
 
@@ -104,12 +137,23 @@ export function Shell(props: ShellProps) {
             {props.dataError ?? 'No data is loaded.'}
           </p>
         ))}
-      {screen === 'rundown' && (
-        <section data-testid="rundown">
-          <h2>Rundown</h2>
-          <p class="muted">The rundown screen is the next piece to be built.</p>
-        </section>
-      )}
+      {screen === 'rundown' &&
+        (data && env ? (
+          <RundownScreen
+            data={data}
+            store={store}
+            editor={editor}
+            env={env}
+            showTemplate={showTemplate}
+            thumbSrc={outputStaticUrl(location.href)}
+            newId={newId}
+            isCached={props.isCached === undefined ? browserCache : props.isCached}
+          />
+        ) : (
+          <p class="banner error" role="alert">
+            {props.dataError ?? 'No data is loaded.'}
+          </p>
+        ))}
       {screen === 'live' && <App {...props} />}
     </>
   );

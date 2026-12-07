@@ -70,7 +70,7 @@ const headlineOf = (item: RundownItem) => typed(item, 'headline') || null;
 const home = (env: RundownEnv) => env.season.teams[homeTeamId(env)];
 const school = (env: RundownEnv, teamId: string) => env.season.teams[teamId]?.school ?? teamId;
 
-function gameFor(ref: GameRef, env: RundownEnv): Game {
+export function gameFor(ref: GameRef, env: RundownEnv): Game {
   if ('id' in ref) {
     const game = env.snapshot.games[ref.id];
     if (!game) throw new Error('That game is not in this week’s data.');
@@ -88,7 +88,7 @@ function gameFor(ref: GameRef, env: RundownEnv): Game {
   return found;
 }
 
-function playerIdFor(ref: PlayerRef, env: RundownEnv): string {
+export function playerIdFor(ref: PlayerRef, env: RundownEnv): string {
   if ('id' in ref) return ref.id;
   const found = topPlayer(
     { season: env.season, snapshot: env.snapshot },
@@ -108,7 +108,7 @@ const gameTitle = (game: Game, env: RundownEnv) => {
     : `${away} at ${homeName}`;
 };
 
-const playerName = (ref: PlayerRef, env: RundownEnv): string => {
+export const playerName = (ref: PlayerRef, env: RundownEnv): string => {
   try {
     return (
       playerFor({ season: env.season, snapshot: env.snapshot }, playerIdFor(ref, env))

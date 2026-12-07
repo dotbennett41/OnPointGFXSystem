@@ -14,7 +14,7 @@ final score or a lower third, take, update, clear, panic, and watch what is on a
 | `src/rundown/`      | Rundown items, a kind per template, resolve (ready, warning, blocked), editor, show template |
 | `src/overrides/`    | Overrides applied to the data, checked before saving, exported; photo crop                   |
 | `src/review/`       | Reports, crosswalk, search and field lists for the Review screen                             |
-| `src/screens/`      | The shell (nav, state bar, panic) and the Review screen                                      |
+| `src/screens/`      | The shell (nav, state bar, panic), Review, Rundown, thumbnails, the item editor              |
 
 Design rules kept here:
 

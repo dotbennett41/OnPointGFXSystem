@@ -1,0 +1,144 @@
+import type { Game, Sport } from '@extra-point/schema';
+import type { RundownEnv } from './env.ts';
+import { newItem, type RundownItem } from './item.ts';
+import { KIND_LIST, KINDS } from './kinds.ts';
+
+// The picker behind "Add": type a few words ("standings football", "player card smith") and get
+// concrete items to add. Every option knows how to make its item with sensible choices filled in,
+// so adding is one click and the edit panel is only for changing something.
+
+export interface PickerOption {
+  id: string;
+  label: string;
+  /** Smaller text under the label. */
+  detail: string;
+  make(newId: () => string): RundownItem;
+}
+
+const schoolOf = (env: RundownEnv, id: string) => env.season.teams[id]?.school ?? id;
+const day = (iso: string) => iso.slice(0, 10);
+
+function baseOptions(env: RundownEnv): PickerOption[] {
+  const out: PickerOption[] = [];
+  // Only sports with something in this week's data: offering a sport with no games just makes
+  // blocked items and a long list.
+  const present = new Set<string>([
+    ...Object.values(env.snapshot.games).map((g) => g.sport),
+    ...env.snapshot.standings.map((t) => t.sport),
+  ]);
+  const sports = (Object.entries(env.sports) as [Sport, { label: string }][]).filter(([sport]) =>
+    present.has(sport),
+  );
+  for (const kind of KIND_LIST) {
+    if (!kind.needsSport) {
+      out.push({
+        id: kind.template,
+        label: kind.label,
+        detail: '',
+        make: (newId) => newItem(newId(), kind.template, null, kind.defaults(env, null)),
+      });
+      continue;
+    }
+    for (const [sport, info] of sports) {
+      // A card or a leaders list needs player stats, so a sport with none is not offered.
+      if (
+        ['stat-leaders', 'player-card', 'head-to-head'].includes(kind.template) &&
+        !env.sports[sport]?.config
+      )
+        continue;
+      out.push({
+        id: `${kind.template}:${sport}`,
+        label: `${kind.label} · ${info.label}`,
+        detail: '',
+        make: (newId) => newItem(newId(), kind.template, sport, kind.defaults(env, sport)),
+      });
+    }
+  }
+  // One stat leaders option per category, so "points per game" finds the right list.
+  for (const [sport, info] of sports) {
+    const leaders = env.sports[sport]?.config?.leaders;
+    if (!leaders) continue;
+    for (const [category, def] of Object.entries(leaders as Record<string, { label: string }>))
+      out.push({
+        id: `stat-leaders:${sport}:${category}`,
+        label: `Stat leaders · ${info.label} · ${def.label}`,
+        detail: 'team',
+        make: (newId) =>
+          newItem(newId(), 'stat-leaders', sport, {
+            ...KINDS['stat-leaders']!.defaults(env, sport),
+            category,
+          }),
+      });
+  }
+  return out;
+}
+
+function playerOptions(env: RundownEnv, words: string[]): PickerOption[] {
+  const out: PickerOption[] = [];
+  const people = [
+    ...Object.values(env.season.players),
+    ...Object.values(env.snapshot.guestPlayers),
+  ];
+  for (const player of people) {
+    const name = player.displayName.toLowerCase();
+    if (!words.some((w) => name.split(/\s+/).some((p) => p.startsWith(w)))) continue;
+    if (!env.sports[player.sport]?.config) continue;
+    const detail = `${schoolOf(env, player.teamId)}${player.jersey ? ` · #${player.jersey}` : ''}`;
+    out.push({
+      id: `player-card:${player.id}`,
+      label: `Player card · ${player.displayName} · ${env.sports[player.sport]!.label}`,
+      detail,
+      make: (newId) =>
+        newItem(newId(), 'player-card', player.sport, {
+          ...KINDS['player-card']!.defaults(env, player.sport),
+          player: { id: player.id },
+        }),
+    });
+  }
+  return out;
+}
+
+function gameOptions(env: RundownEnv, words: string[]): PickerOption[] {
+  const out: PickerOption[] = [];
+  const games = Object.values(env.snapshot.games).sort((a, b) => b.date.localeCompare(a.date));
+  for (const game of games as Game[]) {
+    const away = schoolOf(env, game.awayTeamId);
+    const home = schoolOf(env, game.homeTeamId);
+    const names = `${away} ${home}`.toLowerCase();
+    if (!words.some((w) => names.split(/\s+/).some((p) => p.startsWith(w)))) continue;
+    const template = game.status === 'scheduled' ? 'matchup-preview' : 'final-score';
+    if (game.status !== 'final' && game.status !== 'scheduled') continue;
+    const info = env.sports[game.sport];
+    if (!info) continue;
+    out.push({
+      id: `${template}:${game.id}`,
+      label: `${KINDS[template]!.label} · ${away} at ${home} · ${day(game.date)}`,
+      detail: info.label,
+      make: (newId) => newItem(newId(), template, game.sport, { game: { id: game.id } }),
+    });
+  }
+  return out;
+}
+
+/** Options matching every word of the query, best first. An empty query lists the plain ones. */
+export function pickerOptions(env: RundownEnv, query: string, limit = 30): PickerOption[] {
+  const words = query.toLowerCase().split(/\s+/).filter(Boolean);
+  const all = [
+    ...baseOptions(env),
+    ...(words.length > 0 ? [...playerOptions(env, words), ...gameOptions(env, words)] : []),
+  ];
+  if (words.length === 0)
+    return all.filter((o) => !o.id.startsWith('stat-leaders:')).slice(0, limit);
+  const matches = all.filter((o) => {
+    const haystack = `${o.label} ${o.detail}`.toLowerCase();
+    return words.every((w) => haystack.includes(w));
+  });
+  return matches
+    .map((option) => ({
+      option,
+      score: option.label.toLowerCase().startsWith(words[0]!) ? 0 : 1,
+    }))
+    .sort((a, b) => a.score - b.score)
+    .map((m) => m.option)
+    .slice(0, limit);
+}

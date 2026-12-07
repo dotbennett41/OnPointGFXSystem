@@ -20,7 +20,15 @@ export interface Editor {
   duplicate(id: string): string | null;
   remove(id: string): boolean;
   move(id: string, toIndex: number): boolean;
-  update(id: string, patch: Partial<Omit<RundownItem, 'id' | 'template'>>): boolean;
+  /**
+   * `coalesce` folds a run of edits to one item into one undo step, for typing: undo then goes back
+   * to before the person started typing, not one letter.
+   */
+  update(
+    id: string,
+    patch: Partial<Omit<RundownItem, 'id' | 'template'>>,
+    options?: { coalesce?: boolean },
+  ): boolean;
   undo(): string | null;
   /** What the next undo would undo, for the button label ("Undo delete"). */
   undoLabel(): string | null;
@@ -35,20 +43,27 @@ const HISTORY = 50;
 
 export function createEditor(store: Store, options: EditorOptions): Editor {
   const now = options.now ?? (() => new Date());
-  const history: { label: string; rundownId: string; items: unknown[] }[] = [];
+  const history: { label: string; rundownId: string; items: unknown[]; key?: string }[] = [];
 
   const activeRecord = (): RundownRecord | null => {
     const doc = store.get();
     return doc.rundowns.find((r) => r.id === doc.activeRundownId) ?? null;
   };
 
-  function edit(label: string, change: (items: unknown[]) => unknown[] | null): boolean {
+  function edit(
+    label: string,
+    change: (items: unknown[]) => unknown[] | null,
+    key?: string,
+  ): boolean {
     const record = activeRecord();
     if (!record) return false;
     const next = change([...record.items]);
     if (next === null) return false;
-    history.push({ label, rundownId: record.id, items: record.items });
-    if (history.length > HISTORY) history.shift();
+    const last = history.at(-1);
+    if (!(key && last?.key === key && last.rundownId === record.id)) {
+      history.push({ label, rundownId: record.id, items: record.items, ...(key ? { key } : {}) });
+      if (history.length > HISTORY) history.shift();
+    }
     store.update((doc) => {
       const target = doc.rundowns.find((r) => r.id === record.id)!;
       target.items = next;
@@ -132,13 +147,17 @@ export function createEditor(store: Store, options: EditorOptions): Editor {
         return items;
       });
     },
-    update(id, patch) {
-      return edit('change', (items) => {
-        const at = indexOf(items, id);
-        if (at === -1) return null;
-        items[at] = { ...(items[at] as object), ...patch };
-        return items;
-      });
+    update(id, patch, options) {
+      return edit(
+        'change',
+        (items) => {
+          const at = indexOf(items, id);
+          if (at === -1) return null;
+          items[at] = { ...(items[at] as object), ...patch };
+          return items;
+        },
+        options?.coalesce ? `change:${id}` : undefined,
+      );
     },
     undo() {
       const last = history.pop();

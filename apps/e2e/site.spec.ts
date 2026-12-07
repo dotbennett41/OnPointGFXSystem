@@ -146,6 +146,41 @@ test('review: a fix is saved, survives a reload, and Shift+Esc cuts air from the
   expect(ctl.errors).toEqual([]);
 });
 
+test('rundown: items draw as thumbnails by the real output page, and the rundown survives a reload', async ({
+  browser,
+}) => {
+  const ctl = await openControl(browser);
+  await connected(ctl.page);
+  await ctl.page.getByRole('button', { name: 'Rundown' }).click();
+  await ctl.page.getByRole('button', { name: 'New from the show template' }).click();
+  const items = ctl.page.getByTestId('items').locator('.item');
+  await expect(items.first()).toBeVisible();
+  const count = await items.count();
+  expect(count).toBeGreaterThan(3);
+
+  // The first sport-bound item is a final score: its thumbnail is the output page in static mode,
+  // and it has drawn the template, with the score on it.
+  const frame = ctl.page.frameLocator('.item .thumb-frame').nth(1);
+  await expect(frame.locator('.xp-t-final-score')).toBeVisible({ timeout: 10_000 });
+  await expect(frame.locator('[data-slot="home-name"]')).not.toHaveText('');
+  await ctl.page.getByTestId('items').scrollIntoViewIfNeeded();
+  await ctl.page.screenshot({ path: 'test-results/shots/site-rundown.png', fullPage: true });
+
+  // Add a lower third, type a name, and it goes from blocked to ready.
+  await ctl.page.getByLabel('Add an item').fill('lower third: name');
+  await ctl.page.getByTestId('picker').getByRole('button', { name: 'Lower third: name' }).click();
+  await ctl.page.locator('.item-editor input[type="text"]').first().fill('Sam Rivera');
+  await expect(ctl.page.locator('.item.selected .title')).toHaveText('Lower third: Sam Rivera');
+  await expect(ctl.page.locator('.item.selected .status')).toHaveText('Ready');
+
+  // A reload keeps the rundown.
+  await ctl.page.reload();
+  await connected(ctl.page);
+  await ctl.page.getByRole('button', { name: 'Rundown' }).click();
+  await expect(ctl.page.getByTestId('items').locator('.item')).toHaveCount(count + 1);
+  expect(ctl.errors).toEqual([]);
+});
+
 test('an output that reloads gets what is on air back, without animating', async ({ browser }) => {
   const out = await openOutput(browser);
   const ctl = await openControl(browser);
