@@ -45,7 +45,7 @@ reviewable on its own and starts on "go".
    One builder per template, taken from the smoke render's. The show template
    (`config/show-template.json`) seeds a rundown for the current week. Tests for every template,
    including a rundown that survives a new snapshot.
-3. **Overrides in use.** Apply this-week and permanent overrides between the snapshot and every
+3. **Overrides in use.** Done. Apply this-week and permanent overrides between the snapshot and every
    builder. Export permanent overrides in the `config/overrides.json` format. Photo override: pick a
    file, crop it to the cutout size, store it in the state, draw it. Tests.
 
@@ -124,6 +124,9 @@ builders become shared with the Rundown), `apps/bridge` (episode files), `docs/r
 `CHANGELOG.md`.
 
 ## Departures from the plan
+
+- **Overrides reach four roots only**: `teams` and `players` in the season data, `games` and `guestPlayers` in the snapshot. Every one is keyed by id, so a path names one entity and one field. Standings rows, stat lines and leader lists are arrays and an index would point at the wrong row after the next pull, so they are not editable (a wrong stat is fixed at its source or by a manual CSV).
+- **A photo is an override whose value is a data URL**, kept in the state file. The browser crops it like season setup does (top of the person, 4:3, 400 x 300 WebP) but cannot remove a background; the cropper reports a photo with one so the screen can warn. Export gives the photo back as a file named `<player id>.webp` for `config/manual/headshots/`, not as JSON.
 
 - **The smoke render keeps its own builders** (`packages/templates/src/smoke.ts`) rather than sharing the Rundown's. The Rundown's live in `apps/control` and the templates package cannot import the app. The Rundown's tests build every kind from the fixtures, and the smoke render still builds from real data in CI.
 - **`config/show-template.json` is a placeholder order**, not the show's real run of segments (I do not know it). It seeds one of each sport-bound template per sport in season. Edit it to match the show.

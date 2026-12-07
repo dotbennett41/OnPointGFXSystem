@@ -12,6 +12,7 @@ final score or a lower third, take, update, clear, panic, and watch what is on a
 | `src/app.tsx`       | The page. Thin: it shows the controller's state                                              |
 | `src/state/`        | The local state file: schema, store, folder and browser backends                             |
 | `src/rundown/`      | Rundown items, a kind per template, resolve (ready, warning, blocked), editor, show template |
+| `src/overrides/`    | Overrides applied to the data, checked before saving, exported; photo crop                   |
 
 Design rules kept here:
 
