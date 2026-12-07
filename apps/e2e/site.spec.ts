@@ -321,7 +321,10 @@ test('live: a rundown runs to the output from the keys, with a quick fix and a p
 /** Makes the browser's private folder the shared folder, the way choosing one would. */
 async function useOpfsAsFolder(page: Page): Promise<void> {
   await page.evaluate(async () => {
-    const root = await navigator.storage.getDirectory();
+    // A folder inside the private file system, not its root: storing the root's handle crashed
+    // Chromium on the GitHub runner (SIGTRAP on reload).
+    const opfs = await navigator.storage.getDirectory();
+    const root = await opfs.getDirectoryHandle('xp-shared-folder', { create: true });
     const db = await new Promise<IDBDatabase>((resolve, reject) => {
       const open = indexedDB.open('extra-point', 1);
       open.onupgradeneeded = () => {
@@ -368,7 +371,8 @@ test('publish: an episode file is written once with a number, and the button say
 
   const files = () =>
     ctl.page.evaluate(async () => {
-      const root = await navigator.storage.getDirectory();
+      const opfs = await navigator.storage.getDirectory();
+      const root = await opfs.getDirectoryHandle('xp-shared-folder');
       const dir = await root.getDirectoryHandle('episodes');
       const out: Record<string, { number: number; stamp: { week: string }; items: number }> = {};
       for await (const entry of (

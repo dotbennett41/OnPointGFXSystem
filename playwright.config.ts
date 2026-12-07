@@ -46,14 +46,7 @@ export default defineConfig({
       name: 'site',
       testDir: 'apps/e2e',
       testMatch: '*.spec.ts',
-      // Full Chromium (new headless mode) rather than the headless shell: with a stored folder handle
-      // the shell's process died on the GitHub runner (the publish test). The sandbox is off because
-      // the browser only opens our own pages on localhost.
-      use: {
-        viewport: { width: 1280, height: 900 },
-        channel: chromium ? undefined : 'chromium',
-        launchOptions: { ...launchOptions, chromiumSandbox: false },
-      },
+      use: { viewport: { width: 1280, height: 900 }, launchOptions },
     },
   ],
   webServer: {

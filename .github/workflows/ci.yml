@@ -36,8 +36,6 @@ jobs:
       - run: npm ci
       - run: npx playwright install --with-deps chromium
       - name: Run browser tests (templates, and the built site through the bridge)
-        env:
-          DEBUG: pw:browser
         run: |
           if ls packages/templates/e2e/baselines/*.png >/dev/null 2>&1; then
             export XP_COMPARE=1
