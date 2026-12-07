@@ -88,7 +88,7 @@ reviewable on its own and starts on "go".
 
 ### D. Proof
 
-9. **End-to-end tests in real Chromium.** The done-when as a test, with the bridge and two browser
+9. **End-to-end tests in real Chromium.** Done. The done-when as a test, with the bridge and two browser
    contexts standing in for two PCs: build a 10-item rundown from a real snapshot, fix two seeded
    data errors, publish from one, load on the other, run it to the output with keys only, make one
    quick fix, panic clear from every state (nothing on air, one layer, all three layers, mid
@@ -159,3 +159,6 @@ builders become shared with the Rundown), `apps/bridge` (episode files), `docs/r
 - **The episode's overrides apply on top of this PC's** for Live only. The Review and Rundown screens still show this PC's own data.
 - **The bridge and the folder are tried in that order**, and a number already taken on either stops a publish rather than falling through to the other. Without a token the bridge's episode calls answer only pages the bridge served; with one, any page may call them (the token is the credential).
 - **Not built:** publishing to both transports at once, deleting a version, and a page from GitHub Pages reaching a plain `http` bridge (the browser refuses mixed content, see docs/running-the-graphics.md).
+- **"A person" is a script in step 9.** The test does what the done-when describes, but a script cannot be someone who has not seen the app, so "without help" is the usability run (step 10), which is yours.
+- **The seeded errors are two misspellings in a copy of the sample data** (a player and a team), found with Review's search and fixed as permanent overrides. The Review screen's own issue list (report.json) is tested by the Review tests; here the point is that a fix made in the build room reaches the control room's output through the published version.
+- **Panic "mid-transition" is Enter then Shift+Esc a few milliseconds apart**, then a wait longer than any entrance to see that nothing draws late. The stage's own tests cover cutting an entrance at every frame.
