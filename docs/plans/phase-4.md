@@ -1,0 +1,123 @@
+# Phase 4 plan: control room app
+
+Plan source: Phase 4 in docs/plan.md ("Control room app" and "Two rooms: Publish and Load"). Phase 3 is
+done (docs/phase-3-report.md): 12 templates, resolvers, game stats and the smoke render. What exists
+today is the Phase 1 minimal control page (`apps/control`, about 780 lines: pick a game, build a final
+score or a lower third, take, update, clear, panic). This is the working order. Each step is
+reviewable on its own and starts on "go".
+
+## Where things stand
+
+- Messaging, the bridge and the output page already carry take, update, clear and panic, with state
+  recovery. They do not change in this phase except to add Publish and Load transport (step 8).
+- Overrides have a schema and `applyOverrides` (`packages/schema/src/overrides.ts`), but nothing
+  writes them yet.
+- Template data is built in the control app with each template's `from-schema.ts`, so the output
+  page never needs the season file. The Phase 3 smoke render already builds all 12 that way, and its
+  builder code (`packages/templates/src/smoke.ts`) is the model for the Rundown's item builders.
+- Not built yet: any state file, rundown, review screen, publish or load.
+
+## Design rules for the whole phase
+
+- **Rules that cannot be broken at 2x speed.** Nothing destructive on one key. Keys act on air only on
+  the Live screen with focus. A stray key in another app never fires a graphic.
+- **State is one file** (the plan's "local state"), written on every change, with IndexedDB as the
+  fallback and an Export and Import button for moving PCs.
+- **A rundown item is data, not a render.** `{template, subject or resolver, manual text, options}`.
+  It is resolved against the current snapshot and overrides at load time, so a new week's snapshot
+  re-resolves the same rundown.
+- **One code path for preview, program and output.** The preview boxes mount the same templates the
+  output page does.
+- **No framework logic in the state code.** Like `controller.ts` today: plain TypeScript, tested
+  directly, with the Preact page as a thin view.
+
+## Tasks, in order
+
+### A. State and rundown model (no screens yet)
+
+1. **State file.** The one local state document (zod schema, versioned): overrides (this week and
+   permanent), rundowns, episode history, the cached snapshot id, quick fixes. A store with two
+   backends: a folder through the File System Access API, and IndexedDB as the fallback with a
+   banner. Export and Import. Tests with an in-memory backend and a fake directory handle.
+2. **Rundown model and resolvers.** Item shape, add, duplicate, delete with undo, reorder. A
+   `resolveItem(item, snapshot, overrides)` that returns template data or a status:
+   `ready`, `warning` (optional data missing), `blocked` (required data missing), with the reasons.
+   One builder per template, taken from the smoke render's. The show template
+   (`config/show-template.json`) seeds a rundown for the current week. Tests for every template,
+   including a rundown that survives a new snapshot.
+3. **Overrides in use.** Apply this-week and permanent overrides between the snapshot and every
+   builder. Export permanent overrides in the `config/overrides.json` format. Photo override: pick a
+   file, crop it to the cutout size, store it in the state, draw it. Tests.
+
+### B. Screens
+
+4. **App shell and Review screen.** Three screens with one nav, big targets, clear focus state. Review:
+   the week, pull time, season data version, source status, every error and warning from
+   `report.json` and `season-report.json` grouped by sport, a Fix button that opens the field, the
+   unconfirmed crosswalk list, browse and search for any team, player, game or standings table, each
+   field with its value, source and an edit box (this week only or permanent), photo upload, Refresh
+   data (opens the Actions page, offers to load the new snapshot and keeps overrides), Export
+   overrides.
+5. **Rundown screen.** The list, the searchable picker ("standings football", "player card Smith"),
+   drag to reorder, duplicate, delete with undo, a thumbnail per item rendered from live data with
+   its status and whether its assets are cached, the show template button, and the edit panel for the
+   selected item: pin or change the subject, the Phase 3 choices (a Player card's season, last game
+   or chosen game; Head to head's two players; Stat leaders' category and scope), manual text,
+   headline on full-screen items, hide optional pieces, layout variant. This is where the Phase 3
+   fields get their controls.
+6. **Live screen.** The rundown on the left, Preview (next item) and Program (on air) in the centre
+   from the same template code, a status bar (output connected, which transport, snapshot week,
+   clock), the key map from the plan (Enter, Esc, Shift+Esc, arrows, digits then Enter, U, B, G),
+   layers (bug, lower, full) with the plan's clearing rules, focus safety, and Quick fix (typed
+   text, a headline or one data field, local to this PC, with the local badge). Leaving Live while
+   something is on air asks first.
+
+### C. Two rooms
+
+7. **Publish.** A numbered, locked episode file holding the rundown, typed text and headlines, this
+   week's overrides, permanent overrides not yet committed, and the stamp (snapshot week and season
+   data version). The button shows the last published version and whether the rundown has changed
+   since.
+8. **Load and transports.** Live lists published versions and loads the newest. A stamp mismatch warns
+   and stops until the operator confirms. A republish during the show shows a new-version notice and
+   changes nothing until the operator accepts it between takes, and accepting never touches a
+   graphic on air. Quick fixes survive until an accepted version replaces them. Three transports:
+   shared folder, the bridge over the room network, and Export and Import on a USB stick, each
+   falling back to the next.
+
+### D. Proof
+
+9. **End-to-end tests in real Chromium.** The done-when as a test, with the bridge and two browser
+   contexts standing in for two PCs: build a 10-item rundown from a real snapshot, fix two seeded
+   data errors, publish from one, load on the other, run it to the output with keys only, make one
+   quick fix, panic clear from every state (nothing on air, one layer, all three layers, mid
+   transition, output disconnected). Offline after one visit still works.
+10. **Usability run and phase report.** A written script for a person who has not seen the app (the
+    done-when says "without help") and `docs/phase-4-report.md`: what was built, each criterion and
+    how it was verified, known gaps, screenshots of the three screens. The run with a real person is
+    yours to do; I cannot do it.
+
+## Questions for the program lead
+
+1. **Default transport for Publish and Load.** Phase 0 was meant to decide it and the spikes did not.
+   My recommendation: a shared folder (OneDrive or a network drive) as the default, because the state
+   file already lives there, with the bridge as the second choice and USB as the last. Does the
+   control room PC have access to the same shared folder as the build room? If you do not know, the
+   plan still works: step 8 builds all three.
+2. **Soft launch in February** uses the minimal page plus whatever has landed. The order above puts the
+   Rundown and Live screens (steps 5 and 6) before Publish, so a single PC can run a show first.
+   OK, or do you want Publish earlier?
+3. **Who will test it?** Step 10 needs someone who has not seen the app. Name them when you can; it
+   does not block any build step.
+
+## Files created or changed
+
+New: `apps/control/src/{state,store,rundown,resolve,overrides,publish,load}/`, the three screens
+under `apps/control/src/screens/`, `config/show-template.json`, `docs/phase-4-report.md`.
+Changed: `apps/control/src/{app.tsx,main.tsx,controller.ts}`, `packages/templates/src/smoke.ts` (its
+builders become shared with the Rundown), `apps/bridge` (episode files), `docs/running-the-graphics.md`,
+`CHANGELOG.md`.
+
+## Departures from the plan
+
+None yet.
