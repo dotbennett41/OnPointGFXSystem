@@ -2,6 +2,7 @@ import type { Game, Sport } from '@extra-point/schema';
 import type { RundownEnv } from './env.ts';
 import { newItem, type RundownItem } from './item.ts';
 import { KIND_LIST, KINDS } from './kinds.ts';
+import { resolveItem } from './resolve.ts';
 
 // The picker behind "Add": type a few words ("standings football", "player card smith") and get
 // concrete items to add. Every option knows how to make its item with sensible choices filled in,
@@ -196,7 +197,23 @@ export function galleryEntries(env: RundownEnv, preferred: Sport | null = null):
       const fits = sports.filter(
         (s) => !needsStats.includes(kind.template) || env.sports[s]?.config,
       );
-      sport = preferred && fits.includes(preferred) ? preferred : (fits[0] ?? null);
+      // The sport picked in the top bar when it fits. Otherwise the first sport that has something to
+      // draw for this kind (the football season may be over while basketball has no games this week).
+      const drawable = (s: Sport) =>
+        resolveItem(
+          newItem(
+            'gallery',
+            kind.template,
+            s,
+            kind.defaults(env, s),
+            SAMPLE_TEXT[kind.template] ?? {},
+          ),
+          env,
+        ).graphic !== null;
+      sport =
+        preferred && fits.includes(preferred)
+          ? preferred
+          : (fits.find(drawable) ?? fits[0] ?? null);
       // A kind with no sport it could be about has nothing to draw: leave it out.
       if (!sport) continue;
     }

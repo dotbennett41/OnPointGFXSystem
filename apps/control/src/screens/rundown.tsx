@@ -68,8 +68,6 @@ export function RundownScreen(props: RundownProps) {
   // Which grip to give focus back to after a key move.
   const regrip = useRef<string | null>(null);
   const [addOpen, setAddOpen] = useState(false);
-  // Where the gallery sits: fixed over the page, so the list's edge does not cut it off.
-  const [addAt, setAddAt] = useState({ left: 12, bottom: 80 });
   const addWrap = useRef<HTMLDivElement>(null);
   useEffect(() => {
     if (!addOpen) return;
@@ -514,11 +512,7 @@ export function RundownScreen(props: RundownProps) {
                 data-testid="add-graphic"
                 aria-expanded={addOpen}
                 disabled={!active}
-                onClick={(e) => {
-                  const box = (e.currentTarget as HTMLElement).getBoundingClientRect();
-                  setAddAt({ left: box.left, bottom: window.innerHeight - box.top + 6 });
-                  setAddOpen(!addOpen);
-                }}
+                onClick={() => setAddOpen(!addOpen)}
               >
                 <PlusIcon /> Add a graphic
               </button>
@@ -528,11 +522,6 @@ export function RundownScreen(props: RundownProps) {
                   data-testid="add-pop"
                   role="group"
                   aria-label="Kinds of graphic"
-                  style={{
-                    left: `${addAt.left}px`,
-                    bottom: `${addAt.bottom}px`,
-                    maxWidth: `calc(100vw - ${addAt.left}px - 12px)`,
-                  }}
                 >
                   {gallery.map((g) => {
                     const r = g.resolved;
@@ -549,7 +538,7 @@ export function RundownScreen(props: RundownProps) {
                             src={props.thumbSrc}
                             graphic={r.graphic}
                             layer={r.layer}
-                            width={160}
+                            width={120}
                           />
                         ) : (
                           <span class="gallery-blank">No preview yet</span>

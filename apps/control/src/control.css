@@ -1750,18 +1750,16 @@ kbd {
   box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5);
 }
 .add-pop.gallery {
-  position: fixed;
-  right: auto;
-  /* One row that scrolls sideways, never wider than what is left of the window. */
+  /* One column inside the list, scrolling up and down. */
   display: flex;
-  flex-direction: row;
-  gap: 10px;
-  overflow-x: auto;
-  overflow-y: hidden;
-  padding-bottom: 12px;
+  flex-direction: column;
+  gap: 8px;
+  max-height: min(70vh, 640px);
+  overflow-x: hidden;
+  overflow-y: auto;
 }
 .gallery-card {
-  flex: 0 0 176px;
+  flex: none;
   display: flex;
   flex-direction: column;
   align-items: stretch;
@@ -1783,6 +1781,8 @@ kbd {
 }
 .gallery-card .thumb-frame {
   width: 100%;
+  max-width: 210px;
+  align-self: center;
   height: auto;
   aspect-ratio: 16 / 9;
   pointer-events: none;

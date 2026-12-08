@@ -313,17 +313,19 @@ test('Add a graphic: one picture and name for each kind, drawn by the real outpu
     timeout: 15_000,
   });
   await ctl.page.screenshot({ path: 'test-results/shots/site-gallery.png' });
-  // One row that scrolls sideways, inside the window, not a grid that gets cut off.
-  const [first, last, pop] = await Promise.all([
-    cards.first().boundingBox(),
-    cards.last().boundingBox(),
-    ctl.page.getByTestId('add-pop').boundingBox(),
+  // One column that fits inside the list and scrolls up and down.
+  const pop = ctl.page.getByTestId('add-pop');
+  const [first, second, box] = await Promise.all([
+    cards.nth(0).boundingBox(),
+    cards.nth(1).boundingBox(),
+    pop.boundingBox(),
   ]);
-  expect(Math.abs(first!.y - last!.y)).toBeLessThan(2);
-  expect(pop!.x + pop!.width).toBeLessThanOrEqual(1600);
-  expect(
-    await ctl.page.getByTestId('add-pop').evaluate((el) => el.scrollWidth > el.clientWidth),
-  ).toBe(true);
+  expect(Math.abs(first!.x - second!.x)).toBeLessThan(2);
+  expect(second!.y).toBeGreaterThan(first!.y);
+  expect(box!.x + box!.width).toBeLessThanOrEqual(321);
+  expect(box!.y).toBeGreaterThanOrEqual(0);
+  expect(await pop.evaluate((el) => el.scrollHeight > el.clientHeight)).toBe(true);
+  expect(await pop.evaluate((el) => el.scrollWidth <= el.clientWidth)).toBe(true);
   await ctl.page.keyboard.press('Escape');
   await expect(ctl.page.getByTestId('add-pop')).toHaveCount(0);
   await ctl.page.getByTestId('add-graphic').click();
