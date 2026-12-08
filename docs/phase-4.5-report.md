@@ -15,15 +15,14 @@ The control app has a new layout and one new feature.
   Duplicate, Delete, Undo, Redo). After the first look at the live site the form under the picture
   was removed and the layout was matched to the mockup more closely (see "Second pass" below).
 - **Click the graphic to change it.** Every piece that can change is a button over the picture: a
-  player, a team, a game, text, the rows, an optional piece. Click, tap, right-click, or Tab and Enter.
+  player, a team, a game, text, the rows, an optional piece. Click, right-click, or Tab and Enter.
   Players open a roster by jersey number with a search and **Another team**; people who would not draw
   or would draw with a gap are flagged before you pick; pointing at a name previews it without saving.
 - **Fast duplicates.** **Duplicate, same team, next player** (player card) and **Make the right player
   the same team** (head to head).
 - **Live** puts Preview beside Program, the Take row under them, the per-layer Clear buttons at the very
   bottom (away from Take), and Quick fix, the addresses and the log in a rail that folds away.
-- **Touch.** Every button, select and menu opener is at least 44 px; on a tablet the pieces are outlined
-  and named all the time; nothing needs a hover or a right-click.
+- **Mouse and keyboard.** Nothing needs a hover or a right-click; every control can be reached with Tab.
 
 ## What you need to do next
 
@@ -43,7 +42,7 @@ The control app has a new layout and one new feature.
 | 5 Swap-player panel | Swapping either side of a head to head, or a player card, takes three clicks or fewer | Screen test counts the clicks (piece, Swap player, name); `roster.test.ts` for roster order, search, and judging a player before they are picked; browser test swaps a real player card                                                              |
 | 6 Fast duplicates   | Five WKU cards without picking the team twice                                         | Screen test makes five cards from one; `roster.test.ts` covers next player, wrap-around, and the right player moving to the left player's team                                                                                                       |
 | 7 Live layout       | The Live screen fits at 1280 by 720 with Take visible without scrolling               | Phase 4's done-when browser test resizes to 1280 by 720 and asserts Take is on screen (sample data, with the demo banner and no shared folder, which is the tallest case)                                                                            |
-| 8 Touch             | The Edit screen works on a tablet-sized window by touch alone                         | Browser test with a 820 by 1180 touch context: taps only, every control at least 44 px, no sideways scroll, Clear on the top line                                                                                                                    |
+| 8 Touch             | Dropped: the show runs on a mouse and keyboard, so there is no touch or tablet layout | n/a                                                                                                                                                                                                                                                  |
 | 9 Docs              | Tests re-pointed; docs, usability script, screenshots, changelog                      | This report; docs/running-the-graphics.md; docs/phase-4-usability.md; CHANGELOG                                                                                                                                                                      |
 
 The whole check (lint, types, 1,081 unit tests) and the 16 site browser tests pass. The three real-data
@@ -59,15 +58,12 @@ browser tests were skipped here because this container has no real data.
 - **The old form ("More options") is gone**, as asked after the first look at the live site. Everything
   it did is on the pieces menus; **Hide a piece** is the one way to hide an optional piece.
 - **Menus and the swap panel open beside the picture, not over it**, and the picture shrinks to make
-  room. Over the picture they covered the very graphic being previewed. Below 900 px wide they go
-  under it.
+  room. Over the picture they covered the very graphic being previewed. (The third pass put them back
+  over the picture, see below.)
 - **Swap player buttons in the bar** do what clicking the player does. A blocked item has no picture, so
-  there is nothing to click; the button is how it is fixed. It is also the plainest route on a touch
-  screen.
+  there is nothing to click; the button is how it is fixed.
 - **"Own photo" in the player menu is a link to Review**, where photo upload already lives, not a second
   upload form.
-- **Touch targets are 44 px everywhere**, not just on Edit. Desktop buttons are a few pixels taller than
-  before.
 - **Live: the version row and the "running" row share a line.** That is what got Take on screen at
   1280 by 720.
 
@@ -77,8 +73,7 @@ browser tests were skipped here because this container has no real data.
   picture ("There is no picture yet. Fill in: Name, Title") opens the same piece menus, and the Swap
   player buttons cover a missing player. Text that is still empty (a headline nobody has typed) has no
   size on a picture that does draw, so it gets an "Add headline" button under the picture instead.
-- **Pointing at a name previews on hover and on keyboard focus.** A touch screen has no hover: a tap
-  chooses, and Undo takes it back.
+- **Pointing at a name previews on hover and on keyboard focus.** Choosing saves it, and Undo takes it back.
 - **A template's pieces are rectangles from the output page's own layout**, measured after the picture
   settles (fonts, fitted text). If a picture is still moving, the button can be a moment late.
 - **The usability session has not been run.** Rows 9 to 11 of the sheet are the check.
@@ -106,16 +101,16 @@ PW_CHROMIUM=/opt/pw-browsers/chromium CI= npx playwright test --project=site --t
   Publish moved to the same foot.
 - **No form under the graphic.** A graphic with no picture yet (a lower third with no name) gets a row
   of buttons for its pieces.
-- **No up and down buttons.** Each row has a grip (three bars). Drag with a mouse, finger or pen, or
+- **No up and down buttons.** Each row has a grip (three bars). Drag with a mouse, or
   focus it and use the arrow keys. Duplicate and Delete stay.
 - Tests: the unit and browser tests that typed into the old form now use the pieces menu; new checks
-  for the arrow keys on the grip, and the grip and sport dropdown are 44 px on a touch screen.
+  for the arrow keys on the grip.
 
 ## Third pass against the mockup (after comparing the live site to it, line by line)
 
 The mockup was rendered and set beside a screenshot of the live site. Changes made:
 
-- **One control size.** 36 px for a mouse, 44 px for a touch screen (the mockup's size; the 44 px
+- **One control size.** 36 px (the mockup's size; the 44 px
   everywhere of the first pass made the bar heavy). Outlined buttons with chevrons for the show menu and
   the sport, a search with a magnifier and a Ctrl K badge, the data as plain text with a reload button.
 - **Clear is not on Edit.** Publish is in its place (Shift+Esc still works). The save pill is small
@@ -131,3 +126,20 @@ The mockup was rendered and set beside a screenshot of the live site. Changes ma
   Season | Last game | Pick a game on top; the roster is flat rows with outlined flags.
 - Not built: "Show the player for ..." as its own row (the segmented control covers it), and "Hide the
   photo" (no template can hide its photo). The Live screen has not been compared to the mockup yet.
+
+## Touch removed
+
+The first plan had a touch and tablet pass (44 px targets, outlined pieces on a touch screen, a stacked
+layout, a tablet browser test). The show runs on a mouse and keyboard in the control room, so all of it
+is gone: the `hover: none` and narrow-screen CSS, the finger drag on the grip (mouse drag and the arrow
+keys stay), the tablet browser test and its screenshot.
+
+## Add a graphic is a gallery
+
+**+ Add a graphic** used to list every combination ("Final score · Men's basketball", "... · Women's
+basketball", and so on). It is now a gallery with one card per kind of graphic: a picture drawn by the real
+output page, with the name under it. Clicking a card adds that kind, with the top bar's sport (or the first
+sport with data) and the usual defaults; the sport and game are then changed from the path bar dropdowns.
+Kinds that are text (lower thirds, full-screen text, corner bug) show example words in their card only; the
+item added is empty. A kind with nothing to draw this week shows "No preview yet". Escape or a click outside
+closes it. The top-bar search still lists specific options.

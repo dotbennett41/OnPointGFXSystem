@@ -155,3 +155,65 @@ export function pickerOptions(
     .map((m) => m.option)
     .slice(0, limit);
 }
+
+/** One card in the "Add a graphic" gallery: a kind of graphic, not a particular game or player. */
+export interface GalleryEntry {
+  template: string;
+  /** The kind's name, shown under its picture. */
+  label: string;
+  /** The sport a new one starts with, or null for a kind that has none. */
+  sport: Sport | null;
+  /** Drawn for the card. Has example words in the text pieces so the picture is not empty. */
+  preview: RundownItem;
+  /** What clicking the card adds: the kind with sensible choices and nothing typed. */
+  make(newId: () => string): RundownItem;
+}
+
+// What a text graphic shows in its card, so a lower third is not an empty frame.
+const SAMPLE_TEXT: Record<string, Record<string, string>> = {
+  'lower-third-name': { name: 'Name Here', title: 'Title or role' },
+  'lower-third-topic': { topic: 'Topic of the segment' },
+  'corner-bug': { label: 'The Extra Point' },
+  'full-screen-text': { text: 'Something worth putting up on screen.', attribution: 'Who said it' },
+};
+
+/**
+ * One card for every kind of graphic, once, whatever sports there are. A kind about a sport starts
+ * with `preferred` when it fits, else the first sport that has data; the sport and the game are then
+ * changed in the path bar.
+ */
+export function galleryEntries(env: RundownEnv, preferred: Sport | null = null): GalleryEntry[] {
+  const present = new Set<string>([
+    ...Object.values(env.snapshot.games).map((g) => g.sport),
+    ...env.snapshot.standings.map((t) => t.sport),
+  ]);
+  const sports = (Object.keys(env.sports) as Sport[]).filter((s) => present.has(s));
+  const needsStats = ['stat-leaders', 'player-card', 'head-to-head'];
+  const out: GalleryEntry[] = [];
+  for (const kind of KIND_LIST) {
+    let sport: Sport | null = null;
+    if (kind.needsSport) {
+      const fits = sports.filter(
+        (s) => !needsStats.includes(kind.template) || env.sports[s]?.config,
+      );
+      sport = preferred && fits.includes(preferred) ? preferred : (fits[0] ?? null);
+      // A kind with no sport it could be about has nothing to draw: leave it out.
+      if (!sport) continue;
+    }
+    const params = kind.defaults(env, sport);
+    out.push({
+      template: kind.template,
+      label: kind.label,
+      sport,
+      preview: newItem(
+        `gallery:${kind.template}`,
+        kind.template,
+        sport,
+        params,
+        SAMPLE_TEXT[kind.template] ?? {},
+      ),
+      make: (newId) => newItem(newId(), kind.template, sport, kind.defaults(env, sport)),
+    });
+  }
+  return out;
+}

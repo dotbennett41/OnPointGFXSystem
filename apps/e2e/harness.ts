@@ -19,13 +19,8 @@ export async function startTestBridge(root: string, port = 0): Promise<Bridge> {
 export class Contexts {
   readonly #opened: BrowserContext[] = [];
 
-  async openPage(
-    browser: Browser,
-    url: string,
-    viewport = { width: 1280, height: 900 },
-    options: { hasTouch?: boolean } = {},
-  ) {
-    const context = await browser.newContext({ viewport, ...options });
+  async openPage(browser: Browser, url: string, viewport = { width: 1280, height: 900 }) {
+    const context = await browser.newContext({ viewport });
     this.#opened.push(context);
     const page = await context.newPage();
     const errors: string[] = [];
@@ -40,16 +35,6 @@ export class Contexts {
 
   openControl(browser: Browser, origin: string, query = 'bridge=auto') {
     return this.openPage(browser, `${origin}/control/?${query}`);
-  }
-
-  /** The control page on a tablet held upright, with touch and no mouse. */
-  openTablet(browser: Browser, origin: string, query = 'bridge=auto') {
-    return this.openPage(
-      browser,
-      `${origin}/control/?${query}`,
-      { width: 820, height: 1180 },
-      { hasTouch: true },
-    );
   }
 
   /** The Phase 1 page on its own (pick a game, take, update, clear). */
@@ -77,15 +62,11 @@ export async function openSide(page: Page) {
 }
 
 /** Opens the show menu in the top bar (it is already open before the first rundown) and picks "New". */
-export async function newRundown(
-  page: Page,
-  which: 'template' | 'blank',
-  how: 'click' | 'tap' = 'click',
-) {
+export async function newRundown(page: Page, which: 'template' | 'blank') {
   const name = which === 'template' ? 'New from the show template' : 'New blank rundown';
   const choice = page.getByRole('button', { name });
-  if (!(await choice.isVisible())) await page.getByTestId('show-menu')[how]();
-  await choice[how]();
+  if (!(await choice.isVisible())) await page.getByTestId('show-menu').click();
+  await choice.click();
 }
 
 /** Types the first text piece of the selected item (the name of a lower third) through its piece button. */

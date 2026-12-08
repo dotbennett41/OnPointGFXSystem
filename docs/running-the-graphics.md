@@ -69,10 +69,14 @@ Clear is on the other screens; **Shift+Esc** still cuts everything from here. An
 nothing has been published yet or the rundown has changed since. The arrow beside it opens what was last
 published, where it goes, and what just happened.
 
-On the left is the rundown. **+ Add a graphic**, at the bottom, opens the same list as the search. Each row
+On the left is the rundown. **+ Add a graphic**, at the bottom, opens a gallery: one picture and name for
+each kind of graphic (Final score, Standings, Player card, and so on), not one for every sport and game. Click
+a kind to add it; it starts with the sport chosen in the top bar (or the first sport with data), and you
+then pick the sport and game from the dropdowns above the picture. The search in the top bar is still the
+quick way to add a specific one ("player card smith"). Each row
 has a small picture drawn by the real output page, a dot for its status (ready, warning, blocked; a
 warning or a block also says why in words), and three little bars on its left edge: **that is the
-handle**. Drag it with a mouse, a finger or a pen, or focus it and press the **up or down arrow key**, to
+handle**. Drag it with the mouse, or focus it and press the **up or down arrow key**, to
 move the row. On the right, above the large picture, are the choices that describe the graphic, each a
 dropdown: **Graphic** (change it into another kind; what you typed stays), **Sport** (when there is more
 than one), then what fits this graphic: **Stats from** (season, last game, or a chosen game) and
@@ -83,11 +87,9 @@ picture: every other change is made by pointing at the graphic (next). **Ctrl D*
 item to the next place (a player card gets the next player on the team).
 
 **Change what a graphic shows by pointing at it.** On the large picture, every piece that can change
-is a button: click it, tap it, right-click it, or Tab to it and press Enter. On a touch screen the
-pieces are outlined and named all the time.
+is a button: click it, right-click it, or Tab to it and press Enter.
 
-The menu and the swap panel **float over the right side of the picture**, side by side (on a narrow
-tablet they stack under it). Escape or the small x closes them.
+The menu and the swap panel **float over the right side of the picture**, side by side. Escape or the small x closes them.
 
 - A **player** (a player card, either side of a head to head): the menu has **Season | Last game | Pick a
   game** for the whole graphic, then **Swap player**, **Use my own photo…** (goes to Review) and **Copy

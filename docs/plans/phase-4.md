@@ -126,7 +126,7 @@ builders become shared with the Rundown), `apps/bridge` (episode files), `docs/r
 ## Departures from the plan
 
 - **Thumbnails are the output page in a static mode** (`?static=1`): no connection, the parent posts a graphic and the page draws it at once with no entrance. It is the real template code and theme, so a thumbnail cannot drift from what airs. It is a small addition to `apps/output`, and the same mode will draw Live's Preview. Thumbnails load lazily.
-- **Drag to reorder** works with the mouse, and every row also has up and down buttons (keyboard and touch).
+- **Drag to reorder** works with the mouse, and every row also has up and down buttons (keyboard).
 
 - **A test-only dependency was added without asking first:** `fake-indexeddb` (devDependency), so the IndexedDB fallback of the state store is tested against a real IndexedDB API instead of a hand-made fake. Nothing ships in the app. Say so if you want it removed.
 - **Panic clear is on every screen**, not only Live: Shift+Esc (the existing key) and a Panic button in the nav. The plan says keys work only on the Live screen; a stuck graphic should not be out of reach because someone is on Review. Every other key still acts only on Live. This does not change the key map.

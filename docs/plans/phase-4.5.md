@@ -33,9 +33,9 @@ not this app).
 
 ## Design rules for the phase
 
-- **Nothing works only on hover or right-click.** Tap and click open the same menu as right-click.
-  Every menu action is also reachable from the path bar or a plain form ("More options"), so a phone,
-  a touch screen and the keyboard all work.
+- **Nothing works only on hover or right-click.** Click opens the same menu as right-click.
+  Every menu action is also reachable from the path bar, so the keyboard works too. The show runs on a
+  mouse and keyboard; there is no touch or tablet layout.
 - **Logic is plain TypeScript, tested directly**, with the Preact screens as thin views, as in Phase 4.
 - **Preview iframes stay non-focusable.** Click targets are an overlay drawn by the control app on top
   of the preview, never events passed into the iframe, so a stray key still cannot reach the output.
@@ -64,10 +64,10 @@ Each step is reviewable on its own and starts on "go".
    an outline and label over it. A lint test requires every template to declare its slots, and a
    screenshot test shows each is findable. Done when all 12 templates pass the slot lint and their
    screenshot baselines are unchanged.
-4. **Piece menu.** Click, tap, right-click or Enter on a slot opens a menu for that piece. Contents
+4. **Piece menu.** Click, right-click or Enter on a slot opens a menu for that piece. Contents
    come from a pure function of the item and the slot (player: swap, own photo, show for season or a
    game, hide; team: change team; text: edit text; game: pick game). Done when each slot kind has a
-   menu, covered by tests for mouse, touch, right-click and keyboard.
+   menu, covered by tests for mouse, right-click and keyboard.
 5. **Swap-player panel.** Search any player, a team chip with "Another team", the roster listed by
    jersey number and position. Players that would block the graphic (no stats, no shared stats) are
    flagged before you pick; players with no headshot are flagged as a warning. Pointing at a name
@@ -79,8 +79,8 @@ Each step is reviewable on its own and starts on "go".
    below, the layer buttons at the very bottom, and Quick fix as a right-hand rail that collapses.
    No second Clear button. Done when the whole Live
    screen fits at 1280 by 720 with Take visible without scrolling.
-8. **Touch and phone pass.** Tap targets of at least 44 px in Edit, menus that fit a tablet, no
-   hover-only functions. Done when the Edit screen works on a tablet-sized window by touch alone.
+8. **(Dropped.)** There was a touch and tablet pass here. The show uses a mouse and keyboard, so it was
+   removed.
 9. **Tests, report, docs.** The Phase 4 browser tests are re-pointed at the new layout. New tests for
    steps 2 to 6. Update docs/running-the-graphics.md, the usability script, screenshots and
    CHANGELOG. Write docs/phase-4.5-report.md.

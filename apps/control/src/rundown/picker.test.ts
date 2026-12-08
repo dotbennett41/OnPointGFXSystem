@@ -6,7 +6,8 @@ import snapshotJson from '../../../../fixtures/snapshot-basic.json' with { type:
 import type { CardStatsConfig } from '@extra-point/templates/src/data.ts';
 import { assetsOf, cacheStatus } from './assets.ts';
 import type { RundownEnv } from './env.ts';
-import { pickerOptions } from './picker.ts';
+import { galleryEntries, pickerOptions } from './picker.ts';
+import { KIND_LIST } from './kinds.ts';
 import { resolveItem } from './resolve.ts';
 
 const env: RundownEnv = {
@@ -122,5 +123,43 @@ describe('assets', () => {
       'http://x/control/',
     );
     expect(status).toEqual({ total: 2, missing: ['../data/b.png'] });
+  });
+});
+
+describe('the Add a graphic gallery', () => {
+  it('has exactly one card for each kind of graphic, whatever the sports', () => {
+    const cards = galleryEntries(env);
+    const templates = cards.map((c) => c.template);
+    expect(new Set(templates).size).toBe(templates.length);
+    expect(templates).toEqual(KIND_LIST.map((k) => k.template));
+    // No "men's" or "women's" versions of the same card.
+    expect(
+      cards.map((c) => c.label).filter((l) => /basketball|football|volleyball/i.test(l)),
+    ).toEqual([]);
+  });
+
+  it('adds the kind with the preferred sport when it fits, else the first sport with data', () => {
+    const standings = (sport: 'mbb' | 'volleyball' | null) =>
+      galleryEntries(env, sport).find((c) => c.template === 'standings')!;
+    expect(standings(null).make(newId).sport).toBe('mbb');
+    // Volleyball has nothing in this week's data, so it is not chosen.
+    expect(standings('volleyball').make(newId).sport).toBe('mbb');
+    // A kind with no sport has none.
+    expect(
+      galleryEntries(env)
+        .find((c) => c.template === 'corner-bug')!
+        .make(newId).sport,
+    ).toBeNull();
+  });
+
+  it('every card can be drawn: the text kinds carry example words in their preview only', () => {
+    // (The fixture has no team leaders, so the kinds that start from the top player cannot be drawn
+    // here; real data can.)
+    const needLeaders = ['stat-leaders', 'player-card', 'head-to-head'];
+    for (const card of galleryEntries(env).filter((c) => !needLeaders.includes(c.template))) {
+      expect(resolveItem(card.preview, env).graphic, card.template).not.toBeNull();
+    }
+    const lower = galleryEntries(env).find((c) => c.template === 'lower-third-name')!;
+    expect(lower.make(newId).text).toEqual({});
   });
 });

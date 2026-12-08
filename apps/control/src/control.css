@@ -318,7 +318,7 @@ input[type='text'] {
   background: transparent;
   padding: 8px 18px;
   border-radius: 8px;
-  min-height: 44px;
+  min-height: 36px;
 }
 .switch .seg.current {
   background: var(--accent);
@@ -345,7 +345,7 @@ input[type='text'] {
 }
 .topbar button,
 .topbar .menu summary {
-  min-height: 44px;
+  min-height: 36px;
 }
 .topbar .clear {
   background: #5a1d1d;
@@ -361,7 +361,7 @@ input[type='text'] {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-width: 44px;
+  min-width: 36px;
   border: 1px solid var(--line);
   border-radius: 8px;
   background: #2a2f36;
@@ -1056,8 +1056,8 @@ label.button {
 .slot-hit {
   position: absolute;
   pointer-events: auto;
-  min-width: 44px;
-  min-height: 44px;
+  min-width: 28px;
+  min-height: 28px;
   padding: 0;
   border: 2px solid transparent;
   border-radius: 6px;
@@ -1088,15 +1088,6 @@ label.button {
 .slot-hit.open .slot-tag {
   opacity: 1;
 }
-/* No pointer to hover with (a tablet): the pieces are outlined and named all the time. */
-@media (hover: none) {
-  .slot-hit {
-    border: 2px dashed rgb(159 179 200 / 0.7);
-  }
-  .slot-tag {
-    opacity: 1;
-  }
-}
 .popover {
   flex: 0 0 340px;
   max-height: 70vh;
@@ -1116,7 +1107,7 @@ label.button {
   gap: 8px;
 }
 .popover .entry {
-  min-height: 44px;
+  min-height: 36px;
   text-align: left;
 }
 .popover .entry.primary {
@@ -1135,8 +1126,7 @@ label.button {
 .popover select,
 .popover input,
 .popover textarea {
-  min-height: 44px;
-  font-size: 16px;
+  min-height: 36px;
 }
 .team-chip-row {
   display: flex;
@@ -1166,7 +1156,7 @@ label.button {
   align-items: center;
   column-gap: 8px;
   width: 100%;
-  min-height: 44px;
+  min-height: 36px;
   text-align: left;
 }
 .roster-row .flag {
@@ -1199,7 +1189,7 @@ label.button {
   white-space: nowrap;
 }
 .pathbar .menu summary {
-  min-height: 44px;
+  min-height: 36px;
   padding: 0 14px;
 }
 .pathbar .menu-body {
@@ -1207,43 +1197,22 @@ label.button {
   left: 0;
 }
 
-/* Touch: every control a finger has to hit is at least 44 px each way, on every screen. */
+/* One size for controls on every screen (a mouse in a control room). */
 button,
 select,
 summary,
 input:not([type='checkbox']):not([type='radio']):not([type='hidden']):not([type='file']) {
-  min-height: 44px;
-}
-button,
-summary {
-  min-width: 44px;
+  min-height: 36px;
 }
 .check {
   display: flex;
   align-items: center;
   gap: 8px;
-  min-height: 44px;
+  min-height: 36px;
 }
 .check input {
-  width: 22px;
-  height: 22px;
-}
-
-/* A tablet held upright: the top bar stays on one line, so Clear stays at the top right. */
-@media (max-width: 900px) {
-  .topbar .brand {
-    display: none;
-  }
-  .topbar .datachip,
-  .topbar .pill {
-    max-width: 190px;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-  }
-  .topbar .clear {
-    margin-left: auto;
-  }
+  width: 18px;
+  height: 18px;
 }
 
 /* Live: what is running and which version to load share one row, so Take stays on screen at 1280 by 720. */
@@ -1399,7 +1368,7 @@ summary {
 
 /* Edit, third pass: matches the mockup (docs/phase-4.5 mockup artifact). Everything here is scoped
    to the top bar or to .rundown.workspace so Live and Review keep the look they have.
-   One size for controls: 36px for a mouse, 44px for a finger (see the hover: none block at the end). */
+   One size for controls: 36px. */
 :root {
   --ctl: 36px;
 }
@@ -1728,7 +1697,6 @@ kbd {
   border: 0;
   background: transparent;
   cursor: grab;
-  touch-action: none;
 }
 .item .grip .bars {
   width: 8px;
@@ -1740,10 +1708,6 @@ kbd {
 .item .grip:focus-visible .bars {
   opacity: 1;
   background: repeating-linear-gradient(to right, var(--accent) 0 2px, transparent 2px 3px);
-}
-.item.drop-here {
-  outline: 2px dashed var(--accent);
-  outline-offset: -2px;
 }
 .rd-list .list-foot {
   flex: none;
@@ -1785,19 +1749,52 @@ kbd {
   border-radius: 8px;
   box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5);
 }
-.add-pop .search {
-  width: 100%;
-}
-.add-pop .hits {
-  display: block;
-  position: static;
-  max-height: 50vh;
+.add-pop.gallery {
+  position: fixed;
+  right: auto;
+  width: 480px;
+  max-height: min(70vh, 640px);
   overflow-y: auto;
-  margin: 6px 0 0;
-  padding: 0 4px;
-  list-style: none;
-  border: 0;
-  box-shadow: none;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+.gallery-card {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 6px;
+  height: auto;
+  padding: 6px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: transparent;
+  color: var(--text);
+  text-align: center;
+  font-size: 13px;
+  cursor: pointer;
+}
+.gallery-card:hover,
+.gallery-card:focus-visible {
+  border-color: var(--accent);
+  background: rgb(159 179 200 / 0.12);
+}
+.gallery-card .thumb-frame {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  pointer-events: none;
+}
+.gallery-blank {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 16 / 9;
+  border: 1px dashed var(--line);
+  color: var(--muted);
+  font-size: 12px;
+}
+.gallery-name {
+  line-height: 1.25;
 }
 .list-foot .hint {
   margin: 0;
@@ -2252,103 +2249,5 @@ summary.ghost {
     justify-content: center;
     min-width: var(--ctl);
     padding: 0 10px;
-  }
-}
-
-/* On a narrower screen the menu and panel stack under the picture instead of floating over it. */
-@media (max-width: 1000px) {
-  .floaters {
-    position: static;
-    flex-direction: column;
-    max-height: none;
-    margin-top: 12px;
-  }
-  .fmenu {
-    width: 100%;
-  }
-}
-
-/* A finger: every control is 44px. */
-@media (hover: none) {
-  :root {
-    --ctl: 44px;
-  }
-  .topbar {
-    height: auto;
-    min-height: 60px;
-  }
-  .topbar .iconbtn,
-  .topbar .pill {
-    min-height: 44px;
-    min-width: 44px;
-  }
-  .topbar .pill {
-    height: 44px;
-  }
-  .item .grip {
-    width: 44px;
-    min-width: 44px;
-  }
-  .add-graphic {
-    height: 44px;
-    min-height: 44px;
-  }
-  .fmenu .row,
-  .swap-panel .roster-row {
-    min-height: 44px;
-  }
-  .fmenu .segments button,
-  .fmenu .segments .pick,
-  .fmenu .fclose {
-    min-height: 44px;
-    min-width: 44px;
-  }
-  .topbar .switch .seg {
-    height: 44px;
-    min-height: 44px;
-  }
-  .publish-info summary {
-    width: 44px;
-    min-width: 44px;
-  }
-  /* The label sits beside the choice instead of above it, so the choice itself can be 44px tall. */
-  .pathbar .crumb {
-    flex-direction: row;
-    align-items: center;
-    gap: 8px;
-    padding: 0 10px;
-  }
-  .pathbar .crumb select,
-  .pathbar .people .person {
-    min-height: 44px;
-    padding-top: 0;
-    padding-bottom: 0;
-  }
-  .pathbar .people .person {
-    min-width: 44px;
-  }
-}
-/* A tablet held upright: the top bar is two rows, the choices above and the rest below. */
-@media (max-width: 900px) {
-  .topbar {
-    flex-wrap: wrap;
-    height: auto;
-    padding: 8px 16px;
-    row-gap: 8px;
-  }
-  .topbar .brand,
-  .topbar .grow {
-    display: none;
-  }
-  .topbar .dataline,
-  .topbar .pill {
-    margin-left: auto;
-  }
-  .bar-search {
-    flex: 1 1 160px;
-    max-width: none;
-  }
-  .topbar .datalink {
-    min-height: 44px;
   }
 }

@@ -293,58 +293,37 @@ test('pointing at the graphic: the real pieces are buttons, and a name or a play
   expect(ctl.errors).toEqual([]);
 });
 
-test('on a tablet, by touch alone: big enough targets, no sideways scrolling, and a player swapped by taps', async ({
+test('Add a graphic: one picture and name for each kind, drawn by the real output page', async ({
   browser,
 }) => {
-  const ctl = await pages.openTablet(browser, origin);
+  const ctl = await openControl(browser);
   await connected(ctl.page);
-  await ctl.page.getByTestId('tab-edit').tap();
-  await newRundown(ctl.page, 'blank', 'tap');
-  await ctl.page.getByLabel('Add an item').fill('player card');
-  await ctl.page
-    .getByTestId('picker')
-    .getByRole('button', { name: /^Player card/ })
-    .first()
-    .tap();
-  await expect(ctl.page.getByTestId('slot-player')).toBeVisible({ timeout: 10_000 });
-
-  await ctl.page.screenshot({ path: 'test-results/shots/site-tablet-bar.png' });
-  // Publish takes Clear's place at the top right, on the same line as the Edit and Live switch.
-  const [clear, edit] = await Promise.all([
-    ctl.page.getByRole('button', { name: 'Publish for the control room' }).boundingBox(),
-    ctl.page.getByTestId('tab-edit').boundingBox(),
-  ]);
-  expect(Math.abs(clear!.y - edit!.y)).toBeLessThan(20);
-  expect(clear!.x + clear!.width).toBeGreaterThan(700);
-
-  // Nothing sticks out sideways.
-  const overflow = await ctl.page.evaluate(
-    () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
-  );
-  expect(overflow).toBeLessThanOrEqual(0);
-
-  // Every button, select and menu opener on the Edit screen is at least 44 CSS pixels each way.
-  const small = await ctl.page.evaluate(() =>
-    [...document.querySelectorAll<HTMLElement>('button, select, summary, input[type="search"]')]
-      .map((el) => ({ el, box: el.getBoundingClientRect() }))
-      .filter(({ el, box }) => box.width > 1 && box.height > 1 && el.checkVisibility())
-      .filter(({ box }) => box.height < 43.5 || box.width < 43.5)
-      .map(
-        ({ el, box }) =>
-          `${el.tagName} ${el.textContent?.trim().slice(0, 30)} ${Math.round(box.width)}x${Math.round(box.height)}`,
-      ),
-  );
-  expect(small).toEqual([]);
-
-  // With no hover on a tablet, the pieces are outlined and named, and a tap does the rest.
-  await expect(ctl.page.getByTestId('slot-player').locator('.slot-tag')).toBeVisible();
-  const before = await ctl.page.getByTestId('crumb-person-player').textContent();
-  await ctl.page.getByTestId('slot-player').tap();
-  await ctl.page.getByTestId('menu-swap').tap();
-  await ctl.page.getByTestId('roster').locator('button:not(.here)').first().tap();
-  await expect(ctl.page.getByTestId('swap-panel')).toHaveCount(0);
-  await expect(ctl.page.getByTestId('crumb-person-player')).not.toHaveText(before!);
-  await ctl.page.screenshot({ path: 'test-results/shots/site-tablet.png' });
+  await ctl.page.getByTestId('tab-edit').click();
+  await newRundown(ctl.page, 'blank');
+  await ctl.page.setViewportSize({ width: 1600, height: 960 });
+  await ctl.page.getByTestId('add-graphic').click();
+  const cards = ctl.page.locator('[data-testid="add-pop"] .gallery-card');
+  await expect(cards).toHaveCount(12);
+  // No per-sport duplicates: each name appears once.
+  const names = await cards.locator('.gallery-name').allTextContents();
+  expect(new Set(names).size).toBe(names.length);
+  // A card's picture is the real output page showing that graphic.
+  const standings = ctl.page.getByTestId('add-standings');
+  await expect(standings.frameLocator('.thumb-frame').locator('.st-frame').first()).toBeVisible({
+    timeout: 15_000,
+  });
+  await ctl.page.screenshot({ path: 'test-results/shots/site-gallery.png' });
+  // The whole gallery is on screen, not cut off by the list's edge, and Escape closes it.
+  const last = await cards.last().boundingBox();
+  expect(last!.x + last!.width).toBeLessThanOrEqual(1600);
+  await ctl.page.keyboard.press('Escape');
+  await expect(ctl.page.getByTestId('add-pop')).toHaveCount(0);
+  await ctl.page.getByTestId('add-graphic').click();
+  await standings.click();
+  await expect(ctl.page.getByTestId('add-pop')).toHaveCount(0);
+  await expect(ctl.page.getByTestId('items').locator('li')).toHaveCount(1);
+  // The sport and game are chosen afterwards from the path bar.
+  await expect(ctl.page.getByTestId('crumb-graphic')).toHaveValue('standings');
   expect(ctl.errors).toEqual([]);
 });
 

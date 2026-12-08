@@ -12,7 +12,7 @@ import type { LoadedData } from '../data.ts';
 import { createEditor } from '../rundown/editor.ts';
 import type { RundownEnv } from '../rundown/env.ts';
 import { newItem, type RundownItem } from '../rundown/item.ts';
-import { KINDS } from '../rundown/kinds.ts';
+import { KIND_LIST, KINDS } from '../rundown/kinds.ts';
 import { ShowTemplate } from '../rundown/show-template.ts';
 import { memoryBackend, openStore } from '../state/index.ts';
 import { RundownScreen } from './rundown.tsx';
@@ -354,7 +354,7 @@ describe('pointing at the graphic', () => {
     expect(slotButton('left-player').tabIndex).not.toBe(-1);
   });
 
-  it('a click, a tap and a right-click open the same menu, and Escape closes it', async () => {
+  it('a click and a right-click open the same menu, and Escape closes it', async () => {
     await withItem(itemOf('lower-third-name', { name: 'Pat Lee' }));
     expect(mount.querySelector('[data-testid="piece-menu"]')).toBeNull();
     await click(slotButton('name'));
@@ -371,10 +371,6 @@ describe('pointing at the graphic', () => {
     });
     expect(menu.defaultPrevented).toBe(true);
     expect($('[data-testid="piece-menu"]').getAttribute('aria-label')).toBe('Change title');
-    // A touch is a click to the page.
-    await act(() => {
-      slotButton('name').dispatchEvent(new PointerEvent('pointerdown', { pointerType: 'touch' }));
-    });
     await click(slotButton('name'));
     expect($('[data-testid="piece-menu"]').getAttribute('aria-label')).toBe('Change name');
   });
@@ -565,7 +561,29 @@ describe('pointing at the graphic', () => {
     await withItem(itemOf('player-card'));
     expect($('[data-testid="stage-status"]').textContent).toContain('Ready');
     expect($('.stage-foot').textContent).toMatch(/\d+ stats/);
-    expect($('.stage-foot .hint').textContent).toContain('Click or tap any part');
+    expect($('.stage-foot .hint').textContent).toContain('Click any part');
+  });
+
+  it('+ Add a graphic is a gallery of kinds, one card each with its name, and a click adds one', async () => {
+    const { editor } = await screen();
+    await act(() => {
+      editor.create('Test', []);
+    });
+    await click($('[data-testid="add-graphic"]'));
+    const cards = $$('[data-testid="add-pop"] .gallery-card');
+    expect(cards.length).toBe(KIND_LIST.length);
+    for (const card of cards) {
+      // A picture, or "No preview yet" for a kind this week's data cannot draw (the fixture has no leaders).
+      expect(card.querySelector('[data-testid="thumb"], .gallery-blank')).toBeTruthy();
+      expect(card.querySelector('.gallery-name')!.textContent!.length).toBeGreaterThan(0);
+    }
+    expect($$('[data-testid="add-pop"] [data-testid="thumb"]').length).toBeGreaterThan(5);
+    await click($('[data-testid="add-standings"]'));
+    expect(editor.items().map((i) => i.template)).toEqual(['standings']);
+    expect(editor.items()[0]!.sport).toBe('mbb');
+    // The gallery closes, and the new item is the one being edited.
+    expect(mount.querySelector('[data-testid="add-pop"]')).toBeNull();
+    expect($('[data-testid="crumb-graphic"]')).toBeTruthy();
   });
 
   it('closes the menu when another item is chosen', async () => {

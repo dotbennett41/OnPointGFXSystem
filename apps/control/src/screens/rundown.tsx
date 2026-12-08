@@ -6,7 +6,8 @@ import { assetsOf, cacheStatus, type CacheStatus } from '../rundown/assets.ts';
 import type { Editor } from '../rundown/editor.ts';
 import type { RundownEnv } from '../rundown/env.ts';
 import { KINDS } from '../rundown/kinds.ts';
-import { pickerOptions } from '../rundown/picker.ts';
+import type { RundownItem } from '../rundown/item.ts';
+import { galleryEntries, pickerOptions } from '../rundown/picker.ts';
 import { contextCrumbs, pieceMenu, type Patch } from '../rundown/pieces.ts';
 import { slotsOf } from '@extra-point/templates/src/slots.ts';
 import { resolveItem, summarize, type ResolvedItem } from '../rundown/resolve.ts';
@@ -64,10 +65,29 @@ export function RundownScreen(props: RundownProps) {
     [],
   );
   const [dragging, setDragging] = useState<string | null>(null);
-  // Where a row being dragged by touch would land, and which grip to give focus back to after a key move.
-  const [dropAt, setDropAt] = useState<number | null>(null);
+  // Which grip to give focus back to after a key move.
   const regrip = useRef<string | null>(null);
   const [addOpen, setAddOpen] = useState(false);
+  // Where the gallery sits: fixed over the page, so the list's edge does not cut it off.
+  const [addAt, setAddAt] = useState({ left: 12, bottom: 80 });
+  const addWrap = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (!addOpen) return;
+    // Escape, or a click anywhere outside the button and the gallery, closes it.
+    const close = (e: Event) => {
+      const outside =
+        e instanceof KeyboardEvent
+          ? e.key === 'Escape'
+          : !addWrap.current?.contains(e.target as Node);
+      if (outside) setAddOpen(false);
+    };
+    addEventListener('keydown', close);
+    addEventListener('mousedown', close);
+    return () => {
+      removeEventListener('keydown', close);
+      removeEventListener('mousedown', close);
+    };
+  }, [addOpen]);
   const showMenu = useRef<HTMLDetailsElement>(null);
   // Pointing at the picture: where the pieces are, which one has its menu open, and the swap panel.
   const [slots, setSlots] = useState<SlotRect[]>([]);
@@ -84,6 +104,14 @@ export function RundownScreen(props: RundownProps) {
   const counts = summarize([...resolved.values()]);
   const active = doc.rundowns.find((r) => r.id === doc.activeRundownId) ?? null;
   const [sport, setSport] = useState<Sport | ''>('');
+  const gallery = useMemo(
+    () =>
+      galleryEntries(env, sport === '' ? null : sport).map((g) => ({
+        ...g,
+        resolved: resolveItem(g.preview, env),
+      })),
+    [env, sport],
+  );
   const options = useMemo(
     () => pickerOptions(env, adding, 30, sport === '' ? null : sport),
     [env, adding, sport],
@@ -204,8 +232,8 @@ export function RundownScreen(props: RundownProps) {
   const barSlot = props.barSlot ?? null;
   const barRight = props.barRight ?? null;
 
-  const addOption = (o: (typeof options)[number]) => {
-    const item = o.make(props.newId);
+  const addOption = (o: (typeof options)[number]) => addItem(o.make(props.newId));
+  const addItem = (item: RundownItem) => {
     // After the one you picked, or at the end when you have not picked one.
     editor.add(item, selected);
     setSelected(item.id);
@@ -355,7 +383,7 @@ export function RundownScreen(props: RundownProps) {
       : null;
   const hint = swap
     ? 'Swap a player and the photo and stats follow.'
-    : 'Click or tap any part of the graphic to change it.';
+    : 'Click any part of the graphic to change it.';
 
   return (
     <section class="rundown workspace" data-testid="rundown">
@@ -422,7 +450,7 @@ export function RundownScreen(props: RundownProps) {
               return (
                 <li
                   key={item.id}
-                  class={`item ${r.status}${selectedItem?.id === item.id ? ' selected' : ''}${dropAt === index ? ' drop-here' : ''}`}
+                  class={`item ${r.status}${selectedItem?.id === item.id ? ' selected' : ''}`}
                   data-testid={`item-${index + 1}`}
                   data-index={index}
                   draggable
@@ -450,27 +478,6 @@ export function RundownScreen(props: RundownProps) {
                       regrip.current = item.id;
                       editor.move(item.id, to);
                     }}
-                    onPointerDown={(e) => {
-                      // A finger or pen drags from the grip; a mouse uses the browser's own drag.
-                      if (e.pointerType === 'mouse') return;
-                      const handle = e.currentTarget as HTMLElement;
-                      handle.setPointerCapture(e.pointerId);
-                      setSelected(item.id);
-                      setDropAt(index);
-                    }}
-                    onPointerMove={(e) => {
-                      if (dropAt === null || e.pointerType === 'mouse') return;
-                      const row = document
-                        .elementFromPoint(e.clientX, e.clientY)
-                        ?.closest<HTMLElement>('[data-index]');
-                      if (row) setDropAt(Number(row.dataset['index']));
-                    }}
-                    onPointerUp={(e) => {
-                      if (dropAt === null || e.pointerType === 'mouse') return;
-                      if (dropAt !== index) editor.move(item.id, dropAt);
-                      setDropAt(null);
-                    }}
-                    onPointerCancel={() => setDropAt(null)}
                   >
                     <span class="bars" aria-hidden="true" />
                   </button>
@@ -500,29 +507,53 @@ export function RundownScreen(props: RundownProps) {
             })}
           </ol>
           <div class="list-foot">
-            <div class="adder">
+            <div class="adder" ref={addWrap}>
               <button
                 type="button"
                 class="add-graphic"
                 data-testid="add-graphic"
                 aria-expanded={addOpen}
                 disabled={!active}
-                onClick={() => setAddOpen(!addOpen)}
+                onClick={(e) => {
+                  const box = (e.currentTarget as HTMLElement).getBoundingClientRect();
+                  setAddAt({ left: box.left, bottom: window.innerHeight - box.top + 6 });
+                  setAddOpen(!addOpen);
+                }}
               >
                 <PlusIcon /> Add a graphic
               </button>
               {addOpen && active && (
-                <div class="add-pop" data-testid="add-pop">
-                  <input
-                    type="search"
-                    class="search"
-                    placeholder="Search: standings football, player card smith"
-                    aria-label="Search graphics to add"
-                    autoFocus
-                    value={adding}
-                    onInput={(e) => setAdding((e.target as HTMLInputElement).value)}
-                  />
-                  {hitsList('add-picker')}
+                <div
+                  class="add-pop gallery"
+                  data-testid="add-pop"
+                  role="group"
+                  aria-label="Kinds of graphic"
+                  style={{ left: `${addAt.left}px`, bottom: `${addAt.bottom}px` }}
+                >
+                  {gallery.map((g) => {
+                    const r = g.resolved;
+                    return (
+                      <button
+                        type="button"
+                        key={g.template}
+                        class="gallery-card"
+                        data-testid={`add-${g.template}`}
+                        onClick={() => addItem(g.make(props.newId))}
+                      >
+                        {r.graphic ? (
+                          <Thumb
+                            src={props.thumbSrc}
+                            graphic={r.graphic}
+                            layer={r.layer}
+                            width={132}
+                          />
+                        ) : (
+                          <span class="gallery-blank">No preview yet</span>
+                        )}
+                        <span class="gallery-name">{g.label}</span>
+                      </button>
+                    );
+                  })}
                 </div>
               )}
             </div>
