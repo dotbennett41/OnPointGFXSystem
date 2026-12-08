@@ -1,3 +1,4 @@
+import type { Sport } from '@extra-point/schema';
 import type { Store } from '../state/index.ts';
 import type { RundownRecord } from '../state/index.ts';
 import { RundownItem } from './item.ts';
@@ -19,6 +20,11 @@ export interface Editor {
   add(item: RundownItem, afterId?: string | null): void;
   /** A copy just after the original, optionally with a change made in the same step. */
   duplicate(id: string, patch?: Partial<Omit<RundownItem, 'id' | 'template'>>): string | null;
+  /** Makes the item another kind of graphic, in place, as one undo step. */
+  retemplate(
+    id: string,
+    to: { template: string; sport: Sport | null; params: Record<string, unknown> },
+  ): boolean;
   remove(id: string): boolean;
   move(id: string, toIndex: number): boolean;
   /**
@@ -134,6 +140,15 @@ export function createEditor(store: Store, options: EditorOptions): Editor {
         return items;
       });
       return done ? copyId : null;
+    },
+    retemplate(id, to) {
+      return edit('change graphic', (items) => {
+        const at = indexOf(items, id);
+        if (at === -1) return null;
+        // What was typed stays (a name is still a name); what was hidden does not carry over.
+        items[at] = { ...(items[at] as object), ...to, hidden: [] };
+        return items;
+      });
     },
     remove(id) {
       return edit('delete', (items) => {

@@ -2,6 +2,7 @@ import { slotsOf } from '@extra-point/templates/src/slots.ts';
 import { useEffect, useMemo, useRef, useState } from 'preact/hooks';
 import type { RundownEnv } from '../rundown/env.ts';
 import type { RundownItem } from '../rundown/item.ts';
+import { KINDS } from '../rundown/kinds.ts';
 import { pieceMenu, type Patch, type PieceEntry } from '../rundown/pieces.ts';
 import {
   judgePlayer,
@@ -12,6 +13,7 @@ import {
   type RosterRow,
   type Side,
 } from '../rundown/roster.ts';
+import { ChevronRight, CloseIcon, SearchIcon } from './icons.tsx';
 import type { SlotRect } from './thumb.tsx';
 
 // Pointing at the graphic. The output page reports where each piece is; this draws a button over
@@ -67,9 +69,12 @@ export interface PieceMenuProps {
   onChange: (patch: Patch, options?: { coalesce?: boolean }) => void;
   onSwap: (side: Side) => void;
   onReview: (() => void) | null;
+  /** "Copy to the next item": a copy just after this one (for a player card, the next player). */
+  onCopy: () => void;
   onClose: () => void;
 }
 
+/** The mockup's piece menu: what is true of the whole graphic on top, then of the piece you clicked. */
 export function PieceMenuView(props: PieceMenuProps) {
   const { item, env } = props;
   const menu = useMemo(() => pieceMenu(item, props.slotId, env), [item, props.slotId, env]);
@@ -81,9 +86,15 @@ export function PieceMenuView(props: PieceMenuProps) {
   }, [props.slotId]);
   if (!menu) return null;
 
+  const kindLabel = KINDS[item.template]?.label ?? item.template;
+  // "Season | Last game | Pick a game" is about the graphic, so it leads; the rest is about the piece.
+  const isSource = (e: PieceEntry) => e.type === 'choice' && e.id.startsWith('source');
+  const sources = menu.entries.filter(isSource);
+  const rest = menu.entries.filter((e) => !isSource(e));
+
   return (
     <div
-      class="popover piece-menu"
+      class="fmenu"
       role="dialog"
       aria-label={`Change ${menu.title.toLowerCase()}`}
       data-testid="piece-menu"
@@ -95,16 +106,80 @@ export function PieceMenuView(props: PieceMenuProps) {
         }
       }}
     >
-      <div class="popover-head">
-        <strong>{menu.title}</strong>
-        <button type="button" class="close" aria-label="Close menu" onClick={props.onClose}>
-          Done
-        </button>
+      <button type="button" class="fclose" aria-label="Close menu" onClick={props.onClose}>
+        <CloseIcon />
+      </button>
+      {sources.length > 0 && (
+        <section>
+          <h4>
+            {kindLabel} <span>this graphic</span>
+          </h4>
+          {sources.map((e) => (
+            <Segments key={e.id} entry={e as ChoiceEntry} onChange={props.onChange} />
+          ))}
+        </section>
+      )}
+      <section>
+        <h4>
+          {menu.title} <span>this piece</span>
+        </h4>
+        {rest.map((entry) => (
+          <EntryView key={entry.id} entry={entry} props={props} />
+        ))}
+        {rest.length === 0 && <p class="muted">Nothing to change here.</p>}
+      </section>
+    </div>
+  );
+}
+
+type ChoiceEntry = Extract<PieceEntry, { type: 'choice' }>;
+
+/** Season | Last game | Pick a game: three buttons and a list, instead of a list of everything. */
+function Segments(props: { entry: ChoiceEntry; onChange: PieceMenuProps['onChange'] }) {
+  const { entry } = props;
+  const games = entry.options.filter((o) => o.value !== 'season' && o.value !== 'last');
+  const onGame = games.some((g) => g.value === entry.current);
+  return (
+    <div class="segments-block">
+      {entry.label !== 'Stats from' && <div class="segments-label">{entry.label}</div>}
+      <div class="segments" role="group" aria-label={entry.label}>
+        {(['season', 'last'] as const).map((v) => (
+          <button
+            type="button"
+            key={v}
+            class={entry.current === v ? 'on' : ''}
+            aria-pressed={entry.current === v}
+            onClick={() => props.onChange(entry.apply(v))}
+          >
+            {v === 'season' ? 'Season' : 'Last game'}
+          </button>
+        ))}
+        <label class={onGame ? 'pick on' : 'pick'}>
+          <span class="sr">Pick a game</span>
+          <select
+            data-testid={`menu-${entry.id}`}
+            value={
+              onGame
+                ? entry.current
+                : entry.current === 'season' || entry.current === 'last'
+                  ? ''
+                  : entry.current
+            }
+            aria-label={`${entry.label}: pick a game`}
+            onChange={(e) => {
+              const v = (e.target as HTMLSelectElement).value;
+              if (v) props.onChange(entry.apply(v));
+            }}
+          >
+            <option value="">Pick a game</option>
+            {games.map((o) => (
+              <option value={o.value} key={o.value}>
+                {o.label}
+              </option>
+            ))}
+          </select>
+        </label>
       </div>
-      {menu.entries.map((entry) => (
-        <EntryView key={entry.id} entry={entry} props={props} />
-      ))}
-      {menu.entries.length === 0 && <p class="muted">Nothing to change here.</p>}
     </div>
   );
 }
@@ -115,34 +190,42 @@ function EntryView({ entry, props }: { entry: PieceEntry; props: PieceMenuProps 
       return (
         <button
           type="button"
-          class="entry primary"
+          class="row primary"
           data-testid="menu-swap"
           onClick={() => props.onSwap(entry.side)}
         >
-          {entry.label}
+          <span>{entry.label}</span>
+          <ChevronRight />
         </button>
       );
     case 'action':
       return (
         <button
           type="button"
-          class="entry"
+          class="row"
           data-testid={`menu-${entry.id}`}
           onClick={() => props.onChange(entry.apply())}
         >
-          {entry.label}
+          <span>{entry.label}</span>
+        </button>
+      );
+    case 'copy':
+      return (
+        <button type="button" class="row" data-testid="menu-copy" onClick={props.onCopy}>
+          <span>{entry.label}</span>
+          <kbd>{entry.shortcut}</kbd>
         </button>
       );
     case 'review':
       return props.onReview ? (
-        <button type="button" class="entry" data-testid="menu-review" onClick={props.onReview}>
-          {entry.label}
+        <button type="button" class="row" data-testid="menu-review" onClick={props.onReview}>
+          <span>{entry.label}</span>
         </button>
       ) : null;
     case 'choice':
       return (
-        <label class="entry field">
-          {entry.label}
+        <label class="row field">
+          <span>{entry.label}</span>
           <select
             data-testid={`menu-${entry.id}`}
             value={entry.current}
@@ -158,8 +241,8 @@ function EntryView({ entry, props }: { entry: PieceEntry; props: PieceMenuProps 
       );
     case 'text':
       return (
-        <label class="entry field">
-          {entry.label}
+        <label class="row text">
+          <span>{entry.label}</span>
           {entry.multiline ? (
             <textarea
               rows={3}
@@ -232,10 +315,11 @@ export function SwapPanel(props: SwapPanelProps) {
     [item, side, env, team, query],
   );
   const teamLabel = teams.find((t) => t.id === team)?.label ?? 'Pick a team';
+  const sportLabel = env.sports[sport]?.label ?? sport;
 
   return (
     <div
-      class="popover swap-panel"
+      class="fmenu swap-panel"
       role="dialog"
       aria-label={`Swap the ${side ? SIDE_TEXT[side] : 'player'}`}
       data-testid="swap-panel"
@@ -247,20 +331,20 @@ export function SwapPanel(props: SwapPanelProps) {
         }
       }}
     >
-      <div class="popover-head">
-        <strong>Swap the {side ? SIDE_TEXT[side] : 'player'}</strong>
-        <button type="button" class="close" aria-label="Close panel" onClick={props.onClose}>
-          Done
-        </button>
-      </div>
-      <input
-        type="search"
-        placeholder="Search any player or team"
-        aria-label="Search for a player"
-        data-testid="swap-search"
-        value={query}
-        onInput={(e) => setQuery((e.target as HTMLInputElement).value)}
-      />
+      <button type="button" class="fclose" aria-label="Close panel" onClick={props.onClose}>
+        <CloseIcon />
+      </button>
+      <label class="search-box">
+        <SearchIcon />
+        <input
+          type="search"
+          placeholder="Search any player"
+          aria-label="Search for a player"
+          data-testid="swap-search"
+          value={query}
+          onInput={(e) => setQuery((e.target as HTMLInputElement).value)}
+        />
+      </label>
       <div class="team-chip-row">
         <span class="chip" data-testid="swap-team">
           {query.trim() ? 'Search results' : teamLabel}
@@ -279,7 +363,7 @@ export function SwapPanel(props: SwapPanelProps) {
               }
             }}
           >
-            <option value="">Another team…</option>
+            <option value="">Another team</option>
             {teams.map((t) => (
               <option value={t.id} key={t.id}>
                 {t.label}
@@ -288,6 +372,9 @@ export function SwapPanel(props: SwapPanelProps) {
           </select>
         </label>
       </div>
+      <p class="muted help">
+        {sportLabel} · by number. Point at a name to preview it. Choose one to use it.
+      </p>
       <ul class="roster" data-testid="roster">
         {rows.map((r) => (
           <RosterButton
@@ -302,7 +389,6 @@ export function SwapPanel(props: SwapPanelProps) {
         ))}
         {rows.length === 0 && <li class="muted">No players found.</li>}
       </ul>
-      <p class="muted hint">Point at a name to see it on the graphic. Choose one to use it.</p>
     </div>
   );
 }
@@ -328,16 +414,16 @@ function RosterButton(props: {
         onFocus={() => props.onPreview(row.id)}
         onBlur={() => props.onPreview(null)}
       >
-        <span class="jersey">{row.jersey ? `#${row.jersey}` : ''}</span>
-        <span class="pos">{row.position ?? ''}</span>
-        <span class="name">
-          {row.name}
+        <span class="who">
+          <span class="name">{row.name}</span>
+          <span class="jersey">{row.jersey ? `#${row.jersey}` : ''}</span>
           {props.showTeam && <small class="muted"> · {row.teamName}</small>}
         </span>
-        {props.here && <span class="flag here">On the graphic</span>}
+        <span class="pos">{row.position ?? ''}</span>
+        {props.here && <span class="flag here">Showing</span>}
         {judged.status === 'blocked' && (
           <span class="flag blocked" title={judged.reason ?? ''}>
-            Would not draw: {judged.reason}
+            {judged.reason ? `Would not draw: ${judged.reason}` : 'Would not draw'}
           </span>
         )}
         {judged.status === 'warning' && (

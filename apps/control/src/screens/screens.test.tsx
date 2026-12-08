@@ -344,7 +344,7 @@ describe('the shell', () => {
   it('starts on Live, and the top bar moves between Edit, Live and the data screen', async () => {
     await shell();
     expect($('.topbar .current').textContent).toBe('Live');
-    await click($('.datachip'));
+    await click($('[data-testid="tab-data"]'));
     expect($('[data-testid="review"]')).toBeTruthy();
     await click(buttonWith('Edit'));
     expect($('[data-testid="rundown"]')).toBeTruthy();
@@ -359,26 +359,49 @@ describe('the shell', () => {
       );
     });
     expect(panic).toHaveBeenCalledTimes(1);
+    await click($('[data-testid="clear-all"]') as HTMLElement);
+    expect(panic).toHaveBeenCalledTimes(2);
     await click(buttonWith('Edit'));
     await act(() => {
       dispatchEvent(
         new KeyboardEvent('keydown', { key: 'Escape', shiftKey: true, cancelable: true }),
       );
     });
-    expect(panic).toHaveBeenCalledTimes(2);
-    await click($('[data-testid="clear-all"]') as HTMLElement);
     expect(panic).toHaveBeenCalledTimes(3);
+    // Edit has no Clear button (Publish is there instead), but the key still works.
+    expect(mount.querySelector('[data-testid="clear-all"]')).toBeNull();
   });
 
-  it('has exactly one cut-everything button, labelled Clear, on every screen', async () => {
+  it('on Edit, Publish is in the top bar where Clear is on the other screens', async () => {
+    await shell({ initialScreen: 'rundown' });
+    await click(buttonWith('New blank rundown'));
+    const publish = $('.topbar [data-testid="publish"]');
+    expect(publish).toBeTruthy();
+    expect(publish.querySelector('button')!.getAttribute('aria-label')).toBe(
+      'Publish for the control room',
+    );
+    // The show menu, sport and search are in the bar too.
+    expect($('.topbar [data-testid="show-menu"]')).toBeTruthy();
+    expect($('.topbar select[aria-label="Sport for new items"]')).toBeTruthy();
+    expect($('.topbar input[aria-label="Add an item"]')).toBeTruthy();
+    await click($('[data-testid="tab-live"]'));
+    expect(mount.querySelector('.topbar [data-testid="publish"]')).toBeNull();
+    expect(mount.querySelector('.topbar [data-testid="show-menu"]')).toBeNull();
+  });
+
+  it('has one cut-everything button, labelled Clear, on Live and Review, and none on Edit', async () => {
     await shell({ initialScreen: 'live' });
-    for (const screen of ['tab-live', 'tab-edit', 'tab-data']) {
+    for (const [screen, count] of [
+      ['tab-live', 1],
+      ['tab-edit', 0],
+      ['tab-data', 1],
+    ] as const) {
       await click($(`[data-testid="${screen}"]`));
       const clears = [...mount.querySelectorAll('button')].filter(
         (b) => b.dataset['testid'] === 'clear-all',
       );
-      expect(clears).toHaveLength(1);
-      expect(clears[0]!.textContent).toBe('Clear');
+      expect(clears).toHaveLength(count);
+      if (count) expect(clears[0]!.textContent).toBe('Clear');
     }
   });
 
@@ -396,20 +419,20 @@ describe('the shell', () => {
     const confirm = vi.fn(() => false);
     const { link } = await shell({ initialScreen: 'live', confirm });
     link.take('full', { id: 'g', template: 'final-score', data: {} });
-    await click($('.datachip'));
+    await click($('[data-testid="tab-data"]'));
     expect(confirm).toHaveBeenCalledTimes(1);
     expect($('.topbar .current').textContent).toBe('Live');
     confirm.mockReturnValue(true);
-    await click($('.datachip'));
-    expect($('.topbar .current').textContent).toContain('Data:');
+    await click($('[data-testid="tab-data"]'));
+    expect($('.topbar .current').textContent).toContain('Week');
   });
 
   it('leaving Live with nothing on air does not ask', async () => {
     const confirm = vi.fn(() => false);
     await shell({ initialScreen: 'live', confirm });
-    await click($('.datachip'));
+    await click($('[data-testid="tab-data"]'));
     expect(confirm).not.toHaveBeenCalled();
-    expect($('.topbar .current').textContent).toContain('Data:');
+    expect($('.topbar .current').textContent).toContain('Week');
   });
 
   it('shows where the state is kept and offers a folder when there is none', async () => {

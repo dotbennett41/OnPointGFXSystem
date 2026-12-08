@@ -61,6 +61,8 @@ export function Shell(props: ShellProps) {
   const [screen, setScreen] = useState<Screen>(props.initialScreen ?? 'live');
   // Where the Edit screen puts its show menu, sport and search: inside the top bar.
   const [barSlot, setBarSlot] = useState<HTMLElement | null>(null);
+  // Edit puts Publish where the other screens have Clear.
+  const [barRight, setBarRight] = useState<HTMLElement | null>(null);
   const confirm = props.confirm ?? ((m: string) => window.confirm(m));
   const newId = props.newId ?? defaultNewId;
   const { store } = props.connected;
@@ -175,17 +177,44 @@ export function Shell(props: ShellProps) {
         {/* Edit puts the show menu, the sport and the search here (it renders into this slot). */}
         {screen === 'rundown' && <div class="bar-slot" ref={setBarSlot} />}
         <span class="grow" />
-        <button
-          type="button"
-          class={screen === 'review' ? 'datachip current' : 'datachip'}
-          data-testid="tab-data"
-          aria-pressed={screen === 'review'}
-          title="Check and fix the data"
-          onClick={() => go('review')}
-        >
-          Data: {data ? `week ${data.snapshot.meta.week}` : 'none'}
-          {dataAge !== null && <span class="muted"> · {dataAge}</span>}
-        </button>
+        <div class="dataline">
+          <button
+            type="button"
+            class={screen === 'review' ? 'datalink current' : 'datalink'}
+            data-testid="tab-data"
+            aria-pressed={screen === 'review'}
+            aria-label={`Data: ${data ? `week ${data.snapshot.meta.week}` : 'none'}${dataAge !== null ? `, ${dataAge}` : ''}. Check and fix the data`}
+            title="Check and fix the data"
+            onClick={() => go('review')}
+          >
+            {data ? `Week ${data.snapshot.meta.week}` : 'No data'}
+            {dataAge !== null && ` · ${dataAge}`}
+          </button>
+          <button
+            type="button"
+            class="iconbtn"
+            data-testid="refresh-data"
+            aria-label="Reload the data"
+            title="Reload the data"
+            onClick={() => {
+              if (onAir() && !confirm('Something is on air. Reload the data now?')) return;
+              (props.reload ?? (() => location.reload()))();
+            }}
+          >
+            <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true">
+              <g
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M21 12a9 9 0 11-3-6.7L21 8" />
+                <path d="M21 3v5h-5" />
+              </g>
+            </svg>
+          </button>
+        </div>
         <SaveStatus connected={props.connected} />
         <SettingsMenu connected={props.connected} deps={props.connectDeps} />
         <div class="switch" role="group" aria-label="Screen">
@@ -209,16 +238,20 @@ export function Shell(props: ShellProps) {
             Live
           </button>
         </div>
-        <button
-          type="button"
-          class="clear"
-          data-testid="clear-all"
-          aria-label="Clear: cut everything off air (Shift+Esc)"
-          title="Cut everything off air (Shift+Esc)"
-          onClick={() => director.panic()}
-        >
-          Clear
-        </button>
+        {screen === 'rundown' ? (
+          <div class="bar-right-slot" ref={setBarRight} />
+        ) : (
+          <button
+            type="button"
+            class="clear"
+            data-testid="clear-all"
+            aria-label="Clear: cut everything off air (Shift+Esc)"
+            title="Cut everything off air (Shift+Esc)"
+            onClick={() => director.panic()}
+          >
+            Clear
+          </button>
+        )}
       </header>
       <StateNotices
         connected={props.connected}
@@ -255,6 +288,7 @@ export function Shell(props: ShellProps) {
             newId={newId}
             onReview={() => go('review')}
             barSlot={barSlot}
+            barRight={barRight}
             isCached={props.isCached === undefined ? browserCache : props.isCached}
             publish={{
               transport,

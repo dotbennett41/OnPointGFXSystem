@@ -59,38 +59,54 @@ button opens the field), and a search for any team, player, game or standings ta
 this week only or permanently, or upload a photo. **Export permanent edits** gives the file for the
 student lead to commit as `config/overrides.json`.
 
-**Edit.** The top bar has the show menu (its name; open it to switch rundowns, rename one, or press
-**New from the show template** or **New blank rundown**), the **Sport** choice that new items start
-with, and a search ("standings football", "player card smith"; **Ctrl K** goes straight to it).
-**+ Add a graphic**, bottom left, opens the same list. Each row on the left has a small picture drawn by
-the real output page, a dot for its status (ready, warning, blocked; a warning or a block also says why
-in words), and three little bars on its left edge: **that is the handle**. Drag it with a mouse, a
-finger or a pen, or focus it and press the **up or down arrow key**, to move the row. The selected item
-is the large picture on the right, with what it is, its sport and what it is about above it, and
-**Duplicate**, **Delete**, **Undo** and **Redo** beside them. There is no form under the picture: every
-change is made by pointing at the graphic (next). **Publish for the control room**, at the foot of the
-list, writes a numbered version and says whether the rundown has changed since the last one.
+**Edit.** The top bar has, from the left: the show menu (the rundown's name; open it to switch
+rundowns, rename one, or press **New from the show template** or **New blank rundown**), the **sport**
+new items start with, and a search ("standings football", "player card smith"; **Ctrl K** goes straight
+to it). At the right: the week of the data and how old it is (click it to check and fix the data) with a
+reload button, a small **Saved** pill (it says where when you hover it, and turns amber or red if a save
+is pending or failed), the settings gear, the **Edit / Live** switch, and **Publish**. Publish is where
+Clear is on the other screens; **Shift+Esc** still cuts everything from here. An amber dot on Publish means
+nothing has been published yet or the rundown has changed since. The arrow beside it opens what was last
+published, where it goes, and what just happened.
+
+On the left is the rundown. **+ Add a graphic**, at the bottom, opens the same list as the search. Each row
+has a small picture drawn by the real output page, a dot for its status (ready, warning, blocked; a
+warning or a block also says why in words), and three little bars on its left edge: **that is the
+handle**. Drag it with a mouse, a finger or a pen, or focus it and press the **up or down arrow key**, to
+move the row. On the right, above the large picture, are the choices that describe the graphic, each a
+dropdown: **Graphic** (change it into another kind; what you typed stays), **Sport** (when there is more
+than one), then what fits this graphic: **Stats from** (season, last game, or a chosen game) and
+**Players** (click a name to swap that player), or **Game**, **Team**, **Stat**. Then **Duplicate**,
+**Hide a piece**, **Delete**, **Undo** and **Redo**. Under the picture: chips for its status, how many stats it
+shows, whether its images are saved for offline use, and what layer it is. There is no form under the
+picture: every other change is made by pointing at the graphic (next). **Ctrl D** copies the selected
+item to the next place (a player card gets the next player on the team).
 
 **Change what a graphic shows by pointing at it.** On the large picture, every piece that can change
 is a button: click it, tap it, right-click it, or Tab to it and press Enter. On a touch screen the
 pieces are outlined and named all the time.
 
-- A **player** (a player card, either side of a head to head): **Swap player…** opens a list of that
-  team's roster by jersey number and position, a search for any player on any team, and **Another
-  team…**. A player the graphic could not draw (no stats) or would draw with a gap (no photo) is flagged
-  before you pick. Pointing at a name shows it on the picture without saving; choosing one saves it.
-  The same menu changes where the stats come from (the season, the last game, a chosen game) and
-  goes to Review to fix a photo or a number.
+The menu and the swap panel **float over the right side of the picture**, side by side (on a narrow
+tablet they stack under it). Escape or the small x closes them.
+
+- A **player** (a player card, either side of a head to head): the menu has **Season | Last game | Pick a
+  game** for the whole graphic, then **Swap player**, **Use my own photo…** (goes to Review) and **Copy
+  to the next item**. **Swap player** opens that team's roster by jersey number with a search for any
+  player and **Another team**. A player the graphic could not draw (no stats) or would draw with a gap (no
+  photo) is flagged before you pick. Pointing at a name shows it on the picture without saving; choosing
+  one saves it.
 - **Text** (a name, a headline, a quote): type in the menu.
 - A **team**, a **game**, a **sport**, how many **rows**, which stat: a choice in the menu.
 - An optional piece (the line score, the detail line): **Hide** or **Show**. **Hide a piece** in the bar
   above the picture does the same.
+- Text that has not been typed yet (an empty headline) takes no room on the picture, so there is a
+  button for it under the picture: **Add headline**. An item with no picture at all (a lower third with no
+  name) has buttons for every piece there instead.
 
-Building a lineup quickly: on a **player card**, **Duplicate, same team, next player** makes the next card
-down the roster, so five WKU cards never need the team picked twice. On a **head to head**, **Make the right
-player the same team** puts them on the left player's team (to compare teammates). **Swap player** buttons
-in the same bar do the swap without clicking the picture, which is also how you fix an item that is blocked and
-so has no picture.
+Building a lineup quickly: on a **player card**, **Copy to the next item** (or **Ctrl D**) makes the next
+card down the roster, so five WKU cards never need the team picked twice. On a **head to head**, **Make the
+right player the same team** (in the right player's menu) puts them on the left player's team, to compare
+teammates.
 
 **Live.** The rundown on the left, **Preview** (the item Enter will take next) beside **Program** (what
 is on air) in the middle, then the Take row (Take, Update on air, Bug, Guide), and below it one **Clear**

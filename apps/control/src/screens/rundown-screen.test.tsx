@@ -78,7 +78,9 @@ const type = (el: HTMLInputElement | HTMLTextAreaElement, value: string) =>
     el.dispatchEvent(new Event('input', { bubbles: true }));
   });
 const button = (label: string, within: ParentNode = mount) =>
-  [...within.querySelectorAll('button')].find((b) => b.textContent?.trim() === label)!;
+  [...within.querySelectorAll('button')].find(
+    (b) => b.textContent?.trim() === label || b.getAttribute('aria-label') === label,
+  )!;
 
 async function screen(isCached: ((url: string) => Promise<boolean>) | null = null) {
   const store = await openStore({ backend: memoryBackend(), machine: { id: 'pc', name: 'PC' } });
@@ -120,11 +122,9 @@ describe('the Rundown screen', () => {
     // One small picture per row, and the large one for the selected item.
     expect($$('[data-testid="thumb"]')).toHaveLength(items.length + 1);
     expect($('[data-testid="stage"] [data-testid="thumb"]')).toBeTruthy();
-    expect($('[data-testid="summary"]').textContent).toMatch(
-      /\d+ items?: \d+ ready, \d+ with warnings, \d+ blocked/,
-    );
+    expect($('[data-testid="summary"]').textContent).toMatch(/\d+ items? · \d+ ready/);
     // The text-only items at the ends are blocked until someone types, and say so.
-    expect(mount.textContent).toContain('Blocked: Type the text first.');
+    expect(mount.textContent).toContain('Type the text first.');
   });
 
   it('what could not be built this week is listed, with the reason', async () => {
@@ -206,7 +206,7 @@ describe('the Rundown screen', () => {
     expect($('.item').className).toContain('ready');
     // A ready item says nothing: only a warning or a block gets words.
     expect(mount.querySelector('.item .status')).toBeNull();
-    expect($('.stage-status').textContent).toContain('Ready');
+    expect($('[data-testid="stage-status"]').textContent).toContain('Ready');
     await click(button('Undo change'));
     expect(editor.items()[0]!.text['name'] ?? '').toBe('');
     expect($('.item').className).toContain('blocked');
@@ -241,15 +241,10 @@ describe('the Rundown screen', () => {
     await type($('input[aria-label="Add an item"]'), 'player card hale');
     await click($$('[data-testid="picker"] button')[0]!);
     await click($('[data-testid="slot-player"]'));
-    const sources = $<HTMLSelectElement>('[data-testid="menu-source"]');
-    expect([...sources.options].map((o) => o.textContent).slice(0, 2)).toEqual([
-      'The season',
-      'Most recent game',
-    ]);
-    await act(() => {
-      sources.value = 'last';
-      sources.dispatchEvent(new Event('change', { bubbles: true }));
-    });
+    // Season | Last game | Pick a game, and the games that player has are in the last list.
+    const games = $<HTMLSelectElement>('[data-testid="menu-source"]');
+    expect([...games.options].map((o) => o.textContent)[0]).toBe('Pick a game');
+    await click(button('Last game', $('[data-testid="piece-menu"]')));
     expect(editor.items()[0]!.params['which']).toBe('last');
   });
 
@@ -422,7 +417,7 @@ describe('pointing at the graphic', () => {
       '#24',
     ]);
     expect($('[data-testid="swap-wku-mbb-0012"]').textContent).toContain('G');
-    expect($('[data-testid="swap-wku-mbb-0012"]').textContent).toContain('On the graphic');
+    expect($('[data-testid="swap-wku-mbb-0012"]').textContent).toContain('Showing');
     await act(() => {
       const another = $<HTMLSelectElement>('[data-testid="swap-another-team"]');
       another.value = 'liberty';
@@ -438,8 +433,10 @@ describe('pointing at the graphic', () => {
     await click($('[data-testid="menu-swap"]'));
     await type($('[data-testid="swap-search"]'), 'teller');
     expect($$('[data-testid="roster"] .name').map((e) => e.textContent?.trim())).toEqual([
-      'Sam Teller · Liberty',
+      'Sam Teller',
     ]);
+    // Search crosses teams, so each result says whose player it is.
+    expect($('[data-testid="roster"] .who').textContent).toContain('Liberty');
   });
 
   it('flags a player who has a gap or would not draw, before they are picked', async () => {
@@ -470,7 +467,10 @@ describe('pointing at the graphic', () => {
 
   it('five WKU player cards without picking the team twice', async () => {
     const { editor } = await withItem(itemOf('player-card'));
-    const next = () => click($('[data-testid="duplicate-next"]'));
+    const next = async () => {
+      await click(slotButton('player'));
+      await click($('[data-testid="menu-copy"]'));
+    };
     await next();
     await next();
     const names = editor.items().map((i) => (i.params['player'] as { id?: string }).id ?? 'top');
@@ -491,15 +491,16 @@ describe('pointing at the graphic', () => {
   it('puts the right player of a Head to head on the left player’s team in one click', async () => {
     const { editor } = await withItem(itemOf('head-to-head'));
     // The right side moves to the left player's team.
-    await click($('[data-testid="right-same-team"]'));
+    await click(slotButton('right-player'));
+    await click($('[data-testid="menu-same-team"]'));
     const right = editor.items()[0]!.params['right'] as { player: { id: string } };
     expect(right.player.id).toMatch(/^wku-mbb-/);
     expect(button('Undo change')).toBeTruthy();
   });
 
-  it('swaps from a button too, so a blocked item with no picture can still be fixed', async () => {
+  it('swaps from the path bar too, so there is a button for every person', async () => {
     const { editor } = await withItem(itemOf('head-to-head'));
-    await click($('[data-testid="swap-left"]'));
+    await click($('[data-testid="crumb-person-left"]'));
     expect($('[data-testid="swap-panel"]').getAttribute('aria-label')).toBe('Swap the left player');
     await click($('[data-testid="swap-wku-mbb-0024"]'));
     expect((editor.items()[0]!.params['left'] as { player: unknown }).player).toEqual({
@@ -513,6 +514,58 @@ describe('pointing at the graphic', () => {
     await click($('[data-testid="menu-hide-line"]'));
     expect(editor.items()[0]!.hidden).toEqual(['lineScore']);
     expect($('[data-testid="hide-menu"]').textContent).toContain('Show the line score');
+  });
+
+  it('the Graphic crumb makes the item another kind of graphic, and Undo goes back', async () => {
+    const { editor } = await withItem(itemOf('standings'));
+    await act(() => {
+      const select = $<HTMLSelectElement>('[data-testid="crumb-graphic"]');
+      select.value = 'corner-bug';
+      select.dispatchEvent(new Event('change', { bubbles: true }));
+    });
+    expect(editor.items()[0]!.template).toBe('corner-bug');
+    expect($('[data-testid="pathbar"]').textContent).toContain('About');
+    await click(button('Undo change graphic'));
+    expect(editor.items()[0]!.template).toBe('standings');
+  });
+
+  it('the Stats from crumb changes where the numbers come from', async () => {
+    const { editor } = await withItem(itemOf('player-card'));
+    await act(() => {
+      const select = $<HTMLSelectElement>('[data-testid="crumb-stats-from"]');
+      select.value = 'last';
+      select.dispatchEvent(new Event('change', { bubbles: true }));
+    });
+    expect(editor.items()[0]!.params['which']).toBe('last');
+  });
+
+  it('Ctrl D copies to the next item, but not while typing in a box', async () => {
+    const { editor } = await withItem(itemOf('player-card'));
+    const press = (target: EventTarget = window) =>
+      act(() => {
+        target.dispatchEvent(
+          new KeyboardEvent('keydown', {
+            key: 'd',
+            ctrlKey: true,
+            cancelable: true,
+            bubbles: true,
+          }),
+        );
+      });
+    await press();
+    expect(editor.items()).toHaveLength(2);
+    // The copy is the next teammate, not the same player twice.
+    expect(editor.items()[1]!.params['player']).not.toEqual(editor.items()[0]!.params['player']);
+    const box = $('input[aria-label="Add an item"]');
+    await press(box);
+    expect(editor.items()).toHaveLength(2);
+  });
+
+  it('shows what is on the picture as chips under it', async () => {
+    await withItem(itemOf('player-card'));
+    expect($('[data-testid="stage-status"]').textContent).toContain('Ready');
+    expect($('.stage-foot').textContent).toMatch(/\d+ stats/);
+    expect($('.stage-foot .hint').textContent).toContain('Click or tap any part');
   });
 
   it('closes the menu when another item is chosen', async () => {

@@ -110,3 +110,24 @@ PW_CHROMIUM=/opt/pw-browsers/chromium CI= npx playwright test --project=site --t
   focus it and use the arrow keys. Duplicate and Delete stay.
 - Tests: the unit and browser tests that typed into the old form now use the pieces menu; new checks
   for the arrow keys on the grip, and the grip and sport dropdown are 44 px on a touch screen.
+
+## Third pass against the mockup (after comparing the live site to it, line by line)
+
+The mockup was rendered and set beside a screenshot of the live site. Changes made:
+
+- **One control size.** 36 px for a mouse, 44 px for a touch screen (the mockup's size; the 44 px
+  everywhere of the first pass made the bar heavy). Outlined buttons with chevrons for the show menu and
+  the sport, a search with a magnifier and a Ctrl K badge, the data as plain text with a reload button.
+- **Clear is not on Edit.** Publish is in its place (Shift+Esc still works). The save pill is small
+  ("Saved", where in its tooltip, shown in full only on very wide screens).
+- **List**: one-line header ("9 items · 8 ready · 1 blocked"), titles clamp to two lines, 96 by 54
+  pictures, a quieter grip, only the Add button and its hint at the foot.
+- **Path bar**: Graphic › Sport › Stats from › Players, each a dropdown or a button; icon buttons; the words
+  drop away under about 1500 px. **Graphic** changes the kind in place (`editor.retemplate`, one undo
+  step). Delete stays (a trash button).
+- **Under the picture**: chip pills and the right-hand hint. The Swap player and Duplicate buttons that were
+  there are gone; they are in the piece menu ("Swap player", "Copy to the next item", Ctrl D).
+- **Menu and swap panel float over the picture**, side by side, styled like the mockup: the menu has
+  Season | Last game | Pick a game on top; the roster is flat rows with outlined flags.
+- Not built: "Show the player for ..." as its own row (the segmented control covers it), and "Hide the
+  photo" (no template can hide its photo). The Live screen has not been compared to the mockup yet.

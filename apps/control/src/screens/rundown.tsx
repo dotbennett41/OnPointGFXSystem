@@ -7,19 +7,23 @@ import type { Editor } from '../rundown/editor.ts';
 import type { RundownEnv } from '../rundown/env.ts';
 import { KINDS } from '../rundown/kinds.ts';
 import { pickerOptions } from '../rundown/picker.ts';
-import { pieceMenu, type Patch } from '../rundown/pieces.ts';
+import { contextCrumbs, pieceMenu, type Patch } from '../rundown/pieces.ts';
 import { slotsOf } from '@extra-point/templates/src/slots.ts';
 import { resolveItem, summarize, type ResolvedItem } from '../rundown/resolve.ts';
-import {
-  nextOnTeam,
-  playerSides,
-  sameTeamAsLeft,
-  withPlayer,
-  type Side,
-} from '../rundown/roster.ts';
+import { nextOnTeam, withPlayer, type Side } from '../rundown/roster.ts';
 import { seedRundown, type ShowTemplate } from '../rundown/show-template.ts';
 import type { Store } from '../state/index.ts';
 import { useStoreDoc } from './hooks.ts';
+import {
+  ChevronRight,
+  CopyIcon,
+  EyeOffIcon,
+  PlusIcon,
+  RedoIcon,
+  SearchIcon,
+  TrashIcon,
+  UndoIcon,
+} from './icons.tsx';
 import { PublishPanel, type PublishPanelProps } from './publish.tsx';
 import { PieceMenuView, SlotLayer, SwapPanel } from './stage-pieces.tsx';
 import { Thumb, type SlotRect } from './thumb.tsx';
@@ -40,6 +44,8 @@ export interface RundownProps {
   onReview?: () => void;
   /** The top bar's slot for the show menu, sport and search. Absent: they are drawn at the top of this screen. */
   barSlot?: HTMLElement | null;
+  /** The top bar's slot at the right (where Clear is on the other screens): Publish goes here. */
+  barRight?: HTMLElement | null;
   /** Whether a URL is in this browser's offline cache. Null when the browser has no cache. */
   isCached: ((url: string) => Promise<boolean>) | null;
   /** Publish: where episodes go and what they are stamped with. */
@@ -137,22 +143,27 @@ export function RundownScreen(props: RundownProps) {
   const change = (patch: Patch, options?: { coalesce?: boolean }) => {
     if (selectedItem) editor.update(selectedItem.id, patch, options);
   };
-  // Fast duplicates: five players of one team without picking the team five times.
+  // "Copy to the next item": for a player card, the next player on the same team, so five players of
+  // one team take five presses and no picking; for anything else, a plain copy.
   const nextPlayer =
     selectedItem && selectedItem.template === 'player-card'
       ? nextOnTeam(selectedItem, null, env)
       : null;
-  const mateForRight =
-    selectedItem && selectedItem.template === 'head-to-head'
-      ? sameTeamAsLeft(selectedItem, env)
-      : null;
+  const copyNext = () => {
+    if (!selectedItem) return;
+    const copy = editor.duplicate(
+      selectedItem.id,
+      nextPlayer ? { params: withPlayer(selectedItem, null, nextPlayer).params } : undefined,
+    );
+    if (copy) setSelected(copy);
+  };
   // Pieces you cannot point at: with no picture, every one; with a picture, the text still empty
   // (an empty headline takes no room on the picture, so there is nothing to click).
   const fixSlots = selectedItem
     ? slotsOf(selectedItem.template).filter((slot) =>
         shown?.graphic
           ? slot.kind === 'text' && slot.field && !(selectedItem.text[slot.field] ?? '').trim()
-          : slot.kind !== 'player' && slot.kind !== 'piece',
+          : slot.kind !== 'piece',
       )
     : [];
   const hideChoices = selectedItem
@@ -170,11 +181,19 @@ export function RundownScreen(props: RundownProps) {
 
   // Ctrl K (or Cmd K) goes straight to "Add a graphic", from anywhere on this screen.
   const adder = useRef<HTMLInputElement>(null);
+  const copyRef = useRef(copyNext);
+  copyRef.current = copyNext;
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => {
       if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'k') {
         event.preventDefault();
         adder.current?.focus();
+      }
+      // Ctrl D copies to the next item, unless the cursor is in a box where typing is going on.
+      const typing = (event.target as HTMLElement | null)?.closest?.('input, textarea, select');
+      if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'd' && !typing) {
+        event.preventDefault();
+        copyRef.current();
       }
     };
     addEventListener('keydown', onKey);
@@ -183,6 +202,7 @@ export function RundownScreen(props: RundownProps) {
 
   const sportChoices = Object.entries(env.sports) as [Sport, { label: string }][];
   const barSlot = props.barSlot ?? null;
+  const barRight = props.barRight ?? null;
 
   const addOption = (o: (typeof options)[number]) => {
     const item = o.make(props.newId);
@@ -215,7 +235,10 @@ export function RundownScreen(props: RundownProps) {
   const bar = (
     <>
       <details class="menu show-menu" ref={showMenu} open={!active || undefined}>
-        <summary data-testid="show-menu">{active ? active.name : 'Choose a show'}</summary>
+        <summary data-testid="show-menu">
+          <span class="label">{active ? active.name : 'Choose a show'}</span>
+          <span class="caret" aria-hidden="true" />
+        </summary>
         <div class="menu-body">
           <label class="field">
             Rundown
@@ -270,7 +293,7 @@ export function RundownScreen(props: RundownProps) {
         </div>
       </details>
       <select
-        class="sport-pick"
+        class="pick sport-pick"
         value={sport}
         aria-label="Sport for new items"
         title="Which sport the search offers"
@@ -284,26 +307,70 @@ export function RundownScreen(props: RundownProps) {
         ))}
       </select>
       <div class="bar-search">
+        <SearchIcon />
         <input
           ref={adder}
           type="search"
           class="search"
-          placeholder="Search graphics"
-          title="Search graphics (Ctrl K)"
+          placeholder="Find a team, player or game"
+          title="Find a graphic to add (Ctrl K)"
           aria-label="Add an item"
           aria-keyshortcuts="Control+K"
           disabled={!active}
           value={adding}
           onInput={(e) => setAdding((e.target as HTMLInputElement).value)}
         />
+        <kbd aria-hidden="true">Ctrl K</kbd>
         {active && hitsList('picker')}
       </div>
     </>
   );
 
+  // The path bar: Graphic, then what the graphic is about, each a dropdown.
+  const kind = selectedItem ? KINDS[selectedItem.template] : undefined;
+  const crumbs = selectedItem && current ? contextCrumbs(selectedItem, env, current.title) : [];
+  const defaultSport = (Object.keys(env.sports)[0] ?? null) as Sport | null;
+  const switchKind = (template: string) => {
+    if (!selectedItem) return;
+    const to = KINDS[template];
+    if (!to || template === selectedItem.template) return;
+    const nextSport = to.needsSport ? (selectedItem.sport ?? defaultSport) : null;
+    editor.retemplate(selectedItem.id, {
+      template,
+      sport: nextSport,
+      params: to.defaults(env, nextSport),
+    });
+  };
+  // Only worth a dropdown of its own when there is more than one sport, and the table is not one.
+  const sportCrumb =
+    selectedItem &&
+    kind?.needsSport &&
+    sportChoices.length > 1 &&
+    !crumbs.some((c) => c.id === 'sport');
+  const stageData = shown?.graphic?.data as { rows?: unknown[]; stats?: unknown[] } | undefined;
+  const statsChip = stageData?.rows
+    ? `${stageData.rows.length} stats both players have`
+    : stageData?.stats
+      ? `${stageData.stats.length} stats`
+      : null;
+  const hint = swap
+    ? 'Swap a player and the photo and stats follow.'
+    : 'Click or tap any part of the graphic to change it.';
+
   return (
     <section class="rundown workspace" data-testid="rundown">
       {barSlot ? createPortal(bar, barSlot) : <div class="rundown-bar">{bar}</div>}
+      {active &&
+        (barRight ? (
+          createPortal(
+            <PublishPanel {...props.publish} store={store} blocked={counts.blocked} />,
+            barRight,
+          )
+        ) : (
+          <div class="rundown-bar">
+            <PublishPanel {...props.publish} store={store} blocked={counts.blocked} />
+          </div>
+        ))}
 
       {left.length > 0 && (
         <p class="banner warn" data-testid="left-out">
@@ -331,10 +398,20 @@ export function RundownScreen(props: RundownProps) {
             <strong>Rundown</strong>
             {active && (
               <span class="summary" data-testid="summary">
-                {items.length} item{items.length === 1 ? '' : 's'}:{' '}
-                <span class="ready">{counts.ready} ready</span>,{' '}
-                <span class="warning">{counts.warning} with warnings</span>,{' '}
-                <span class="blocked">{counts.blocked} blocked</span>
+                {items.length} item{items.length === 1 ? '' : 's'} ·{' '}
+                <span class="ready">{counts.ready} ready</span>
+                {counts.warning > 0 && (
+                  <>
+                    {' '}
+                    · <span class="warning">{counts.warning} with warnings</span>
+                  </>
+                )}
+                {counts.blocked > 0 && (
+                  <>
+                    {' '}
+                    · <span class="blocked">{counts.blocked} blocked</span>
+                  </>
+                )}
               </span>
             )}
           </div>
@@ -398,14 +475,17 @@ export function RundownScreen(props: RundownProps) {
                     <span class="bars" aria-hidden="true" />
                   </button>
                   <span class="num">{index + 1}</span>
-                  <Thumb src={props.thumbSrc} graphic={r.graphic} layer={r.layer} width={112} />
+                  <Thumb src={props.thumbSrc} graphic={r.graphic} layer={r.layer} width={96} />
                   <div class="what">
                     <div class="title">{r.title}</div>
-                    <div class="muted kind">{KINDS[item.template]?.label ?? item.template}</div>
-                    {r.status !== 'ready' && (
-                      <div class={`status ${r.status}`}>
-                        {STATUS_TEXT[r.status]}
-                        {r.reasons.length > 0 && `: ${r.reasons.map((x) => x.text).join('; ')}`}
+                    <div class={`muted kind${r.status === 'blocked' ? ' blocked' : ''}`}>
+                      {r.status === 'blocked' && r.reasons[0]
+                        ? r.reasons[0].text
+                        : (KINDS[item.template]?.label ?? item.template)}
+                    </div>
+                    {r.status === 'warning' && (
+                      <div class="status warning">
+                        {STATUS_TEXT[r.status]}: {r.reasons.map((x) => x.text).join('; ')}
                       </div>
                     )}
                     {c && c.total > 0 && c.missing.length > 0 && (
@@ -429,7 +509,7 @@ export function RundownScreen(props: RundownProps) {
                 disabled={!active}
                 onClick={() => setAddOpen(!addOpen)}
               >
-                <span aria-hidden="true">+</span> Add a graphic
+                <PlusIcon /> Add a graphic
               </button>
               {addOpen && active && (
                 <div class="add-pop" data-testid="add-pop">
@@ -449,7 +529,6 @@ export function RundownScreen(props: RundownProps) {
             <p class="muted hint">
               Enter takes the next one on the Live tab. Drag a row to move it.
             </p>
-            {active && <PublishPanel {...props.publish} store={store} blocked={counts.blocked} />}
           </div>
         </aside>
 
@@ -457,22 +536,33 @@ export function RundownScreen(props: RundownProps) {
           <div class="pathbar" data-testid="pathbar">
             {selectedItem && current ? (
               <>
-                <span class="crumb">
+                <label class="crumb">
                   <small>Graphic</small>
-                  {KINDS[selectedItem.template]?.label ?? selectedItem.template}
-                </span>
-                {selectedItem.sport && (
-                  <span class="crumb">
-                    <small>Sport</small>
-                    {KINDS[selectedItem.template]?.needsSport ? (
+                  <select
+                    aria-label="Graphic"
+                    data-testid="crumb-graphic"
+                    value={selectedItem.template}
+                    onChange={(e) => switchKind((e.target as HTMLSelectElement).value)}
+                  >
+                    {Object.values(KINDS).map((k) => (
+                      <option value={k.template} key={k.template}>
+                        {k.label}
+                      </option>
+                    ))}
+                  </select>
+                </label>
+                {sportCrumb && selectedItem.sport && (
+                  <>
+                    <ChevronRight />
+                    <label class="crumb">
+                      <small>Sport</small>
                       <select
                         aria-label="Sport of this graphic"
                         value={selectedItem.sport}
                         onChange={(e) => {
                           const next = (e.target as HTMLSelectElement).value as Sport;
                           // A new sport means a different game, player and stat list: start from its defaults.
-                          const kind = KINDS[selectedItem.template]!;
-                          change({ sport: next, params: kind.defaults(env, next) });
+                          change({ sport: next, params: kind!.defaults(env, next) });
                         }}
                       >
                         {sportChoices.map(([key, info]) => (
@@ -481,15 +571,61 @@ export function RundownScreen(props: RundownProps) {
                           </option>
                         ))}
                       </select>
-                    ) : (
-                      (env.sports[selectedItem.sport]?.label ?? selectedItem.sport)
-                    )}
-                  </span>
+                    </label>
+                  </>
                 )}
-                <span class="crumb about">
-                  <small>About</small>
-                  {current.title}
-                </span>
+                {crumbs.map((crumb) => (
+                  <>
+                    <ChevronRight />
+                    {crumb.options ? (
+                      <label class="crumb" key={crumb.id}>
+                        <small>{crumb.label}</small>
+                        <select
+                          aria-label={crumb.label}
+                          data-testid={`crumb-${crumb.id}`}
+                          value={crumb.current}
+                          onChange={(e) =>
+                            change(crumb.apply!((e.target as HTMLSelectElement).value))
+                          }
+                        >
+                          {crumb.options.map((o) => (
+                            <option value={o.value} key={o.value}>
+                              {o.label}
+                            </option>
+                          ))}
+                        </select>
+                      </label>
+                    ) : crumb.people ? (
+                      <span class="crumb" key={crumb.id}>
+                        <small>{crumb.label}</small>
+                        <span class="people">
+                          {crumb.people.map((person, i) => (
+                            <>
+                              {i > 0 && <span class="vs"> vs </span>}
+                              <button
+                                type="button"
+                                class="person"
+                                data-testid={`crumb-person-${person.side ?? 'player'}`}
+                                aria-label={`Change ${person.side ? `the ${person.side} player` : 'the player'}: ${person.name}`}
+                                onClick={() => {
+                                  setMenuSlot(null);
+                                  setSwap({ side: person.side, slotId: person.slotId });
+                                }}
+                              >
+                                {person.name}
+                              </button>
+                            </>
+                          ))}
+                        </span>
+                      </span>
+                    ) : (
+                      <span class="crumb about" key={crumb.id}>
+                        <small>{crumb.label}</small>
+                        <span class="val">{crumb.value}</span>
+                      </span>
+                    )}
+                  </>
+                ))}
               </>
             ) : (
               <span class="muted">Add a graphic to start.</span>
@@ -499,16 +635,21 @@ export function RundownScreen(props: RundownProps) {
               <>
                 <button
                   type="button"
+                  class="ghost"
+                  aria-label="Duplicate"
+                  title="Duplicate"
                   onClick={() => {
                     const copy = editor.duplicate(selectedItem.id);
                     if (copy) setSelected(copy);
                   }}
                 >
-                  Duplicate
+                  <CopyIcon /> <span class="t">Duplicate</span>
                 </button>
                 {hideChoices.some(Boolean) && (
                   <details class="menu hide-menu" data-testid="hide-menu">
-                    <summary>Hide a piece</summary>
+                    <summary class="ghost" aria-label="Hide a piece" title="Hide a piece">
+                      <EyeOffIcon /> <span class="t">Hide a piece</span>
+                    </summary>
                     <div class="menu-body">
                       {hideChoices.map((entry) =>
                         entry && entry.type === 'action' ? (
@@ -526,166 +667,134 @@ export function RundownScreen(props: RundownProps) {
                 )}
                 <button
                   type="button"
+                  class="ghost"
+                  aria-label="Delete"
+                  title="Delete"
                   onClick={() => {
                     editor.remove(selectedItem.id);
                     setSelected(null);
                   }}
                 >
-                  Delete
+                  <TrashIcon /> <span class="t">Delete</span>
                 </button>
               </>
             )}
             <button
               type="button"
+              class="ghost icon"
+              aria-label={`Undo ${editor.undoLabel() ?? 'change'}`}
+              title={`Undo ${editor.undoLabel() ?? 'change'}`}
               disabled={editor.undoLabel() === null}
               onClick={() => editor.undo()}
             >
-              Undo{editor.undoLabel() ? ` ${editor.undoLabel()}` : ' change'}
+              <UndoIcon />
             </button>
             <button
               type="button"
+              class="ghost icon"
+              aria-label={`Redo${editor.redoLabel() ? ` ${editor.redoLabel()}` : ''}`}
+              title={`Redo${editor.redoLabel() ? ` ${editor.redoLabel()}` : ''}`}
               disabled={editor.redoLabel() === null}
               onClick={() => editor.redo()}
             >
-              Redo{editor.redoLabel() ? ` ${editor.redoLabel()}` : ''}
+              <RedoIcon />
             </button>
           </div>
 
           {selectedItem && current && (
-            <>
-              <div class="stage-row">
-                <div class="stage-main">
-                  <div class="stage-frame" data-testid="stage">
-                    <Thumb
-                      src={props.thumbSrc}
-                      graphic={shown?.graphic ?? null}
-                      layer={shown?.layer ?? null}
-                      width={1080}
-                      onSlots={setSlots}
-                    />
-                    <SlotLayer
-                      item={selectedItem}
-                      slots={slots}
-                      openId={menuSlot ?? swap?.slotId ?? null}
-                      onOpen={(slotId) => {
-                        setSwap(null);
-                        setPreviewPlayer(null);
-                        setMenuSlot(slotId);
-                      }}
-                    />
-                  </div>
-                  <p class="stage-status">
-                    <span class={`status ${current.status}`}>
-                      {STATUS_TEXT[current.status]}
-                      {current.reasons.length > 0 &&
-                        `: ${current.reasons.map((x) => x.text).join('; ')}`}
-                    </span>
-                    {currentCache &&
-                      currentCache.total > 0 &&
-                      currentCache.missing.length === 0 && (
-                        <span class="cache ok">Images saved for offline</span>
-                      )}
-                    {current.layer && <span class="muted">{LAYER_TEXT[current.layer]}</span>}
-                  </p>
-                  <div class="quick-actions">
-                    {/* The same panel as clicking a player on the picture, for when there is no picture
-                    to click (the item is blocked) and for anyone who prefers a button. */}
-                    {playerSides(selectedItem).map((side) => (
-                      <button
-                        type="button"
-                        key={side ?? 'player'}
-                        data-testid={`swap-${side ?? 'player'}`}
-                        onClick={() => {
-                          setMenuSlot(null);
-                          setSwap({ side, slotId: side ? `${side}-player` : 'player' });
-                        }}
-                      >
-                        {side ? `Swap ${side} player` : 'Swap player'}
-                      </button>
-                    ))}
-                    {selectedItem.template === 'player-card' && (
-                      <button
-                        type="button"
-                        data-testid="duplicate-next"
-                        disabled={nextPlayer === null}
-                        title="A copy of this card for the next player on the same team"
-                        onClick={() => {
-                          if (!nextPlayer) return;
-                          const copy = editor.duplicate(selectedItem.id, {
-                            params: withPlayer(selectedItem, null, nextPlayer).params,
-                          });
-                          if (copy) setSelected(copy);
-                        }}
-                      >
-                        Duplicate, same team, next player
-                      </button>
-                    )}
-                    {selectedItem.template === 'head-to-head' && (
-                      <button
-                        type="button"
-                        data-testid="right-same-team"
-                        disabled={mateForRight === null}
-                        title="Put the right player on the left player’s team"
-                        onClick={() => {
-                          if (mateForRight)
-                            change({
-                              params: withPlayer(selectedItem, 'right', mateForRight).params,
-                            });
-                        }}
-                      >
-                        Make the right player the same team
-                      </button>
-                    )}
-                  </div>
-                  {fixSlots.length > 0 && (
-                    <div class="fix-pieces" data-testid="fix-pieces">
-                      <span class="muted">
-                        {shown?.graphic
-                          ? 'Nothing typed yet:'
-                          : 'There is no picture yet. Fill in:'}
-                      </span>
-                      {fixSlots.map((slot) => (
-                        <button
-                          type="button"
-                          key={slot.id}
-                          data-testid={`fix-${slot.id}`}
-                          onClick={() => {
-                            setSwap(null);
-                            setMenuSlot(slot.id);
-                          }}
-                        >
-                          {shown?.graphic ? `Add ${slot.label.toLowerCase()}` : slot.label}
-                        </button>
-                      ))}
-                    </div>
-                  )}
-                </div>
-                {menuSlot && !swap && (
-                  <PieceMenuView
-                    item={selectedItem}
-                    slotId={menuSlot}
-                    env={env}
-                    onChange={change}
-                    onSwap={(side) => setSwap({ side, slotId: menuSlot })}
-                    onReview={props.onReview ?? null}
-                    onClose={closePieces}
+            <div class="stage-body">
+              <div class="stage-wrap">
+                <div class="stage-frame" data-testid="stage">
+                  <Thumb
+                    src={props.thumbSrc}
+                    graphic={shown?.graphic ?? null}
+                    layer={shown?.layer ?? null}
+                    width={1080}
+                    onSlots={setSlots}
                   />
-                )}
-                {swap && (
-                  <SwapPanel
+                  <SlotLayer
                     item={selectedItem}
-                    side={swap.side}
-                    env={env}
-                    onPick={(playerId) => {
-                      change({ params: withPlayer(selectedItem, swap.side, playerId).params });
-                      closePieces();
+                    slots={slots}
+                    openId={menuSlot ?? swap?.slotId ?? null}
+                    onOpen={(slotId) => {
+                      setSwap(null);
+                      setPreviewPlayer(null);
+                      setMenuSlot(slotId);
                     }}
-                    onPreview={setPreviewPlayer}
-                    onClose={closePieces}
                   />
+                </div>
+                {/* The menu and the swap panel float over the right side of the picture, side by side. */}
+                {(menuSlot || swap) && (
+                  <div class="floaters">
+                    {(menuSlot || swap) && (
+                      <PieceMenuView
+                        item={selectedItem}
+                        slotId={menuSlot ?? swap!.slotId}
+                        env={env}
+                        onChange={change}
+                        onSwap={(side) => setSwap({ side, slotId: menuSlot ?? swap!.slotId })}
+                        onReview={props.onReview ?? null}
+                        onCopy={copyNext}
+                        onClose={closePieces}
+                      />
+                    )}
+                    {swap && (
+                      <SwapPanel
+                        item={selectedItem}
+                        side={swap.side}
+                        env={env}
+                        onPick={(playerId) => {
+                          change({
+                            params: withPlayer(selectedItem, swap.side, playerId).params,
+                          });
+                          closePieces();
+                        }}
+                        onPreview={setPreviewPlayer}
+                        onClose={closePieces}
+                      />
+                    )}
+                  </div>
                 )}
               </div>
-            </>
+              <div class="stage-foot">
+                <span
+                  class={`chip status ${current.status}`}
+                  data-testid="stage-status"
+                  title={current.reasons.map((x) => x.text).join('; ')}
+                >
+                  {STATUS_TEXT[current.status]}
+                  {current.reasons.length > 0 &&
+                    `: ${current.reasons.map((x) => x.text).join('; ')}`}
+                </span>
+                {statsChip && <span class="chip">{statsChip}</span>}
+                {currentCache && currentCache.total > 0 && currentCache.missing.length === 0 && (
+                  <span class="chip ok">Images saved for offline</span>
+                )}
+                {current.layer && <span class="chip">{LAYER_TEXT[current.layer]}</span>}
+                <span class="grow" />
+                <span class="hint">{hint}</span>
+              </div>
+              {fixSlots.length > 0 && (
+                <div class="fix-pieces" data-testid="fix-pieces">
+                  <span class="muted">
+                    {shown?.graphic ? 'Nothing typed yet:' : 'There is no picture yet. Fill in:'}
+                  </span>
+                  {fixSlots.map((slot) => (
+                    <button
+                      type="button"
+                      key={slot.id}
+                      data-testid={`fix-${slot.id}`}
+                      onClick={() => {
+                        setSwap(null);
+                        setMenuSlot(slot.id);
+                      }}
+                    >
+                      {shown?.graphic ? `Add ${slot.label.toLowerCase()}` : slot.label}
+                    </button>
+                  ))}
+                </div>
+              )}
+            </div>
           )}
         </div>
       </div>

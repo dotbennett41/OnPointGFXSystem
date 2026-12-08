@@ -404,6 +404,19 @@ describe('the rundown editor', () => {
     expect(store.status().error).toBeNull();
   });
 
+  it('makes an item another kind of graphic in place, and one undo puts it back', async () => {
+    const { editor } = await setup();
+    const before = editor.items().map((i) => i.template);
+    expect(editor.retemplate('b', { template: 'corner-bug', sport: null, params: {} })).toBe(true);
+    expect(editor.items().map((i) => i.id)).toEqual(['a', 'b', 'c']);
+    expect(editor.items()[1]!.template).toBe('corner-bug');
+    // What was typed stays; what was hidden does not.
+    expect(editor.items()[1]!.text['name']).toBe('B');
+    expect(editor.undoLabel()).toBe('change graphic');
+    editor.undo();
+    expect(editor.items().map((i) => i.template)).toEqual(before);
+  });
+
   it('with no active rundown, edits do nothing', async () => {
     const store = await openStore({ backend: memoryBackend(), machine: { id: 'p', name: 'P' } });
     const editor = createEditor(store, { newId: () => 'x' });

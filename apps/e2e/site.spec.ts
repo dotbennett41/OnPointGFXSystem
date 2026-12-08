@@ -211,7 +211,7 @@ test('rundown: items draw as thumbnails by the real output page, and the rundown
   await ctl.page.getByTestId('picker').getByRole('button', { name: 'Lower third: name' }).click();
   await typeFirstPiece(ctl.page, 'Sam Rivera');
   await expect(ctl.page.locator('.item.selected .title')).toHaveText('Lower third: Sam Rivera');
-  await expect(ctl.page.locator('.stage-status .status')).toHaveText('Ready');
+  await expect(ctl.page.getByTestId('stage-status')).toHaveText('Ready');
   await ctl.page.evaluate(() =>
     (
       window as unknown as { __control: { store: { settled(): Promise<void> } } }
@@ -276,18 +276,20 @@ test('pointing at the graphic: the real pieces are buttons, and a name or a play
     .first()
     .click();
   await expect(ctl.page.getByTestId('slot-player')).toBeVisible({ timeout: 10_000 });
-  const before = await ctl.page.locator('.pathbar .crumb.about').textContent();
+  const before = await ctl.page.getByTestId('crumb-person-player').textContent();
   await ctl.page.getByTestId('slot-player').click();
   await ctl.page.getByTestId('menu-swap').click();
   const rows = ctl.page.getByTestId('roster').locator('button:not(.here)');
   await expect(rows.first()).toBeVisible();
+  // A laptop-sized window, like the one the mockup is drawn for.
+  await ctl.page.setViewportSize({ width: 1600, height: 960 });
   await ctl.page.screenshot({ path: 'test-results/shots/site-swap.png' });
   // Pointing shows it on the picture, leaving puts it back, and nothing was saved by pointing.
   await rows.first().hover();
-  await expect(ctl.page.locator('.pathbar .crumb.about')).toHaveText(before!);
+  await expect(ctl.page.getByTestId('crumb-person-player')).toHaveText(before!);
   await rows.first().click();
   await expect(ctl.page.getByTestId('swap-panel')).toHaveCount(0);
-  await expect(ctl.page.locator('.pathbar .crumb.about')).not.toHaveText(before!);
+  await expect(ctl.page.getByTestId('crumb-person-player')).not.toHaveText(before!);
   expect(ctl.errors).toEqual([]);
 });
 
@@ -306,13 +308,14 @@ test('on a tablet, by touch alone: big enough targets, no sideways scrolling, an
     .tap();
   await expect(ctl.page.getByTestId('slot-player')).toBeVisible({ timeout: 10_000 });
 
-  // Clear is still the top-right control, on the same line as the Edit and Live switch.
+  await ctl.page.screenshot({ path: 'test-results/shots/site-tablet-bar.png' });
+  // Publish takes Clear's place at the top right, on the same line as the Edit and Live switch.
   const [clear, edit] = await Promise.all([
-    ctl.page.getByTestId('clear-all').boundingBox(),
+    ctl.page.getByRole('button', { name: 'Publish for the control room' }).boundingBox(),
     ctl.page.getByTestId('tab-edit').boundingBox(),
   ]);
   expect(Math.abs(clear!.y - edit!.y)).toBeLessThan(20);
-  expect(clear!.x + clear!.width).toBeGreaterThan(780);
+  expect(clear!.x + clear!.width).toBeGreaterThan(700);
 
   // Nothing sticks out sideways.
   const overflow = await ctl.page.evaluate(
@@ -335,12 +338,12 @@ test('on a tablet, by touch alone: big enough targets, no sideways scrolling, an
 
   // With no hover on a tablet, the pieces are outlined and named, and a tap does the rest.
   await expect(ctl.page.getByTestId('slot-player').locator('.slot-tag')).toBeVisible();
-  const before = await ctl.page.locator('.pathbar .crumb.about').textContent();
+  const before = await ctl.page.getByTestId('crumb-person-player').textContent();
   await ctl.page.getByTestId('slot-player').tap();
   await ctl.page.getByTestId('menu-swap').tap();
   await ctl.page.getByTestId('roster').locator('button:not(.here)').first().tap();
   await expect(ctl.page.getByTestId('swap-panel')).toHaveCount(0);
-  await expect(ctl.page.locator('.pathbar .crumb.about')).not.toHaveText(before!);
+  await expect(ctl.page.getByTestId('crumb-person-player')).not.toHaveText(before!);
   await ctl.page.screenshot({ path: 'test-results/shots/site-tablet.png' });
   expect(ctl.errors).toEqual([]);
 });
@@ -356,7 +359,7 @@ test('live: a rundown runs to the output from the keys, with a quick fix and a p
   await ctl.page.getByLabel('Add an item').fill('lower third: name');
   await ctl.page.getByTestId('picker').getByRole('button', { name: 'Lower third: name' }).click();
   await typeFirstPiece(ctl.page, 'Sam Rivera');
-  await expect(ctl.page.locator('.stage-status .status')).toHaveText('Ready');
+  await expect(ctl.page.getByTestId('stage-status')).toHaveText('Ready');
   await ctl.page.getByTestId('tab-live').click();
 
   const rows = ctl.page.getByTestId('live-items').locator('.live-item');

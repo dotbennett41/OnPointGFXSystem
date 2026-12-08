@@ -43,7 +43,9 @@ export type PieceEntry =
   /** A one-step change: hide this piece, put the right player on the left player's team. */
   | { type: 'action'; id: string; label: string; apply(): Patch }
   /** Goes to Review, where a photo or a number is fixed. */
-  | { type: 'review'; id: string; label: string };
+  | { type: 'review'; id: string; label: string }
+  /** A copy of the item just after it (for a player card, with the next player on the team). */
+  | { type: 'copy'; id: string; label: string; shortcut: string };
 
 export interface PieceMenu {
   slot: SlotDef;
@@ -214,12 +216,12 @@ export function pieceMenu(item: RundownItem, slotId: string, env: RundownEnv): P
   switch (slot.kind) {
     case 'player': {
       const side = slot.side ?? null;
-      entries.push({ type: 'swap', id: 'swap', label: 'Swap player…', side });
+      entries.push({ type: 'swap', id: 'swap', label: 'Swap player', side });
       if (side === 'right' && sameTeamAsLeft(item, env))
         entries.push({
           type: 'action',
           id: 'same-team',
-          label: 'Same team as the left player',
+          label: 'Make the right player the same team',
           apply: () => {
             const mate = sameTeamAsLeft(item, env);
             return mate
@@ -230,7 +232,13 @@ export function pieceMenu(item: RundownItem, slotId: string, env: RundownEnv): P
           },
         });
       add(sourceEntry(item, side, env, 'Stats from'));
-      entries.push({ type: 'review', id: 'review', label: 'Fix a photo or number in Review' });
+      entries.push({ type: 'review', id: 'review', label: 'Use my own photo…' });
+      entries.push({
+        type: 'copy',
+        id: 'copy',
+        label: 'Copy to the next item',
+        shortcut: 'Ctrl D',
+      });
       break;
     }
     case 'team':
@@ -299,4 +307,104 @@ export function pieceMenu(item: RundownItem, slotId: string, env: RundownEnv): P
       break;
   }
   return { slot, title: slot.label, entries };
+}
+
+// ---------------------------------------------------------------------------------------------
+// The path bar: the choices that describe the whole graphic, in the order a producer thinks of them
+// (what graphic, which sport, then what it is about). Each is a dropdown that writes through the
+// same patches as the piece menus, so there is one way to change a thing and one undo step for it.
+
+export interface Crumb {
+  id: string;
+  /** The small capitals above the value: "STATS FROM". */
+  label: string;
+  /** What it shows now. */
+  value: string;
+  /** For a dropdown: its choices; for a read-only crumb, none. */
+  options?: ChoiceOption[];
+  current?: string;
+  apply?(value: string): Patch;
+  /** For the people on a player graphic: who, and which piece opens the swap panel. */
+  people?: { side: Side; slotId: string; name: string }[];
+}
+
+const surname = (full: string) => full.trim().split(/\s+/).at(-1) ?? full;
+
+const choiceOf = (item: RundownItem, slotId: string, entryId: string, env: RundownEnv) => {
+  const entry = pieceMenu(item, slotId, env)?.entries.find((e) => e.id === entryId);
+  return entry && entry.type === 'choice' ? entry : null;
+};
+
+const asCrumb = (id: string, label: string, entry: ReturnType<typeof choiceOf>): Crumb | null =>
+  entry
+    ? {
+        id,
+        label,
+        value: entry.options.find((o) => o.value === entry.current)?.label ?? entry.current,
+        options: entry.options,
+        current: entry.current,
+        apply: entry.apply,
+      }
+    : null;
+
+/** The dropdowns and buttons after "Graphic" on the path bar, for this item. */
+export function contextCrumbs(item: RundownItem, env: RundownEnv, about: string): Crumb[] {
+  const out: Crumb[] = [];
+  const push = (crumb: Crumb | null) => crumb && out.push(crumb);
+  switch (item.template) {
+    case 'player-card':
+    case 'head-to-head': {
+      const side = item.template === 'head-to-head' ? 'left' : null;
+      const entry = choiceOf(item, 'stats', side ? 'source-left' : 'source', env);
+      if (entry) {
+        const crumb = asCrumb('stats-from', 'Stats from', entry)!;
+        // One choice for the whole graphic: both players of a Head to head follow it.
+        crumb.value = entry.options.find((o) => o.value === entry.current)?.label ?? entry.current;
+        crumb.apply = (v) =>
+          side
+            ? setParams(item, {
+                left: { ...(item.params['left'] as object), which: v },
+                right: { ...(item.params['right'] as object), which: v },
+              })
+            : entry.apply(v);
+        out.push(crumb);
+      }
+      const sides = item.template === 'head-to-head' ? (['left', 'right'] as const) : [null];
+      out.push({
+        id: 'players',
+        label: 'Players',
+        value: '',
+        people: sides.map((s) => {
+          const id = playerIdOn(item, s, env);
+          const person = id ? (env.season.players[id] ?? env.snapshot.guestPlayers[id]) : null;
+          return {
+            side: s,
+            slotId: s ? `${s}-player` : 'player',
+            name: person ? surname(person.displayName) : 'Choose',
+          };
+        }),
+      });
+      break;
+    }
+    case 'final-score':
+    case 'matchup-preview':
+      push(asCrumb('game', 'Game', choiceOf(item, 'game', 'game', env)));
+      break;
+    case 'standings':
+      push(asCrumb('sport', 'Sport', choiceOf(item, 'table', 'sport', env)));
+      break;
+    case 'around-the-conference':
+      push(asCrumb('sport', 'Sport', choiceOf(item, 'games', 'sport', env)));
+      break;
+    case 'upcoming-schedule':
+      push(asCrumb('team', 'Team', choiceOf(item, 'team', 'team', env)));
+      break;
+    case 'stat-leaders':
+      push(asCrumb('stat', 'Stat', choiceOf(item, 'rows', 'category', env)));
+      push(asCrumb('who', 'Who', choiceOf(item, 'rows', 'scope', env)));
+      break;
+    default:
+      out.push({ id: 'about', label: 'About', value: about });
+  }
+  return out;
 }

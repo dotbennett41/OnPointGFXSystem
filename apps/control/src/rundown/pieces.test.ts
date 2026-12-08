@@ -8,7 +8,7 @@ import snapshotJson from '../../../../fixtures/snapshot-basic.json' with { type:
 import type { RundownEnv } from './env.ts';
 import { newItem, type RundownItem } from './item.ts';
 import { KINDS } from './kinds.ts';
-import { pieceMenu, type PieceEntry } from './pieces.ts';
+import { contextCrumbs, pieceMenu, type PieceEntry } from './pieces.ts';
 import { resolveItem } from './resolve.ts';
 
 const env: RundownEnv = {
@@ -64,7 +64,7 @@ describe('a menu for every piece of every template', () => {
 describe('player pieces', () => {
   it('a Player card offers swap, where the stats come from, and a way to fix the photo', () => {
     const ids = pieceMenu(make('player-card'), 'player', env)!.entries.map((e) => e.id);
-    expect(ids).toEqual(['swap', 'source', 'review']);
+    expect(ids).toEqual(['swap', 'source', 'review', 'copy']);
   });
 
   it('each side of a Head to head swaps its own player', () => {
@@ -171,5 +171,36 @@ describe('text, team, game, sport and row pieces', () => {
     const item = apply(make('final-score'), hide.apply());
     const data = resolveItem(item, env).graphic!.data as Record<string, unknown>;
     expect(data['lineScore']).toBeNull();
+  });
+});
+
+describe('the path bar', () => {
+  const crumbIds = (item: RundownItem) => contextCrumbs(item, env, 'About').map((c) => c.id);
+
+  it('says what each graphic is about, in the choices that fit it', () => {
+    expect(crumbIds(make('player-card'))).toEqual(['stats-from', 'players']);
+    expect(crumbIds(make('head-to-head'))).toEqual(['stats-from', 'players']);
+    expect(crumbIds(make('final-score'))).toEqual(['game']);
+    expect(crumbIds(make('standings'))).toEqual(['sport']);
+    expect(crumbIds(make('upcoming-schedule'))).toEqual(['team']);
+    expect(crumbIds(make('stat-leaders'))).toEqual(['stat', 'who']);
+    // Text graphics have nothing to choose: the crumb just says what it is about.
+    expect(crumbIds(make('corner-bug'))).toEqual(['about']);
+  });
+
+  it('one stats choice covers both players of a Head to head', () => {
+    const item = make('head-to-head');
+    const crumb = contextCrumbs(item, env, '').find((c) => c.id === 'stats-from')!;
+    const next = apply(item, crumb.apply!('last'));
+    expect((next.params['left'] as { which: string }).which).toBe('last');
+    expect((next.params['right'] as { which: string }).which).toBe('last');
+  });
+
+  it('names the people, by surname, with the piece that opens their swap panel', () => {
+    const people = contextCrumbs(make('head-to-head'), env, '').find(
+      (c) => c.id === 'players',
+    )!.people!;
+    expect(people.map((p) => p.slotId)).toEqual(['left-player', 'right-player']);
+    expect(people.every((p) => p.name.length > 0)).toBe(true);
   });
 });

@@ -1397,41 +1397,150 @@ summary {
   }
 }
 
-/* Edit, second pass against the mockup. Top bar: brand, show menu, sport, search, then (to the
-   right) data, save, settings, Edit/Live and Clear. List foot: the Add button, a hint, Publish. */
+/* Edit, third pass: matches the mockup (docs/phase-4.5 mockup artifact). Everything here is scoped
+   to the top bar or to .rundown.workspace so Live and Review keep the look they have.
+   One size for controls: 36px for a mouse, 44px for a finger (see the hover: none block at the end). */
+:root {
+  --ctl: 36px;
+}
+
+/* ---- top bar ---- */
+.topbar {
+  flex-wrap: nowrap;
+  gap: 12px;
+  height: 56px;
+  padding: 0 16px;
+}
+.topbar .brand {
+  flex: none;
+  font-size: 16px;
+  white-space: nowrap;
+}
+.topbar .grow {
+  display: block;
+  flex: 1 1 0;
+  min-width: 0;
+}
+.topbar button,
+.topbar select,
+.topbar .menu summary {
+  min-height: var(--ctl);
+  height: var(--ctl);
+}
+.topbar button,
+.topbar select,
+.topbar .menu summary,
+.topbar .bar-search {
+  border-radius: 8px;
+  font-size: 13px;
+}
 .bar-slot {
   display: contents;
 }
+.bar-right-slot {
+  display: flex;
+  align-items: center;
+  flex: none;
+}
+.topbar .show-menu {
+  flex: 0 1 260px;
+  min-width: 120px;
+}
 .topbar .show-menu summary {
-  max-width: 260px;
+  justify-content: space-between;
+  gap: 10px;
+  width: 100%;
+  padding: 0 12px;
+  background: var(--panel);
+}
+.show-menu .label {
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
+.caret {
+  flex: none;
+  width: 7px;
+  height: 7px;
+  margin-top: -3px;
+  border-right: 2px solid var(--muted);
+  border-bottom: 2px solid var(--muted);
+  transform: rotate(45deg);
+}
 .topbar .show-menu .menu-body {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  min-width: 280px;
+  left: 0;
+  right: auto;
+  min-width: 300px;
+}
+.topbar select.pick,
+.pathbar .crumb select {
+  appearance: none;
+  -webkit-appearance: none;
+  background-color: var(--panel);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%23a9b2bd' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 10px center;
+  padding: 0 32px 0 12px;
+  border: 1px solid var(--line);
+  color: var(--text);
 }
 .topbar .sport-pick {
-  min-height: 44px;
+  flex: none;
+  width: auto;
+  min-width: 100px;
+  field-sizing: content;
+}
+.topbar .switch .seg {
+  display: inline-flex;
+  align-items: center;
+  white-space: nowrap;
 }
 .bar-search {
   position: relative;
-  flex: 0 1 300px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: 1 1 200px;
+  min-width: 140px;
+  max-width: 300px;
+  height: var(--ctl);
+  padding: 0 10px 0 12px;
+  border: 1px solid var(--line);
+  background: var(--bg);
+  color: var(--muted);
+}
+.bar-search:focus-within {
+  border-color: var(--accent);
 }
 .bar-search .search {
-  width: 100%;
-  min-height: 44px;
+  flex: 1;
+  min-width: 0;
+  height: auto;
+  min-height: 0;
+  padding: 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: var(--text);
+  font-size: 14px;
+}
+kbd {
+  flex: none;
+  padding: 1px 6px;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  background: var(--panel);
+  color: var(--muted);
+  font: inherit;
+  font-size: 11px;
 }
 .bar-search .hits {
   display: none;
   position: absolute;
-  z-index: 30;
+  z-index: 40;
   left: 0;
+  top: calc(100% + 6px);
   width: max(100%, 380px);
-  top: calc(100% + 4px);
   max-height: 60vh;
   overflow-y: auto;
   margin: 0;
@@ -1441,15 +1550,200 @@ summary {
   border: 1px solid var(--line);
   border-radius: 8px;
   box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5);
+  color: var(--text);
 }
 .bar-search:focus-within .hits {
   display: block;
 }
-.rundown-bar {
-  /* Only used where there is no top bar to hold the choices. */
+.dataline {
   display: flex;
-  flex-wrap: wrap;
   align-items: center;
+  flex: 0 1 auto;
+  gap: 6px;
+  min-width: 0;
+  font-size: 12px;
+  color: var(--muted);
+  white-space: nowrap;
+}
+.topbar .datalink {
+  min-width: 0;
+  height: auto;
+  min-height: 0;
+  padding: 4px 6px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  font-size: 12px;
+}
+.topbar .datalink:hover:not(:disabled),
+.topbar .datalink.current {
+  color: var(--text);
+  background: transparent;
+  text-decoration: underline;
+}
+.topbar .iconbtn {
+  display: inline-grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  min-height: 32px;
+  padding: 0;
+  background: var(--panel);
+  border: 1px solid var(--line);
+}
+.topbar .pill {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 28px;
+  padding: 0 10px;
+  font-size: 12px;
+}
+.pill .pulse {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: currentColor;
+}
+.pill .where {
+  display: none;
+}
+@media (min-width: 1700px) {
+  .pill .where {
+    display: inline;
+  }
+}
+.topbar .settings summary {
+  width: var(--ctl);
+  min-width: var(--ctl);
+  padding: 0;
+}
+.topbar .switch .seg {
+  height: calc(var(--ctl) - 2px);
+  min-height: calc(var(--ctl) - 2px);
+  padding: 0 16px;
+  font-size: 14px;
+}
+.topbar .clear {
+  min-width: 0;
+  padding: 0 14px;
+}
+
+/* Publish takes Clear's place on Edit. */
+.publish {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0;
+}
+.publish-btn {
+  position: relative;
+  padding: 0 16px;
+  font-weight: 700;
+}
+.publish-btn.attention .dot {
+  position: absolute;
+  top: -4px;
+  right: -4px;
+  width: 10px;
+  height: 10px;
+  border: 2px solid var(--panel);
+  border-radius: 50%;
+  background: var(--warn);
+}
+.publish-info summary {
+  width: 28px;
+  min-width: 28px;
+  padding: 0;
+}
+.publish-info .menu-body {
+  min-width: 320px;
+  font-size: 13px;
+}
+.publish-info .message {
+  margin: 0;
+}
+
+/* ---- the list ---- */
+.workspace .rd-list {
+  width: 320px;
+}
+.list-head {
+  flex-direction: row;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 14px 16px 8px;
+}
+.list-head .summary {
+  font-size: 12px;
+  color: var(--muted);
+  white-space: nowrap;
+}
+.list-head .summary .ready,
+.list-head .summary .warning {
+  color: inherit;
+}
+.list-head .summary .blocked {
+  color: var(--bad);
+}
+.item .thumb-frame {
+  width: 96px;
+  height: 54px;
+  border-radius: 4px;
+}
+.item .num {
+  flex: none;
+  min-width: 16px;
+  font-size: 12px;
+}
+.item .title {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  font-size: 13px;
+  line-height: 1.25;
+}
+.item .kind {
+  margin-top: 2px;
+  font-size: 12px;
+}
+.item .kind.blocked {
+  color: var(--bad);
+}
+.item .grip {
+  flex: none;
+  align-self: stretch;
+  display: grid;
+  place-items: center;
+  width: 18px;
+  min-width: 18px;
+  min-height: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: grab;
+  touch-action: none;
+}
+.item .grip .bars {
+  width: 8px;
+  height: 16px;
+  opacity: 0.55;
+  background: repeating-linear-gradient(to right, var(--muted) 0 2px, transparent 2px 3px);
+}
+.item .grip:hover .bars,
+.item .grip:focus-visible .bars {
+  opacity: 1;
+  background: repeating-linear-gradient(to right, var(--accent) 0 2px, transparent 2px 3px);
+}
+.item.drop-here {
+  outline: 2px dashed var(--accent);
+  outline-offset: -2px;
 }
 .rd-list .list-foot {
   flex: none;
@@ -1471,15 +1765,13 @@ summary {
   justify-content: center;
   gap: 8px;
   width: 100%;
-  min-height: 44px;
+  height: 40px;
+  min-height: 40px;
   border: 1px dashed var(--accent);
   background: transparent;
   color: var(--text);
   border-radius: 8px;
-}
-.add-graphic span {
-  font-size: 20px;
-  line-height: 1;
+  font-size: 14px;
 }
 .add-pop {
   position: absolute;
@@ -1495,7 +1787,6 @@ summary {
 }
 .add-pop .search {
   width: 100%;
-  min-height: 44px;
 }
 .add-pop .hits {
   display: block;
@@ -1513,146 +1804,551 @@ summary {
   font-size: 12px;
   line-height: 1.4;
 }
-.list-foot .publish {
-  flex-direction: column;
-  align-items: stretch;
-  gap: 4px;
-  font-size: 12px;
+
+/* ---- the path bar ---- */
+.workspace .pathbar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  min-height: 52px;
+  padding: 6px 20px;
+  color: var(--muted);
 }
-/* The grip: three little bars that say "this row can be moved". */
-.item .grip {
-  flex: none;
-  display: grid;
-  place-items: center;
-  width: 28px;
-  min-width: 28px;
-  min-height: 44px;
+.pathbar .crumb {
+  display: inline-flex;
+  flex-direction: column;
+  gap: 1px;
+  padding: 4px 10px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--panel);
+  color: var(--text);
+}
+.pathbar .crumb small {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+.pathbar .crumb select {
+  field-sizing: content;
+  height: auto;
+  min-height: 0;
+  padding: 0 20px 0 0;
+  border: 0;
+  background-color: transparent;
+  background-position: right center;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+}
+.pathbar .crumb .val {
+  font-size: 14px;
+  font-weight: 600;
+}
+.pathbar .people {
+  font-size: 14px;
+  font-weight: 600;
+}
+.pathbar .people .person {
+  min-height: 0;
   padding: 0;
   border: 0;
   background: transparent;
-  cursor: grab;
-  touch-action: none;
-}
-.item .grip .bars {
-  width: 10px;
-  height: 18px;
-  background: repeating-linear-gradient(to right, var(--muted) 0 2px, transparent 2px 4px);
-  border-radius: 1px;
-}
-.item .grip:hover .bars,
-.item .grip:focus-visible .bars {
-  background: repeating-linear-gradient(to right, var(--accent) 0 2px, transparent 2px 4px);
-}
-.item.drop-here {
-  outline: 2px dashed var(--accent);
-  outline-offset: -2px;
-}
-.pathbar .crumb select {
-  min-height: 28px;
-  padding: 0 4px;
-  background: transparent;
-  border: 0;
-  color: inherit;
+  color: var(--text);
   font: inherit;
+  text-decoration: underline dotted var(--muted);
+}
+.pathbar .people .vs {
+  color: var(--muted);
+  font-weight: 400;
+}
+.ghost,
+summary.ghost {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: var(--ctl);
+  min-height: var(--ctl);
+  padding: 0 12px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--panel);
+  color: var(--text);
+  font-size: 14px;
+  white-space: nowrap;
+  cursor: pointer;
+  list-style: none;
+}
+.ghost.icon {
+  justify-content: center;
+  width: var(--ctl);
+  padding: 0;
+}
+.pathbar .hide-menu .menu-body {
+  left: auto;
+  right: 0;
+}
+
+/* ---- the picture, and the menu and swap panel floating over it ---- */
+.stage-body {
+  padding: 20px;
+}
+.stage-wrap {
+  position: relative;
+}
+.stage-wrap .stage-frame {
+  max-width: none;
+  background: var(--panel);
+}
+.floaters {
+  position: absolute;
+  z-index: 15;
+  top: 12px;
+  right: 12px;
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  max-height: calc(100% - 24px);
+}
+.fmenu {
+  position: relative;
+  width: 300px;
+  padding: 6px 0;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.55);
+  font-size: 14px;
+}
+.fmenu .fclose {
+  position: absolute;
+  top: -10px;
+  right: -10px;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  min-height: 0;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: var(--panel);
+  color: var(--muted);
+}
+.fmenu section {
+  padding: 4px 0 6px;
+}
+.fmenu section + section {
+  border-top: 1px solid var(--line);
+}
+.fmenu h4 {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  margin: 0;
+  padding: 8px 16px 6px;
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.fmenu h4 span {
+  font-weight: 400;
+  letter-spacing: 0;
+  text-transform: none;
+}
+.fmenu .row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  width: 100%;
+  min-height: 40px;
+  padding: 8px 16px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--text);
+  font-size: 14px;
+  text-align: left;
+}
+.fmenu .row:hover:not(:disabled),
+.fmenu .row:focus-visible {
+  background: #2a3340;
+}
+.fmenu .row.primary {
+  box-shadow: inset 3px 0 0 var(--accent);
+  background: #2a3340;
+}
+.fmenu .row.field select {
+  max-width: 55%;
+  min-height: 30px;
+  padding: 2px 6px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--bg);
+  color: var(--text);
+  font-size: 13px;
+}
+.fmenu .row.text {
+  display: flex;
+  flex-wrap: wrap;
+}
+.fmenu .row.text > span:first-child {
+  flex-basis: 100%;
+  color: var(--muted);
+  font-size: 12px;
+}
+.fmenu .row.text input,
+.fmenu .row.text textarea {
+  flex: 1 1 100%;
+  min-width: 0;
+  padding: 6px 8px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--bg);
+  color: var(--text);
+  font: inherit;
+}
+.fmenu .count {
+  flex-basis: 100%;
+  color: var(--muted);
+  font-size: 12px;
+}
+.fmenu .count.over {
+  color: var(--warn);
+}
+.fmenu .segments {
+  display: flex;
+  gap: 2px;
+  margin: 0 12px 6px;
+  padding: 3px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: var(--bg);
+}
+.fmenu .segments button,
+.fmenu .segments .pick {
+  flex: 1 1 0;
+  display: grid;
+  place-items: center;
+  min-height: 32px;
+  padding: 0 6px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--text);
+  font-size: 13px;
+  white-space: nowrap;
+  position: relative;
+}
+.fmenu .segments .on {
+  background: var(--accent);
+  color: #15181c;
+  font-weight: 700;
+}
+.fmenu .segments .pick select {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  padding: 0;
+  border: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+.fmenu .segments .pick::before {
+  content: 'Pick a game';
+}
+.segments-label {
+  padding: 0 16px 4px;
+  color: var(--muted);
+  font-size: 12px;
+}
+.swap-panel .search-box {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 40px;
+  margin: 8px 12px;
+  padding: 0 10px;
+  border: 1px solid var(--accent);
+  border-radius: 8px;
+  background: var(--bg);
+  color: var(--muted);
+}
+.swap-panel .search-box input {
+  flex: 1;
+  min-width: 0;
+  height: auto;
+  min-height: 0;
+  padding: 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: var(--text);
+  font-size: 14px;
+}
+.swap-panel .team-chip-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 12px;
+}
+.swap-panel .chip {
+  padding: 4px 12px;
+  border: 1px solid var(--accent);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--text);
+  font-size: 13px;
+  font-weight: 600;
+}
+.swap-panel .chip-select select {
+  appearance: none;
+  -webkit-appearance: none;
+  min-height: 28px;
+  padding: 0 20px 0 0;
+  border: 0;
+  background-color: transparent;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%23a9b2bd' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right center;
+  color: var(--muted);
+  font-size: 13px;
+}
+.swap-panel .help {
+  margin: 0;
+  padding: 8px 16px;
+  font-size: 12px;
+  line-height: 1.4;
+}
+.swap-panel .roster {
+  max-height: 46vh;
+  margin: 0;
+  padding: 0;
+  overflow-y: auto;
+  list-style: none;
+}
+.swap-panel .roster-row {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 2px 8px;
+  width: 100%;
+  min-height: 40px;
+  padding: 8px 16px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--text);
+  text-align: left;
+}
+.swap-panel .roster-row .who {
+  flex: 1;
+  min-width: 0;
+}
+.swap-panel .roster-row .jersey {
+  margin-left: 4px;
+  color: var(--muted);
+}
+.swap-panel .roster-row .pos {
+  min-width: 18px;
+  color: var(--muted);
+  text-align: right;
+}
+.swap-panel .roster-row:hover,
+.swap-panel .roster-row:focus-visible,
+.swap-panel .roster-row.here {
+  background: #2a3340;
+  box-shadow: inset 3px 0 0 var(--accent);
+}
+.swap-panel .roster-row .flag {
+  grid-column: 1 / -1;
+  justify-self: start;
+  max-width: 100%;
+  padding: 1px 8px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  font-size: 11px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.swap-panel .roster-row .flag.here {
+  border-color: var(--ok);
+  color: var(--ok);
+}
+.swap-panel .roster-row .flag.warning {
+  border-color: var(--warn);
+  color: var(--warn);
+}
+.swap-panel .roster-row .flag.blocked {
+  border-color: var(--bad);
+  color: var(--bad);
+}
+
+/* ---- under the picture ---- */
+.stage-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding: 14px 0 0;
+}
+.stage-foot .grow {
+  flex: 1;
+}
+.stage-foot .chip {
+  display: inline-flex;
+  padding: 4px 10px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--muted);
+  font-size: 12px;
+}
+.stage-foot .chip.status.ready {
+  color: var(--text);
+}
+.stage-foot .chip.status.warning {
+  border-color: var(--warn);
+  color: var(--warn);
+}
+.stage-foot .chip.status.blocked {
+  border-color: var(--bad);
+  color: var(--bad);
+}
+.stage-foot .hint {
+  color: var(--muted);
+  font-size: 13px;
 }
 .fix-pieces {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: 8px;
-  margin-bottom: 12px;
+  margin-top: 12px;
 }
+.rundown-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+}
+
+/* Under about 1500px the path bar's buttons keep their icons and lose their words (the names stay
+   for screen readers and as tooltips), so the crumbs have room. */
+@media (max-width: 1500px) {
+  .pathbar .ghost .t {
+    display: none;
+  }
+  .pathbar .ghost {
+    justify-content: center;
+    min-width: var(--ctl);
+    padding: 0 10px;
+  }
+}
+
+/* On a narrower screen the menu and panel stack under the picture instead of floating over it. */
+@media (max-width: 1000px) {
+  .floaters {
+    position: static;
+    flex-direction: column;
+    max-height: none;
+    margin-top: 12px;
+  }
+  .fmenu {
+    width: 100%;
+  }
+}
+
+/* A finger: every control is 44px. */
 @media (hover: none) {
+  :root {
+    --ctl: 44px;
+  }
+  .topbar {
+    height: auto;
+    min-height: 60px;
+  }
+  .topbar .iconbtn,
+  .topbar .pill {
+    min-height: 44px;
+    min-width: 44px;
+  }
+  .topbar .pill {
+    height: 44px;
+  }
   .item .grip {
     width: 44px;
     min-width: 44px;
   }
-  .pathbar .crumb select {
+  .add-graphic {
+    height: 44px;
     min-height: 44px;
   }
+  .fmenu .row,
+  .swap-panel .roster-row {
+    min-height: 44px;
+  }
+  .fmenu .segments button,
+  .fmenu .segments .pick,
+  .fmenu .fclose {
+    min-height: 44px;
+    min-width: 44px;
+  }
+  .topbar .switch .seg {
+    height: 44px;
+    min-height: 44px;
+  }
+  .publish-info summary {
+    width: 44px;
+    min-width: 44px;
+  }
+  /* The label sits beside the choice instead of above it, so the choice itself can be 44px tall. */
+  .pathbar .crumb {
+    flex-direction: row;
+    align-items: center;
+    gap: 8px;
+    padding: 0 10px;
+  }
+  .pathbar .crumb select,
+  .pathbar .people .person {
+    min-height: 44px;
+    padding-top: 0;
+    padding-bottom: 0;
+  }
+  .pathbar .people .person {
+    min-width: 44px;
+  }
 }
-
-/* One line at laptop widths, like the mockup: the parts that can give way shrink with an ellipsis,
-   so Edit/Live and Clear never leave the right-hand end. */
-@media (min-width: 901px) {
+/* A tablet held upright: the top bar is two rows, the choices above and the rest below. */
+@media (max-width: 900px) {
   .topbar {
-    flex-wrap: nowrap;
+    flex-wrap: wrap;
+    height: auto;
+    padding: 8px 16px;
+    row-gap: 8px;
   }
   .topbar .brand,
-  .topbar .switch,
-  .topbar .clear,
-  .topbar .sport-pick {
-    flex: none;
-  }
-  .topbar .datachip,
-  .topbar .pill {
-    flex: 0 1 auto;
-    min-width: 0;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-  }
-  .topbar .show-menu {
-    flex: 0 1 auto;
-    min-width: 0;
-  }
-  .topbar .show-menu summary {
-    max-width: 220px;
-  }
-  .bar-search {
-    flex: 1 1 140px;
-    min-width: 120px;
-    max-width: 320px;
-  }
-  .topbar .sport-pick {
-    width: 132px;
-  }
-}
-@media (min-width: 901px) {
-  .topbar .show-menu {
-    flex: 0 1 220px;
-    min-width: 150px;
-  }
-  .topbar .show-menu summary {
-    display: block;
-    width: 100%;
-    max-width: none;
-    box-sizing: border-box;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-  }
-  .topbar .datachip,
-  .topbar .pill {
-    flex-shrink: 3;
-  }
-  .bar-search {
-    flex: 1 1 220px;
-    min-width: 160px;
-  }
-}
-@media (min-width: 901px) {
   .topbar .grow {
     display: none;
   }
-  .topbar .datachip {
+  .topbar .dataline,
+  .topbar .pill {
     margin-left: auto;
   }
-  .topbar .datachip,
-  .topbar .pill {
-    flex-shrink: 1;
+  .bar-search {
+    flex: 1 1 160px;
+    max-width: none;
   }
-}
-/* On a laptop the save pill says just "Saved" (the place is in its tooltip, and in the gear menu). */
-@media (min-width: 901px) and (max-width: 1500px) {
-  .topbar .pill .where {
-    display: none;
-  }
-  .topbar .datachip,
-  .topbar .pill {
-    flex-shrink: 0;
-  }
-  .topbar .datachip {
-    flex-shrink: 1;
+  .topbar .datalink {
+    min-height: 44px;
   }
 }
