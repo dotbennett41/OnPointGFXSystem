@@ -195,7 +195,7 @@ test('rundown: items draw as thumbnails by the real output page, and the rundown
   await ctl.page.getByTestId('picker').getByRole('button', { name: 'Lower third: name' }).click();
   await ctl.page.locator('.item-editor input[type="text"]').first().fill('Sam Rivera');
   await expect(ctl.page.locator('.item.selected .title')).toHaveText('Lower third: Sam Rivera');
-  await expect(ctl.page.locator('.item.selected .status')).toHaveText('Ready');
+  await expect(ctl.page.locator('.stage-status .status')).toHaveText('Ready');
   await ctl.page.evaluate(() =>
     (
       window as unknown as { __control: { store: { settled(): Promise<void> } } }
@@ -221,7 +221,7 @@ test('live: a rundown runs to the output from the keys, with a quick fix and a p
   await ctl.page.getByLabel('Add an item').fill('lower third: name');
   await ctl.page.getByTestId('picker').getByRole('button', { name: 'Lower third: name' }).click();
   await ctl.page.locator('.item-editor input[type="text"]').first().fill('Sam Rivera');
-  await expect(ctl.page.locator('.item.selected .status')).toHaveText('Ready');
+  await expect(ctl.page.locator('.stage-status .status')).toHaveText('Ready');
   await ctl.page.getByTestId('tab-live').click();
 
   const rows = ctl.page.getByTestId('live-items').locator('.live-item');

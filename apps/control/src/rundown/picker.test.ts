@@ -37,6 +37,15 @@ describe('the picker', () => {
     expect(labels('stat leaders points').some((l) => l.includes('Points per game'))).toBe(true);
   });
 
+  it('a sport filter keeps that sport and the options with no sport', () => {
+    const only = pickerOptions(env, '', 30, 'mbb');
+    expect(only.some((o) => o.sport === 'mbb')).toBe(true);
+    expect(only.every((o) => o.sport === 'mbb' || o.sport === null)).toBe(true);
+    expect(only.map((o) => o.label)).toContain('Corner bug');
+    expect(pickerOptions(env, '', 30, 'volleyball').every((o) => o.sport !== 'mbb')).toBe(true);
+    expect(pickerOptions(env, 'hale', 30, 'volleyball').some((o) => o.sport === 'mbb')).toBe(false);
+  });
+
   it('every word has to match, so "standings basketball" is one option', () => {
     expect(labels('standings basketball')).toEqual(["Standings · Men's basketball"]);
     expect(labels('zzzz')).toEqual([]);

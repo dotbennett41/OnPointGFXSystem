@@ -11,6 +11,7 @@ import snapshotJson from '../../../../fixtures/snapshot-basic.json' with { type:
 import type { LoadedData } from '../data.ts';
 import { createEditor } from '../rundown/editor.ts';
 import type { RundownEnv } from '../rundown/env.ts';
+import { KINDS } from '../rundown/kinds.ts';
 import { ShowTemplate } from '../rundown/show-template.ts';
 import { memoryBackend, openStore } from '../state/index.ts';
 import { RundownScreen } from './rundown.tsx';
@@ -91,7 +92,9 @@ describe('the Rundown screen', () => {
     const items = editor.items();
     expect(items.length).toBeGreaterThan(3);
     expect($$('.item')).toHaveLength(items.length);
-    expect($$('[data-testid="thumb"]')).toHaveLength(items.length);
+    // One small picture per row, and the large one for the selected item.
+    expect($$('[data-testid="thumb"]')).toHaveLength(items.length + 1);
+    expect($('[data-testid="stage"] [data-testid="thumb"]')).toBeTruthy();
     expect($('[data-testid="summary"]').textContent).toMatch(
       /\d+ items?: \d+ ready, \d+ with warnings, \d+ blocked/,
     );
@@ -131,15 +134,22 @@ describe('the Rundown screen', () => {
     expect(first).toHaveLength(3);
     await click($('button[aria-label="Move item 3 up"]'));
     expect(editor.items().map((i) => i.template)).toEqual([first[0], first[2], first[1]]);
-    await click(button('Duplicate', $('[data-testid="item-1"]')));
+    // The buttons above the large picture act on the selected item, and the copy becomes selected.
+    await click(button('Duplicate'));
     expect(editor.items()).toHaveLength(4);
-    await click(button('Delete', $('[data-testid="item-1"]')));
+    await click(button('Delete'));
     expect(editor.items()).toHaveLength(3);
     expect(button('Undo delete')).toBeTruthy();
     await click(button('Undo delete'));
     expect(editor.items()).toHaveLength(4);
+    expect(button('Redo delete')).toBeTruthy();
+    await click(button('Redo delete'));
+    expect(editor.items()).toHaveLength(3);
+    await click(button('Undo delete'));
     // The first item cannot move up and the last cannot move down.
+    await click($('[data-testid="item-1"]'));
     expect($<HTMLButtonElement>('button[aria-label="Move item 1 up"]').disabled).toBe(true);
+    await click($('[data-testid="item-4"]'));
     expect($<HTMLButtonElement>('button[aria-label="Move item 4 down"]').disabled).toBe(true);
   });
 
@@ -154,7 +164,9 @@ describe('the Rundown screen', () => {
     await type($$('.item-editor input[type="text"]')[0] as HTMLInputElement, 'Sam Rivera');
     expect($('.item .title').textContent).toBe('Lower third: Sam Rivera');
     expect($('.item').className).toContain('ready');
-    expect($('.item .status').textContent).toBe('Ready');
+    // A ready item says nothing: only a warning or a block gets words.
+    expect(mount.querySelector('.item .status')).toBeNull();
+    expect($('.stage-status').textContent).toContain('Ready');
     await click(button('Undo change'));
     expect(editor.items()[0]!.text['name'] ?? '').toBe('');
     expect($('.item').className).toContain('blocked');
@@ -216,6 +228,39 @@ describe('the Rundown screen', () => {
       await new Promise((r) => setTimeout(r, 20));
     });
     expect($('.item .cache').textContent).toMatch(/images not saved for offline yet/);
+  });
+
+  it('the sport chip narrows what the search offers, and Ctrl K goes to the search', async () => {
+    await screen();
+    await click(button('New blank rundown'));
+    await type($('input[aria-label="Add an item"]'), 'standings');
+    expect($$('[data-testid="picker"] button').length).toBeGreaterThan(0);
+    const sport = $<HTMLSelectElement>('select[aria-label="Sport for new items"]');
+    expect([...sport.options].map((o) => o.textContent)).toEqual([
+      'All sports',
+      "Men's basketball",
+    ]);
+    await act(() => {
+      sport.value = 'mbb';
+      sport.dispatchEvent(new Event('change', { bubbles: true }));
+    });
+    const labels = $$('[data-testid="picker"] button').map((b) => b.textContent);
+    expect(labels.every((l) => !l!.includes('Volleyball'))).toBe(true);
+    (document.activeElement as HTMLElement | null)?.blur();
+    await act(() => {
+      dispatchEvent(new KeyboardEvent('keydown', { key: 'k', ctrlKey: true, cancelable: true }));
+    });
+    expect(document.activeElement).toBe($('input[aria-label="Add an item"]'));
+  });
+
+  it('shows the first item on the stage without a click, and follows a click', async () => {
+    const { editor } = await screen();
+    await click(button('New from the show template'));
+    const first = editor.items()[0]!;
+    expect($('.pathbar').textContent).toContain(KINDS[first.template]!.label);
+    await click($('[data-testid="item-2"]'));
+    expect($('[data-testid="item-2"]').className).toContain('selected');
+    expect($('[data-testid="item-1"]').className).not.toContain('selected');
   });
 
   it('two rundowns can be told apart and switched between', async () => {

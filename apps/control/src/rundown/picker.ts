@@ -12,6 +12,8 @@ export interface PickerOption {
   label: string;
   /** Smaller text under the label. */
   detail: string;
+  /** The sport it is about, or null for one that has none (a lower third, the corner bug). */
+  sport: Sport | null;
   make(newId: () => string): RundownItem;
 }
 
@@ -35,6 +37,7 @@ function baseOptions(env: RundownEnv): PickerOption[] {
         id: kind.template,
         label: kind.label,
         detail: '',
+        sport: null,
         make: (newId) => newItem(newId(), kind.template, null, kind.defaults(env, null)),
       });
       continue;
@@ -50,6 +53,7 @@ function baseOptions(env: RundownEnv): PickerOption[] {
         id: `${kind.template}:${sport}`,
         label: `${kind.label} · ${info.label}`,
         detail: '',
+        sport,
         make: (newId) => newItem(newId(), kind.template, sport, kind.defaults(env, sport)),
       });
     }
@@ -63,6 +67,7 @@ function baseOptions(env: RundownEnv): PickerOption[] {
         id: `stat-leaders:${sport}:${category}`,
         label: `Stat leaders · ${info.label} · ${def.label}`,
         detail: 'team',
+        sport,
         make: (newId) =>
           newItem(newId(), 'stat-leaders', sport, {
             ...KINDS['stat-leaders']!.defaults(env, sport),
@@ -88,6 +93,7 @@ function playerOptions(env: RundownEnv, words: string[]): PickerOption[] {
       id: `player-card:${player.id}`,
       label: `Player card · ${player.displayName} · ${env.sports[player.sport]!.label}`,
       detail,
+      sport: player.sport,
       make: (newId) =>
         newItem(newId(), 'player-card', player.sport, {
           ...KINDS['player-card']!.defaults(env, player.sport),
@@ -114,6 +120,7 @@ function gameOptions(env: RundownEnv, words: string[]): PickerOption[] {
       id: `${template}:${game.id}`,
       label: `${KINDS[template]!.label} · ${away} at ${home} · ${day(game.date)}`,
       detail: info.label,
+      sport: game.sport,
       make: (newId) => newItem(newId(), template, game.sport, { game: { id: game.id } }),
     });
   }
@@ -121,12 +128,18 @@ function gameOptions(env: RundownEnv, words: string[]): PickerOption[] {
 }
 
 /** Options matching every word of the query, best first. An empty query lists the plain ones. */
-export function pickerOptions(env: RundownEnv, query: string, limit = 30): PickerOption[] {
+export function pickerOptions(
+  env: RundownEnv,
+  query: string,
+  limit = 30,
+  /** Only this sport's options (and the ones with no sport). Null or left out: every sport. */
+  sport: Sport | null = null,
+): PickerOption[] {
   const words = query.toLowerCase().split(/\s+/).filter(Boolean);
   const all = [
     ...baseOptions(env),
     ...(words.length > 0 ? [...playerOptions(env, words), ...gameOptions(env, words)] : []),
-  ];
+  ].filter((o) => sport === null || o.sport === null || o.sport === sport);
   if (words.length === 0)
     return all.filter((o) => !o.id.startsWith('stat-leaders:')).slice(0, limit);
   const matches = all.filter((o) => {

@@ -1,8 +1,10 @@
-import { useEffect, useMemo, useState } from 'preact/hooks';
+import type { Sport } from '@extra-point/schema';
+import { useEffect, useMemo, useRef, useState } from 'preact/hooks';
 import type { LoadedData } from '../data.ts';
 import { assetsOf, cacheStatus, type CacheStatus } from '../rundown/assets.ts';
 import type { Editor } from '../rundown/editor.ts';
 import type { RundownEnv } from '../rundown/env.ts';
+import { KINDS } from '../rundown/kinds.ts';
 import { pickerOptions } from '../rundown/picker.ts';
 import { resolveItem, summarize, type ResolvedItem } from '../rundown/resolve.ts';
 import { seedRundown, type ShowTemplate } from '../rundown/show-template.ts';
@@ -51,7 +53,11 @@ export function RundownScreen(props: RundownProps) {
   );
   const counts = summarize([...resolved.values()]);
   const active = doc.rundowns.find((r) => r.id === doc.activeRundownId) ?? null;
-  const options = useMemo(() => pickerOptions(env, adding), [env, adding]);
+  const [sport, setSport] = useState<Sport | ''>('');
+  const options = useMemo(
+    () => pickerOptions(env, adding, 30, sport === '' ? null : sport),
+    [env, adding, sport],
+  );
   const week = props.data.snapshot.meta.week;
 
   const [cache, setCache] = useState<Record<string, CacheStatus>>({});
@@ -80,10 +86,29 @@ export function RundownScreen(props: RundownProps) {
     setSelected(null);
   };
 
-  const selectedItem = items.find((i) => i.id === selected) ?? null;
+  // Something is always selected when there is something to select, so the stage is never empty.
+  const selectedItem = items.find((i) => i.id === selected) ?? items[0] ?? null;
+  const selectedIndex = selectedItem ? items.indexOf(selectedItem) : -1;
+  const current = selectedItem ? resolved.get(selectedItem.id)! : null;
+  const currentCache = selectedItem ? cache[selectedItem.id] : undefined;
+
+  // Ctrl K (or Cmd K) goes straight to "Add a graphic", from anywhere on this screen.
+  const adder = useRef<HTMLInputElement>(null);
+  useEffect(() => {
+    const onKey = (event: KeyboardEvent) => {
+      if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'k') {
+        event.preventDefault();
+        adder.current?.focus();
+      }
+    };
+    addEventListener('keydown', onKey);
+    return () => removeEventListener('keydown', onKey);
+  }, []);
+
+  const sportChoices = Object.entries(env.sports) as [Sport, { label: string }][];
 
   return (
-    <section class="rundown" data-testid="rundown">
+    <section class="rundown workspace" data-testid="rundown">
       <div class="rundown-bar">
         <label>
           Rundown{' '}
@@ -124,9 +149,22 @@ export function RundownScreen(props: RundownProps) {
         >
           New blank rundown
         </button>
-        <button type="button" disabled={editor.undoLabel() === null} onClick={() => editor.undo()}>
-          Undo{editor.undoLabel() ? ` ${editor.undoLabel()}` : ''}
-        </button>
+        <label>
+          Sport{' '}
+          <select
+            value={sport}
+            aria-label="Sport for new items"
+            title="Which sport the search below offers"
+            onChange={(e) => setSport((e.target as HTMLSelectElement).value as Sport | '')}
+          >
+            <option value="">All sports</option>
+            {sportChoices.map(([key, info]) => (
+              <option value={key} key={key}>
+                {info.label}
+              </option>
+            ))}
+          </select>
+        </label>
       </div>
 
       {left.length > 0 && (
@@ -158,64 +196,145 @@ export function RundownScreen(props: RundownProps) {
         <p class="muted">Start with the show template, or a blank rundown, then add items.</p>
       )}
 
-      <ol class="items" data-testid="items">
-        {items.map((item, index) => {
-          const r = resolved.get(item.id)!;
-          const c = cache[item.id];
-          return (
-            <li
-              key={item.id}
-              class={`item ${r.status}${selected === item.id ? ' selected' : ''}`}
-              data-testid={`item-${index + 1}`}
-              draggable
-              onDragStart={() => setDragging(item.id)}
-              onDragOver={(e) => e.preventDefault()}
-              onDrop={() => {
-                if (dragging && dragging !== item.id) editor.move(dragging, index);
-                setDragging(null);
-              }}
-              onClick={() => setSelected(item.id)}
-            >
-              <span class="num">{index + 1}</span>
-              <Thumb src={props.thumbSrc} graphic={r.graphic} layer={r.layer} />
-              <div class="what">
-                <div class="title">{r.title}</div>
-                <div class="muted">
-                  {r.layer ? LAYER_TEXT[r.layer] : '?'} · {item.template}
-                </div>
-                <div class={`status ${r.status}`}>
-                  {STATUS_TEXT[r.status]}
-                  {r.reasons.length > 0 && `: ${r.reasons.map((x) => x.text).join('; ')}`}
-                </div>
-                {c && c.total > 0 && (
-                  <div class={c.missing.length === 0 ? 'cache ok' : 'cache warn'}>
-                    {c.missing.length === 0
-                      ? 'Images saved for offline'
-                      : `${c.missing.length} of ${c.total} images not saved for offline yet`}
+      <div class="rd-body">
+        <aside class="rd-list" aria-label="Rundown items">
+          {active && (
+            <div class="adder">
+              <input
+                ref={adder}
+                type="search"
+                class="search"
+                placeholder="Add a graphic: standings football, player card smith"
+                aria-label="Add an item"
+                aria-keyshortcuts="Control+K"
+                value={adding}
+                onInput={(e) => setAdding((e.target as HTMLInputElement).value)}
+              />
+              <ul class="hits" data-testid="picker">
+                {options.length === 0 && <li class="muted">Nothing matches.</li>}
+                {options.map((o) => (
+                  <li key={o.id}>
+                    <button
+                      type="button"
+                      class="link"
+                      onClick={() => {
+                        const item = o.make(props.newId);
+                        // After the one you picked, or at the end when you have not picked one.
+                        editor.add(item, selected);
+                        setSelected(item.id);
+                        setAdding('');
+                      }}
+                    >
+                      {o.label}
+                    </button>{' '}
+                    <span class="muted">{o.detail}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+
+          <ol class="items compact" data-testid="items">
+            {items.map((item, index) => {
+              const r = resolved.get(item.id)!;
+              const c = cache[item.id];
+              return (
+                <li
+                  key={item.id}
+                  class={`item ${r.status}${selectedItem?.id === item.id ? ' selected' : ''}`}
+                  data-testid={`item-${index + 1}`}
+                  draggable
+                  onDragStart={() => setDragging(item.id)}
+                  onDragOver={(e) => e.preventDefault()}
+                  onDrop={() => {
+                    if (dragging && dragging !== item.id) editor.move(dragging, index);
+                    setDragging(null);
+                  }}
+                  onClick={() => setSelected(item.id)}
+                >
+                  <span class="num">{index + 1}</span>
+                  <Thumb src={props.thumbSrc} graphic={r.graphic} layer={r.layer} width={112} />
+                  <div class="what">
+                    <div class="title">{r.title}</div>
+                    <div class="muted kind">{KINDS[item.template]?.label ?? item.template}</div>
+                    {r.status !== 'ready' && (
+                      <div class={`status ${r.status}`}>
+                        {STATUS_TEXT[r.status]}
+                        {r.reasons.length > 0 && `: ${r.reasons.map((x) => x.text).join('; ')}`}
+                      </div>
+                    )}
+                    {c && c.total > 0 && c.missing.length > 0 && (
+                      <div class="cache warn">
+                        {`${c.missing.length} of ${c.total} images not saved for offline yet`}
+                      </div>
+                    )}
                   </div>
+                  <span class={`dot ${r.status}`} title={STATUS_TEXT[r.status]} />
+                </li>
+              );
+            })}
+          </ol>
+        </aside>
+
+        <div class="rd-stage">
+          <div class="pathbar" data-testid="pathbar">
+            {selectedItem && current ? (
+              <>
+                <span class="crumb">
+                  <small>Graphic</small>
+                  {KINDS[selectedItem.template]?.label ?? selectedItem.template}
+                </span>
+                {selectedItem.sport && (
+                  <span class="crumb">
+                    <small>Sport</small>
+                    {env.sports[selectedItem.sport]?.label ?? selectedItem.sport}
+                  </span>
                 )}
-              </div>
-              <div class="buttons" onClick={(e) => e.stopPropagation()}>
+                <span class="crumb about">
+                  <small>About</small>
+                  {current.title}
+                </span>
+              </>
+            ) : (
+              <span class="muted">Add a graphic to start.</span>
+            )}
+            <span class="grow" />
+            <button
+              type="button"
+              disabled={editor.undoLabel() === null}
+              onClick={() => editor.undo()}
+            >
+              Undo{editor.undoLabel() ? ` ${editor.undoLabel()}` : ' change'}
+            </button>
+            <button
+              type="button"
+              disabled={editor.redoLabel() === null}
+              onClick={() => editor.redo()}
+            >
+              Redo{editor.redoLabel() ? ` ${editor.redoLabel()}` : ''}
+            </button>
+            {selectedItem && (
+              <>
                 <button
                   type="button"
-                  aria-label={`Move item ${index + 1} up`}
-                  disabled={index === 0}
-                  onClick={() => editor.move(item.id, index - 1)}
+                  aria-label={`Move item ${selectedIndex + 1} up`}
+                  disabled={selectedIndex === 0}
+                  onClick={() => editor.move(selectedItem.id, selectedIndex - 1)}
                 >
                   ↑
                 </button>
                 <button
                   type="button"
-                  aria-label={`Move item ${index + 1} down`}
-                  disabled={index === items.length - 1}
-                  onClick={() => editor.move(item.id, index + 1)}
+                  aria-label={`Move item ${selectedIndex + 1} down`}
+                  disabled={selectedIndex === items.length - 1}
+                  onClick={() => editor.move(selectedItem.id, selectedIndex + 1)}
                 >
                   ↓
                 </button>
                 <button
                   type="button"
                   onClick={() => {
-                    const copy = editor.duplicate(item.id);
+                    const copy = editor.duplicate(selectedItem.id);
                     if (copy) setSelected(copy);
                   }}
                 >
@@ -224,60 +343,51 @@ export function RundownScreen(props: RundownProps) {
                 <button
                   type="button"
                   onClick={() => {
-                    editor.remove(item.id);
-                    if (selected === item.id) setSelected(null);
+                    editor.remove(selectedItem.id);
+                    setSelected(null);
                   }}
                 >
                   Delete
                 </button>
+              </>
+            )}
+          </div>
+
+          {selectedItem && current && (
+            <>
+              <div class="stage-frame" data-testid="stage">
+                <Thumb
+                  src={props.thumbSrc}
+                  graphic={current.graphic}
+                  layer={current.layer}
+                  width={1080}
+                />
               </div>
-            </li>
-          );
-        })}
-      </ol>
-
-      {active && (
-        <div class="adder">
-          <h3>Add an item</h3>
-          <input
-            type="search"
-            class="search"
-            placeholder="Try: standings football, player card smith, final score liberty"
-            aria-label="Add an item"
-            value={adding}
-            onInput={(e) => setAdding((e.target as HTMLInputElement).value)}
-          />
-          <ul class="hits" data-testid="picker">
-            {options.length === 0 && <li class="muted">Nothing matches.</li>}
-            {options.map((o) => (
-              <li key={o.id}>
-                <button
-                  type="button"
-                  class="link"
-                  onClick={() => {
-                    const item = o.make(props.newId);
-                    editor.add(item, selected);
-                    setSelected(item.id);
-                  }}
-                >
-                  {o.label}
-                </button>{' '}
-                <span class="muted">{o.detail}</span>
-              </li>
-            ))}
-          </ul>
+              <p class="stage-status">
+                <span class={`status ${current.status}`}>
+                  {STATUS_TEXT[current.status]}
+                  {current.reasons.length > 0 &&
+                    `: ${current.reasons.map((x) => x.text).join('; ')}`}
+                </span>
+                {currentCache && currentCache.total > 0 && currentCache.missing.length === 0 && (
+                  <span class="cache ok">Images saved for offline</span>
+                )}
+                {current.layer && <span class="muted">{LAYER_TEXT[current.layer]}</span>}
+              </p>
+              <details class="more" open>
+                <summary>More options</summary>
+                <ItemEditor
+                  key={selectedItem.id}
+                  item={selectedItem}
+                  resolved={current}
+                  env={env}
+                  editor={editor}
+                />
+              </details>
+            </>
+          )}
         </div>
-      )}
-
-      {selectedItem && (
-        <ItemEditor
-          key={selectedItem.id}
-          item={selectedItem}
-          resolved={resolved.get(selectedItem.id)!}
-          env={env}
-          editor={editor}
-        />
-      )}
+      </div>
     </section>
   );
 }

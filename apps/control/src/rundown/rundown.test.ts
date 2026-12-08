@@ -352,6 +352,28 @@ describe('the rundown editor', () => {
     expect(editor.undoLabel()).toBeNull();
   });
 
+  it('redo puts back what undo took away, and any new edit ends the redo history', async () => {
+    const { editor } = await setup();
+    expect(editor.redo()).toBeNull();
+    editor.remove('b');
+    editor.remove('a');
+    editor.undo();
+    editor.undo();
+    expect(ids(editor)).toEqual(['a', 'b', 'c']);
+    expect(editor.redoLabel()).toBe('delete');
+    expect(editor.redo()).toBe('delete');
+    expect(ids(editor)).toEqual(['a', 'c']);
+    // An edit made after an undo starts a new future.
+    editor.undo();
+    editor.remove('c');
+    expect(editor.redo()).toBeNull();
+    expect(editor.redoLabel()).toBeNull();
+    // And what was redone can be undone again.
+    expect(ids(editor)).toEqual(['a', 'b']);
+    editor.undo();
+    expect(ids(editor)).toEqual(['a', 'b', 'c']);
+  });
+
   it('an undo puts a changed item back as it was', async () => {
     const { editor } = await setup();
     editor.update('b', { text: { name: 'Different' }, hidden: ['title'] });

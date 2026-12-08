@@ -32,6 +32,9 @@ export interface Editor {
   undo(): string | null;
   /** What the next undo would undo, for the button label ("Undo delete"). */
   undoLabel(): string | null;
+  /** Puts back what the last undo took away. Any new edit clears what could be redone. */
+  redo(): string | null;
+  redoLabel(): string | null;
 }
 
 export interface EditorOptions {
@@ -44,6 +47,8 @@ const HISTORY = 50;
 export function createEditor(store: Store, options: EditorOptions): Editor {
   const now = options.now ?? (() => new Date());
   const history: { label: string; rundownId: string; items: unknown[]; key?: string }[] = [];
+  // What undo took away, newest last. A new edit starts a new future, so it empties this.
+  const undone: { label: string; rundownId: string; items: unknown[] }[] = [];
 
   const activeRecord = (): RundownRecord | null => {
     const doc = store.get();
@@ -59,6 +64,7 @@ export function createEditor(store: Store, options: EditorOptions): Editor {
     if (!record) return false;
     const next = change([...record.items]);
     if (next === null) return false;
+    undone.length = 0;
     const last = history.at(-1);
     if (!(key && last?.key === key && last.rundownId === record.id)) {
       history.push({ label, rundownId: record.id, items: record.items, ...(key ? { key } : {}) });
@@ -162,6 +168,9 @@ export function createEditor(store: Store, options: EditorOptions): Editor {
     undo() {
       const last = history.pop();
       if (!last) return null;
+      const before = store.get().rundowns.find((r) => r.id === last.rundownId);
+      if (before)
+        undone.push({ label: last.label, rundownId: last.rundownId, items: before.items });
       store.update((doc) => {
         const target = doc.rundowns.find((r) => r.id === last.rundownId);
         if (target) {
@@ -172,5 +181,21 @@ export function createEditor(store: Store, options: EditorOptions): Editor {
       return last.label;
     },
     undoLabel: () => history.at(-1)?.label ?? null,
+    redo() {
+      const next = undone.pop();
+      if (!next) return null;
+      const before = store.get().rundowns.find((r) => r.id === next.rundownId);
+      if (before)
+        history.push({ label: next.label, rundownId: next.rundownId, items: before.items });
+      store.update((doc) => {
+        const target = doc.rundowns.find((r) => r.id === next.rundownId);
+        if (target) {
+          target.items = next.items;
+          target.updatedAt = now().toISOString();
+        }
+      });
+      return next.label;
+    },
+    redoLabel: () => undone.at(-1)?.label ?? null,
   };
 }
