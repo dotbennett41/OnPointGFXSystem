@@ -31,8 +31,10 @@ export function SaveStatus({ connected }: Pick<StateBarProps, 'connected'>) {
     <span
       class={`pill ${status.error ? 'closed' : status.dirty ? 'connecting' : 'open'}`}
       data-testid="statebar"
+      title={status.where}
     >
-      {status.error ? 'Not saved' : status.dirty ? 'Saving…' : 'Saved'}: {status.where}
+      {status.error ? 'Not saved' : status.dirty ? 'Saving…' : 'Saved'}
+      <span class="where">: {status.where}</span>
     </span>
   );
 }

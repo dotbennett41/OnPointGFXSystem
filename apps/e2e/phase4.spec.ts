@@ -3,7 +3,14 @@ import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { expect, test, type Page } from '@playwright/test';
 import { type Bridge } from '../bridge/src/server.ts';
-import { Contexts, connected, openSide, startTestBridge } from './harness.ts';
+import {
+  Contexts,
+  connected,
+  newRundown,
+  openSide,
+  startTestBridge,
+  typeFirstPiece,
+} from './harness.ts';
 
 // Phase 4's "done when", as a test. Two browsers stand in for two PCs (each has its own state), the
 // real bridge carries the episode and the program messages, and the output is a third page.
@@ -81,13 +88,13 @@ test('done when: build, fix two errors, publish, load on a second PC, run from t
 
   // Build room: a rundown from the show template, topped up to 10 items.
   await build.page.getByTestId('tab-edit').click();
-  await build.page.getByRole('button', { name: 'New from the show template' }).click();
+  await newRundown(build.page, 'template');
   await build.page.getByLabel('Add an item').fill('lower third: name');
   await build.page.getByTestId('picker').getByRole('button', { name: 'Lower third: name' }).click();
-  await build.page.locator('.item-editor input[type="text"]').first().fill('Sam Rivera');
+  await typeFirstPiece(build.page, 'Sam Rivera');
   await build.page.getByLabel('Add an item').fill('lower third: name');
   await build.page.getByTestId('picker').getByRole('button', { name: 'Lower third: name' }).click();
-  await build.page.locator('.item-editor input[type="text"]').first().fill('Pat Lee');
+  await typeFirstPiece(build.page, 'Pat Lee');
   const rows = build.page.getByTestId('items').locator('.item');
   expect(await rows.count()).toBeGreaterThanOrEqual(10);
   // The two mistakes are visible in the rundown before anyone fixes them.
@@ -199,10 +206,10 @@ async function runningPc(browser: Parameters<Contexts['openControl']>[0]) {
   const ctl = await pages.openControl(browser, origin);
   await connected(ctl.page);
   await ctl.page.getByTestId('tab-edit').click();
-  await ctl.page.getByRole('button', { name: 'New from the show template' }).click();
+  await newRundown(ctl.page, 'template');
   await ctl.page.getByLabel('Add an item').fill('lower third: name');
   await ctl.page.getByTestId('picker').getByRole('button', { name: 'Lower third: name' }).click();
-  await ctl.page.locator('.item-editor input[type="text"]').first().fill('Sam Rivera');
+  await typeFirstPiece(ctl.page, 'Sam Rivera');
   await ctl.page.getByTestId('tab-live').click();
   await ctl.page.locator('body').click({ position: { x: 5, y: 5 } });
   const rows = await ctl.page.getByTestId('live-items').locator('.live-item').allTextContents();
@@ -286,7 +293,7 @@ test('after loading, the control room runs with the bridge gone, and reconnects 
   await connected(control.page);
   build.page.on('dialog', (dialog) => void dialog.accept());
   await build.page.getByTestId('tab-edit').click();
-  await build.page.getByRole('button', { name: 'New from the show template' }).click();
+  await newRundown(build.page, 'template');
   await build.page.getByRole('button', { name: 'Publish for the control room' }).click();
   await expect(build.page.getByTestId('publish-result')).toContainText('Published version 1');
   await control.page.getByRole('button', { name: 'Check for new versions' }).click();
@@ -361,7 +368,7 @@ test('real data: the show template builds, publishes, loads and takes', async ({
   await connected(control.page);
   build.page.on('dialog', (dialog) => void dialog.accept());
   await build.page.getByTestId('tab-edit').click();
-  await build.page.getByRole('button', { name: 'New from the show template' }).click();
+  await newRundown(build.page, 'template');
   const rows = build.page.getByTestId('items').locator('.item');
   const built = await rows.count();
   expect(built).toBeGreaterThan(0);

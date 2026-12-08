@@ -6,11 +6,13 @@ import { type Bridge } from '../bridge/src/server.ts';
 import {
   Contexts,
   connected,
+  newRundown,
   openSide,
   pickGame,
   score,
   startTestBridge,
   take,
+  typeFirstPiece,
 } from './harness.ts';
 
 // The built control and output pages, talking through the real bridge, in a real browser.
@@ -126,7 +128,7 @@ test('review: a fix is saved, survives a reload, and Shift+Esc cuts air from the
 
   // Take a graphic, then leave Live: the app asks, because something is on air.
   await ctl.page.getByTestId('tab-edit').click();
-  await ctl.page.getByRole('button', { name: 'New from the show template' }).click();
+  await newRundown(ctl.page, 'template');
   await ctl.page.getByTestId('tab-live').click();
   await ctl.page.locator('body').click({ position: { x: 5, y: 5 } });
   await ctl.page.keyboard.press('Enter');
@@ -184,7 +186,7 @@ test('rundown: items draw as thumbnails by the real output page, and the rundown
   const ctl = await openControl(browser);
   await connected(ctl.page);
   await ctl.page.getByTestId('tab-edit').click();
-  await ctl.page.getByRole('button', { name: 'New from the show template' }).click();
+  await newRundown(ctl.page, 'template');
   const items = ctl.page.getByTestId('items').locator('.item');
   await expect(items.first()).toBeVisible();
   const count = await items.count();
@@ -207,7 +209,7 @@ test('rundown: items draw as thumbnails by the real output page, and the rundown
   // Add a lower third, type a name, and it goes from blocked to ready.
   await ctl.page.getByLabel('Add an item').fill('lower third: name');
   await ctl.page.getByTestId('picker').getByRole('button', { name: 'Lower third: name' }).click();
-  await ctl.page.locator('.item-editor input[type="text"]').first().fill('Sam Rivera');
+  await typeFirstPiece(ctl.page, 'Sam Rivera');
   await expect(ctl.page.locator('.item.selected .title')).toHaveText('Lower third: Sam Rivera');
   await expect(ctl.page.locator('.stage-status .status')).toHaveText('Ready');
   await ctl.page.evaluate(() =>
@@ -230,13 +232,13 @@ test('pointing at the graphic: the real pieces are buttons, and a name or a play
   const ctl = await openControl(browser);
   await connected(ctl.page);
   await ctl.page.getByTestId('tab-edit').click();
-  await ctl.page.getByRole('button', { name: 'New blank rundown' }).click();
+  await newRundown(ctl.page, 'blank');
   await ctl.page.setViewportSize({ width: 1280, height: 1000 });
 
   // A lower third: the output page reports where its pieces are, and buttons appear over them.
   await ctl.page.getByLabel('Add an item').fill('lower third: name');
   await ctl.page.getByTestId('picker').getByRole('button', { name: 'Lower third: name' }).click();
-  await ctl.page.locator('.item-editor input[type="text"]').first().fill('Sam Rivera');
+  await typeFirstPiece(ctl.page, 'Sam Rivera');
   const stage = ctl.page.frameLocator('[data-testid="stage"] .thumb-frame');
   await expect(stage.locator('[data-slot="name"]')).toHaveText('Sam Rivera', { timeout: 10_000 });
   const slot = ctl.page.getByTestId('slot-name');
@@ -295,7 +297,7 @@ test('on a tablet, by touch alone: big enough targets, no sideways scrolling, an
   const ctl = await pages.openTablet(browser, origin);
   await connected(ctl.page);
   await ctl.page.getByTestId('tab-edit').tap();
-  await ctl.page.getByRole('button', { name: 'New blank rundown' }).tap();
+  await newRundown(ctl.page, 'blank', 'tap');
   await ctl.page.getByLabel('Add an item').fill('player card');
   await ctl.page
     .getByTestId('picker')
@@ -350,10 +352,10 @@ test('live: a rundown runs to the output from the keys, with a quick fix and a p
   const ctl = await openControl(browser);
   await connected(ctl.page);
   await ctl.page.getByTestId('tab-edit').click();
-  await ctl.page.getByRole('button', { name: 'New from the show template' }).click();
+  await newRundown(ctl.page, 'template');
   await ctl.page.getByLabel('Add an item').fill('lower third: name');
   await ctl.page.getByTestId('picker').getByRole('button', { name: 'Lower third: name' }).click();
-  await ctl.page.locator('.item-editor input[type="text"]').first().fill('Sam Rivera');
+  await typeFirstPiece(ctl.page, 'Sam Rivera');
   await expect(ctl.page.locator('.stage-status .status')).toHaveText('Ready');
   await ctl.page.getByTestId('tab-live').click();
 
@@ -477,7 +479,7 @@ test('publish: an episode file is written once with a number, and the button say
   await expect(ctl.page.getByTestId('statebar')).toContainText('Folder');
 
   await ctl.page.getByTestId('tab-edit').click();
-  await ctl.page.getByRole('button', { name: 'New from the show template' }).click();
+  await newRundown(ctl.page, 'template');
   const publish = ctl.page.getByRole('button', { name: 'Publish for the control room' });
   await expect(publish).toBeEnabled();
   await expect(ctl.page.getByTestId('publish-status')).toHaveText(
@@ -538,7 +540,7 @@ test('two rooms: publish from one PC over the bridge, load on another, and a rep
 
   // The build room: a rundown from the show template, published through the bridge.
   await build.page.getByTestId('tab-edit').click();
-  await build.page.getByRole('button', { name: 'New from the show template' }).click();
+  await newRundown(build.page, 'template');
   const built = await build.page.getByTestId('items').locator('.item').count();
   await expect(build.page.getByTestId('publish-where')).toContainText('Bridge');
   await build.page.getByRole('button', { name: 'Publish for the control room' }).click();
@@ -562,7 +564,7 @@ test('two rooms: publish from one PC over the bridge, load on another, and a rep
   // The producer publishes again. The control room is told and changes nothing.
   await build.page.getByLabel('Add an item').fill('lower third: name');
   await build.page.getByTestId('picker').getByRole('button', { name: 'Lower third: name' }).click();
-  await build.page.locator('.item-editor input[type="text"]').first().fill('Sam Rivera');
+  await typeFirstPiece(build.page, 'Sam Rivera');
   await build.page.getByRole('button', { name: 'Publish for the control room' }).click();
   await expect(build.page.getByTestId('publish-result')).toContainText('Published version 2');
   await control.page.getByRole('button', { name: 'Check for new versions' }).click();

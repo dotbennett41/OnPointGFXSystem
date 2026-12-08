@@ -145,7 +145,9 @@ describe('the Rundown screen', () => {
     await type($('input[aria-label="Add an item"]'), 'corner');
     await click(button('Corner bug'));
     expect(editor.items().map((i) => i.template)).toEqual(['standings', 'corner-bug']);
-    expect($('[data-testid="item-editor"]')).toBeTruthy();
+    // The big picture shows what was added; there is no form under it.
+    expect($('[data-testid="stage"]')).toBeTruthy();
+    expect(mount.querySelector('.item-editor')).toBeNull();
   });
 
   it('moves, duplicates and deletes, and undo brings a deleted item back', async () => {
@@ -157,8 +159,14 @@ describe('the Rundown screen', () => {
     }
     const first = editor.items().map((i) => i.template);
     expect(first).toHaveLength(3);
-    await click($('button[aria-label="Move item 3 up"]'));
+    // The grip on each row moves it: arrow keys for a keyboard, a drag for a mouse or a finger.
+    await act(() => {
+      $('[data-testid="grip-3"]').dispatchEvent(
+        new KeyboardEvent('keydown', { key: 'ArrowUp', bubbles: true, cancelable: true }),
+      );
+    });
     expect(editor.items().map((i) => i.template)).toEqual([first[0], first[2], first[1]]);
+    expect(mount.querySelector('button[aria-label^="Move item 3 up"]')).toBeNull();
     // The buttons above the large picture act on the selected item, and the copy becomes selected.
     await click(button('Duplicate'));
     expect(editor.items()).toHaveLength(4);
@@ -171,11 +179,17 @@ describe('the Rundown screen', () => {
     await click(button('Redo delete'));
     expect(editor.items()).toHaveLength(3);
     await click(button('Undo delete'));
-    // The first item cannot move up and the last cannot move down.
-    await click($('[data-testid="item-1"]'));
-    expect($<HTMLButtonElement>('button[aria-label="Move item 1 up"]').disabled).toBe(true);
-    await click($('[data-testid="item-4"]'));
-    expect($<HTMLButtonElement>('button[aria-label="Move item 4 down"]').disabled).toBe(true);
+    // The first item cannot move up and the last cannot move down: the key does nothing.
+    const before = editor.items().map((i) => i.id);
+    await act(() => {
+      $('[data-testid="grip-1"]').dispatchEvent(
+        new KeyboardEvent('keydown', { key: 'ArrowUp', bubbles: true, cancelable: true }),
+      );
+      $('[data-testid="grip-4"]').dispatchEvent(
+        new KeyboardEvent('keydown', { key: 'ArrowDown', bubbles: true, cancelable: true }),
+      );
+    });
+    expect(editor.items().map((i) => i.id)).toEqual(before);
   });
 
   it('typing a name unblocks a lower third, and one undo undoes all the typing', async () => {
@@ -184,9 +198,10 @@ describe('the Rundown screen', () => {
     await type($('input[aria-label="Add an item"]'), 'lower third: name');
     await click($$('[data-testid="picker"] button')[0]!);
     expect($('.item').className).toContain('blocked');
-    const nameBox = $$('.item-editor input[type="text"]')[0] as HTMLInputElement;
-    await type(nameBox, 'Sa');
-    await type($$('.item-editor input[type="text"]')[0] as HTMLInputElement, 'Sam Rivera');
+    // With no picture to click, the pieces are offered as buttons.
+    await click($('[data-testid="fix-name"]'));
+    await type($<HTMLInputElement>('[data-testid="menu-text-name"]'), 'Sa');
+    await type($<HTMLInputElement>('[data-testid="menu-text-name"]'), 'Sam Rivera');
     expect($('.item .title').textContent).toBe('Lower third: Sam Rivera');
     expect($('.item').className).toContain('ready');
     // A ready item says nothing: only a warning or a block gets words.
@@ -197,15 +212,27 @@ describe('the Rundown screen', () => {
     expect($('.item').className).toContain('blocked');
   });
 
+  it('an empty headline has no place on the picture, so it is added from a button', async () => {
+    const { editor } = await screen();
+    await click(button('New blank rundown'));
+    await type($('input[aria-label="Add an item"]'), 'final score');
+    await click($$('[data-testid="picker"] button')[0]!);
+    await click($('[data-testid="fix-headline"]'));
+    await type($('[data-testid="menu-text-headline"]'), 'Week 6');
+    expect(editor.items()[0]!.text['headline']).toBe('Week 6');
+    // Once it is typed it is on the picture and the button goes.
+    expect(mount.querySelector('[data-testid="fix-headline"]')).toBeNull();
+  });
+
   it('a headline over the limit is a warning that says how long it is', async () => {
     await screen();
     await click(button('New blank rundown'));
     await type($('input[aria-label="Add an item"]'), 'final score');
     await click($$('[data-testid="picker"] button')[0]!);
-    const box = $('.item-editor textarea') as HTMLTextAreaElement;
-    await type(box, 'x'.repeat(50));
+    await click($('[data-testid="slot-headline"]'));
+    await type($('[data-testid="menu-text-headline"]'), 'x'.repeat(50));
     expect($('.item .status').textContent).toMatch(/Warning: .*50 characters/);
-    expect($('.item-editor .count').className).toContain('over');
+    expect($('[data-testid="piece-menu"] .count').className).toContain('over');
   });
 
   it('changing a player card to a game shows the games that player has', async () => {
@@ -213,9 +240,8 @@ describe('the Rundown screen', () => {
     await click(button('New blank rundown'));
     await type($('input[aria-label="Add an item"]'), 'player card hale');
     await click($$('[data-testid="picker"] button')[0]!);
-    const sources = $$('.item-editor select').find((s) =>
-      [...s.querySelectorAll('option')].some((o) => o.textContent === 'Most recent game'),
-    ) as HTMLSelectElement;
+    await click($('[data-testid="slot-player"]'));
+    const sources = $<HTMLSelectElement>('[data-testid="menu-source"]');
     expect([...sources.options].map((o) => o.textContent).slice(0, 2)).toEqual([
       'The season',
       'Most recent game',
@@ -232,14 +258,7 @@ describe('the Rundown screen', () => {
     await click(button('New blank rundown'));
     await type($('input[aria-label="Add an item"]'), 'final score');
     await click($$('[data-testid="picker"] button')[0]!);
-    const box = $$('.item-editor .check input').find((c) =>
-      c.parentElement?.textContent?.includes('lineScore'),
-    ) as HTMLInputElement | undefined;
-    expect(box).toBeDefined();
-    await act(() => {
-      box!.checked = false;
-      box!.dispatchEvent(new Event('change', { bubbles: true }));
-    });
+    await click(button('Hide the line score', $('[data-testid="hide-menu"]')));
     expect(editor.items()[0]!.hidden).toContain('lineScore');
   });
 

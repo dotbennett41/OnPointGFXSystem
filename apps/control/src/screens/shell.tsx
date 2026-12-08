@@ -59,6 +59,8 @@ const browserCache =
 export function Shell(props: ShellProps) {
   const { link, data } = props;
   const [screen, setScreen] = useState<Screen>(props.initialScreen ?? 'live');
+  // Where the Edit screen puts its show menu, sport and search: inside the top bar.
+  const [barSlot, setBarSlot] = useState<HTMLElement | null>(null);
   const confirm = props.confirm ?? ((m: string) => window.confirm(m));
   const newId = props.newId ?? defaultNewId;
   const { store } = props.connected;
@@ -170,6 +172,22 @@ export function Shell(props: ShellProps) {
     <>
       <header class="topbar">
         <span class="brand">Extra Point</span>
+        {/* Edit puts the show menu, the sport and the search here (it renders into this slot). */}
+        {screen === 'rundown' && <div class="bar-slot" ref={setBarSlot} />}
+        <span class="grow" />
+        <button
+          type="button"
+          class={screen === 'review' ? 'datachip current' : 'datachip'}
+          data-testid="tab-data"
+          aria-pressed={screen === 'review'}
+          title="Check and fix the data"
+          onClick={() => go('review')}
+        >
+          Data: {data ? `week ${data.snapshot.meta.week}` : 'none'}
+          {dataAge !== null && <span class="muted"> · {dataAge}</span>}
+        </button>
+        <SaveStatus connected={props.connected} />
+        <SettingsMenu connected={props.connected} deps={props.connectDeps} />
         <div class="switch" role="group" aria-label="Screen">
           <button
             type="button"
@@ -191,20 +209,6 @@ export function Shell(props: ShellProps) {
             Live
           </button>
         </div>
-        <button
-          type="button"
-          class={screen === 'review' ? 'datachip current' : 'datachip'}
-          data-testid="tab-data"
-          aria-pressed={screen === 'review'}
-          title="Check and fix the data"
-          onClick={() => go('review')}
-        >
-          Data: {data ? `week ${data.snapshot.meta.week}` : 'none'}
-          {dataAge !== null && <span class="muted"> · {dataAge}</span>}
-        </button>
-        <span class="grow" />
-        <SaveStatus connected={props.connected} />
-        <SettingsMenu connected={props.connected} deps={props.connectDeps} />
         <button
           type="button"
           class="clear"
@@ -250,6 +254,7 @@ export function Shell(props: ShellProps) {
             thumbSrc={outputStaticUrl(location.href)}
             newId={newId}
             onReview={() => go('review')}
+            barSlot={barSlot}
             isCached={props.isCached === undefined ? browserCache : props.isCached}
             publish={{
               transport,

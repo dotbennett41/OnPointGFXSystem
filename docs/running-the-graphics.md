@@ -59,15 +59,17 @@ button opens the field), and a search for any team, player, game or standings ta
 this week only or permanently, or upload a photo. **Export permanent edits** gives the file for the
 student lead to commit as `config/overrides.json`.
 
-**Edit.** Press **New from the show template**, then add items from the box at the top left ("standings
-football", "player card smith"; **Ctrl K** goes straight to it). The **Sport** chip sets the sport new
-items start with. Each row on the left has a small picture drawn by the real output page and a dot for
-its status (ready, warning, blocked; a warning or a block also says why in words). The selected item
+**Edit.** The top bar has the show menu (its name; open it to switch rundowns, rename one, or press
+**New from the show template** or **New blank rundown**), the **Sport** choice that new items start
+with, and a search ("standings football", "player card smith"; **Ctrl K** goes straight to it).
+**+ Add a graphic**, bottom left, opens the same list. Each row on the left has a small picture drawn by
+the real output page, a dot for its status (ready, warning, blocked; a warning or a block also says why
+in words), and three little bars on its left edge: **that is the handle**. Drag it with a mouse, a
+finger or a pen, or focus it and press the **up or down arrow key**, to move the row. The selected item
 is the large picture on the right, with what it is, its sport and what it is about above it, and
-**Undo**, **Redo**, move, **Duplicate** and **Delete** beside them. **More options** under the picture
-is the full form: sport, game, player, stats, text, which optional pieces to show.
-**Publish for the control room** writes a numbered version and says whether the rundown has changed
-since the last one.
+**Duplicate**, **Delete**, **Undo** and **Redo** beside them. There is no form under the picture: every
+change is made by pointing at the graphic (next). **Publish for the control room**, at the foot of the
+list, writes a numbered version and says whether the rundown has changed since the last one.
 
 **Change what a graphic shows by pointing at it.** On the large picture, every piece that can change
 is a button: click it, tap it, right-click it, or Tab to it and press Enter. On a touch screen the

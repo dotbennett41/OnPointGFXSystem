@@ -75,3 +75,21 @@ export async function openSide(page: Page) {
   const rail = page.locator('.live-rail .rail-toggle');
   if (await rail.isVisible()) await rail.click();
 }
+
+/** Opens the show menu in the top bar (it is already open before the first rundown) and picks "New". */
+export async function newRundown(
+  page: Page,
+  which: 'template' | 'blank',
+  how: 'click' | 'tap' = 'click',
+) {
+  const name = which === 'template' ? 'New from the show template' : 'New blank rundown';
+  const choice = page.getByRole('button', { name });
+  if (!(await choice.isVisible())) await page.getByTestId('show-menu')[how]();
+  await choice[how]();
+}
+
+/** Types the first text piece of the selected item (the name of a lower third) through its piece button. */
+export async function typeFirstPiece(page: Page, text: string) {
+  await page.getByTestId('fix-name').click();
+  await page.getByTestId('menu-text-name').fill(text);
+}

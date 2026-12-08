@@ -1396,3 +1396,263 @@ summary {
     border-bottom: 1px solid var(--line);
   }
 }
+
+/* Edit, second pass against the mockup. Top bar: brand, show menu, sport, search, then (to the
+   right) data, save, settings, Edit/Live and Clear. List foot: the Add button, a hint, Publish. */
+.bar-slot {
+  display: contents;
+}
+.topbar .show-menu summary {
+  max-width: 260px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.topbar .show-menu .menu-body {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 280px;
+}
+.topbar .sport-pick {
+  min-height: 44px;
+}
+.bar-search {
+  position: relative;
+  flex: 0 1 300px;
+}
+.bar-search .search {
+  width: 100%;
+  min-height: 44px;
+}
+.bar-search .hits {
+  display: none;
+  position: absolute;
+  z-index: 30;
+  left: 0;
+  width: max(100%, 380px);
+  top: calc(100% + 4px);
+  max-height: 60vh;
+  overflow-y: auto;
+  margin: 0;
+  padding: 6px 10px;
+  list-style: none;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5);
+}
+.bar-search:focus-within .hits {
+  display: block;
+}
+.rundown-bar {
+  /* Only used where there is no top bar to hold the choices. */
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+}
+.rd-list .list-foot {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 10px 12px 14px;
+  border-top: 1px solid var(--line);
+}
+.rd-list .list-foot .adder {
+  position: relative;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.add-graphic {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  min-height: 44px;
+  border: 1px dashed var(--accent);
+  background: transparent;
+  color: var(--text);
+  border-radius: 8px;
+}
+.add-graphic span {
+  font-size: 20px;
+  line-height: 1;
+}
+.add-pop {
+  position: absolute;
+  z-index: 30;
+  left: 0;
+  right: 0;
+  bottom: calc(100% + 6px);
+  padding: 8px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5);
+}
+.add-pop .search {
+  width: 100%;
+  min-height: 44px;
+}
+.add-pop .hits {
+  display: block;
+  position: static;
+  max-height: 50vh;
+  overflow-y: auto;
+  margin: 6px 0 0;
+  padding: 0 4px;
+  list-style: none;
+  border: 0;
+  box-shadow: none;
+}
+.list-foot .hint {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.4;
+}
+.list-foot .publish {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 4px;
+  font-size: 12px;
+}
+/* The grip: three little bars that say "this row can be moved". */
+.item .grip {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 28px;
+  min-width: 28px;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: grab;
+  touch-action: none;
+}
+.item .grip .bars {
+  width: 10px;
+  height: 18px;
+  background: repeating-linear-gradient(to right, var(--muted) 0 2px, transparent 2px 4px);
+  border-radius: 1px;
+}
+.item .grip:hover .bars,
+.item .grip:focus-visible .bars {
+  background: repeating-linear-gradient(to right, var(--accent) 0 2px, transparent 2px 4px);
+}
+.item.drop-here {
+  outline: 2px dashed var(--accent);
+  outline-offset: -2px;
+}
+.pathbar .crumb select {
+  min-height: 28px;
+  padding: 0 4px;
+  background: transparent;
+  border: 0;
+  color: inherit;
+  font: inherit;
+}
+.fix-pieces {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+@media (hover: none) {
+  .item .grip {
+    width: 44px;
+    min-width: 44px;
+  }
+  .pathbar .crumb select {
+    min-height: 44px;
+  }
+}
+
+/* One line at laptop widths, like the mockup: the parts that can give way shrink with an ellipsis,
+   so Edit/Live and Clear never leave the right-hand end. */
+@media (min-width: 901px) {
+  .topbar {
+    flex-wrap: nowrap;
+  }
+  .topbar .brand,
+  .topbar .switch,
+  .topbar .clear,
+  .topbar .sport-pick {
+    flex: none;
+  }
+  .topbar .datachip,
+  .topbar .pill {
+    flex: 0 1 auto;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .topbar .show-menu {
+    flex: 0 1 auto;
+    min-width: 0;
+  }
+  .topbar .show-menu summary {
+    max-width: 220px;
+  }
+  .bar-search {
+    flex: 1 1 140px;
+    min-width: 120px;
+    max-width: 320px;
+  }
+  .topbar .sport-pick {
+    width: 132px;
+  }
+}
+@media (min-width: 901px) {
+  .topbar .show-menu {
+    flex: 0 1 220px;
+    min-width: 150px;
+  }
+  .topbar .show-menu summary {
+    display: block;
+    width: 100%;
+    max-width: none;
+    box-sizing: border-box;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .topbar .datachip,
+  .topbar .pill {
+    flex-shrink: 3;
+  }
+  .bar-search {
+    flex: 1 1 220px;
+    min-width: 160px;
+  }
+}
+@media (min-width: 901px) {
+  .topbar .grow {
+    display: none;
+  }
+  .topbar .datachip {
+    margin-left: auto;
+  }
+  .topbar .datachip,
+  .topbar .pill {
+    flex-shrink: 1;
+  }
+}
+/* On a laptop the save pill says just "Saved" (the place is in its tooltip, and in the gear menu). */
+@media (min-width: 901px) and (max-width: 1500px) {
+  .topbar .pill .where {
+    display: none;
+  }
+  .topbar .datachip,
+  .topbar .pill {
+    flex-shrink: 0;
+  }
+  .topbar .datachip {
+    flex-shrink: 1;
+  }
+}

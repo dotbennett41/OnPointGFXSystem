@@ -11,8 +11,9 @@ The control app has a new layout and one new feature.
   the save pill, a gear for this PC's name, Export and Import, and **one red Clear button** at the top
   right. The second "cut everything" bar on Live is gone. Clear does exactly what Shift+Esc does.
 - **Edit** is a workspace: a compact list on the left, the selected item as a large picture (drawn by
-  the real output page) on the right, with a bar above it (what it is, sport, what it is about, Undo,
-  Redo, move, Duplicate, Delete). Today's form is still there under **More options**.
+  the real output page) on the right, with a bar above it (what it is, sport, what it is about,
+  Duplicate, Delete, Undo, Redo). After the first look at the live site the form under the picture
+  was removed and the layout was matched to the mockup more closely (see "Second pass" below).
 - **Click the graphic to change it.** Every piece that can change is a button over the picture: a
   player, a team, a game, text, the rows, an optional piece. Click, tap, right-click, or Tab and Enter.
   Players open a roster by jersey number with a search and **Another team**; people who would not draw
@@ -50,13 +51,13 @@ browser tests were skipped here because this container has no real data.
 
 ## Decisions and departures from the plan
 
-- **Sport chip and search are in the Edit header, not the top bar.** They only mean something while
-  building, and the top bar is shared with Live.
-- **The path bar's crumbs are read-only.** Changing the sport, the player or the game is done from the
-  picture or from More options, so a crumb that looks like a dropdown but does something else is avoided.
+- **The show menu, sport and search are in the top bar on Edit** (the mockup puts them there); they
+  are drawn into a slot of the shared bar and are not there on Live or Review.
+- **Only the Sport crumb on the path bar is a dropdown** (for graphics that belong to a sport). The
+  player, game and text are changed from the picture.
 - **Redo was added** (the plan listed it; the editor had only Undo).
-- **The old form stays under "More options"** and the old "hide optional pieces" checkboxes stay, next
-  to the new **Hide a piece** menu (decision 4).
+- **The old form ("More options") is gone**, as asked after the first look at the live site. Everything
+  it did is on the pieces menus; **Hide a piece** is the one way to hide an optional piece.
 - **Menus and the swap panel open beside the picture, not over it**, and the picture shrinks to make
   room. Over the picture they covered the very graphic being previewed. Below 900 px wide they go
   under it.
@@ -72,9 +73,10 @@ browser tests were skipped here because this container has no real data.
 
 ## Known gaps
 
-- **A blocked item has no picture, so nothing to point at.** The Swap player buttons and More options
-  cover it. Text pieces that are empty (an empty headline) have no size and so no click target; add
-  them from More options.
+- **A blocked item has no picture, so nothing to point at.** A row of buttons under the empty
+  picture ("There is no picture yet. Fill in: Name, Title") opens the same piece menus, and the Swap
+  player buttons cover a missing player. Text that is still empty (a headline nobody has typed) has no
+  size on a picture that does draw, so it gets an "Add headline" button under the picture instead.
 - **Pointing at a name previews on hover and on keyboard focus.** A touch screen has no hover: a tap
   chooses, and Undo takes it back.
 - **A template's pieces are rectangles from the output page's own layout**, measured after the picture
@@ -93,3 +95,18 @@ npm run check
 ```bash
 PW_CHROMIUM=/opt/pw-browsers/chromium CI= npx playwright test --project=site --trace off
 ```
+
+## Second pass against the mockup (after the first look at the live site)
+
+- **Top bar**: Extra Point, the show menu, the sport, the search; then Data, Saved, the gear, the
+  **Edit / Live** switch and Clear at the right. "New from the show template" and "New blank rundown" live
+  inside the show menu (it opens by itself when there is no rundown yet). On a laptop the save pill
+  says only "Saved"; its tooltip has where.
+- **+ Add a graphic** is a dashed button at the bottom left of the list, with the mockup's hint line.
+  Publish moved to the same foot.
+- **No form under the graphic.** A graphic with no picture yet (a lower third with no name) gets a row
+  of buttons for its pieces.
+- **No up and down buttons.** Each row has a grip (three bars). Drag with a mouse, finger or pen, or
+  focus it and use the arrow keys. Duplicate and Delete stay.
+- Tests: the unit and browser tests that typed into the old form now use the pieces menu; new checks
+  for the arrow keys on the grip, and the grip and sport dropdown are 44 px on a touch screen.
