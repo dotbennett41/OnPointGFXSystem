@@ -1,6 +1,6 @@
 # Phase 4.5 plan: control app UI pass
 
-**Status: approved 2026-12-08 (decisions below). Building.** Written 2026-12-08 after the first
+**Status: built 2026-12-08; report in docs/phase-4.5-report.md.** Approved the same day (decisions below). Written 2026-12-08 after the first
 real click-through of Phase 4 ("the basics all work well; the entire UI will need to change") and a
 reference UI the program lead liked.
 

@@ -1,7 +1,8 @@
 # Running the graphics
 
-The control app has three screens: **Review** (check and fix the data), **Rundown** (build the show)
-and **Live** (run it from the keys). The simple Phase 1 page, where you pick a game and take it, is
+The control app has two screens, switched at the top left: **Edit** (build the show) and **Live** (run
+it from the keys). **Review** (check and fix the data) is behind the **Data** chip next to them.
+The one red **Clear** button at the top right cuts everything off air, from any screen. The simple Phase 1 page, where you pick a game and take it, is
 still at `…/control/?bridge=auto&classic=1` as a plain fallback.
 
 ## Start it (any PC with Node 20 or newer)
@@ -51,29 +52,57 @@ With no `bridge`, the control and output pages talk over BroadcastChannel, which
 between two windows of the **same browser**. OBS's browser source is a different program, so OBS
 needs `bridge=auto`.
 
-## The three screens
+## The screens
 
 **Review.** The week's data, every error and warning from the weekly pull grouped by sport (the Fix
 button opens the field), and a search for any team, player, game or standings table. Edit a field for
 this week only or permanently, or upload a photo. **Export permanent edits** gives the file for the
 student lead to commit as `config/overrides.json`.
 
-**Rundown.** Press **New from the show template**, then add items from the picker ("standings football",
-"player card smith"). Each row has a thumbnail drawn by the real output page, a status (ready, warning,
-blocked, with the reason) and whether its images are saved for offline. Click a row to change what it
-is about, type its text, hide optional pieces. Drag rows, or use the arrows, to reorder; Delete can be
-undone. **Publish for the control room** writes a numbered version and says whether the rundown has
-changed since the last one.
+**Edit.** Press **New from the show template**, then add items from the box at the top left ("standings
+football", "player card smith"; **Ctrl K** goes straight to it). The **Sport** chip sets the sport new
+items start with. Each row on the left has a small picture drawn by the real output page and a dot for
+its status (ready, warning, blocked; a warning or a block also says why in words). The selected item
+is the large picture on the right, with what it is, its sport and what it is about above it, and
+**Undo**, **Redo**, move, **Duplicate** and **Delete** beside them. **More options** under the picture
+is the full form: sport, game, player, stats, text, which optional pieces to show.
+**Publish for the control room** writes a numbered version and says whether the rundown has changed
+since the last one.
 
-**Live.** The rundown on the left, **Preview** (the item Enter will take next) and **Program** (what
-is on air) in the middle, **Quick fix** on the right. The top edge is green and the chip says
+**Change what a graphic shows by pointing at it.** On the large picture, every piece that can change
+is a button: click it, tap it, right-click it, or Tab to it and press Enter. On a touch screen the
+pieces are outlined and named all the time.
+
+- A **player** (a player card, either side of a head to head): **Swap player…** opens a list of that
+  team's roster by jersey number and position, a search for any player on any team, and **Another
+  team…**. A player the graphic could not draw (no stats) or would draw with a gap (no photo) is flagged
+  before you pick. Pointing at a name shows it on the picture without saving; choosing one saves it.
+  The same menu changes where the stats come from (the season, the last game, a chosen game) and
+  goes to Review to fix a photo or a number.
+- **Text** (a name, a headline, a quote): type in the menu.
+- A **team**, a **game**, a **sport**, how many **rows**, which stat: a choice in the menu.
+- An optional piece (the line score, the detail line): **Hide** or **Show**. **Hide a piece** in the bar
+  above the picture does the same.
+
+Building a lineup quickly: on a **player card**, **Duplicate, same team, next player** makes the next card
+down the roster, so five WKU cards never need the team picked twice. On a **head to head**, **Make the right
+player the same team** puts them on the left player's team (to compare teammates). **Swap player** buttons
+in the same bar do the swap without clicking the picture, which is also how you fix an item that is blocked and
+so has no picture.
+
+**Live.** The rundown on the left, **Preview** (the item Enter will take next) beside **Program** (what
+is on air) in the middle, then the Take row (Take, Update on air, Bug, Guide), and below it one **Clear**
+button for each layer, kept low so they are not next to Take. **Quick fix**, the output addresses and the
+log are a narrow rail on the right: click it to open, **Hide this column** to fold it away. The rail says
+**Local** when the item in Preview has a quick fix, and shows a red number when the output has reported
+problems. At 1280 by 720 Take is on screen without scrolling. The top edge is green and the chip says
 **Keys on** while this window can hear the keyboard. If it says **Keys OFF**, click the page.
 
 ## Two rooms
 
 The show can be built on one PC and run from another.
 
-1. In the **build room**, choose a shared folder in the bar at the top (OneDrive or a network drive),
+1. In the **build room**, choose a shared folder in the strip under the top bar (OneDrive or a network drive),
    or open the page from the bridge. Press **Publish**.
 2. In the **control room**, open Live. The Load panel lists the versions. Press **Load**. If the
    version was built for a different week or season data, it says so and waits until you choose
@@ -82,22 +111,22 @@ The show can be built on one PC and run from another.
    press **Accept**. Accepting never touches what is on air. It does drop the quick fixes made on this
    PC, and the notice says how many.
 
-The shared folder is tried first, then the bridge. Give each PC a name in the bar ("Build room",
+The shared folder is tried first, then the bridge. Give each PC a name in Settings, the gear at the top right ("Build room",
 "Control room"): it appears on the versions. Loading copies the version onto the control-room PC, so
 the show keeps running if the folder or the bridge goes away.
 
 ## Keys (Live screen only)
 
-| Key           | Does                                                                  |
-| ------------- | --------------------------------------------------------------------- |
-| Enter         | Take the preview item to air. The preview moves to the next item      |
-| Esc           | Clear the layer of the most recent take, with its exit animation      |
-| Shift + Esc   | Panic: cut every layer at once. Works on every screen                 |
-| Up / Down     | Move the preview                                                      |
-| Digits, Enter | Jump the preview to that item number. A bare Enter is a normal take   |
-| U             | Update what is on air, in place, from the rundown (after a quick fix) |
-| B             | Corner bug on or off                                                  |
-| G             | Title-safe guide on or off, in the preview only                       |
+| Key           | Does                                                                            |
+| ------------- | ------------------------------------------------------------------------------- |
+| Enter         | Take the preview item to air. The preview moves to the next item                |
+| Esc           | Clear the layer of the most recent take, with its exit animation                |
+| Shift + Esc   | Clear: cut every layer at once. Works on every screen. Same as the Clear button |
+| Up / Down     | Move the preview                                                                |
+| Digits, Enter | Jump the preview to that item number. A bare Enter is a normal take             |
+| U             | Update what is on air, in place, from the rundown (after a quick fix)           |
+| B             | Corner bug on or off                                                            |
+| G             | Title-safe guide on or off, in the preview only                                 |
 
 Typing in a text box never takes, updates or clears anything. Shift+Esc works even inside a text
 box, so a cut can never be trapped behind a field. Esc in a text box leaves the box. Taking a
@@ -118,9 +147,9 @@ change what is already on air. **Undo fix** removes it.
 - **A graphic cannot be drawn** (a missing logo, data in the wrong shape): the problem appears in the
   Output log on Live, never on screen. A bad take leaves what was on air untouched.
 - **The control page cannot load data:** a red banner says why and links to the basic page, which can
-  still take a lower third. Clear and Panic still work.
+  still take a lower third. Clear still works.
 - **The weekly pull failed:** an amber banner says so, and the previous week's data is shown.
-- **The state could not be saved:** the bar at the top says **Not saved**, and closing the tab asks
+- **The state could not be saved:** the pill at the top says **Not saved**, and closing the tab asks
   first. Choose a folder, or press Export to keep a copy.
 
 ## Offline

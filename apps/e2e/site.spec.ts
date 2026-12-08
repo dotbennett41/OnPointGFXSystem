@@ -189,6 +189,12 @@ test('rundown: items draw as thumbnails by the real output page, and the rundown
   await expect(items.first()).toBeVisible();
   const count = await items.count();
   expect(count).toBeGreaterThan(3);
+  // A whole rundown at 1280 wide never scrolls sideways.
+  expect(
+    await ctl.page.evaluate(
+      () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
+    ),
+  ).toBeLessThanOrEqual(0);
 
   // The first sport-bound item is a final score: its thumbnail is the output page in static mode,
   // and it has drawn the template, with the score on it.
@@ -225,6 +231,7 @@ test('pointing at the graphic: the real pieces are buttons, and a name or a play
   await connected(ctl.page);
   await ctl.page.getByTestId('tab-edit').click();
   await ctl.page.getByRole('button', { name: 'New blank rundown' }).click();
+  await ctl.page.setViewportSize({ width: 1280, height: 1000 });
 
   // A lower third: the output page reports where its pieces are, and buttons appear over them.
   await ctl.page.getByLabel('Add an item').fill('lower third: name');
@@ -241,7 +248,7 @@ test('pointing at the graphic: the real pieces are buttons, and a name or a play
   ]);
   expect(button!.x).toBeGreaterThanOrEqual(piece!.x);
   expect(button!.y + button!.height).toBeLessThanOrEqual(piece!.y + piece!.height + 1);
-  await ctl.page.screenshot({ path: 'test-results/shots/site-slots.png', fullPage: true });
+  await ctl.page.screenshot({ path: 'test-results/shots/site-slots.png' });
 
   // The keyboard: Tab-focus the button, Enter opens the menu, type, Escape closes it.
   await slot.focus();
@@ -256,7 +263,7 @@ test('pointing at the graphic: the real pieces are buttons, and a name or a play
   // The mouse: right-click opens the same menu.
   await slot.click({ button: 'right' });
   await expect(menu).toBeVisible();
-  await ctl.page.screenshot({ path: 'test-results/shots/site-piece-menu.png', fullPage: true });
+  await ctl.page.screenshot({ path: 'test-results/shots/site-piece-menu.png' });
   await ctl.page.keyboard.press('Escape');
 
   // A player card: click the player, Swap player, point at a name, choose it.
@@ -272,13 +279,67 @@ test('pointing at the graphic: the real pieces are buttons, and a name or a play
   await ctl.page.getByTestId('menu-swap').click();
   const rows = ctl.page.getByTestId('roster').locator('button:not(.here)');
   await expect(rows.first()).toBeVisible();
-  await ctl.page.screenshot({ path: 'test-results/shots/site-swap.png', fullPage: true });
+  await ctl.page.screenshot({ path: 'test-results/shots/site-swap.png' });
   // Pointing shows it on the picture, leaving puts it back, and nothing was saved by pointing.
   await rows.first().hover();
   await expect(ctl.page.locator('.pathbar .crumb.about')).toHaveText(before!);
   await rows.first().click();
   await expect(ctl.page.getByTestId('swap-panel')).toHaveCount(0);
   await expect(ctl.page.locator('.pathbar .crumb.about')).not.toHaveText(before!);
+  expect(ctl.errors).toEqual([]);
+});
+
+test('on a tablet, by touch alone: big enough targets, no sideways scrolling, and a player swapped by taps', async ({
+  browser,
+}) => {
+  const ctl = await pages.openTablet(browser, origin);
+  await connected(ctl.page);
+  await ctl.page.getByTestId('tab-edit').tap();
+  await ctl.page.getByRole('button', { name: 'New blank rundown' }).tap();
+  await ctl.page.getByLabel('Add an item').fill('player card');
+  await ctl.page
+    .getByTestId('picker')
+    .getByRole('button', { name: /^Player card/ })
+    .first()
+    .tap();
+  await expect(ctl.page.getByTestId('slot-player')).toBeVisible({ timeout: 10_000 });
+
+  // Clear is still the top-right control, on the same line as the Edit and Live switch.
+  const [clear, edit] = await Promise.all([
+    ctl.page.getByTestId('clear-all').boundingBox(),
+    ctl.page.getByTestId('tab-edit').boundingBox(),
+  ]);
+  expect(Math.abs(clear!.y - edit!.y)).toBeLessThan(20);
+  expect(clear!.x + clear!.width).toBeGreaterThan(780);
+
+  // Nothing sticks out sideways.
+  const overflow = await ctl.page.evaluate(
+    () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
+  );
+  expect(overflow).toBeLessThanOrEqual(0);
+
+  // Every button, select and menu opener on the Edit screen is at least 44 CSS pixels each way.
+  const small = await ctl.page.evaluate(() =>
+    [...document.querySelectorAll<HTMLElement>('button, select, summary, input[type="search"]')]
+      .map((el) => ({ el, box: el.getBoundingClientRect() }))
+      .filter(({ el, box }) => box.width > 1 && box.height > 1 && el.checkVisibility())
+      .filter(({ box }) => box.height < 43.5 || box.width < 43.5)
+      .map(
+        ({ el, box }) =>
+          `${el.tagName} ${el.textContent?.trim().slice(0, 30)} ${Math.round(box.width)}x${Math.round(box.height)}`,
+      ),
+  );
+  expect(small).toEqual([]);
+
+  // With no hover on a tablet, the pieces are outlined and named, and a tap does the rest.
+  await expect(ctl.page.getByTestId('slot-player').locator('.slot-tag')).toBeVisible();
+  const before = await ctl.page.locator('.pathbar .crumb.about').textContent();
+  await ctl.page.getByTestId('slot-player').tap();
+  await ctl.page.getByTestId('menu-swap').tap();
+  await ctl.page.getByTestId('roster').locator('button:not(.here)').first().tap();
+  await expect(ctl.page.getByTestId('swap-panel')).toHaveCount(0);
+  await expect(ctl.page.locator('.pathbar .crumb.about')).not.toHaveText(before!);
+  await ctl.page.screenshot({ path: 'test-results/shots/site-tablet.png' });
   expect(ctl.errors).toEqual([]);
 });
 

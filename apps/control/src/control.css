@@ -318,7 +318,7 @@ input[type='text'] {
   background: transparent;
   padding: 8px 18px;
   border-radius: 8px;
-  min-height: 40px;
+  min-height: 44px;
 }
 .switch .seg.current {
   background: var(--accent);
@@ -345,7 +345,7 @@ input[type='text'] {
 }
 .topbar button,
 .topbar .menu summary {
-  min-height: 40px;
+  min-height: 44px;
 }
 .topbar .clear {
   background: #5a1d1d;
@@ -361,7 +361,7 @@ input[type='text'] {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-width: 40px;
+  min-width: 44px;
   border: 1px solid var(--line);
   border-radius: 8px;
   background: #2a2f36;
@@ -1072,8 +1072,8 @@ label.button {
 }
 .slot-tag {
   position: absolute;
-  left: 4px;
-  top: 4px;
+  left: 0;
+  bottom: calc(100% + 2px);
   padding: 2px 8px;
   border-radius: 4px;
   background: var(--accent);
@@ -1199,10 +1199,80 @@ label.button {
   white-space: nowrap;
 }
 .pathbar .menu summary {
-  min-height: 40px;
+  min-height: 44px;
   padding: 0 14px;
 }
 .pathbar .menu-body {
   right: auto;
   left: 0;
+}
+
+/* Touch: every control a finger has to hit is at least 44 px each way, on every screen. */
+button,
+select,
+summary,
+input:not([type='checkbox']):not([type='radio']):not([type='hidden']):not([type='file']) {
+  min-height: 44px;
+}
+button,
+summary {
+  min-width: 44px;
+}
+.check {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+}
+.check input {
+  width: 22px;
+  height: 22px;
+}
+
+/* A tablet held upright: the top bar stays on one line, so Clear stays at the top right. */
+@media (max-width: 900px) {
+  .topbar .brand {
+    display: none;
+  }
+  .topbar .datachip,
+  .topbar .pill {
+    max-width: 190px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .topbar .clear {
+    margin-left: auto;
+  }
+}
+
+/* Live: what is running and which version to load share one row, so Take stays on screen at 1280 by 720. */
+.load {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 14px;
+}
+.load p {
+  margin: 0;
+}
+.load .banner,
+.load .message,
+.load .note {
+  flex-basis: 100%;
+}
+.load-running {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 10px;
+}
+.load-pick {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 8px;
+}
+.live-status {
+  padding: 4px 0;
 }

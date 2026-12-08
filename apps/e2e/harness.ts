@@ -19,8 +19,13 @@ export async function startTestBridge(root: string, port = 0): Promise<Bridge> {
 export class Contexts {
   readonly #opened: BrowserContext[] = [];
 
-  async openPage(browser: Browser, url: string, viewport = { width: 1280, height: 900 }) {
-    const context = await browser.newContext({ viewport });
+  async openPage(
+    browser: Browser,
+    url: string,
+    viewport = { width: 1280, height: 900 },
+    options: { hasTouch?: boolean } = {},
+  ) {
+    const context = await browser.newContext({ viewport, ...options });
     this.#opened.push(context);
     const page = await context.newPage();
     const errors: string[] = [];
@@ -35,6 +40,16 @@ export class Contexts {
 
   openControl(browser: Browser, origin: string, query = 'bridge=auto') {
     return this.openPage(browser, `${origin}/control/?${query}`);
+  }
+
+  /** The control page on a tablet held upright, with touch and no mouse. */
+  openTablet(browser: Browser, origin: string, query = 'bridge=auto') {
+    return this.openPage(
+      browser,
+      `${origin}/control/?${query}`,
+      { width: 820, height: 1180 },
+      { hasTouch: true },
+    );
   }
 
   /** The Phase 1 page on its own (pick a game, take, update, clear). */

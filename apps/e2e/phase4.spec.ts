@@ -159,6 +159,13 @@ test('done when: build, fix two errors, publish, load on a second PC, run from t
   await control.page.waitForTimeout(500);
   await control.page.screenshot({ path: 'test-results/shots/phase4-live.png', fullPage: true });
 
+  // At 1280 by 720, the size of a small laptop, Take is on screen with no scrolling.
+  await control.page.setViewportSize({ width: 1280, height: 720 });
+  await control.page.evaluate(() => window.scrollTo(0, 0));
+  await control.page.screenshot({ path: 'test-results/shots/phase4-live-720.png' });
+  const takeBox = await control.page.getByRole('button', { name: /^Take/ }).boundingBox();
+  expect(takeBox!.y + takeBox!.height).toBeLessThanOrEqual(720);
+
   // One quick fix, made in this room: the lower third's name. Nothing changes on air until U.
   await control.page.getByTestId(`live-item-${lowerAt}`).click();
   await openSide(control.page);
