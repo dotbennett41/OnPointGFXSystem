@@ -194,4 +194,15 @@ describe('the real configuration', () => {
     expect(primary('union-tn')).toBe('c60000');
     expect(primary('missouri')).toBe('f1b82d');
   });
+
+  it('sets the four Conference USA colors the feed gets wrong or leaves out, from each logo', async () => {
+    // Kennesaw State and Dallas Baptist have no color in the feed; Louisiana Tech and Middle
+    // Tennessee have one far from their logos. Each value is the main color measured in the logo.
+    const teams = await loadTeamConfig();
+    const primary = (id: string) => teams.colors[id]?.primary?.replace('#', '').toLowerCase();
+    expect(primary('kennesaw-state')).toBe('fdbb30');
+    expect(primary('dallas-baptist')).toBe('00153e');
+    expect(primary('louisiana-tech')).toBe('003087');
+    expect(primary('middle-tennessee')).toBe('036db7');
+  });
 });

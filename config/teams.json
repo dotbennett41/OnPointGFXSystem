@@ -21,6 +21,18 @@
     },
     "missouri": {
       "primary": "f1b82d"
+    },
+    "kennesaw-state": {
+      "primary": "fdbb30"
+    },
+    "dallas-baptist": {
+      "primary": "00153e"
+    },
+    "louisiana-tech": {
+      "primary": "003087"
+    },
+    "middle-tennessee": {
+      "primary": "036db7"
     }
   },
   "ncaaNames": {},
