@@ -1,0 +1,35 @@
+{
+  "kind": "weekly",
+  "generatedAt": "2026-12-08T16:26:32.238Z",
+  "week": "2026-W50",
+  "season": "2026-27",
+  "issues": [
+    {
+      "severity": "warning",
+      "code": "team_no_logo",
+      "message": "Campbellsville has no logo",
+      "sport": "mbb",
+      "entity": "teams.campbellsville"
+    },
+    {
+      "severity": "warning",
+      "code": "team_no_logo",
+      "message": "Christian Brothers has no logo",
+      "sport": "wbb",
+      "entity": "teams.christian-brothers"
+    }
+  ],
+  "notes": [
+    "Football: headshot check found 0 new, 2 of 2 players still have none",
+    "Men's basketball: season stats for 142 players, 16 leader lists, 6 players have not played",
+    "Men's basketball: game stats from 5 of 5 box scores, 108 player lines, 46 players not on a loaded roster",
+    "Women's basketball: No conference games played yet, so standings are ordered by overall record",
+    "Women's basketball: season stats for 138 players, 16 leader lists, 6 players have not played",
+    "Women's basketball: game stats from 4 of 4 box scores, 77 player lines, 36 players not on a loaded roster",
+    "Football: conference standings come from NCAA.com",
+    "Football: season stats for 584 players, 28 leader lists, 416 players have not played",
+    "Football: game stats from 9 of 9 box scores, 613 player lines, 25 players not on a loaded roster",
+    "Volleyball: ESPN has no conference records for this sport, so standings are ordered by overall record",
+    "Women's soccer: No Western Kentucky game in the last two weeks"
+  ]
+}
