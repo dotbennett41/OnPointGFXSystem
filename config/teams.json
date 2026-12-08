@@ -12,6 +12,15 @@
   "colors": {
     "wku": {
       "primary": "b01e24"
+    },
+    "vanderbilt": {
+      "primary": "cfae70"
+    },
+    "union-tn": {
+      "primary": "c60000"
+    },
+    "missouri": {
+      "primary": "f1b82d"
     }
   },
   "ncaaNames": {},
