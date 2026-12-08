@@ -142,4 +142,5 @@ output page, with the name under it. Clicking a card adds that kind, with the to
 sport with data) and the usual defaults; the sport and game are then changed from the path bar dropdowns.
 Kinds that are text (lower thirds, full-screen text, corner bug) show example words in their card only; the
 item added is empty. A kind with nothing to draw this week shows "No preview yet". Escape or a click outside
-closes it. The top-bar search still lists specific options.
+closes it. It is one row that scrolls sideways, so it is never cut off. The top-bar search still lists
+specific options.

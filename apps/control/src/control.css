@@ -1752,14 +1752,16 @@ kbd {
 .add-pop.gallery {
   position: fixed;
   right: auto;
-  width: 480px;
-  max-height: min(70vh, 640px);
-  overflow-y: auto;
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  /* One row that scrolls sideways, never wider than what is left of the window. */
+  display: flex;
+  flex-direction: row;
   gap: 10px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding-bottom: 12px;
 }
 .gallery-card {
+  flex: 0 0 176px;
   display: flex;
   flex-direction: column;
   align-items: stretch;

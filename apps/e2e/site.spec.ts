@@ -313,9 +313,17 @@ test('Add a graphic: one picture and name for each kind, drawn by the real outpu
     timeout: 15_000,
   });
   await ctl.page.screenshot({ path: 'test-results/shots/site-gallery.png' });
-  // The whole gallery is on screen, not cut off by the list's edge, and Escape closes it.
-  const last = await cards.last().boundingBox();
-  expect(last!.x + last!.width).toBeLessThanOrEqual(1600);
+  // One row that scrolls sideways, inside the window, not a grid that gets cut off.
+  const [first, last, pop] = await Promise.all([
+    cards.first().boundingBox(),
+    cards.last().boundingBox(),
+    ctl.page.getByTestId('add-pop').boundingBox(),
+  ]);
+  expect(Math.abs(first!.y - last!.y)).toBeLessThan(2);
+  expect(pop!.x + pop!.width).toBeLessThanOrEqual(1600);
+  expect(
+    await ctl.page.getByTestId('add-pop').evaluate((el) => el.scrollWidth > el.clientWidth),
+  ).toBe(true);
   await ctl.page.keyboard.press('Escape');
   await expect(ctl.page.getByTestId('add-pop')).toHaveCount(0);
   await ctl.page.getByTestId('add-graphic').click();

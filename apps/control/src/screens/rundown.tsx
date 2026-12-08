@@ -528,7 +528,11 @@ export function RundownScreen(props: RundownProps) {
                   data-testid="add-pop"
                   role="group"
                   aria-label="Kinds of graphic"
-                  style={{ left: `${addAt.left}px`, bottom: `${addAt.bottom}px` }}
+                  style={{
+                    left: `${addAt.left}px`,
+                    bottom: `${addAt.bottom}px`,
+                    maxWidth: `calc(100vw - ${addAt.left}px - 12px)`,
+                  }}
                 >
                   {gallery.map((g) => {
                     const r = g.resolved;
@@ -545,7 +549,7 @@ export function RundownScreen(props: RundownProps) {
                             src={props.thumbSrc}
                             graphic={r.graphic}
                             layer={r.layer}
-                            width={132}
+                            width={160}
                           />
                         ) : (
                           <span class="gallery-blank">No preview yet</span>
