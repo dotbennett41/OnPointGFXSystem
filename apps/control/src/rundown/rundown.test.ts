@@ -319,6 +319,15 @@ describe('the rundown editor', () => {
     expect(ids(editor)).toEqual(['a', 'd', 'b', 'c', 'e']);
   });
 
+  it('duplicates with a change in one undo step, leaving the original as it was', async () => {
+    const { editor } = await setup();
+    const copy = editor.duplicate('b', { text: { name: 'Next' } })!;
+    expect(editor.items().find((i) => i.id === copy)!.text['name']).toBe('Next');
+    expect(editor.items().find((i) => i.id === 'b')!.text['name']).toBe('B');
+    editor.undo();
+    expect(ids(editor)).toEqual(['a', 'b', 'c']);
+  });
+
   it('duplicates right after the original with a new id and its own copy of the text', async () => {
     const { editor } = await setup();
     const copy = editor.duplicate('b')!;

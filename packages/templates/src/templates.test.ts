@@ -11,6 +11,7 @@ import { FinalScoreData } from './final-score/data.ts';
 import { finalScore } from './final-score/index.ts';
 import { lowerThirdName } from './lower-third-name/index.ts';
 import { fitSlot, shortPerson } from './dom.ts';
+import { TEMPLATE_SLOTS, slotIdsInHtml } from './slots.ts';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const folders = readdirSync(here, { withFileTypes: true })
@@ -42,6 +43,7 @@ const slotEl = (root: HTMLElement, slot: string) =>
 
 describe('every template folder', () => {
   it('is registered, and its manifest id is its folder name', () => {
+    expect(Object.keys(TEMPLATE_SLOTS).sort()).toEqual([...folders].sort());
     expect(folders.sort()).toEqual([
       'around-the-conference',
       'corner-bug',
@@ -69,6 +71,26 @@ describe('every template folder', () => {
       it('passes the theme lint', () => {
         expect(lintTemplateCss(read('template.css'), `${folder}/template.css`)).toEqual([]);
         expect(lintTemplateHtml(read('template.html'), `${folder}/template.html`)).toEqual([]);
+      });
+      it('declares the pieces a producer can click, and the HTML marks exactly those', () => {
+        const declared = (TEMPLATE_SLOTS[folder] ?? []).map((slot) => slot.id);
+        expect(declared.length).toBeGreaterThanOrEqual(1);
+        expect(new Set(declared).size).toBe(declared.length);
+        expect(slotIdsInHtml(read('template.html')).sort()).toEqual([...declared].sort());
+        // Text pieces name a field the item can hold, and Hide names a real optional field.
+        const manifest = TemplateManifest.parse(JSON.parse(read('manifest.json')));
+        for (const slot of TEMPLATE_SLOTS[folder] ?? []) {
+          if (slot.kind === 'text')
+            expect(manifest.editable.map((f) => f.field)).toContain(slot.field);
+          if (slot.hides) expect(manifest.optional).toContain(slot.hides);
+        }
+      });
+      it('draws every declared piece on the page', () => {
+        const probe = allCases.find((c) => c.template === folder);
+        const { element } = mount(folder, probe!.data);
+        for (const slot of TEMPLATE_SLOTS[folder] ?? [])
+          expect(element.querySelector(`[data-xp-slot="${slot.id}"]`)).not.toBeNull();
+        element.remove();
       });
       it('uses no pure chroma green anywhere in its files', () => {
         for (const file of ['template.css', 'template.html'])

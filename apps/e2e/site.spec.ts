@@ -218,6 +218,70 @@ test('rundown: items draw as thumbnails by the real output page, and the rundown
   expect(ctl.errors).toEqual([]);
 });
 
+test('pointing at the graphic: the real pieces are buttons, and a name or a player is changed from them', async ({
+  browser,
+}) => {
+  const ctl = await openControl(browser);
+  await connected(ctl.page);
+  await ctl.page.getByTestId('tab-edit').click();
+  await ctl.page.getByRole('button', { name: 'New blank rundown' }).click();
+
+  // A lower third: the output page reports where its pieces are, and buttons appear over them.
+  await ctl.page.getByLabel('Add an item').fill('lower third: name');
+  await ctl.page.getByTestId('picker').getByRole('button', { name: 'Lower third: name' }).click();
+  await ctl.page.locator('.item-editor input[type="text"]').first().fill('Sam Rivera');
+  const stage = ctl.page.frameLocator('[data-testid="stage"] .thumb-frame');
+  await expect(stage.locator('[data-slot="name"]')).toHaveText('Sam Rivera', { timeout: 10_000 });
+  const slot = ctl.page.getByTestId('slot-name');
+  await expect(slot).toBeVisible();
+  // The button sits on the piece it names.
+  const [button, piece] = await Promise.all([
+    slot.boundingBox(),
+    ctl.page.locator('[data-testid="stage"] .thumb-frame').boundingBox(),
+  ]);
+  expect(button!.x).toBeGreaterThanOrEqual(piece!.x);
+  expect(button!.y + button!.height).toBeLessThanOrEqual(piece!.y + piece!.height + 1);
+  await ctl.page.screenshot({ path: 'test-results/shots/site-slots.png', fullPage: true });
+
+  // The keyboard: Tab-focus the button, Enter opens the menu, type, Escape closes it.
+  await slot.focus();
+  await ctl.page.keyboard.press('Enter');
+  const menu = ctl.page.getByTestId('piece-menu');
+  await expect(menu).toBeVisible();
+  await menu.getByTestId('menu-text-name').fill('Samuel Rivera');
+  await expect(stage.locator('[data-slot="name"]')).toHaveText('Samuel Rivera');
+  await ctl.page.keyboard.press('Escape');
+  await expect(menu).toHaveCount(0);
+
+  // The mouse: right-click opens the same menu.
+  await slot.click({ button: 'right' });
+  await expect(menu).toBeVisible();
+  await ctl.page.screenshot({ path: 'test-results/shots/site-piece-menu.png', fullPage: true });
+  await ctl.page.keyboard.press('Escape');
+
+  // A player card: click the player, Swap player, point at a name, choose it.
+  await ctl.page.getByLabel('Add an item').fill('player card');
+  await ctl.page
+    .getByTestId('picker')
+    .getByRole('button', { name: /^Player card/ })
+    .first()
+    .click();
+  await expect(ctl.page.getByTestId('slot-player')).toBeVisible({ timeout: 10_000 });
+  const before = await ctl.page.locator('.pathbar .crumb.about').textContent();
+  await ctl.page.getByTestId('slot-player').click();
+  await ctl.page.getByTestId('menu-swap').click();
+  const rows = ctl.page.getByTestId('roster').locator('button:not(.here)');
+  await expect(rows.first()).toBeVisible();
+  await ctl.page.screenshot({ path: 'test-results/shots/site-swap.png', fullPage: true });
+  // Pointing shows it on the picture, leaving puts it back, and nothing was saved by pointing.
+  await rows.first().hover();
+  await expect(ctl.page.locator('.pathbar .crumb.about')).toHaveText(before!);
+  await rows.first().click();
+  await expect(ctl.page.getByTestId('swap-panel')).toHaveCount(0);
+  await expect(ctl.page.locator('.pathbar .crumb.about')).not.toHaveText(before!);
+  expect(ctl.errors).toEqual([]);
+});
+
 test('live: a rundown runs to the output from the keys, with a quick fix and a panic', async ({
   browser,
 }) => {

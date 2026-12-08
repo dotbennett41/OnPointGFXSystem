@@ -249,6 +249,7 @@ export function Shell(props: ShellProps) {
             showTemplate={showTemplate}
             thumbSrc={outputStaticUrl(location.href)}
             newId={newId}
+            onReview={() => go('review')}
             isCached={props.isCached === undefined ? browserCache : props.isCached}
             publish={{
               transport,

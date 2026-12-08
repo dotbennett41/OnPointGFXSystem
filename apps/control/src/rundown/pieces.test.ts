@@ -1,0 +1,175 @@
+import { describe, expect, it } from 'vitest';
+import { SeasonData, Snapshot } from '@extra-point/schema';
+import { TEMPLATE_SLOTS } from '@extra-point/templates/src/slots.ts';
+import type { CardStatsConfig } from '@extra-point/templates/src/data.ts';
+import mbbConfig from '../../../../config/stats/mbb.json' with { type: 'json' };
+import seasonJson from '../../../../fixtures/season-basic.json' with { type: 'json' };
+import snapshotJson from '../../../../fixtures/snapshot-basic.json' with { type: 'json' };
+import type { RundownEnv } from './env.ts';
+import { newItem, type RundownItem } from './item.ts';
+import { KINDS } from './kinds.ts';
+import { pieceMenu, type PieceEntry } from './pieces.ts';
+import { resolveItem } from './resolve.ts';
+
+const env: RundownEnv = {
+  season: SeasonData.parse(seasonJson),
+  snapshot: Snapshot.parse(snapshotJson),
+  timezone: 'America/Chicago',
+  assetUrl: (p) => `/data/${p}`,
+  showLogo: '/logo.svg',
+  sports: { mbb: { label: "Men's basketball", config: mbbConfig as unknown as CardStatsConfig } },
+};
+const make = (template: string, text: Record<string, string> = {}): RundownItem => {
+  const kind = KINDS[template]!;
+  const sport = kind.needsSport ? ('mbb' as const) : null;
+  return newItem('x', template, sport, kind.defaults(env, sport), text);
+};
+const entry = (item: RundownItem, slot: string, id: string): PieceEntry => {
+  const found = pieceMenu(item, slot, env)!.entries.find((e) => e.id === id);
+  if (!found) throw new Error(`no ${id} in the ${slot} menu`);
+  return found;
+};
+const apply = (item: RundownItem, patch: object): RundownItem => ({ ...item, ...patch });
+
+describe('a menu for every piece of every template', () => {
+  for (const [template, slots] of Object.entries(TEMPLATE_SLOTS)) {
+    for (const slot of slots) {
+      it(`${template} / ${slot.id} has something to offer, and every choice still draws`, () => {
+        const item = make(template, { name: 'Pat Lee', topic: 'Tonight', text: 'Hello there' });
+        const menu = pieceMenu(item, slot.id, env)!;
+        expect(menu.title).toBe(slot.label);
+        expect(menu.entries.length).toBeGreaterThan(0);
+        for (const e of menu.entries) {
+          if (e.type === 'choice') {
+            expect(e.options.length).toBeGreaterThan(0);
+            expect(e.options.map((o) => o.value)).toContain(e.current);
+            // Picking each option leaves an item that parses (blocked is a message, not a crash).
+            for (const o of e.options) {
+              const next = apply(item, e.apply(o.value));
+              expect(() => resolveItem(next, env)).not.toThrow();
+              expect(KINDS[template]!.params.safeParse(next.params).success).toBe(true);
+            }
+          }
+        }
+      });
+    }
+  }
+
+  it('has no menu for a piece the template does not have', () => {
+    expect(pieceMenu(make('player-card'), 'left-player', env)).toBeNull();
+    expect(pieceMenu(make('corner-bug'), 'nope', env)).toBeNull();
+  });
+});
+
+describe('player pieces', () => {
+  it('a Player card offers swap, where the stats come from, and a way to fix the photo', () => {
+    const ids = pieceMenu(make('player-card'), 'player', env)!.entries.map((e) => e.id);
+    expect(ids).toEqual(['swap', 'source', 'review']);
+  });
+
+  it('each side of a Head to head swaps its own player', () => {
+    const item = make('head-to-head');
+    expect(entry(item, 'left-player', 'swap')).toMatchObject({ type: 'swap', side: 'left' });
+    expect(entry(item, 'right-player', 'swap')).toMatchObject({ type: 'swap', side: 'right' });
+  });
+
+  it('the right player can be moved onto the left player’s team in one step', () => {
+    const base = make('head-to-head');
+    const item = apply(base, {
+      params: {
+        ...base.params,
+        left: { player: { id: 'wku-mbb-0012' }, which: 'season' },
+        right: { player: { id: 'liberty-mbb-0003' }, which: 'season' },
+      },
+    });
+    const same = entry(item, 'right-player', 'same-team');
+    if (same.type !== 'action') throw new Error('not an action');
+    const next = apply(item, same.apply());
+    expect((next.params['right'] as { player: unknown }).player).toEqual({ id: 'wku-mbb-0000' });
+    // The left player does not offer it.
+    expect(pieceMenu(item, 'left-player', env)!.entries.map((e) => e.id)).not.toContain(
+      'same-team',
+    );
+  });
+
+  it('changing where one side’s stats come from leaves the other side alone', () => {
+    const item = make('head-to-head');
+    const source = entry(item, 'stats', 'source-left');
+    if (source.type !== 'choice') throw new Error('not a choice');
+    const next = apply(item, source.apply('last'));
+    expect((next.params['left'] as { which: string }).which).toBe('last');
+    expect((next.params['right'] as { which: string }).which).toBe('season');
+  });
+});
+
+describe('text, team, game, sport and row pieces', () => {
+  it('text is edited in place and keeps the other typed fields', () => {
+    const item = make('lower-third-name', { name: 'Pat Lee', title: 'Coach' });
+    const e = entry(item, 'name', 'text-name');
+    if (e.type !== 'text') throw new Error('not text');
+    expect(e).toMatchObject({ value: 'Pat Lee', multiline: false });
+    expect(e.softMax).toBeGreaterThan(5);
+    expect(apply(item, e.apply('Sam Rivera')).text).toEqual({ name: 'Sam Rivera', title: 'Coach' });
+  });
+
+  it('a quote can be switched to a stat from the text piece', () => {
+    const item = make('full-screen-text', { text: 'A line' });
+    const style = entry(item, 'text', 'style');
+    if (style.type !== 'choice') throw new Error('not a choice');
+    expect(apply(item, style.apply('stat')).params['kind']).toBe('stat');
+  });
+
+  it('a team piece can pick a team or none', () => {
+    const item = make('lower-third-topic', { topic: 'x' });
+    const e = entry(item, 'team', 'team');
+    if (e.type !== 'choice') throw new Error('not a choice');
+    expect(apply(item, e.apply('liberty')).params['team']).toBe('liberty');
+    expect(apply(item, e.apply('')).params['team']).toBeNull();
+  });
+
+  it('a game piece offers the home team’s last and next game and every game, and picks by id', () => {
+    const item = make('final-score');
+    const e = entry(item, 'game', 'game');
+    if (e.type !== 'choice') throw new Error('not a choice');
+    expect(e.options.slice(0, 2).map((o) => o.value)).toEqual(['last', 'next']);
+    expect(e.current).toBe('last');
+    const id = e.options[2]!.value;
+    expect(apply(item, e.apply(id)).params['game']).toEqual({ id: id.slice(3) });
+  });
+
+  it('a sport piece resets the choices that belong to the old sport', () => {
+    const item = make('standings');
+    const e = entry(item, 'table', 'sport');
+    if (e.type !== 'choice') throw new Error('not a choice');
+    expect(apply(item, e.apply('mbb')).sport).toBe('mbb');
+  });
+
+  it('rows: how many, which stat and who for leaders, and hide for the matchup comparison', () => {
+    expect(pieceMenu(make('stat-leaders'), 'rows', env)!.entries.map((e) => e.id)).toEqual([
+      'category',
+      'scope',
+      'count',
+    ]);
+    const count = entry(make('upcoming-schedule'), 'rows', 'count');
+    if (count.type !== 'choice') throw new Error('not a choice');
+    expect(apply(make('upcoming-schedule'), count.apply('3')).params['count']).toBe(3);
+    expect(apply(make('upcoming-schedule'), count.apply('')).params['count']).toBeNull();
+    const hide = entry(make('matchup-preview'), 'rows', 'hide-rows');
+    if (hide.type !== 'action') throw new Error('not an action');
+    expect(hide.label).toBe('Hide the comparison rows');
+    const hidden = apply(make('matchup-preview'), hide.apply());
+    expect(hidden.hidden).toEqual(['rows']);
+    const again = entry(hidden, 'rows', 'hide-rows');
+    if (again.type !== 'action') throw new Error('not an action');
+    expect(again.label).toBe('Show the comparison rows');
+    expect(apply(hidden, again.apply()).hidden).toEqual([]);
+  });
+
+  it('hiding the line score or detail draws the final without it', () => {
+    const hide = entry(make('final-score'), 'line', 'hide-line');
+    if (hide.type !== 'action') throw new Error('not an action');
+    const item = apply(make('final-score'), hide.apply());
+    const data = resolveItem(item, env).graphic!.data as Record<string, unknown>;
+    expect(data['lineScore']).toBeNull();
+  });
+});

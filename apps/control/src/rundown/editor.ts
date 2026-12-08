@@ -17,7 +17,8 @@ export interface Editor {
   setActive(id: string): void;
   rename(id: string, name: string): void;
   add(item: RundownItem, afterId?: string | null): void;
-  duplicate(id: string): string | null;
+  /** A copy just after the original, optionally with a change made in the same step. */
+  duplicate(id: string, patch?: Partial<Omit<RundownItem, 'id' | 'template'>>): string | null;
   remove(id: string): boolean;
   move(id: string, toIndex: number): boolean;
   /**
@@ -124,12 +125,12 @@ export function createEditor(store: Store, options: EditorOptions): Editor {
         return items;
       });
     },
-    duplicate(id) {
+    duplicate(id, patch) {
       const copyId = options.newId();
       const done = edit('duplicate', (items) => {
         const at = indexOf(items, id);
         if (at === -1) return null;
-        items.splice(at + 1, 0, { ...structuredClone(items[at] as object), id: copyId });
+        items.splice(at + 1, 0, { ...structuredClone(items[at] as object), ...patch, id: copyId });
         return items;
       });
       return done ? copyId : null;

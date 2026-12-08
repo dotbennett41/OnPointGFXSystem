@@ -3,7 +3,17 @@ import { useEffect, useRef, useState } from 'preact/hooks';
 
 // A small picture of a graphic, drawn by the output page itself in its static mode, so it is the
 // same template code and the same theme as what goes to air. The page says when it can hear, and the
-// graphic is posted to it; a new graphic is posted again, so the frame is never reloaded.
+// graphic is posted to it; a new graphic is posted again, so the frame is never reloaded. The frame
+// never takes focus or clicks: the page draws buttons over the pieces the output page reports.
+
+/** Where a clickable piece of the drawn graphic is, as fractions of the frame (0 to 1). */
+export interface SlotRect {
+  id: string;
+  x: number;
+  y: number;
+  w: number;
+  h: number;
+}
 
 export interface ThumbProps {
   /** The output page's address with `static=1` (see outputStaticUrl). */
@@ -13,6 +23,8 @@ export interface ThumbProps {
   width?: number;
   /** The title-safe outline, for the Live preview. */
   guide?: boolean;
+  /** Told where each clickable piece is, now and whenever the picture settles or changes. */
+  onSlots?: (slots: SlotRect[]) => void;
 }
 
 export function outputStaticUrl(page: string): string {
@@ -22,19 +34,24 @@ export function outputStaticUrl(page: string): string {
   return url.href;
 }
 
-export function Thumb({ src, graphic, layer, width = 320, guide = false }: ThumbProps) {
+export function Thumb({ src, graphic, layer, width = 320, guide = false, onSlots }: ThumbProps) {
   const frame = useRef<HTMLIFrameElement>(null);
   const [ready, setReady] = useState(false);
   const key = graphic && layer ? JSON.stringify([layer, graphic]) : '';
 
   useEffect(() => {
     const onMessage = (event: MessageEvent) => {
-      if (event.source === frame.current?.contentWindow && event.data?.xp === 'ready')
-        setReady(true);
+      if (event.source !== frame.current?.contentWindow) return;
+      if (event.data?.xp === 'ready') setReady(true);
+      else if (event.data?.xp === 'slots' && Array.isArray(event.data.slots))
+        slotsRef.current?.(event.data.slots as SlotRect[]);
     };
     addEventListener('message', onMessage);
     return () => removeEventListener('message', onMessage);
   }, []);
+  // The latest callback, so a new function each render does not re-subscribe to messages.
+  const slotsRef = useRef(onSlots);
+  slotsRef.current = onSlots;
 
   useEffect(() => {
     if (ready)
@@ -54,6 +71,7 @@ export function Thumb({ src, graphic, layer, width = 320, guide = false }: Thumb
     <iframe
       ref={frame}
       class="thumb-frame"
+      tabIndex={-1}
       title="Preview of this item"
       src={src}
       loading="lazy"

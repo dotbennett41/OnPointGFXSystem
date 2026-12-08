@@ -1027,3 +1027,182 @@ label.button {
   flex-basis: 100%;
   margin: 0;
 }
+
+/* Pointing at the picture: buttons over each piece, and the menu and swap panel that open from them. */
+.stage-row {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+}
+.stage-row .stage-frame {
+  flex: 1 1 0;
+  min-width: 0;
+}
+@media (max-width: 900px) {
+  .stage-row {
+    flex-direction: column;
+  }
+  .stage-row .stage-frame,
+  .stage-row .popover {
+    width: 100%;
+    flex: none;
+  }
+}
+.slot-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.slot-hit {
+  position: absolute;
+  pointer-events: auto;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0;
+  border: 2px solid transparent;
+  border-radius: 6px;
+  background: transparent;
+  cursor: pointer;
+}
+.slot-hit:hover,
+.slot-hit:focus-visible,
+.slot-hit.open {
+  border-color: var(--accent);
+  background: rgb(159 179 200 / 0.14);
+}
+.slot-tag {
+  position: absolute;
+  left: 4px;
+  top: 4px;
+  padding: 2px 8px;
+  border-radius: 4px;
+  background: var(--accent);
+  color: #10151a;
+  font-size: 12px;
+  font-weight: 700;
+  opacity: 0;
+  pointer-events: none;
+}
+.slot-hit:hover .slot-tag,
+.slot-hit:focus-visible .slot-tag,
+.slot-hit.open .slot-tag {
+  opacity: 1;
+}
+/* No pointer to hover with (a tablet): the pieces are outlined and named all the time. */
+@media (hover: none) {
+  .slot-hit {
+    border: 2px dashed rgb(159 179 200 / 0.7);
+  }
+  .slot-tag {
+    opacity: 1;
+  }
+}
+.popover {
+  flex: 0 0 340px;
+  max-height: 70vh;
+  overflow: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px;
+  border: 1px solid var(--accent);
+  border-radius: 10px;
+  background: var(--panel);
+}
+.popover-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.popover .entry {
+  min-height: 44px;
+  text-align: left;
+}
+.popover .entry.primary {
+  background: var(--accent);
+  color: #10151a;
+  font-weight: 700;
+}
+.popover .entry.field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-height: 0;
+  font-size: 13px;
+  color: var(--muted);
+}
+.popover select,
+.popover input,
+.popover textarea {
+  min-height: 44px;
+  font-size: 16px;
+}
+.team-chip-row {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+.chip {
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: var(--accent);
+  color: #10151a;
+  font-weight: 700;
+}
+.roster {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  max-height: 300px;
+  overflow: auto;
+}
+.roster-row {
+  display: grid;
+  grid-template-columns: 3.2em 2.4em 1fr;
+  align-items: center;
+  column-gap: 8px;
+  width: 100%;
+  min-height: 44px;
+  text-align: left;
+}
+.roster-row .flag {
+  grid-column: 3;
+  font-size: 12px;
+}
+.roster-row .flag.here {
+  color: var(--ok);
+}
+.roster-row .flag.warning {
+  color: var(--warn);
+}
+.roster-row .flag.blocked {
+  color: var(--bad);
+}
+.roster-row.here {
+  border-color: var(--ok);
+}
+.roster-row .jersey {
+  font-weight: 700;
+}
+.sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+}
+.hide-menu .menu-body button {
+  white-space: nowrap;
+}
+.pathbar .menu summary {
+  min-height: 40px;
+  padding: 0 14px;
+}
+.pathbar .menu-body {
+  right: auto;
+  left: 0;
+}

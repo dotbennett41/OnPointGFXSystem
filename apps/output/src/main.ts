@@ -19,6 +19,7 @@ import { templates } from '@extra-point/templates';
 import { registerOffline } from '../../shared/offline.ts';
 import './page.css';
 import { startOutput } from './output-app.ts';
+import { measureSlots } from './slot-rects.ts';
 
 // The page OBS shows as a browser source, and the page a projector or a preview frame shows.
 //
@@ -56,16 +57,34 @@ function scaleToWindow(stage: Stage): void {
  * A page that draws one graphic when its parent asks, and nothing else. It is how the rundown draws
  * a thumbnail and the Live screen draws Preview: the same output page, the same templates, no
  * connection. The parent posts `{ xp: 'show', layer, graphic }` or `{ xp: 'clear' }`, and this page
- * says `{ xp: 'ready' }` once it can hear. The graphic appears at once, with no entrance.
+ * says `{ xp: 'ready' }` once it can hear. The graphic appears at once, with no entrance. After a
+ * graphic is drawn this page also says `{ xp: 'slots', slots }`: where each clickable piece is, as
+ * fractions of the frame, so the parent can lay buttons over them (the frame itself takes no clicks).
  */
 function startStatic(theme: ThemeConfig): void {
   let current: { dispose(): void; guide(on: boolean): void } | null = null;
   // The title-safe outline, for the Live preview only: `{ xp: 'guide', on }` from the parent.
   let guide = false;
+  let measuring = 0;
+  const reportSlots = () =>
+    parent.postMessage(
+      { xp: 'slots', slots: measureSlots(host, { width: innerWidth, height: innerHeight }) },
+      location.origin,
+    );
+  // Layout settles after the first paint (fonts, fitted text, images), so measure a few times.
+  const reportSoon = () => {
+    clearTimeout(measuring);
+    reportSlots();
+    requestAnimationFrame(reportSlots);
+    void document.fonts?.ready.then(reportSlots);
+    measuring = window.setTimeout(reportSlots, 350);
+  };
   const clear = () => {
     current?.dispose();
     current = null;
     host.replaceChildren();
+    clearTimeout(measuring);
+    parent.postMessage({ xp: 'slots', slots: [] }, location.origin);
   };
   const show = (layer: LayerName, graphic: Graphic) => {
     clear();
@@ -76,8 +95,12 @@ function startStatic(theme: ThemeConfig): void {
     control.take(layer, graphic);
     const app = startOutput({ host, transport: hub.connect(), templates, mode, theme });
     scaleToWindow(app.stage);
-    addEventListener('resize', () => scaleToWindow(app.stage));
+    addEventListener('resize', () => {
+      scaleToWindow(app.stage);
+      reportSoon();
+    });
     app.stage.setSafeGuide(guide);
+    reportSoon();
     current = {
       guide: (on) => app.stage.setSafeGuide(on),
       dispose() {

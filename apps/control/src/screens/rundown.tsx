@@ -6,13 +6,23 @@ import type { Editor } from '../rundown/editor.ts';
 import type { RundownEnv } from '../rundown/env.ts';
 import { KINDS } from '../rundown/kinds.ts';
 import { pickerOptions } from '../rundown/picker.ts';
+import { pieceMenu, type Patch } from '../rundown/pieces.ts';
+import { slotsOf } from '@extra-point/templates/src/slots.ts';
 import { resolveItem, summarize, type ResolvedItem } from '../rundown/resolve.ts';
+import {
+  nextOnTeam,
+  playerSides,
+  sameTeamAsLeft,
+  withPlayer,
+  type Side,
+} from '../rundown/roster.ts';
 import { seedRundown, type ShowTemplate } from '../rundown/show-template.ts';
 import type { Store } from '../state/index.ts';
 import { useStoreDoc } from './hooks.ts';
 import { ItemEditor } from './item-editor.tsx';
 import { PublishPanel, type PublishPanelProps } from './publish.tsx';
-import { Thumb } from './thumb.tsx';
+import { PieceMenuView, SlotLayer, SwapPanel } from './stage-pieces.tsx';
+import { Thumb, type SlotRect } from './thumb.tsx';
 
 // The Rundown screen: the list of what goes to air, in order. Each item shows a picture drawn from
 // live data and a status, so a problem is found here, with time to fix it, not on air.
@@ -26,6 +36,8 @@ export interface RundownProps {
   /** The static output page, for thumbnails. */
   thumbSrc: string;
   newId: () => string;
+  /** Goes to Review, where a player's photo or number is fixed. Absent where there is no Review. */
+  onReview?: () => void;
   /** Whether a URL is in this browser's offline cache. Null when the browser has no cache. */
   isCached: ((url: string) => Promise<boolean>) | null;
   /** Publish: where episodes go and what they are stamped with. */
@@ -44,6 +56,11 @@ export function RundownScreen(props: RundownProps) {
     [],
   );
   const [dragging, setDragging] = useState<string | null>(null);
+  // Pointing at the picture: where the pieces are, which one has its menu open, and the swap panel.
+  const [slots, setSlots] = useState<SlotRect[]>([]);
+  const [menuSlot, setMenuSlot] = useState<string | null>(null);
+  const [swap, setSwap] = useState<{ side: Side; slotId: string } | null>(null);
+  const [previewPlayer, setPreviewPlayer] = useState<string | null>(null);
 
   const items = editor.items();
   const resolved = useMemo(
@@ -91,6 +108,43 @@ export function RundownScreen(props: RundownProps) {
   const selectedIndex = selectedItem ? items.indexOf(selectedItem) : -1;
   const current = selectedItem ? resolved.get(selectedItem.id)! : null;
   const currentCache = selectedItem ? cache[selectedItem.id] : undefined;
+
+  // Pointing at a name in the swap panel shows that person on the big picture without saving.
+  const previewed = useMemo(
+    () =>
+      selectedItem && swap && previewPlayer
+        ? resolveItem(withPlayer(selectedItem, swap.side, previewPlayer), env)
+        : null,
+    [selectedItem, swap, previewPlayer, env],
+  );
+  const shown = previewed?.graphic ? previewed : current;
+
+  const closePieces = () => {
+    setMenuSlot(null);
+    setSwap(null);
+    setPreviewPlayer(null);
+  };
+  // Another item means another picture: whatever was open for the last one is closed.
+  useEffect(() => {
+    closePieces();
+  }, [selectedItem?.id]);
+  const change = (patch: Patch, options?: { coalesce?: boolean }) => {
+    if (selectedItem) editor.update(selectedItem.id, patch, options);
+  };
+  // Fast duplicates: five players of one team without picking the team five times.
+  const nextPlayer =
+    selectedItem && selectedItem.template === 'player-card'
+      ? nextOnTeam(selectedItem, null, env)
+      : null;
+  const mateForRight =
+    selectedItem && selectedItem.template === 'head-to-head'
+      ? sameTeamAsLeft(selectedItem, env)
+      : null;
+  const hideChoices = selectedItem
+    ? slotsOf(selectedItem.template)
+        .filter((s) => s.hides)
+        .map((s) => pieceMenu(selectedItem, s.id, env)?.entries.find((e) => e.type === 'action'))
+    : [];
 
   // Ctrl K (or Cmd K) goes straight to "Add a graphic", from anywhere on this screen.
   const adder = useRef<HTMLInputElement>(null);
@@ -340,6 +394,70 @@ export function RundownScreen(props: RundownProps) {
                 >
                   Duplicate
                 </button>
+                {/* The same panel as clicking a player on the picture, for when there is no picture
+                    to click (the item is blocked) and for anyone who prefers a button. */}
+                {playerSides(selectedItem).map((side) => (
+                  <button
+                    type="button"
+                    key={side ?? 'player'}
+                    data-testid={`swap-${side ?? 'player'}`}
+                    onClick={() => {
+                      setMenuSlot(null);
+                      setSwap({ side, slotId: side ? `${side}-player` : 'player' });
+                    }}
+                  >
+                    {side ? `Swap ${side} player` : 'Swap player'}
+                  </button>
+                ))}
+                {selectedItem.template === 'player-card' && (
+                  <button
+                    type="button"
+                    data-testid="duplicate-next"
+                    disabled={nextPlayer === null}
+                    title="A copy of this card for the next player on the same team"
+                    onClick={() => {
+                      if (!nextPlayer) return;
+                      const copy = editor.duplicate(selectedItem.id, {
+                        params: withPlayer(selectedItem, null, nextPlayer).params,
+                      });
+                      if (copy) setSelected(copy);
+                    }}
+                  >
+                    Duplicate, same team, next player
+                  </button>
+                )}
+                {selectedItem.template === 'head-to-head' && (
+                  <button
+                    type="button"
+                    data-testid="right-same-team"
+                    disabled={mateForRight === null}
+                    title="Put the right player on the left player’s team"
+                    onClick={() => {
+                      if (mateForRight)
+                        change({ params: withPlayer(selectedItem, 'right', mateForRight).params });
+                    }}
+                  >
+                    Make the right player the same team
+                  </button>
+                )}
+                {hideChoices.some(Boolean) && (
+                  <details class="menu hide-menu" data-testid="hide-menu">
+                    <summary>Hide a piece</summary>
+                    <div class="menu-body">
+                      {hideChoices.map((entry) =>
+                        entry && entry.type === 'action' ? (
+                          <button
+                            type="button"
+                            key={entry.id}
+                            onClick={() => change(entry.apply())}
+                          >
+                            {entry.label}
+                          </button>
+                        ) : null,
+                      )}
+                    </div>
+                  </details>
+                )}
                 <button
                   type="button"
                   onClick={() => {
@@ -355,13 +473,50 @@ export function RundownScreen(props: RundownProps) {
 
           {selectedItem && current && (
             <>
-              <div class="stage-frame" data-testid="stage">
-                <Thumb
-                  src={props.thumbSrc}
-                  graphic={current.graphic}
-                  layer={current.layer}
-                  width={1080}
-                />
+              <div class="stage-row">
+                <div class="stage-frame" data-testid="stage">
+                  <Thumb
+                    src={props.thumbSrc}
+                    graphic={shown?.graphic ?? null}
+                    layer={shown?.layer ?? null}
+                    width={1080}
+                    onSlots={setSlots}
+                  />
+                  <SlotLayer
+                    item={selectedItem}
+                    slots={slots}
+                    openId={menuSlot ?? swap?.slotId ?? null}
+                    onOpen={(slotId) => {
+                      setSwap(null);
+                      setPreviewPlayer(null);
+                      setMenuSlot(slotId);
+                    }}
+                  />
+                </div>
+                {menuSlot && !swap && (
+                  <PieceMenuView
+                    item={selectedItem}
+                    slotId={menuSlot}
+                    env={env}
+                    onChange={change}
+                    onSwap={(side) => setSwap({ side, slotId: menuSlot })}
+                    onReview={props.onReview ?? null}
+                    onClose={closePieces}
+                  />
+                )}
+                {swap && (
+                  <SwapPanel
+                    item={selectedItem}
+                    side={swap.side}
+                    env={env}
+                    onPick={(playerId) => {
+                      change({ params: withPlayer(selectedItem, swap.side, playerId).params });
+                      closePieces();
+                    }}
+                    onPreview={setPreviewPlayer}
+                    onClose={closePieces}
+                  />
+                )}
               </div>
               <p class="stage-status">
                 <span class={`status ${current.status}`}>

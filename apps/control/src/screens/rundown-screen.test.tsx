@@ -11,17 +11,42 @@ import snapshotJson from '../../../../fixtures/snapshot-basic.json' with { type:
 import type { LoadedData } from '../data.ts';
 import { createEditor } from '../rundown/editor.ts';
 import type { RundownEnv } from '../rundown/env.ts';
+import { newItem, type RundownItem } from '../rundown/item.ts';
 import { KINDS } from '../rundown/kinds.ts';
 import { ShowTemplate } from '../rundown/show-template.ts';
 import { memoryBackend, openStore } from '../state/index.ts';
 import { RundownScreen } from './rundown.tsx';
 
 // The thumbnails are iframes that happy-dom cannot load. Their drawing is tested in the browser.
-vi.mock('./thumb.tsx', () => ({
-  Thumb: (p: { graphic: { template: string } | null }) => (
-    <div data-testid="thumb">{p.graphic?.template ?? 'nothing'}</div>
-  ),
-}));
+// The large one reports a rectangle for every piece its template declares, as the output page does.
+vi.mock('./thumb.tsx', async () => {
+  const { useEffect } = await import('preact/hooks');
+  const { slotsOf } = await import('@extra-point/templates/src/slots.ts');
+  return {
+    Thumb: (p: {
+      graphic: { template: string; data: unknown } | null;
+      onSlots?: (slots: unknown[]) => void;
+    }) => {
+      const template = p.graphic?.template ?? '';
+      useEffect(() => {
+        p.onSlots?.(
+          slotsOf(template).map((slot, i) => ({
+            id: slot.id,
+            x: i * 0.12,
+            y: 0.1,
+            w: 0.1,
+            h: 0.1,
+          })),
+        );
+      }, [template]);
+      return (
+        <div data-testid="thumb" data-data={JSON.stringify(p.graphic?.data ?? null)}>
+          {p.graphic?.template ?? 'nothing'}
+        </div>
+      );
+    },
+  };
+});
 
 const season = SeasonData.parse(seasonJson);
 const snapshot = Snapshot.parse(snapshotJson);
@@ -270,5 +295,219 @@ describe('the Rundown screen', () => {
     expect(store.get().rundowns).toHaveLength(2);
     const select = $<HTMLSelectElement>('select[aria-label="Rundown"]');
     expect(select.options).toHaveLength(2);
+  });
+});
+
+describe('pointing at the graphic', () => {
+  const itemOf = (template: string, text: Record<string, string> = {}): RundownItem => {
+    const kind = KINDS[template]!;
+    const sport = kind.needsSport ? ('mbb' as const) : null;
+    const params = kind.defaults(env, sport);
+    // The fixture has no team leaders, so "the leader" cannot be found: name the players.
+    if (template === 'player-card') params['player'] = { id: 'wku-mbb-0012' };
+    if (template === 'head-to-head') {
+      params['left'] = { player: { id: 'wku-mbb-0012' }, which: 'season' };
+      // Only Marcus Hale has stats in the fixture, so a Head to head that draws is him twice.
+      params['right'] = { player: { id: 'wku-mbb-0012' }, which: 'season' };
+    }
+    return newItem(`${template}-1`, template, sport, params, text);
+  };
+  async function withItem(item: RundownItem) {
+    const made = await screen();
+    await act(() => {
+      made.editor.create('Test', [item]);
+    });
+    return made;
+  }
+  const slotButton = (id: string) => $<HTMLButtonElement>(`[data-testid="slot-${id}"]`);
+  const stageData = () =>
+    $('[data-testid="stage"] [data-testid="thumb"]').getAttribute('data-data')!;
+  const hover = (el: Element, type: 'mouseenter' | 'mouseleave') =>
+    act(() => {
+      el.dispatchEvent(new MouseEvent(type, { bubbles: false }));
+    });
+
+  it('draws a real button over each piece the template declares, named for what it is', async () => {
+    await withItem(itemOf('head-to-head'));
+    expect($$('.slot-hit').map((b) => b.getAttribute('data-testid'))).toEqual([
+      'slot-left-player',
+      'slot-right-player',
+      'slot-stats',
+    ]);
+    expect(slotButton('left-player').tagName).toBe('BUTTON');
+    expect(slotButton('left-player').getAttribute('aria-label')).toBe('Change left player');
+    // A real button is in the Tab order, so Enter and Space open it with no mouse.
+    expect(slotButton('left-player').tabIndex).not.toBe(-1);
+  });
+
+  it('a click, a tap and a right-click open the same menu, and Escape closes it', async () => {
+    await withItem(itemOf('lower-third-name', { name: 'Pat Lee' }));
+    expect(mount.querySelector('[data-testid="piece-menu"]')).toBeNull();
+    await click(slotButton('name'));
+    expect($('[data-testid="piece-menu"]').getAttribute('aria-label')).toBe('Change name');
+    await act(() => {
+      $('[data-testid="piece-menu"]').dispatchEvent(
+        new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }),
+      );
+    });
+    expect(mount.querySelector('[data-testid="piece-menu"]')).toBeNull();
+    const menu = new MouseEvent('contextmenu', { bubbles: true, cancelable: true });
+    await act(() => {
+      slotButton('title').dispatchEvent(menu);
+    });
+    expect(menu.defaultPrevented).toBe(true);
+    expect($('[data-testid="piece-menu"]').getAttribute('aria-label')).toBe('Change title');
+    // A touch is a click to the page.
+    await act(() => {
+      slotButton('name').dispatchEvent(new PointerEvent('pointerdown', { pointerType: 'touch' }));
+    });
+    await click(slotButton('name'));
+    expect($('[data-testid="piece-menu"]').getAttribute('aria-label')).toBe('Change name');
+  });
+
+  it('typing in a text piece changes the item, and one undo goes back to before the typing', async () => {
+    const { editor } = await withItem(itemOf('lower-third-name', { name: 'Pat Lee' }));
+    await click(slotButton('name'));
+    await type($<HTMLInputElement>('[data-testid="menu-text-name"]'), 'Pat Lee Jr');
+    await type($<HTMLInputElement>('[data-testid="menu-text-name"]'), 'Patrick Lee');
+    expect(editor.items()[0]!.text['name']).toBe('Patrick Lee');
+    editor.undo();
+    expect(editor.items()[0]!.text['name']).toBe('Pat Lee');
+  });
+
+  it('swaps the right player of a Head to head in three clicks', async () => {
+    const { editor } = await withItem(itemOf('head-to-head'));
+    await click(slotButton('right-player')); // 1: the piece
+    await click($('[data-testid="menu-swap"]')); // 2: swap
+    expect($('[data-testid="swap-panel"]').getAttribute('aria-label')).toBe(
+      'Swap the right player',
+    );
+    await click($('[data-testid="swap-wku-mbb-0024"]')); // 3: the player
+    const right = editor.items()[0]!.params['right'] as { player: unknown };
+    expect(right.player).toEqual({ id: 'wku-mbb-0024' });
+    // The left side is untouched, and the panel is closed.
+    expect((editor.items()[0]!.params['left'] as { player: unknown }).player).toEqual({
+      id: 'wku-mbb-0012',
+    });
+    expect(mount.querySelector('[data-testid="swap-panel"]')).toBeNull();
+  });
+
+  it('lists a roster by jersey number and position, and goes to another team', async () => {
+    await withItem(itemOf('player-card'));
+    await click(slotButton('player'));
+    await click($('[data-testid="menu-swap"]'));
+    expect($('[data-testid="swap-team"]').textContent).toBe('Western Kentucky');
+    expect($$('[data-testid="roster"] .jersey').map((e) => e.textContent)).toEqual([
+      '#00',
+      '#12',
+      '#24',
+    ]);
+    expect($('[data-testid="swap-wku-mbb-0012"]').textContent).toContain('G');
+    expect($('[data-testid="swap-wku-mbb-0012"]').textContent).toContain('On the graphic');
+    await act(() => {
+      const another = $<HTMLSelectElement>('[data-testid="swap-another-team"]');
+      another.value = 'liberty';
+      another.dispatchEvent(new Event('change', { bubbles: true }));
+    });
+    expect($('[data-testid="swap-team"]').textContent).toBe('Liberty');
+    expect($$('[data-testid="roster"] .name').map((e) => e.textContent)).toEqual(['Sam Teller']);
+  });
+
+  it('finds a player on any team by search', async () => {
+    await withItem(itemOf('player-card'));
+    await click(slotButton('player'));
+    await click($('[data-testid="menu-swap"]'));
+    await type($('[data-testid="swap-search"]'), 'teller');
+    expect($$('[data-testid="roster"] .name').map((e) => e.textContent?.trim())).toEqual([
+      'Sam Teller · Liberty',
+    ]);
+  });
+
+  it('flags a player who has a gap or would not draw, before they are picked', async () => {
+    await withItem(itemOf('player-card'));
+    await click(slotButton('player'));
+    await click($('[data-testid="menu-swap"]'));
+    const flagged = $('[data-testid="swap-wku-mbb-0000"]');
+    expect(flagged.className).toMatch(/warning|blocked/);
+    expect(flagged.querySelector('.flag.warning, .flag.blocked')!.textContent).toBeTruthy();
+    expect($('[data-testid="swap-wku-mbb-0012"]').className).toContain('ready');
+  });
+
+  it('pointing at a name shows it on the picture without saving, and leaving puts it back', async () => {
+    const { editor } = await withItem(itemOf('player-card'));
+    const before = JSON.stringify(editor.items()[0]);
+    expect(stageData()).toContain('Marcus Hale');
+    await click(slotButton('player'));
+    await click($('[data-testid="menu-swap"]'));
+    await hover($('[data-testid="swap-wku-mbb-0024"]'), 'mouseenter');
+    expect(stageData()).toContain('Dee Okafor-Smith');
+    expect(JSON.stringify(editor.items()[0])).toBe(before);
+    await hover($('[data-testid="swap-wku-mbb-0024"]'), 'mouseleave');
+    expect(stageData()).toContain('Marcus Hale');
+    // Nothing needs a hover: a click on the name commits it.
+    await click($('[data-testid="swap-wku-mbb-0024"]'));
+    expect(stageData()).toContain('Dee Okafor-Smith');
+  });
+
+  it('five WKU player cards without picking the team twice', async () => {
+    const { editor } = await withItem(itemOf('player-card'));
+    const next = () => click($('[data-testid="duplicate-next"]'));
+    await next();
+    await next();
+    const names = editor.items().map((i) => (i.params['player'] as { id?: string }).id ?? 'top');
+    // Marcus Hale (the leader, found each week), then the roster in jersey order, wrapping.
+    expect(editor.items()).toHaveLength(3);
+    expect(names.slice(1)).toHaveLength(2);
+    expect(new Set(names).size).toBe(3);
+    // The copy is the selected item, so pressing again carries on down the roster.
+    expect($('[data-testid="item-3"]').className).toContain('selected');
+    await next();
+    await next();
+    expect(editor.items()).toHaveLength(5);
+    // One undo takes back one copy.
+    await click(button('Undo duplicate'));
+    expect(editor.items()).toHaveLength(4);
+  });
+
+  it('puts the right player of a Head to head on the left player’s team in one click', async () => {
+    const { editor } = await withItem(itemOf('head-to-head'));
+    // The right side moves to the left player's team.
+    await click($('[data-testid="right-same-team"]'));
+    const right = editor.items()[0]!.params['right'] as { player: { id: string } };
+    expect(right.player.id).toMatch(/^wku-mbb-/);
+    expect(button('Undo change')).toBeTruthy();
+  });
+
+  it('swaps from a button too, so a blocked item with no picture can still be fixed', async () => {
+    const { editor } = await withItem(itemOf('head-to-head'));
+    await click($('[data-testid="swap-left"]'));
+    expect($('[data-testid="swap-panel"]').getAttribute('aria-label')).toBe('Swap the left player');
+    await click($('[data-testid="swap-wku-mbb-0024"]'));
+    expect((editor.items()[0]!.params['left'] as { player: unknown }).player).toEqual({
+      id: 'wku-mbb-0024',
+    });
+  });
+
+  it('hides a piece from the path bar, and brings it back', async () => {
+    const { editor } = await withItem(itemOf('final-score'));
+    await click(slotButton('line'));
+    await click($('[data-testid="menu-hide-line"]'));
+    expect(editor.items()[0]!.hidden).toEqual(['lineScore']);
+    expect($('[data-testid="hide-menu"]').textContent).toContain('Show the line score');
+  });
+
+  it('closes the menu when another item is chosen', async () => {
+    await screen();
+    await click(button('New from the show template'));
+    await click(
+      slotButton(
+        ($('[data-testid="slot-layer"]').firstElementChild as HTMLElement).dataset['testid']!.slice(
+          5,
+        ),
+      ),
+    );
+    expect($('[data-testid="piece-menu"]')).toBeTruthy();
+    await click($('[data-testid="item-2"]'));
+    expect(mount.querySelector('[data-testid="piece-menu"]')).toBeNull();
   });
 });
