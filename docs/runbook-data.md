@@ -52,7 +52,7 @@ Team ids and conference groups come from ESPN and were checked in December 2026.
 
 ## Headshots
 
-Season setup makes a cutout for each of **WKU's** players (`headshots` in `config/scope.json` is `home`; `conference` would do every conference player, `none` turns it off). Each cutout is `assets/headshots/<player id>.webp`, 400 x 300, cropped from the top of the player, and the player's `headshot.cutout` points at it. The player card and leader templates (Phase 3) will use it where there is one and fall back to a jersey number and logo where there is not.
+Season setup makes a cutout for each of **WKU's** players by default (`headshots` in `config/scope.json` is `home`; `conference` does every conference player, `none` turns it off). Men's and women's basketball are set to `conference`, so the conference stat leaders have faces too (about 180 photos a sport, a few minutes and a few MB). Football stays on `home`: it would be about 1,200 photos. Each cutout is `assets/headshots/<player id>.webp`, 400 x 300, cropped from the top of the player, and the player's `headshot.cutout` points at it. The player card and leader templates (Phase 3) will use it where there is one and fall back to a jersey number and logo where there is not.
 
 - **ESPN's photos** are already cut out (transparent background), so they are only cropped. ESPN has them for men's and women's basketball and football. Baseball, softball, volleyball and soccer have none, so those players have no headshot until you add photos by hand (above, or Phase 2 step 6).
 - **Your own photo** (`config/manual/headshots/`, named in the CSV) wins over ESPN's. If it has a background, rembg removes it. The Season setup workflow installs rembg only when that folder has files.

@@ -7,6 +7,7 @@
     "mbb": {
       "label": "Men's basketball",
       "inSeason": true,
+      "headshots": "conference",
       "rosters": "espn",
       "homeEspnId": "98",
       "conference": "Conference USA",
@@ -24,6 +25,7 @@
     "wbb": {
       "label": "Women's basketball",
       "inSeason": true,
+      "headshots": "conference",
       "rosters": "espn",
       "homeEspnId": "98",
       "conference": "Conference USA",
