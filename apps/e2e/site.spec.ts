@@ -3,7 +3,15 @@ import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { expect, test, type Page } from '@playwright/test';
 import { type Bridge } from '../bridge/src/server.ts';
-import { Contexts, connected, pickGame, score, startTestBridge, take } from './harness.ts';
+import {
+  Contexts,
+  connected,
+  openSide,
+  pickGame,
+  score,
+  startTestBridge,
+  take,
+} from './harness.ts';
 
 // The built control and output pages, talking through the real bridge, in a real browser.
 
@@ -285,6 +293,7 @@ test('live: a rundown runs to the output from the keys, with a quick fix and a p
 
   // Quick fix: pick the lower third, change the name. Nothing changes on air until U.
   await ctl.page.getByTestId(`live-item-${lowerAt}`).click();
+  await openSide(ctl.page);
   await ctl.page
     .locator('[data-testid="quickfix"] input[type="text"]')
     .first()

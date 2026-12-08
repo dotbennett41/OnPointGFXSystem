@@ -3,7 +3,7 @@ import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { expect, test, type Page } from '@playwright/test';
 import { type Bridge } from '../bridge/src/server.ts';
-import { Contexts, connected, startTestBridge } from './harness.ts';
+import { Contexts, connected, openSide, startTestBridge } from './harness.ts';
 
 // Phase 4's "done when", as a test. Two browsers stand in for two PCs (each has its own state), the
 // real bridge carries the episode and the program messages, and the output is a third page.
@@ -161,6 +161,7 @@ test('done when: build, fix two errors, publish, load on a second PC, run from t
 
   // One quick fix, made in this room: the lower third's name. Nothing changes on air until U.
   await control.page.getByTestId(`live-item-${lowerAt}`).click();
+  await openSide(control.page);
   await control.page
     .locator('[data-testid="quickfix"] input[type="text"]')
     .first()

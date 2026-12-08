@@ -54,3 +54,9 @@ export const pickGame = (page: Page, text: RegExp) =>
   page.getByRole('radio', { name: text }).check();
 export const score = (page: Page, side: 'home' | 'away') =>
   page.locator(`[data-slot="${side}-score"]`);
+
+/** The right-hand column on Live (Quick fix, addresses, log) starts folded; open it if it is. */
+export async function openSide(page: Page) {
+  const rail = page.locator('.live-rail .rail-toggle');
+  if (await rail.isVisible()) await rail.click();
+}

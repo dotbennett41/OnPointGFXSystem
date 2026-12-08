@@ -3,7 +3,7 @@ import { existsSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 import { expect, test, type Page } from '@playwright/test';
 import { type Bridge } from '../bridge/src/server.ts';
-import { Contexts, connected, score, startTestBridge, take } from './harness.ts';
+import { Contexts, connected, openSide, score, startTestBridge, take } from './harness.ts';
 
 // Phase 1's "done when", checked against REAL data. Run by hand after a real weekly pull:
 //
@@ -107,6 +107,7 @@ test('a real WKU final goes to air, survives an output reload, and works with th
   await expect(out.page.locator('.xp-t-final-score')).not.toHaveClass(/xp-enter/);
 
   // Nothing complained: a real game draws with no problems in the log.
+  await openSide(ctl.page);
   await expect(ctl.page.getByTestId('log')).toHaveCount(0);
 
   // Wait for the worker to keep the app and the data, then unplug.
@@ -164,5 +165,6 @@ test('a game whose team has no logo or color still draws, and says why in the lo
   await expect(out.page.locator('.fs-mono:not([hidden])').first()).toBeVisible();
   await out.page.waitForTimeout(700);
   await out.page.screenshot({ path: 'test-results/shots/acceptance-missing-logo.png' });
+  await openSide(ctl.page);
   await expect(ctl.page.getByTestId('log')).toContainText('no team colors');
 });

@@ -48,6 +48,7 @@ export interface LiveScreenProps {
   hasFocus?: () => boolean;
 }
 
+const SIDE_KEY = 'xp-live-side';
 const LAYER_NAMES: Record<LayerName, string> = {
   bug: 'Bug',
   lower: 'Lower third',
@@ -80,6 +81,24 @@ export function LiveScreen(props: LiveScreenProps) {
   const [status, setStatus] = useState<TransportStatus>(link.status);
   const [outputSeen, setOutputSeen] = useState<number | null>(null);
   const [logs, setLogs] = useState<{ at: number; level: string; text: string }[]>([]);
+  // The right-hand column (Quick fix, addresses, log) folds into a narrow rail so Preview and
+  // Program get the room. The choice is remembered on this PC.
+  const [sideOpen, setSideOpen] = useState(() => {
+    try {
+      return localStorage.getItem(SIDE_KEY) === 'open';
+    } catch {
+      return false;
+    }
+  });
+  const toggleSide = () =>
+    setSideOpen((open) => {
+      try {
+        localStorage.setItem(SIDE_KEY, open ? 'closed' : 'open');
+      } catch {
+        // Not remembered, which is fine.
+      }
+      return !open;
+    });
   const readFocus = props.hasFocus ?? (() => document.hasFocus());
   const [focused, setFocused] = useState(readFocus());
 
@@ -127,6 +146,8 @@ export function LiveScreen(props: LiveScreenProps) {
       .map((g) => g.id),
   );
   const onAirCount = onAirIds.size;
+  const fixedHere = preview ? doc.quickFixes.filter((f) => f.itemId === preview.itemId).length : 0;
+  const problems = logs.filter((l) => l.level !== 'info').length;
   const ageDays = data
     ? Math.floor((now() - Date.parse(data.snapshot.meta.generatedAt)) / 86_400_000)
     : 0;
@@ -182,7 +203,7 @@ export function LiveScreen(props: LiveScreenProps) {
         </p>
       )}
 
-      <div class="live-grid">
+      <div class={`live-grid ${sideOpen ? 'side-open' : 'side-closed'}`}>
         <section class="panel live-rundown" aria-label="Rundown">
           <h2>Rundown</h2>
           {items.length === 0 ? (
@@ -225,46 +246,48 @@ export function LiveScreen(props: LiveScreenProps) {
         </section>
 
         <section class="panel live-center" aria-label="Preview and program">
-          <div class="live-pane">
-            <h2>
-              Preview{' '}
-              <span class="muted" data-testid="preview-title">
-                {preview ? `${state.index + 1}. ${preview.title}` : 'nothing'}
-              </span>
-              {state.digits && (
-                <span class="digits" data-testid="digits">
-                  Go to item {state.digits}…
+          <div class="live-panes">
+            <div class="live-pane">
+              <h2>
+                Preview{' '}
+                <span class="muted" data-testid="preview-title">
+                  {preview ? `${state.index + 1}. ${preview.title}` : 'nothing'}
                 </span>
+                {state.digits && (
+                  <span class="digits" data-testid="digits">
+                    Go to item {state.digits}…
+                  </span>
+                )}
+              </h2>
+              <div class="live-frame">
+                <Thumb
+                  src={props.previewSrc}
+                  graphic={preview?.graphic ?? null}
+                  layer={preview?.layer ?? null}
+                  width={560}
+                  guide={state.guide}
+                />
+              </div>
+              {preview && preview.reasons.length > 0 && (
+                <ul class="reasons" data-testid="preview-reasons">
+                  {preview.reasons.map((r) => (
+                    <li key={r.text} class={r.level}>
+                      {r.text}
+                    </li>
+                  ))}
+                </ul>
               )}
-            </h2>
-            <div class="live-frame">
-              <Thumb
-                src={props.previewSrc}
-                graphic={preview?.graphic ?? null}
-                layer={preview?.layer ?? null}
-                width={560}
-                guide={state.guide}
-              />
             </div>
-            {preview && preview.reasons.length > 0 && (
-              <ul class="reasons" data-testid="preview-reasons">
-                {preview.reasons.map((r) => (
-                  <li key={r.text} class={r.level}>
-                    {r.text}
-                  </li>
-                ))}
-              </ul>
-            )}
-          </div>
 
-          <div class="live-pane">
-            <h2>
-              Program <span class="muted">what is on air</span>
-            </h2>
-            <div class="live-frame program" data-testid="program">
-              <ProgramFrame
-                src={`${outputUrl('transparent', props.sharedParams, location.href)}&bg=checker`}
-              />
+            <div class="live-pane">
+              <h2>
+                Program <span class="muted">what is on air</span>
+              </h2>
+              <div class="live-frame program" data-testid="program">
+                <ProgramFrame
+                  src={`${outputUrl('transparent', props.sharedParams, location.href)}&bg=checker`}
+                />
+              </div>
             </div>
           </div>
 
@@ -291,6 +314,17 @@ export function LiveScreen(props: LiveScreenProps) {
             {state.message?.text ?? 'Press Enter to take the preview item.'}
           </p>
 
+          <p class="hint">
+            <kbd>Esc</kbd> clears the last thing taken. <kbd>Shift</kbd>+<kbd>Esc</kbd> (or Clear,
+            top right) cuts everything. <kbd>↑</kbd> <kbd>↓</kbd> move the preview. A number then{' '}
+            <kbd>Enter</kbd> jumps to that item.
+          </p>
+          {onAirCount > 0 && (
+            <p class="note" data-testid="on-air-count">
+              {onAirCount} graphic{onAirCount === 1 ? '' : 's'} on air.
+            </p>
+          )}
+          {/* Low on the screen, away from Take: taking one layer off air is not what Enter does. */}
           <ul class="layers">
             {(['full', 'lower', 'bug'] as const).map((layer) => {
               const held = program.layers[layer];
@@ -305,47 +339,73 @@ export function LiveScreen(props: LiveScreenProps) {
               );
             })}
           </ul>
-          <p class="hint">
-            <kbd>Esc</kbd> clears the last thing taken. <kbd>Shift</kbd>+<kbd>Esc</kbd> (or Clear,
-            top right) cuts everything. <kbd>↑</kbd> <kbd>↓</kbd> move the preview. A number then{' '}
-            <kbd>Enter</kbd> jumps to that item.
-          </p>
-          {onAirCount > 0 && (
-            <p class="note" data-testid="on-air-count">
-              {onAirCount} graphic{onAirCount === 1 ? '' : 's'} on air.
-            </p>
-          )}
         </section>
 
-        <section class="panel live-side" aria-label="Quick fix">
-          <QuickFix
-            item={preview}
-            source={
-              preview ? (props.rundownItems.find((i) => i.id === preview.itemId) ?? null) : null
-            }
-            fixes={doc.quickFixes}
-            store={store}
-            newId={props.newId}
-          />
-          <details>
-            <summary>Output addresses</summary>
-            <OutputLinks shared={props.sharedParams} kind={props.transportKind} />
-          </details>
-          <h2>Output log</h2>
-          {logs.length === 0 ? (
-            <p class="note">
-              Nothing reported. Problems with a graphic show here, never on screen.
-            </p>
-          ) : (
-            <ul class="log" data-testid="log">
-              {logs.map((entry, i) => (
-                <li key={i} class={entry.level}>
-                  <time>{new Date(entry.at).toLocaleTimeString()}</time> {entry.text}
-                </li>
-              ))}
-            </ul>
-          )}
-        </section>
+        {sideOpen ? (
+          <section class="panel live-side" aria-label="Quick fix" id="live-side">
+            <button
+              type="button"
+              class="rail-toggle"
+              aria-expanded="true"
+              aria-controls="live-side"
+              onClick={(e) => {
+                e.currentTarget.blur();
+                toggleSide();
+              }}
+            >
+              Hide this column ▸
+            </button>
+            <QuickFix
+              item={preview}
+              source={
+                preview ? (props.rundownItems.find((i) => i.id === preview.itemId) ?? null) : null
+              }
+              fixes={doc.quickFixes}
+              store={store}
+              newId={props.newId}
+            />
+            <details>
+              <summary>Output addresses</summary>
+              <OutputLinks shared={props.sharedParams} kind={props.transportKind} />
+            </details>
+            <h2>Output log</h2>
+            {logs.length === 0 ? (
+              <p class="note">
+                Nothing reported. Problems with a graphic show here, never on screen.
+              </p>
+            ) : (
+              <ul class="log" data-testid="log">
+                {logs.map((entry, i) => (
+                  <li key={i} class={entry.level}>
+                    <time>{new Date(entry.at).toLocaleTimeString()}</time> {entry.text}
+                  </li>
+                ))}
+              </ul>
+            )}
+          </section>
+        ) : (
+          <section class="live-rail" aria-label="Quick fix">
+            <button
+              type="button"
+              class="rail-toggle"
+              aria-expanded="false"
+              aria-controls="live-side"
+              title="Open Quick fix, output addresses and the log"
+              onClick={(e) => {
+                e.currentTarget.blur();
+                toggleSide();
+              }}
+            >
+              ◂<span class="vert">Quick fix</span>
+              {fixedHere > 0 && <span class="badge local">Local</span>}
+              {problems > 0 && (
+                <span class="badge air" title="Problems reported by the output">
+                  {problems}
+                </span>
+              )}
+            </button>
+          </section>
+        )}
       </div>
     </div>
   );

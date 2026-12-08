@@ -43,6 +43,7 @@ document.body.append(mount);
 afterEach(() => act(() => render(null, mount)));
 
 const $ = <T extends Element>(sel: string) => mount.querySelector<T>(sel)!;
+const $$ = (sel: string) => [...mount.querySelectorAll(sel)];
 const text = () => mount.textContent ?? '';
 const click = (el: Element) =>
   act(() => {
@@ -66,7 +67,12 @@ const rundown: RundownItem[] = [
   newItem('three', 'lower-third-name', null),
 ];
 
-async function live(options: { items?: RundownItem[]; focus?: boolean } = {}) {
+async function live(
+  options: { items?: RundownItem[]; focus?: boolean; side?: 'open' | 'closed' | 'unset' } = {},
+) {
+  // The right-hand column is open here unless a test is about the rail.
+  if (options.side === 'unset') localStorage.removeItem('xp-live-side');
+  else localStorage.setItem('xp-live-side', options.side ?? 'open');
   const hub = createMemoryHub();
   const link = createControlLink({ transport: hub.connect() });
   createOutputLink({
@@ -119,6 +125,47 @@ async function live(options: { items?: RundownItem[]; focus?: boolean } = {}) {
 }
 
 describe('the Live screen', () => {
+  it('starts with Quick fix folded into a rail, opens it, and remembers the choice', async () => {
+    await live({ side: 'unset' });
+    expect(mount.querySelector('[data-testid="quickfix"]')).toBeNull();
+    expect(mount.querySelector('.live-grid')!.className).toContain('side-closed');
+    const open = $<HTMLButtonElement>('.live-rail .rail-toggle');
+    expect(open.getAttribute('aria-expanded')).toBe('false');
+    await click(open);
+    expect($('[data-testid="quickfix"]')).toBeTruthy();
+    expect(localStorage.getItem('xp-live-side')).toBe('open');
+    await click($('.live-side .rail-toggle'));
+    expect(mount.querySelector('[data-testid="quickfix"]')).toBeNull();
+    expect(localStorage.getItem('xp-live-side')).toBe('closed');
+  });
+
+  it('the rail says when the previewed item has a local fix, so it is not forgotten', async () => {
+    const { store } = await live({ side: 'closed' });
+    expect(mount.querySelector('.live-rail .badge.local')).toBeNull();
+    await act(() => {
+      store.update((d) => {
+        d.quickFixes.push({
+          id: 'f1',
+          itemId: 'one',
+          field: 'text.headline',
+          value: 'Hello',
+          at: 'now',
+        });
+      });
+    });
+    expect($('.live-rail .badge.local').textContent).toBe('Local');
+  });
+
+  it('puts the layer buttons below the Take row, and Preview beside Program', async () => {
+    await live();
+    const order = ['.live-panes', '.live-actions', '.layers'].map((sel) => $(sel));
+    for (let i = 1; i < order.length; i++)
+      expect(
+        order[i - 1]!.compareDocumentPosition(order[i]!) & Node.DOCUMENT_POSITION_FOLLOWING,
+      ).toBeTruthy();
+    expect($$('.live-panes .live-pane')).toHaveLength(2);
+  });
+
   it('lists the rundown with the preview marked next, and the status bar', async () => {
     await live();
     const rows = [...mount.querySelectorAll('.live-item')];
