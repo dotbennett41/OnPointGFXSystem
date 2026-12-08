@@ -117,9 +117,9 @@ test('review: a fix is saved, survives a reload, and Shift+Esc cuts air from the
   await connected(ctl.page);
 
   // Take a graphic, then leave Live: the app asks, because something is on air.
-  await ctl.page.getByRole('button', { name: 'Rundown' }).click();
+  await ctl.page.getByTestId('tab-edit').click();
   await ctl.page.getByRole('button', { name: 'New from the show template' }).click();
-  await ctl.page.getByRole('button', { name: 'Live' }).click();
+  await ctl.page.getByTestId('tab-live').click();
   await ctl.page.locator('body').click({ position: { x: 5, y: 5 } });
   await ctl.page.keyboard.press('Enter');
   const onAir = () =>
@@ -136,7 +136,7 @@ test('review: a fix is saved, survives a reload, and Shift+Esc cuts air from the
   await expect.poll(onAir).toBe(1);
   await expect(out.page.locator('.xp-t-bug')).toBeVisible();
   ctl.page.once('dialog', (dialog) => void dialog.accept());
-  await ctl.page.getByRole('button', { name: 'Review' }).click();
+  await ctl.page.getByTestId('tab-data').click();
   await expect(ctl.page.getByTestId('review')).toBeVisible();
 
   // Panic works from here, with the Live keys gone.
@@ -164,7 +164,7 @@ test('review: a fix is saved, survives a reload, and Shift+Esc cuts air from the
   // A reload keeps it: the state is in the browser's storage.
   await ctl.page.reload();
   await connected(ctl.page);
-  await ctl.page.getByRole('button', { name: 'Review' }).click();
+  await ctl.page.getByTestId('tab-data').click();
   await expect(ctl.page.getByTestId('override-list')).toContainText('Marc Hale');
   await ctl.page.screenshot({ path: 'test-results/shots/site-review.png', fullPage: true });
   expect(ctl.errors).toEqual([]);
@@ -175,7 +175,7 @@ test('rundown: items draw as thumbnails by the real output page, and the rundown
 }) => {
   const ctl = await openControl(browser);
   await connected(ctl.page);
-  await ctl.page.getByRole('button', { name: 'Rundown' }).click();
+  await ctl.page.getByTestId('tab-edit').click();
   await ctl.page.getByRole('button', { name: 'New from the show template' }).click();
   const items = ctl.page.getByTestId('items').locator('.item');
   await expect(items.first()).toBeVisible();
@@ -205,7 +205,7 @@ test('rundown: items draw as thumbnails by the real output page, and the rundown
   // A reload keeps the rundown.
   await ctl.page.reload();
   await connected(ctl.page);
-  await ctl.page.getByRole('button', { name: 'Rundown' }).click();
+  await ctl.page.getByTestId('tab-edit').click();
   await expect(ctl.page.getByTestId('items').locator('.item')).toHaveCount(count + 1);
   expect(ctl.errors).toEqual([]);
 });
@@ -216,13 +216,13 @@ test('live: a rundown runs to the output from the keys, with a quick fix and a p
   const out = await openOutput(browser);
   const ctl = await openControl(browser);
   await connected(ctl.page);
-  await ctl.page.getByRole('button', { name: 'Rundown' }).click();
+  await ctl.page.getByTestId('tab-edit').click();
   await ctl.page.getByRole('button', { name: 'New from the show template' }).click();
   await ctl.page.getByLabel('Add an item').fill('lower third: name');
   await ctl.page.getByTestId('picker').getByRole('button', { name: 'Lower third: name' }).click();
   await ctl.page.locator('.item-editor input[type="text"]').first().fill('Sam Rivera');
   await expect(ctl.page.locator('.item.selected .status')).toHaveText('Ready');
-  await ctl.page.getByRole('button', { name: 'Live' }).click();
+  await ctl.page.getByTestId('tab-live').click();
 
   const rows = ctl.page.getByTestId('live-items').locator('.live-item');
   const total = await rows.count();
@@ -342,7 +342,7 @@ test('publish: an episode file is written once with a number, and the button say
   await chooseOpfsFolder(ctl.page);
   await expect(ctl.page.getByTestId('statebar')).toContainText('Folder');
 
-  await ctl.page.getByRole('button', { name: 'Rundown' }).click();
+  await ctl.page.getByTestId('tab-edit').click();
   await ctl.page.getByRole('button', { name: 'New from the show template' }).click();
   const publish = ctl.page.getByRole('button', { name: 'Publish for the control room' });
   await expect(publish).toBeEnabled();
@@ -403,7 +403,7 @@ test('two rooms: publish from one PC over the bridge, load on another, and a rep
   const liveCount = () => control.page.getByTestId('live-items').locator('.live-item').count();
 
   // The build room: a rundown from the show template, published through the bridge.
-  await build.page.getByRole('button', { name: 'Rundown' }).click();
+  await build.page.getByTestId('tab-edit').click();
   await build.page.getByRole('button', { name: 'New from the show template' }).click();
   const built = await build.page.getByTestId('items').locator('.item').count();
   await expect(build.page.getByTestId('publish-where')).toContainText('Bridge');

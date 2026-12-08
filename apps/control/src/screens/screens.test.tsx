@@ -10,7 +10,7 @@ import type { LoadedData } from '../data.ts';
 import type { ReviewReports } from '../review/reports.ts';
 import { memoryBackend, openStore, type Connected, type ConnectDeps } from '../state/index.ts';
 import { ReviewScreen } from './review.tsx';
-import { Shell } from './shell.tsx';
+import { ageText, Shell } from './shell.tsx';
 import { actionsUrl } from './download.ts';
 
 const season = SeasonData.parse(seasonJson);
@@ -341,17 +341,17 @@ describe('the shell', () => {
     return { link, panic, store };
   }
 
-  it('starts on Live, and the nav moves between the three screens', async () => {
+  it('starts on Live, and the top bar moves between Edit, Live and the data screen', async () => {
     await shell();
-    expect($('.nav .current').textContent).toBe('Live');
-    await click(buttonWith('Review'));
+    expect($('.topbar .current').textContent).toBe('Live');
+    await click($('.datachip'));
     expect($('[data-testid="review"]')).toBeTruthy();
-    await click(buttonWith('Rundown'));
+    await click(buttonWith('Edit'));
     expect($('[data-testid="rundown"]')).toBeTruthy();
     expect(mount.querySelector('[data-testid="review"]')).toBeNull();
   });
 
-  it('Shift+Esc cuts everything on Review and Rundown, and the Panic button on every screen', async () => {
+  it('Shift+Esc cuts everything on Review and Rundown, and the Clear button on every screen', async () => {
     const { panic } = await shell({ initialScreen: 'review' });
     await act(() => {
       dispatchEvent(
@@ -359,15 +359,27 @@ describe('the shell', () => {
       );
     });
     expect(panic).toHaveBeenCalledTimes(1);
-    await click(buttonWith('Rundown'));
+    await click(buttonWith('Edit'));
     await act(() => {
       dispatchEvent(
         new KeyboardEvent('keydown', { key: 'Escape', shiftKey: true, cancelable: true }),
       );
     });
     expect(panic).toHaveBeenCalledTimes(2);
-    await click(buttonWith('Panic clear'));
+    await click($('[data-testid="clear-all"]') as HTMLElement);
     expect(panic).toHaveBeenCalledTimes(3);
+  });
+
+  it('has exactly one cut-everything button, labelled Clear, on every screen', async () => {
+    await shell({ initialScreen: 'live' });
+    for (const screen of ['tab-live', 'tab-edit', 'tab-data']) {
+      await click($(`[data-testid="${screen}"]`));
+      const clears = [...mount.querySelectorAll('button')].filter(
+        (b) => b.dataset['testid'] === 'clear-all',
+      );
+      expect(clears).toHaveLength(1);
+      expect(clears[0]!.textContent).toBe('Clear');
+    }
   });
 
   it('on Live the shell leaves Shift+Esc to the Live screen, so it is not handled twice', async () => {
@@ -384,26 +396,34 @@ describe('the shell', () => {
     const confirm = vi.fn(() => false);
     const { link } = await shell({ initialScreen: 'live', confirm });
     link.take('full', { id: 'g', template: 'final-score', data: {} });
-    await click(buttonWith('Review'));
+    await click($('.datachip'));
     expect(confirm).toHaveBeenCalledTimes(1);
-    expect($('.nav .current').textContent).toBe('Live');
+    expect($('.topbar .current').textContent).toBe('Live');
     confirm.mockReturnValue(true);
-    await click(buttonWith('Review'));
-    expect($('.nav .current').textContent).toBe('Review');
+    await click($('.datachip'));
+    expect($('.topbar .current').textContent).toContain('Data:');
   });
 
   it('leaving Live with nothing on air does not ask', async () => {
     const confirm = vi.fn(() => false);
     await shell({ initialScreen: 'live', confirm });
-    await click(buttonWith('Review'));
+    await click($('.datachip'));
     expect(confirm).not.toHaveBeenCalled();
-    expect($('.nav .current').textContent).toBe('Review');
+    expect($('.topbar .current').textContent).toContain('Data:');
   });
 
   it('shows where the state is kept and offers a folder when there is none', async () => {
     await shell({ initialScreen: 'review' });
     expect($('[data-testid="statebar"]').textContent).toContain('Saved: Memory');
-    expect($('[data-testid="statebar"]').textContent).toContain('kept in this browser only');
+    expect($('[data-testid="state-notices"]').textContent).toContain('kept in this browser only');
+  });
+
+  it('says how old the data is for the chip', () => {
+    const day = 86_400_000;
+    expect(ageText(1000, 1000 + 3600_000)).toBe('today');
+    expect(ageText(0, day)).toBe('1 day ago');
+    expect(ageText(0, 3 * day + 5)).toBe('3 days ago');
+    expect(ageText(Number.NaN, 5)).toBeNull();
   });
 
   it('with no data, Review says why instead of crashing', async () => {

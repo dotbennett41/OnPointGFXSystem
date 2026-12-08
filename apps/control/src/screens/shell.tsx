@@ -18,18 +18,15 @@ import { LiveScreen } from './live.tsx';
 import { ReviewScreen } from './review.tsx';
 import { RundownScreen } from './rundown.tsx';
 import { outputStaticUrl } from './thumb.tsx';
-import { StateBar } from './state-bar.tsx';
+import { SaveStatus, SettingsMenu, StateNotices } from './state-bar.tsx';
 
-// The frame around the three screens: Review, Rundown, Live. Nav is big and plain. Panic clear
-// (Shift+Esc) works on every screen, because a stuck graphic is not limited to the screen that
-// took it. Every other key belongs to Live and only acts there.
+// The frame around the screens. One top bar: Edit and Live switch between building and running the
+// show, the data chip opens Review, the gear holds this PC's settings, and the one Clear button
+// (Shift+Esc) cuts everything off air from every screen, because a stuck graphic is not limited to
+// the screen that took it. Every other key belongs to Live and only acts there.
 
+/** 'rundown' is the Edit screen; 'review' is reached from the data chip. */
 export type Screen = 'review' | 'rundown' | 'live';
-const SCREENS: { id: Screen; label: string }[] = [
-  { id: 'review', label: 'Review' },
-  { id: 'rundown', label: 'Rundown' },
-  { id: 'live', label: 'Live' },
-];
 
 export interface ShellProps extends Omit<AppProps, 'controller'> {
   connected: Connected;
@@ -48,6 +45,13 @@ export interface ShellProps extends Omit<AppProps, 'controller'> {
 }
 
 const showTemplate = ShowTemplate.parse(showTemplateJson);
+
+/** "today", "1 day ago", "3 days ago": how old the data is, for the chip. */
+export function ageText(generatedAt: number, now: number): string | null {
+  if (!Number.isFinite(generatedAt)) return null;
+  const days = Math.max(0, Math.floor((now - generatedAt) / 86_400_000));
+  return days === 0 ? 'today' : days === 1 ? '1 day ago' : `${days} days ago`;
+}
 const defaultNewId = () => crypto.randomUUID().slice(0, 8);
 const browserCache =
   typeof caches === 'undefined' ? null : (url: string) => caches.match(url).then(Boolean);
@@ -121,6 +125,7 @@ export function Shell(props: ShellProps) {
     : null;
 
   const onAir = () => Object.values(link.state().layers).some((layer) => layer !== null);
+  const dataAge = data ? ageText(Date.parse(data.snapshot.meta.generatedAt), Date.now()) : null;
 
   const go = (next: Screen) => {
     if (next === screen) return;
@@ -163,23 +168,55 @@ export function Shell(props: ShellProps) {
 
   return (
     <>
-      <nav class="nav" aria-label="Screens">
-        {SCREENS.map((s) => (
+      <header class="topbar">
+        <span class="brand">Extra Point</span>
+        <div class="switch" role="group" aria-label="Screen">
           <button
             type="button"
-            key={s.id}
-            class={screen === s.id ? 'tab current' : 'tab'}
-            aria-current={screen === s.id ? 'page' : undefined}
-            onClick={() => go(s.id)}
+            class={screen === 'rundown' ? 'seg current' : 'seg'}
+            data-testid="tab-edit"
+            aria-pressed={screen === 'rundown'}
+            onClick={() => go('rundown')}
           >
-            {s.label}
+            Edit
           </button>
-        ))}
-        <button type="button" class="panic" onClick={() => director.panic()}>
-          Panic clear
+          <button
+            type="button"
+            class={screen === 'live' ? 'seg live current' : 'seg live'}
+            data-testid="tab-live"
+            aria-pressed={screen === 'live'}
+            onClick={() => go('live')}
+          >
+            <span class="dot" aria-hidden="true" />
+            Live
+          </button>
+        </div>
+        <button
+          type="button"
+          class={screen === 'review' ? 'datachip current' : 'datachip'}
+          data-testid="tab-data"
+          aria-pressed={screen === 'review'}
+          title="Check and fix the data"
+          onClick={() => go('review')}
+        >
+          Data: {data ? `week ${data.snapshot.meta.week}` : 'none'}
+          {dataAge !== null && <span class="muted"> · {dataAge}</span>}
         </button>
-      </nav>
-      <StateBar
+        <span class="grow" />
+        <SaveStatus connected={props.connected} />
+        <SettingsMenu connected={props.connected} deps={props.connectDeps} />
+        <button
+          type="button"
+          class="clear"
+          data-testid="clear-all"
+          aria-label="Clear: cut everything off air (Shift+Esc)"
+          title="Cut everything off air (Shift+Esc)"
+          onClick={() => director.panic()}
+        >
+          Clear
+        </button>
+      </header>
+      <StateNotices
         connected={props.connected}
         deps={props.connectDeps}
         onConnected={props.onConnected}

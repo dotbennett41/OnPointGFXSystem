@@ -306,13 +306,10 @@ export function LiveScreen(props: LiveScreenProps) {
             })}
           </ul>
           <p class="hint">
-            <kbd>Esc</kbd> clears the last thing taken. <kbd>Shift</kbd>+<kbd>Esc</kbd> cuts
-            everything. <kbd>↑</kbd> <kbd>↓</kbd> move the preview. A number then <kbd>Enter</kbd>{' '}
-            jumps to that item.
+            <kbd>Esc</kbd> clears the last thing taken. <kbd>Shift</kbd>+<kbd>Esc</kbd> (or Clear,
+            top right) cuts everything. <kbd>↑</kbd> <kbd>↓</kbd> move the preview. A number then{' '}
+            <kbd>Enter</kbd> jumps to that item.
           </p>
-          <button class="panic" onClick={() => director.panic()} data-testid="panic">
-            PANIC: cut everything <kbd>Shift+Esc</kbd>
-          </button>
           {onAirCount > 0 && (
             <p class="note" data-testid="on-air-count">
               {onAirCount} graphic{onAirCount === 1 ? '' : 's'} on air.

@@ -80,7 +80,7 @@ test('done when: build, fix two errors, publish, load on a second PC, run from t
   const key = (k: string) => control.page.keyboard.press(k);
 
   // Build room: a rundown from the show template, topped up to 10 items.
-  await build.page.getByRole('button', { name: 'Rundown' }).click();
+  await build.page.getByTestId('tab-edit').click();
   await build.page.getByRole('button', { name: 'New from the show template' }).click();
   await build.page.getByLabel('Add an item').fill('lower third: name');
   await build.page.getByTestId('picker').getByRole('button', { name: 'Lower third: name' }).click();
@@ -95,7 +95,7 @@ test('done when: build, fix two errors, publish, load on a second PC, run from t
   await expect(rows.filter({ hasText: 'Libertty' }).first()).toBeVisible();
 
   // Fix them in Review (permanent overrides), then the rundown shows the right names.
-  await build.page.getByRole('button', { name: 'Review' }).click();
+  await build.page.getByTestId('tab-data').click();
   await fixField(
     build.page,
     'markus',
@@ -105,7 +105,7 @@ test('done when: build, fix two errors, publish, load on a second PC, run from t
   );
   await fixField(build.page, 'libertty', 'Libertty', 'teams.liberty.school', 'Liberty');
   await build.page.screenshot({ path: 'test-results/shots/phase4-review.png', fullPage: true });
-  await build.page.getByRole('button', { name: 'Rundown' }).click();
+  await build.page.getByTestId('tab-edit').click();
   await expect(rows.filter({ hasText: 'Marcus Hale' })).toHaveCount(1);
   await expect(rows.filter({ hasText: 'Markus Hail' })).toHaveCount(0);
   await expect(rows.filter({ hasText: 'Libertty' })).toHaveCount(0);
@@ -190,12 +190,12 @@ test('done when: build, fix two errors, publish, load on a second PC, run from t
 async function runningPc(browser: Parameters<Contexts['openControl']>[0]) {
   const ctl = await pages.openControl(browser, origin);
   await connected(ctl.page);
-  await ctl.page.getByRole('button', { name: 'Rundown' }).click();
+  await ctl.page.getByTestId('tab-edit').click();
   await ctl.page.getByRole('button', { name: 'New from the show template' }).click();
   await ctl.page.getByLabel('Add an item').fill('lower third: name');
   await ctl.page.getByTestId('picker').getByRole('button', { name: 'Lower third: name' }).click();
   await ctl.page.locator('.item-editor input[type="text"]').first().fill('Sam Rivera');
-  await ctl.page.getByRole('button', { name: 'Live' }).click();
+  await ctl.page.getByTestId('tab-live').click();
   await ctl.page.locator('body').click({ position: { x: 5, y: 5 } });
   const rows = await ctl.page.getByTestId('live-items').locator('.live-item').allTextContents();
   return { ctl, lowerAt: rows.findIndex((t) => t.includes('Sam Rivera')) + 1 };
@@ -277,7 +277,7 @@ test('after loading, the control room runs with the bridge gone, and reconnects 
   await connected(build.page);
   await connected(control.page);
   build.page.on('dialog', (dialog) => void dialog.accept());
-  await build.page.getByRole('button', { name: 'Rundown' }).click();
+  await build.page.getByTestId('tab-edit').click();
   await build.page.getByRole('button', { name: 'New from the show template' }).click();
   await build.page.getByRole('button', { name: 'Publish for the control room' }).click();
   await expect(build.page.getByTestId('publish-result')).toContainText('Published version 1');
@@ -352,7 +352,7 @@ test('real data: the show template builds, publishes, loads and takes', async ({
   await connected(build.page);
   await connected(control.page);
   build.page.on('dialog', (dialog) => void dialog.accept());
-  await build.page.getByRole('button', { name: 'Rundown' }).click();
+  await build.page.getByTestId('tab-edit').click();
   await build.page.getByRole('button', { name: 'New from the show template' }).click();
   const rows = build.page.getByTestId('items').locator('.item');
   const built = await rows.count();

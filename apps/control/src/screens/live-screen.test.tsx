@@ -179,16 +179,18 @@ describe('the Live screen', () => {
     expect(link.state().layers.lower).toBeNull();
   });
 
-  it('Shift+Esc cuts everything, and the Panic button does too', async () => {
+  it('Shift+Esc cuts everything, and the Live screen has no second Clear button', async () => {
     const { link } = await live();
     await press('Enter');
     await press('Enter');
     expect(link.state().layers.lower).not.toBeNull();
     await press('Escape', { shiftKey: true });
     expect(link.state().layers).toEqual({ bug: null, lower: null, full: null });
-    await press('Enter');
-    await click($('[data-testid="panic"]'));
-    expect(link.state().layers.full).toBeNull();
+    // The one Clear button lives in the shell's top bar. Two within reach is one too many.
+    expect(mount.querySelector('[data-testid="panic"]')).toBeNull();
+    expect(
+      [...mount.querySelectorAll('button')].some((b) => /panic/i.test(b.textContent ?? '')),
+    ).toBe(false);
   });
 
   it('a quick fix is saved, badged Local, applies to the next take, and U puts it on air', async () => {
