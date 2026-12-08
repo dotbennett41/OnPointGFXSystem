@@ -110,13 +110,26 @@ card down the roster, so five WKU cards never need the team picked twice. On a *
 right player the same team** (in the right player's menu) puts them on the left player's team, to compare
 teammates.
 
-**Live.** The rundown on the left, **Preview** (the item Enter will take next) beside **Program** (what
-is on air) in the middle, then the Take row (Take, Update on air, Bug, Guide), and below it one **Clear**
-button for each layer, kept low so they are not next to Take. **Quick fix**, the output addresses and the
-log are a narrow rail on the right: click it to open, **Hide this column** to fold it away. The rail says
-**Local** when the item in Preview has a quick fix, and shows a red number when the output has reported
-problems. At 1280 by 720 Take is on screen without scrolling. The top edge is green and the chip says
-**Keys on** while this window can hear the keyboard. If it says **Keys OFF**, click the page.
+**Live.** The top bar has, from the left: the **version menu** (which version is running, in the place the show
+menu is on Edit; open it to load another version or go back to this PC's own rundown) and three small chips:
+**Bridge** (or **This browser**), **Output seen** with the time the output page last connected, and
+**Keys on**. The chip says **Keys off: click this page** and turns red when this window cannot hear the
+keyboard; click the page. At the right are the same data line, Saved pill, settings gear and Edit / Live
+switch as on Edit, then **Clear**.
+
+On the left is the rundown, with a picture for each item, a dot for its status, and a chip: **ON AIR** (red
+edge) for what is on air, **NEXT** for the one in Preview (what Enter takes), **Local** when it has a quick
+fix on this PC. A blocked item says why in red. In the middle, **Preview** beside **Program** (its frame
+is red while something is on air), then the Take row (**Take**, Update on air, Bug, Guide) with the clock
+at its right, a line saying what just happened, the key hints, and at the bottom **On air · clear one
+layer**: a Clear button for each layer, kept low so they are not next to Take. At 1280 by 720 Take is on
+screen without scrolling.
+
+**Quick fix**, the output addresses and the output log are in a column on the right. It starts folded to a
+narrow rail (click it, or the arrow, to open; the x folds it away) and **pushes** the middle narrower when
+open, so it never covers Program. A field you fix is marked **fixed on this PC**; **Reset this fix** puts
+the item back to what the rundown says. After a fix, the line under Take says what changed, and that
+**Update on air** shows it if the item is already on air.
 
 ## Two rooms
 
@@ -124,11 +137,12 @@ The show can be built on one PC and run from another.
 
 1. In the **build room**, choose a shared folder in the strip under the top bar (OneDrive or a network drive),
    or open the page from the bridge. Press **Publish**.
-2. In the **control room**, open Live. The Load panel lists the versions. Press **Load**. If the
-   version was built for a different week or season data, it says so and waits until you choose
-   **Load anyway**.
-3. If the producer publishes again during the show, a notice appears and **nothing changes** until you
-   press **Accept**. Accepting never touches what is on air. It does drop the quick fixes made on this
+2. In the **control room**, open Live and open the version menu at the top left. It lists the versions.
+   Press **Load version N**. If the version was built for a different week or season data, it says so
+   and waits until you choose **Load anyway**.
+3. If the producer publishes again during the show, the version menu gets an amber **NEW** tag and a notice
+   appears at the top of the middle ("Version 7 was published by ..."). **Nothing changes** until you
+   press **Load version 7** (or **Not now** to hide the notice). Loading never touches what is on air. It does drop the quick fixes made on this
    PC, and the notice says how many.
 
 The shared folder is tried first, then the bridge. Give each PC a name in Settings, the gear at the top right ("Build room",

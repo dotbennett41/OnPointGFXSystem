@@ -372,6 +372,15 @@ describe('the shell', () => {
     expect(mount.querySelector('[data-testid="clear-all"]')).toBeNull();
   });
 
+  it('gives Edit and Live a place in the top bar for their own controls, and Review none', async () => {
+    await shell({ initialScreen: 'live' });
+    expect(mount.querySelector('.topbar .bar-slot')).toBeTruthy();
+    await click($('[data-testid="tab-edit"]'));
+    expect(mount.querySelector('.topbar .bar-slot')).toBeTruthy();
+    await click($('[data-testid="tab-data"]'));
+    expect(mount.querySelector('.topbar .bar-slot')).toBeNull();
+  });
+
   it('on Edit, Publish is in the top bar where Clear is on the other screens', async () => {
     await shell({ initialScreen: 'rundown' });
     await click(buttonWith('New blank rundown'));

@@ -61,6 +61,12 @@ export async function openSide(page: Page) {
   if (await rail.isVisible()) await rail.click();
 }
 
+/** The version menu in the top bar of Live (which version is running, the others, Load). */
+export async function openVersions(page: Page) {
+  if (!(await page.locator('.version-body').isVisible()))
+    await page.getByTestId('version-button').click();
+}
+
 /** Opens the show menu in the top bar (it is already open before the first rundown) and picks "New". */
 export async function newRundown(page: Page, which: 'template' | 'blank') {
   const name = which === 'template' ? 'New from the show template' : 'New blank rundown';

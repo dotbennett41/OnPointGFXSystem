@@ -10,6 +10,7 @@ import {
   openSide,
   startTestBridge,
   typeFirstPiece,
+  openVersions,
 } from './harness.ts';
 
 // Phase 4's "done when", as a test. Two browsers stand in for two PCs (each has its own state), the
@@ -127,9 +128,10 @@ test('done when: build, fix two errors, publish, load on a second PC, run from t
   await settled(build.page);
 
   // Control room: load it. This PC has made no fixes of its own, so the names must come from the version.
+  await openVersions(control.page);
   await control.page.getByRole('button', { name: 'Check for new versions' }).click();
-  await control.page.getByRole('button', { name: 'Load version 1' }).click();
-  await expect(control.page.getByTestId('load-running')).toContainText('version 1');
+  await control.page.getByTestId('load').getByRole('button', { name: 'Load version 1' }).click();
+  await expect(control.page.getByTestId('load-running')).toContainText('Version 1');
   const live = control.page.getByTestId('live-items').locator('.live-item');
   expect(await live.count()).toBe(built);
   await expect(live.filter({ hasText: 'Marcus Hale' })).toHaveCount(1);
@@ -296,9 +298,10 @@ test('after loading, the control room runs with the bridge gone, and reconnects 
   await newRundown(build.page, 'template');
   await build.page.getByRole('button', { name: 'Publish for the control room' }).click();
   await expect(build.page.getByTestId('publish-result')).toContainText('Published version 1');
+  await openVersions(control.page);
   await control.page.getByRole('button', { name: 'Check for new versions' }).click();
-  await control.page.getByRole('button', { name: 'Load version 1' }).click();
-  await expect(control.page.getByTestId('load-running')).toContainText('version 1');
+  await control.page.getByTestId('load').getByRole('button', { name: 'Load version 1' }).click();
+  await expect(control.page.getByTestId('load-running')).toContainText('Version 1');
   const live = control.page.getByTestId('live-items').locator('.live-item');
   const count = await live.count();
   await settled(control.page);
@@ -322,7 +325,7 @@ test('after loading, the control room runs with the bridge gone, and reconnects 
   const port = bridge!.port;
   await bridge!.close();
   await control.page.reload();
-  await expect(control.page.getByTestId('load-running')).toContainText('version 1');
+  await expect(control.page.getByTestId('load-running')).toContainText('Version 1');
   expect(await live.count()).toBe(count);
   // The preview is drawn by the cached output page, with no network at all.
   await expect(
@@ -378,10 +381,11 @@ test('real data: the show template builds, publishes, loads and takes', async ({
   await build.page.getByRole('button', { name: 'Publish for the control room' }).click();
   await expect(build.page.getByTestId('publish-result')).toContainText('Published version 1');
 
+  await openVersions(control.page);
   await control.page.getByRole('button', { name: 'Check for new versions' }).click();
-  await control.page.getByRole('button', { name: 'Load version 1' }).click();
+  await control.page.getByTestId('load').getByRole('button', { name: 'Load version 1' }).click();
   // The control room has the same real data, so no stamp warning stops the load.
-  await expect(control.page.getByTestId('load-running')).toContainText('version 1');
+  await expect(control.page.getByTestId('load-running')).toContainText('Version 1');
   await expect(control.page.getByTestId('mismatch')).toHaveCount(0);
   const live = control.page.getByTestId('live-items').locator('.live-item');
   expect(await live.count()).toBe(built);

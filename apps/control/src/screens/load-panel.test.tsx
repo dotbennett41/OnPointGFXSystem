@@ -79,7 +79,7 @@ describe('the Load panel', () => {
   it('with no shared folder or bridge, says where versions come from', async () => {
     await panel(null);
     expect($('[data-testid="load-none"]').textContent).toContain('shared folder or the bridge');
-    expect($('[data-testid="load-running"]').textContent).toContain('nothing');
+    expect($('[data-testid="load-running"]').textContent).toContain('No rundown yet');
   });
 
   it('offers a published version to load, loads it, and says what is running', async () => {
@@ -90,7 +90,8 @@ describe('the Load panel', () => {
     expect($('[data-testid="versions"]').textContent).toContain('Build room');
     await click(button('Load version 1'));
     expect(store.get().loaded?.number).toBe(1);
-    expect($('[data-testid="load-running"]').textContent).toContain('version 1, Week 49');
+    expect($('[data-testid="load-running"]').textContent).toContain('Version 1');
+    expect($('[data-testid="versions"]').textContent).toContain('week 2026-W49');
     expect($('[data-testid="load-note"]').textContent).toContain('Nothing on air was touched.');
     // Nothing newer: no notice.
     expect(mount.querySelector('[data-testid="new-version"]')).toBeNull();
@@ -108,15 +109,15 @@ describe('the Load panel', () => {
     await publishEpisode({ store: room.store, transport, stamp, now: () => at });
     await wait(60); // the panel looks again on its own
     const notice = $('[data-testid="new-version"]');
-    expect(notice.textContent).toContain('A new version was published');
-    expect(notice.textContent).toContain('Nothing has changed here yet.');
-    expect(notice.textContent).toContain('What is on air is not touched.');
+    expect(notice.textContent).toContain('Version 2 was published');
+    expect(notice.textContent).toContain('You are still on version 1');
+    expect(notice.textContent).toContain('nothing on air has changed');
     expect(notice.textContent).toContain('Quick fixes on this PC (1) are dropped');
     // Still version 1, with its quick fix.
     expect(store.get().loaded?.number).toBe(1);
     expect(store.get().quickFixes).toHaveLength(1);
 
-    await click(button('Accept version 2'));
+    await click(button('Load version 2'));
     expect(store.get().loaded?.number).toBe(2);
     expect(store.get().quickFixes).toEqual([]);
     expect($('[data-testid="load-note"]').textContent).toContain('1 quick fix on this PC dropped.');
@@ -158,16 +159,13 @@ describe('the Load panel', () => {
     await publishEpisode({ store: room.store, transport, stamp, now: () => at });
     const { store } = await panel(transport, { ownRundown: 'Mine' });
     await click(button('Load version 2'));
-    const select = $<HTMLSelectElement>('[data-testid="versions"]');
-    await act(() => {
-      select.value = '1';
-      select.dispatchEvent(new Event('change', { bubbles: true }));
-    });
-    await click(button('Load'));
+    await click($('[data-testid="version-1"]'));
+    await click(button('Load version 1'));
     expect(store.get().loaded?.number).toBe(1);
     await click(button("Use this PC's rundown instead"));
     expect(store.get().loaded).toBeNull();
-    expect($('[data-testid="load-running"]').textContent).toContain("this PC's own rundown, Mine");
+    expect($('[data-testid="load-running"]').textContent).toContain("This PC's rundown");
+    expect($('[data-testid="load-running"]').textContent).toContain('Mine');
   });
 
   it('says plainly when the folder or bridge cannot be reached, and when a load fails', async () => {

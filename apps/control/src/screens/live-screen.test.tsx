@@ -44,7 +44,6 @@ afterEach(() => act(() => render(null, mount)));
 
 const $ = <T extends Element>(sel: string) => mount.querySelector<T>(sel)!;
 const $$ = (sel: string) => [...mount.querySelectorAll(sel)];
-const text = () => mount.textContent ?? '';
 const click = (el: Element) =>
   act(() => {
     (el as HTMLElement).click();
@@ -68,7 +67,12 @@ const rundown: RundownItem[] = [
 ];
 
 async function live(
-  options: { items?: RundownItem[]; focus?: boolean; side?: 'open' | 'closed' | 'unset' } = {},
+  options: {
+    items?: RundownItem[];
+    focus?: boolean;
+    side?: 'open' | 'closed' | 'unset';
+    barSlot?: HTMLElement;
+  } = {},
 ) {
   // The right-hand column is open here unless a test is about the rail.
   if (options.side === 'unset') localStorage.removeItem('xp-live-side');
@@ -113,6 +117,7 @@ async function live(
           newId={() => `q${++n}`}
           hasFocus={() => options.focus ?? true}
           transport={null}
+          barSlot={options.barSlot ?? null}
           here={{ week: '2027-W06', seasonDataVersion: 'v1' }}
           ownRundown="Week 6"
         />,
@@ -141,7 +146,7 @@ describe('the Live screen', () => {
 
   it('the rail says when the previewed item has a local fix, so it is not forgotten', async () => {
     const { store } = await live({ side: 'closed' });
-    expect(mount.querySelector('.live-rail .badge.local')).toBeNull();
+    expect(mount.querySelector('.live-rail .tag.local')).toBeNull();
     await act(() => {
       store.update((d) => {
         d.quickFixes.push({
@@ -153,12 +158,12 @@ describe('the Live screen', () => {
         });
       });
     });
-    expect($('.live-rail .badge.local').textContent).toBe('Local');
+    expect($('.live-rail .tag.local').textContent).toBe('Local');
   });
 
   it('puts the layer buttons below the Take row, and Preview beside Program', async () => {
     await live();
-    const order = ['.live-panes', '.live-actions', '.layers'].map((sel) => $(sel));
+    const order = ['.live-panes', '.take-row', '.layers'].map((sel) => $(sel));
     for (let i = 1; i < order.length; i++)
       expect(
         order[i - 1]!.compareDocumentPosition(order[i]!) & Node.DOCUMENT_POSITION_FOLLOWING,
@@ -172,15 +177,36 @@ describe('the Live screen', () => {
     expect(rows).toHaveLength(3);
     expect(rows[0]!.textContent).toContain('NEXT');
     expect(rows[2]!.textContent).toContain('Blocked');
-    expect($('[data-testid="preview-title"]').textContent).toMatch(/^1\./);
+    expect($('[data-testid="preview-label"]').textContent).toContain('· 1');
     expect($('[data-testid="clock"]').textContent).not.toBe('');
-    expect(text()).toContain('Data: week 2027-W06');
+    expect($('[data-testid="link-status"]').textContent).toContain('This browser');
+    expect($('[data-testid="output-seen"]').textContent).toContain('No output seen yet');
     expect($('[data-testid="keys-state"]').textContent).toBe('Keys on');
+  });
+
+  it('puts the version menu and the status chips in the top bar, and the clock by Take', async () => {
+    const bar = document.createElement('div');
+    document.body.append(bar);
+    await live({ barSlot: bar });
+    await act(async () => {});
+    for (const id of ['version-button', 'link-status', 'output-seen', 'keys-state'])
+      expect(bar.querySelector(`[data-testid="${id}"]`), id).toBeTruthy();
+    // The version menu comes before the chips, as in the mockup.
+    expect(
+      bar
+        .querySelector('[data-testid="version-button"]')!
+        .compareDocumentPosition(bar.querySelector('[data-testid="link-status"]')!) &
+        Node.DOCUMENT_POSITION_FOLLOWING,
+    ).toBeTruthy();
+    expect(bar.querySelector('[data-testid="clock"]')).toBeNull();
+    expect($('.take-row [data-testid="clock"]')).toBeTruthy();
+    await act(() => render(null, mount));
+    bar.remove();
   });
 
   it('says plainly when this window has no focus, because keys will not arrive', async () => {
     await live({ focus: false });
-    expect($('[data-testid="keys-state"]').textContent).toContain('Keys OFF');
+    expect($('[data-testid="keys-state"]').textContent).toContain('Keys off');
     expect($('.live').className).toContain('unfocused');
   });
 
@@ -190,14 +216,14 @@ describe('the Live screen', () => {
     expect(link.state().layers.full?.id).toBe('final-score:one');
     expect($('[data-testid="live-item-1"]').textContent).toContain('ON AIR');
     expect($('[data-testid="live-item-2"]').textContent).toContain('NEXT');
-    expect($('[data-testid="layer-full"]').textContent).toContain('final-score');
+    expect($('[data-testid="layer-full"]').textContent).toContain('Final score');
     expect($('[data-testid="message"]').textContent).toMatch(/^Taken:/);
   });
 
   it('clicking an item moves the preview and takes nothing', async () => {
     const { link } = await live();
     await click($('[data-testid="live-item-2"]'));
-    expect($('[data-testid="preview-title"]').textContent).toMatch(/^2\./);
+    expect($('[data-testid="preview-label"]').textContent).toContain('· 2');
     expect(link.state().layers).toEqual({ bug: null, lower: null, full: null });
   });
 
@@ -206,14 +232,15 @@ describe('the Live screen', () => {
     await press('2');
     expect($('[data-testid="digits"]').textContent).toContain('2');
     await press('Enter');
-    expect($('[data-testid="preview-title"]').textContent).toMatch(/^2\./);
+    expect($('[data-testid="preview-label"]').textContent).toContain('· 2');
   });
 
   it('G turns the guide on for the preview only', async () => {
     await live();
-    expect($('[data-testid="thumb"]').getAttribute('data-guide')).toBe('false');
+    const preview = () => $('.frame-preview [data-testid="thumb"]');
+    expect(preview().getAttribute('data-guide')).toBe('false');
     await press('g');
-    expect($('[data-testid="thumb"]').getAttribute('data-guide')).toBe('true');
+    expect(preview().getAttribute('data-guide')).toBe('true');
   });
 
   it('a blocked item says why, and Enter refuses it', async () => {
@@ -280,7 +307,19 @@ describe('the Live screen', () => {
     expect(link.state().layers.full).toBeNull();
   });
 
-  it('Undo fix returns the item to what the rundown says', async () => {
+  it('says what was fixed in the message line, and that Update on air shows it', async () => {
+    const { director } = await live();
+    director.select(1);
+    await act(() => {});
+    await type(
+      mount.querySelector<HTMLInputElement>('[data-testid="quickfix"] input[type="text"]')!,
+      'Other',
+    );
+    expect($('[data-testid="message"]').textContent).toContain('(this PC only)');
+    expect($('[data-testid="quickfix"]').textContent).toContain('fixed on this PC');
+  });
+
+  it('Reset this fix returns the item to what the rundown says', async () => {
     const { store, director } = await live();
     director.select(1);
     await act(() => {});
@@ -288,7 +327,9 @@ describe('the Live screen', () => {
       mount.querySelector<HTMLInputElement>('[data-testid="quickfix"] input[type="text"]')!,
       'Other',
     );
-    await click([...mount.querySelectorAll('button')].find((b) => b.textContent === 'Undo fix')!);
+    await click(
+      [...mount.querySelectorAll('button')].find((b) => b.textContent === 'Reset this fix')!,
+    );
     expect(store.get().quickFixes).toEqual([]);
     expect($('[data-testid="live-item-2"]').textContent).not.toContain('Local');
   });

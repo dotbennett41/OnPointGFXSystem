@@ -144,3 +144,21 @@ Kinds that are text (lower thirds, full-screen text, corner bug) show example wo
 item added is empty. A kind with nothing to draw this week shows "No preview yet". Escape or a click outside
 closes it. It is one column inside the list that scrolls up and down, so it is never cut off. The top-bar search still lists
 specific options.
+
+## Live, rebuilt from the mockup
+
+The Live screen was rebuilt to match boards 3 to 5 of the mockup (the design canvas), which the user
+approved, with Quick fix pushing the middle narrower and the clock kept on screen:
+
+- **Top bar:** the version menu (a list of versions with RUNNING and NEW tags, **Load version N**, **Check
+  for new versions**, **Use this PC's rundown instead**) and the Bridge, Output seen and Keys chips. The
+  old status strip and the Running / Version rows are gone.
+- **Notices** (a newer version, a data mismatch, the result of a load, demo data) sit at the top of the middle.
+- **Rundown** with pictures, chips and status dots, like Edit's. **Preview** and **Program** side by side
+  with their titles above, Program framed in red while something is on air. **Take** row with the clock at
+  its right. **On air · clear one layer** at the bottom.
+- **Quick fix** column: item name, fields (marked "fixed on this PC"), **Reset this fix**, output addresses,
+  output log. The page fills the window; the rundown and middle scroll inside themselves.
+- Kept as before: every key, what each button does, panic from anywhere.
+- Small additions the mockup did not draw: a **Fix another field** list in Quick fix (it is how a field
+  other than the typed text is fixed), and the full Load mismatch / error notices.

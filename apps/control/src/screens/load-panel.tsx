@@ -1,3 +1,4 @@
+import { createPortal } from 'preact/compat';
 import { useEffect, useRef, useState } from 'preact/hooks';
 import type { Director } from '../live/index.ts';
 import { loadEpisode, newerVersion, unload, type Mismatch } from '../load/index.ts';
@@ -23,12 +24,13 @@ export interface LoadPanelProps {
   ownRundown: string | null;
   /** How often to look for a new version, in milliseconds. */
   pollMs?: number;
+  /** Where the version menu goes in the top bar. Without one it is drawn here, above the notices. */
+  barSlot?: HTMLElement | null;
 }
 
 const time = (iso: string) =>
   new Date(iso).toLocaleString([], { weekday: 'short', hour: 'numeric', minute: '2-digit' });
-const describe = (e: EpisodeInfo) =>
-  `Version ${e.number} · ${e.name || 'Untitled'} · ${e.items} item${e.items === 1 ? '' : 's'} · ${time(e.publishedAt)} · ${e.machineName || 'unknown PC'}`;
+const itemCount = (n: number) => `${n} item${n === 1 ? '' : 's'}`;
 
 export function LoadPanel(props: LoadPanelProps) {
   const { store, transport, here, director } = props;
@@ -40,7 +42,9 @@ export function LoadPanel(props: LoadPanelProps) {
   const [busy, setBusy] = useState(false);
   const [pending, setPending] = useState<{ number: number; reasons: Mismatch[] } | null>(null);
   const [note, setNote] = useState<{ kind: 'ok' | 'error'; text: string } | null>(null);
+  const [dismissed, setDismissed] = useState<number | null>(null);
   const alive = useRef(true);
+  const menu = useRef<HTMLDetailsElement>(null);
 
   const refresh = async () => {
     if (!transport) return;
@@ -84,6 +88,7 @@ export function LoadPanel(props: LoadPanelProps) {
         return;
       }
       setPending(null);
+      if (menu.current) menu.current.open = false;
       // Stay on the same item when it is still there, else where the preview was.
       const items = store.get().loaded?.items ?? [];
       const at = items.findIndex((i) => (i as { id?: unknown } | null)?.id === keep);
@@ -107,116 +112,163 @@ export function LoadPanel(props: LoadPanelProps) {
   };
 
   const fixes = doc.quickFixes.length;
+  const running = loaded
+    ? { label: `Version ${loaded.number}`, when: time(loaded.publishedAt) }
+    : props.ownRundown
+      ? { label: "This PC's rundown", when: props.ownRundown }
+      : { label: 'No rundown yet', when: '' };
+  const showNewer = newer && !pending && dismissed !== newer.number;
 
-  return (
-    <section class="load" aria-label="Episode version" data-testid="load">
-      <p class="load-running" data-testid="load-running">
-        <strong>Running:</strong>{' '}
-        {loaded
-          ? `version ${loaded.number}, ${loaded.name || 'untitled'}, published ${time(loaded.publishedAt)} by ${loaded.publishedBy} (week ${loaded.stamp.week})`
-          : props.ownRundown
-            ? `this PC's own rundown, ${props.ownRundown}`
-            : 'nothing: no rundown yet'}
+  const versionMenu = (
+    <details class={`menu version-menu${showNewer ? ' has-new' : ''}`} ref={menu}>
+      <summary data-testid="version-button" title="Which version is running, and the others">
+        <span class="label" data-testid="load-running">
+          <b>{running.label}</b>
+          {running.when && <span class="when"> · {running.when}</span>}
+        </span>
+        {showNewer && <span class="tag new">NEW</span>}
+        <span class="caret" aria-hidden="true" />
+      </summary>
+      <div class="menu-body version-body" data-testid="load">
+        {!transport ? (
+          <p class="note" data-testid="load-none">
+            Versions come from a shared folder or the bridge. Choose a folder in the bar above, or
+            open this page from the bridge.
+          </p>
+        ) : (
+          <>
+            <div class="vhead">Versions published this week</div>
+            <div class="vlist" data-testid="versions">
+              {versions.length === 0 && <p class="note">(none published)</p>}
+              {versions.map((v) => (
+                <button
+                  type="button"
+                  key={v.number}
+                  data-testid={`version-${v.number}`}
+                  class={`vrow${loaded?.number === v.number ? ' running' : ''}${chosen === v.number ? ' picked' : ''}`}
+                  aria-pressed={pick === v.number}
+                  onClick={() => setChosen(v.number)}
+                >
+                  <span class="what">
+                    <b>
+                      Version {v.number} · {itemCount(v.items)}
+                    </b>
+                    <span class="sub">
+                      {time(v.publishedAt)} · {v.machineName || 'unknown PC'} · week {v.stamp.week}
+                    </span>
+                  </span>
+                  {loaded?.number === v.number ? (
+                    <span class="tag running">RUNNING</span>
+                  ) : (
+                    newer?.number === v.number && <span class="tag new">NEW</span>
+                  )}
+                </button>
+              ))}
+            </div>
+            <div class="vactions">
+              <button
+                type="button"
+                class="primary"
+                disabled={pick === null || busy}
+                onClick={() => pick !== null && void run(pick)}
+              >
+                {pick !== null && loaded?.number === pick
+                  ? 'Load again'
+                  : `Load version ${pick ?? ''}`.trim()}
+              </button>
+              <button type="button" onClick={() => void refresh()}>
+                Check for new versions
+              </button>
+            </div>
+            <p class="vnote">
+              Loading never changes what is on air. It changes what Enter takes next.
+            </p>
+          </>
+        )}
+        {problems.length > 0 && (
+          <p class="note" data-testid="load-problems">
+            Skipped: {problems.join(' · ')}
+          </p>
+        )}
         {loaded && (
           <button
             type="button"
+            class="vplain"
             onClick={() => {
               unload(store);
               setNote({ kind: 'ok', text: "Back to this PC's own rundown." });
+              if (menu.current) menu.current.open = false;
             }}
           >
             Use this PC's rundown instead
           </button>
         )}
-      </p>
+      </div>
+    </details>
+  );
 
-      {!transport ? (
-        <p class="note" data-testid="load-none">
-          Versions come from a shared folder or the bridge. Choose a folder in the bar above, or
-          open this page from the bridge.
-        </p>
-      ) : (
-        <div class="load-pick">
-          <label>
-            Version{' '}
-            <select
-              data-testid="versions"
-              value={pick ?? ''}
-              onChange={(e) => setChosen(Number(e.currentTarget.value))}
-            >
-              {versions.length === 0 && <option value="">(none published)</option>}
-              {versions.map((v) => (
-                <option key={v.number} value={v.number}>
-                  {describe(v)}
-                </option>
-              ))}
-            </select>
-          </label>
-          <button
-            type="button"
-            disabled={pick === null || busy}
-            onClick={() => pick !== null && void run(pick)}
-          >
-            {pick !== null && loaded?.number === pick ? 'Load again' : 'Load'}
-          </button>
-          <button type="button" onClick={() => void refresh()}>
-            Check for new versions
-          </button>
-        </div>
-      )}
-
-      {error && (
-        <p class="banner warn" role="status" data-testid="load-error">
-          Could not look for versions: {error}
-        </p>
-      )}
-      {problems.length > 0 && (
-        <p class="note" data-testid="load-problems">
-          Skipped: {problems.join(' · ')}
-        </p>
-      )}
-
-      {newer && !pending && (
-        <div class="banner warn" role="status" data-testid="new-version">
-          {loaded
-            ? `A new version was published: ${describe(newer)}. Nothing has changed here yet.`
-            : `${describe(newer)} is ready to load.`}{' '}
-          <button type="button" disabled={busy} onClick={() => void run(newer.number)}>
-            {loaded ? `Accept version ${newer.number}` : `Load version ${newer.number}`}
-          </button>
-          <span class="muted">
-            {' '}
-            What is on air is not touched.
-            {fixes > 0 &&
-              ` Quick fixes on this PC (${fixes}) are dropped, because they belong to the version they were made on.`}
-          </span>
-        </div>
-      )}
-
-      {pending && (
-        <div class="banner error" role="alert" data-testid="mismatch">
-          <p>
-            <strong>Version {pending.number} does not match this PC's data.</strong>
+  return (
+    <>
+      {props.barSlot ? createPortal(versionMenu, props.barSlot) : versionMenu}
+      <section class="load" aria-label="Episode version notices">
+        {error && (
+          <p class="banner warn" role="status" data-testid="load-error">
+            Could not look for versions: {error}
           </p>
-          <ul>
-            {pending.reasons.map((r) => (
-              <li key={r.text}>{r.text}</li>
-            ))}
-          </ul>
-          <button type="button" disabled={busy} onClick={() => void run(pending.number, true)}>
-            Load anyway
-          </button>{' '}
-          <button type="button" onClick={() => setPending(null)}>
-            Cancel
-          </button>
-        </div>
-      )}
+        )}
 
-      {note && (
-        <p class={`message ${note.kind}`} role="status" data-testid="load-note">
-          {note.text}
-        </p>
-      )}
-    </section>
+        {newer && showNewer && (
+          <div class="banner warn" role="status" data-testid="new-version">
+            <span class="dot" aria-hidden="true" />
+            <span class="text">
+              {loaded ? (
+                <>
+                  <b>Version {newer.number}</b> was published by {newer.machineName || 'another PC'}{' '}
+                  at {time(newer.publishedAt)}. You are still on version {loaded.number}, and
+                  nothing on air has changed.
+                </>
+              ) : (
+                <>
+                  <b>Version {newer.number}</b> is ready to load.
+                </>
+              )}
+              {fixes > 0 &&
+                ` Quick fixes on this PC (${fixes}) are dropped when you load it, because they belong to the version they were made on.`}
+            </span>
+            <button type="button" disabled={busy} onClick={() => void run(newer.number)}>
+              Load version {newer.number}
+            </button>
+            <button type="button" onClick={() => setDismissed(newer.number)}>
+              Not now
+            </button>
+          </div>
+        )}
+
+        {pending && (
+          <div class="banner error" role="alert" data-testid="mismatch">
+            <p>
+              <strong>Version {pending.number} does not match this PC's data.</strong>
+            </p>
+            <ul>
+              {pending.reasons.map((r) => (
+                <li key={r.text}>{r.text}</li>
+              ))}
+            </ul>
+            <button type="button" disabled={busy} onClick={() => void run(pending.number, true)}>
+              Load anyway
+            </button>{' '}
+            <button type="button" onClick={() => setPending(null)}>
+              Cancel
+            </button>
+          </div>
+        )}
+
+        {note && (
+          <p class={`message ${note.kind}`} role="status" data-testid="load-note">
+            {note.text}
+          </p>
+        )}
+      </section>
+    </>
   );
 }

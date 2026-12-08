@@ -13,6 +13,7 @@ import {
   startTestBridge,
   take,
   typeFirstPiece,
+  openVersions,
 } from './harness.ts';
 
 // The built control and output pages, talking through the real bridge, in a real browser.
@@ -374,7 +375,7 @@ test('live: a rundown runs to the output from the keys, with a quick fix and a p
   await ctl.page.locator('body').click({ position: { x: 5, y: 5 } });
   await key('2');
   await key('Enter');
-  await expect(ctl.page.getByTestId('preview-title')).toHaveText(/^2\./);
+  await expect(ctl.page.getByTestId('preview-label')).toContainText('· 2');
   expect(await layers()).toEqual([]);
   const preview = ctl.page.frameLocator('.live-frame iframe').first();
   await expect(preview.locator('.xp-t-final-score')).toBeVisible({ timeout: 10_000 });
@@ -394,7 +395,7 @@ test('live: a rundown runs to the output from the keys, with a quick fix and a p
     timeout: 10_000,
   });
   await expect(ctl.page.getByTestId('live-item-2')).toContainText('ON AIR');
-  await expect(ctl.page.getByTestId('preview-title')).toHaveText(/^3\./);
+  await expect(ctl.page.getByTestId('preview-label')).toContainText('· 3');
 
   // B puts the corner bug up and takes it down again, whatever else is on air.
   await key('b');
@@ -540,10 +541,11 @@ test('two rooms: publish from one PC over the bridge, load on another, and a rep
 
   // The control room: another browser with its own state, nothing loaded yet.
   await expect(control.page.getByTestId('live-empty')).toBeVisible();
+  await openVersions(control.page);
   await control.page.getByRole('button', { name: 'Check for new versions' }).click();
   await expect(control.page.getByTestId('new-version')).toContainText('Version 1');
-  await control.page.getByRole('button', { name: 'Load version 1' }).click();
-  await expect(control.page.getByTestId('load-running')).toContainText('version 1');
+  await control.page.getByTestId('load').getByRole('button', { name: 'Load version 1' }).click();
+  await expect(control.page.getByTestId('load-running')).toContainText('Version 1');
   expect(await liveCount()).toBe(built);
 
   // Run it from the keys: jump to item 2 and take it.
@@ -559,21 +561,25 @@ test('two rooms: publish from one PC over the bridge, load on another, and a rep
   await typeFirstPiece(build.page, 'Sam Rivera');
   await build.page.getByRole('button', { name: 'Publish for the control room' }).click();
   await expect(build.page.getByTestId('publish-result')).toContainText('Published version 2');
+  await openVersions(control.page);
   await control.page.getByRole('button', { name: 'Check for new versions' }).click();
-  await expect(control.page.getByTestId('new-version')).toContainText(
-    'A new version was published',
-  );
-  await expect(control.page.getByTestId('new-version')).toContainText(
-    'What is on air is not touched',
-  );
+  await expect(control.page.getByTestId('new-version')).toContainText('was published');
+  await expect(control.page.getByTestId('new-version')).toContainText('nothing on air has changed');
   expect(await liveCount()).toBe(built);
+  await control.page.setViewportSize({ width: 1280, height: 720 });
+  await control.page.screenshot({ path: 'test-results/shots/site-live-newer.png' });
+  await openVersions(control.page);
+  await control.page.screenshot({ path: 'test-results/shots/site-live-versions.png' });
 
   // Accepting adds the new item, and the graphic on air is still on air.
-  await control.page.getByRole('button', { name: 'Accept version 2' }).click();
-  await expect(control.page.getByTestId('load-running')).toContainText('version 2');
+  await control.page
+    .getByTestId('new-version')
+    .getByRole('button', { name: 'Load version 2' })
+    .click();
+  await expect(control.page.getByTestId('load-running')).toContainText('Version 2');
   expect(await liveCount()).toBe(built + 1);
   await expect(out.page.locator('.xp-t-final-score')).toBeVisible();
-  await expect(control.page.getByTestId('layer-full')).toContainText('final-score');
+  await expect(control.page.getByTestId('layer-full')).toContainText('Final score');
   await expect(control.page.getByTestId('new-version')).toHaveCount(0);
 
   // The loaded version is kept on this PC: a reload still runs it.
@@ -584,7 +590,7 @@ test('two rooms: publish from one PC over the bridge, load on another, and a rep
   );
   await control.page.reload();
   await connected(control.page);
-  await expect(control.page.getByTestId('load-running')).toContainText('version 2');
+  await expect(control.page.getByTestId('load-running')).toContainText('Version 2');
   expect(await liveCount()).toBe(built + 1);
   expect(build.errors).toEqual([]);
   expect(control.errors).toEqual([]);

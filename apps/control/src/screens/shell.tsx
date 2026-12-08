@@ -171,11 +171,11 @@ export function Shell(props: ShellProps) {
   }, [screen, director]);
 
   return (
-    <>
+    <div class={`app ${screen === 'live' ? 'live-app' : ''}`}>
       <header class="topbar">
         <span class="brand">Extra Point</span>
         {/* Edit puts the show menu, the sport and the search here (it renders into this slot). */}
-        {screen === 'rundown' && <div class="bar-slot" ref={setBarSlot} />}
+        {(screen === 'rundown' || screen === 'live') && <div class="bar-slot" ref={setBarSlot} />}
         <span class="grow" />
         <div class="dataline">
           <button
@@ -322,10 +322,11 @@ export function Shell(props: ShellProps) {
           transport={transport}
           here={stamp ?? { week: 'none', seasonDataVersion: 'none' }}
           ownRundown={doc.rundowns.find((r) => r.id === doc.activeRundownId)?.name ?? null}
+          barSlot={barSlot}
           {...(props.pollMs ? { pollMs: props.pollMs } : {})}
           {...(props.now ? { now: props.now } : {})}
         />
       )}
-    </>
+    </div>
   );
 }

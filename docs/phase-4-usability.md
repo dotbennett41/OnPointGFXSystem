@@ -69,19 +69,19 @@ they are done alone too, and any helped row says what was not findable.
 | 1   | Build a 10-item rundown                  | Edit screen lists 10 items; the "10 items" summary shows                                                                            |        |      |       |
 | 2   | Find and fix both mistakes               | Review shows two saved edits; rundown rows read "Marcus Hale" and "Liberty"                                                         |        |      |       |
 | 3   | Publish                                  | The page says "Published version 1" and the button says nothing has changed since                                                   |        |      |       |
-| 4   | Load on the control room                 | Live says "Running: version 1" with 10 items                                                                                        |        |      |       |
+| 4   | Load on the control room                 | The version menu (top left on Live) says "Version 1" and the rundown has 10 items                                                   |        |      |       |
 | 5   | Run it from the keys                     | Bug, final score, player card, lower third each reach the output; Esc clears the lower third; Shift+Esc clears the rest             |        |      |       |
 | 6   | Quick fix and put it on air              | The lower third on the output shows the fixed name after U; the build room is unchanged                                             |        |      |       |
 | 7   | Clear                                    | Output empty within a second of Shift+Esc (or the Clear button, top right)                                                          |        |      |       |
 | 8   | Clear with graphics on all three layers  | Ask them to take all three first, then cut                                                                                          |        |      |       |
 | 9   | Swap a player by pointing at the graphic | Clicks or taps the player on the large picture (not the form), reaches a roster or the search, and picks one: three clicks or fewer |        |      |       |
 | 10  | Five WKU player cards                    | Uses Duplicate, same team, next player (or swaps), and never has to choose the team five times                                      |        |      |       |
-| 11  | Make more room on Live                   | Folds the Quick fix column; Preview and Program get wider                                                                           |        |      |       |
+| 11  | Make more room on Live                   | Folds the Quick fix column (the x at its top); Preview and Program get wider                                                        |        |      |       |
 
 Watch for, and write down every time it happens:
 
 - Looking for a button that is not where they expect, or reading a label as something else.
-- Pressing a key while the **Keys OFF** chip is red (the window had lost focus).
+- Pressing a key while the **Keys off** chip is red (the window had lost focus).
 - Typing in a box and expecting Enter to take (it must not).
 - Not knowing whether a fix was saved, or whether the rundown had been published.
 - Using the mouse where the keys were asked for, and why.

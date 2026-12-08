@@ -67,3 +67,8 @@ export const CloseIcon = () => (
     <path d="M6 6l12 12M18 6L6 18" />
   </Svg>
 );
+export const ChevronLeft = () => (
+  <Svg size={14}>
+    <path d="M15 6l-6 6 6 6" />
+  </Svg>
+);
