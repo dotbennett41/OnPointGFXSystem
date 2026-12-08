@@ -1,6 +1,6 @@
 # Phase 4.5 plan: control app UI pass
 
-**Status: draft, waiting for approval. Nothing here is built.** Written 2026-12-08 after the first
+**Status: approved 2026-12-08 (decisions below). Building.** Written 2026-12-08 after the first
 real click-through of Phase 4 ("the basics all work well; the entire UI will need to change") and a
 reference UI the program lead liked.
 
@@ -76,7 +76,8 @@ Each step is reviewable on its own and starts on "go".
 6. **Fast duplicates.** "Duplicate, same team, next player" and "Make the right player the same
    team". Done when five WKU player cards can be built without picking the team twice.
 7. **Live layout.** Preview and Program side by side, the Take row (Take, Update on air, Bug, Guide)
-   below, the layer list, and Quick fix on the right. No second Clear button. Done when the whole Live
+   below, the layer buttons at the very bottom, and Quick fix as a right-hand rail that collapses.
+   No second Clear button. Done when the whole Live
    screen fits at 1280 by 720 with Take visible without scrolling.
 8. **Touch and phone pass.** Tap targets of at least 44 px in Edit, menus that fit a tablet, no
    hover-only functions. Done when the Edit screen works on a tablet-sized window by touch alone.
@@ -84,19 +85,16 @@ Each step is reviewable on its own and starts on "go".
    steps 2 to 6. Update docs/running-the-graphics.md, the usability script, screenshots and
    CHANGELOG. Write docs/phase-4.5-report.md.
 
-## Open questions
+## Decisions (2026-12-08)
 
-1. **Sport.** Today each item has its own sport. The mockup shows a sport chip in the top bar. Should
-   it set the default sport for new items and the search, with each item still free to differ?
-   (Recommended: yes.)
-2. **Review.** Under the data chip, as in the mockup, or kept as a third tab?
-3. **Hover preview in the swap panel.** Preview without committing (recommended), or only on click?
-4. **"Hide a piece".** Today's "hide optional pieces" checkboxes become this menu. Keep both?
-5. **Per-layer Clear buttons.** The layer list on Live has a Clear button for each layer (Full screen,
-   Lower third, Bug). They also say "Clear", next to the single top-right Clear that cuts everything.
-   Keep them but rename (for example "Off"), make them keys-only (Esc), or leave as is?
-6. **Out of scope for this phase:** a timeline and play controls, camera-position options, and a
-   vertical 9:16 output. All three are in the reference and none are needed for the weekly show.
+1. **Sport chip:** sets the default sport for new items and the search; each item can still differ.
+2. **Review:** reached from the data chip ("Data"), not a tab.
+3. **Hover preview in the swap panel:** previews without committing; choosing commits.
+4. **Hide controls:** today's "hide optional pieces" checkboxes stay, alongside the new "Hide a piece" menu.
+5. **Per-layer Clear buttons on Live:** kept, and moved to the bottom of the Live screen, below the
+   Take row, away from Take. The single Clear at the top right cuts everything.
+6. **Live layout:** the Quick fix column collapses to a narrow rail so Preview and Program get more room.
+7. **Out of scope:** timeline and play controls, camera-position options, and a 9:16 output.
 
 ## Risks
 
