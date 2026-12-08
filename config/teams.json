@@ -9,7 +9,11 @@
     "wsoccer:20324": "wku"
   },
   "names": {},
-  "colors": {},
+  "colors": {
+    "wku": {
+      "primary": "b01e24"
+    }
+  },
   "ncaaNames": {},
   "confirmed": []
 }

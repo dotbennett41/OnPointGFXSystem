@@ -178,4 +178,11 @@ describe('the real configuration', () => {
       expect(teams.pins[`${sport}:${entry?.homeEspnId}`], `${sport} pin`).toBe('wku');
     }
   });
+
+  it('sets WKU red by hand, because the feed reports black for it', async () => {
+    // WKU's current web red is Pantone 186, #B01E24 (wku.edu/web-cms/best-practices/colors).
+    // ESPN sends 000000, which would draw every WKU panel black.
+    const teams = await loadTeamConfig();
+    expect(teams.colors['wku']?.primary?.replace('#', '').toLowerCase()).toBe('b01e24');
+  });
 });
