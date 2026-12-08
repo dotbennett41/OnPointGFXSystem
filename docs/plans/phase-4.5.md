@@ -24,7 +24,7 @@ not this app).
 
 ## What does not change
 
-- **The key map, Panic clear, and everything Live does.** Same keys, same director, same layers.
+- **The key map (Shift+Esc still cuts everything), and everything Live does.** Same keys, same director, same layers.
   Redesign around them, not through them.
 - State, rundown items, resolvers, publish, load, the bridge and the output page. A rundown item is
   still `{template, choices, text}`. Saved rundowns and published episodes still load.
@@ -48,9 +48,11 @@ Each step is reviewable on its own and starts on "go".
 
 1. **Shell and navigation.** One top bar: show, sport, search (Ctrl K), data chip (week, pulled when,
    Refresh data), Settings menu (shared folder, "This PC", Export, Import), an **Edit / Live** switch,
-   and Panic clear always visible. Review moves under the data chip ("Data") instead of a tab.
-   Done when every control from today's strip is still reachable and the existing key and panic tests
-   pass unchanged.
+   and **one Clear button**, always visible at the top right. Review moves under the data chip ("Data") instead of a tab.
+   Today there are two cut-everything buttons (top and bottom of Live). The bottom one goes: nothing
+   destructive twice within arm's reach. The top-right button is the only one, labelled just
+   "Clear", and does what Shift+Esc does today (the key itself does not change). Done when every
+   control from today's strip is still reachable and the existing key and panic tests pass unchanged.
 2. **Rundown workspace.** Compact list on the left (thumbnail, title, graphic type, status dot; text
    only for warning or blocked). The selected item is a large preview in the centre, drawn by the
    real output page. A path bar above it: Graphic, Stats from, Players (or Game, Team, depending on
@@ -74,7 +76,7 @@ Each step is reviewable on its own and starts on "go".
 6. **Fast duplicates.** "Duplicate, same team, next player" and "Make the right player the same
    team". Done when five WKU player cards can be built without picking the team twice.
 7. **Live layout.** Preview and Program side by side, the Take row (Take, Update on air, Bug, Guide)
-   below, the layer list, Quick fix on the right, Panic at the bottom. Done when the whole Live
+   below, the layer list, and Quick fix on the right. No second Clear button. Done when the whole Live
    screen fits at 1280 by 720 with Take visible without scrolling.
 8. **Touch and phone pass.** Tap targets of at least 44 px in Edit, menus that fit a tablet, no
    hover-only functions. Done when the Edit screen works on a tablet-sized window by touch alone.
@@ -90,7 +92,10 @@ Each step is reviewable on its own and starts on "go".
 2. **Review.** Under the data chip, as in the mockup, or kept as a third tab?
 3. **Hover preview in the swap panel.** Preview without committing (recommended), or only on click?
 4. **"Hide a piece".** Today's "hide optional pieces" checkboxes become this menu. Keep both?
-5. **Out of scope for this phase:** a timeline and play controls, camera-position options, and a
+5. **Per-layer Clear buttons.** The layer list on Live has a Clear button for each layer (Full screen,
+   Lower third, Bug). They also say "Clear", next to the single top-right Clear that cuts everything.
+   Keep them but rename (for example "Off"), make them keys-only (Esc), or leave as is?
+6. **Out of scope for this phase:** a timeline and play controls, camera-position options, and a
    vertical 9:16 output. All three are in the reference and none are needed for the weekly show.
 
 ## Risks
