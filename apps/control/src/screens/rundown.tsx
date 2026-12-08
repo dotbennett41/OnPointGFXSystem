@@ -219,6 +219,8 @@ export function RundownScreen(props: RundownProps) {
             ))}
           </select>
         </label>
+        <span class="grow" />
+        {active && <PublishPanel {...props.publish} store={store} blocked={counts.blocked} />}
       </div>
 
       {left.length > 0 && (
@@ -237,57 +239,23 @@ export function RundownScreen(props: RundownProps) {
         </p>
       )}
 
-      {active && (
-        <p class="summary" data-testid="summary">
-          {items.length} item{items.length === 1 ? '' : 's'}:{' '}
-          <span class="ready">{counts.ready} ready</span>,{' '}
-          <span class="warning">{counts.warning} with warnings</span>,{' '}
-          <span class="blocked">{counts.blocked} blocked</span>
-        </p>
-      )}
-      {active && <PublishPanel {...props.publish} store={store} blocked={counts.blocked} />}
       {!active && (
         <p class="muted">Start with the show template, or a blank rundown, then add items.</p>
       )}
 
       <div class="rd-body">
         <aside class="rd-list" aria-label="Rundown items">
-          {active && (
-            <div class="adder">
-              <input
-                ref={adder}
-                type="search"
-                class="search"
-                placeholder="Add a graphic: standings football, player card smith"
-                aria-label="Add an item"
-                aria-keyshortcuts="Control+K"
-                value={adding}
-                onInput={(e) => setAdding((e.target as HTMLInputElement).value)}
-              />
-              <ul class="hits" data-testid="picker">
-                {options.length === 0 && <li class="muted">Nothing matches.</li>}
-                {options.map((o) => (
-                  <li key={o.id}>
-                    <button
-                      type="button"
-                      class="link"
-                      onClick={() => {
-                        const item = o.make(props.newId);
-                        // After the one you picked, or at the end when you have not picked one.
-                        editor.add(item, selected);
-                        setSelected(item.id);
-                        setAdding('');
-                      }}
-                    >
-                      {o.label}
-                    </button>{' '}
-                    <span class="muted">{o.detail}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          )}
-
+          <div class="list-head">
+            <strong>Rundown</strong>
+            {active && (
+              <span class="summary" data-testid="summary">
+                {items.length} item{items.length === 1 ? '' : 's'}:{' '}
+                <span class="ready">{counts.ready} ready</span>,{' '}
+                <span class="warning">{counts.warning} with warnings</span>,{' '}
+                <span class="blocked">{counts.blocked} blocked</span>
+              </span>
+            )}
+          </div>
           <ol class="items compact" data-testid="items">
             {items.map((item, index) => {
               const r = resolved.get(item.id)!;
@@ -328,6 +296,41 @@ export function RundownScreen(props: RundownProps) {
               );
             })}
           </ol>
+          {active && (
+            <div class="adder">
+              <input
+                ref={adder}
+                type="search"
+                class="search"
+                placeholder="Add a graphic: standings football, player card smith"
+                aria-label="Add an item"
+                aria-keyshortcuts="Control+K"
+                value={adding}
+                onInput={(e) => setAdding((e.target as HTMLInputElement).value)}
+              />
+              <ul class="hits" data-testid="picker">
+                {options.length === 0 && <li class="muted">Nothing matches.</li>}
+                {options.map((o) => (
+                  <li key={o.id}>
+                    <button
+                      type="button"
+                      class="link"
+                      onClick={() => {
+                        const item = o.make(props.newId);
+                        // After the one you picked, or at the end when you have not picked one.
+                        editor.add(item, selected);
+                        setSelected(item.id);
+                        setAdding('');
+                      }}
+                    >
+                      {o.label}
+                    </button>{' '}
+                    <span class="muted">{o.detail}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
         </aside>
 
         <div class="rd-stage">
@@ -353,38 +356,8 @@ export function RundownScreen(props: RundownProps) {
               <span class="muted">Add a graphic to start.</span>
             )}
             <span class="grow" />
-            <button
-              type="button"
-              disabled={editor.undoLabel() === null}
-              onClick={() => editor.undo()}
-            >
-              Undo{editor.undoLabel() ? ` ${editor.undoLabel()}` : ' change'}
-            </button>
-            <button
-              type="button"
-              disabled={editor.redoLabel() === null}
-              onClick={() => editor.redo()}
-            >
-              Redo{editor.redoLabel() ? ` ${editor.redoLabel()}` : ''}
-            </button>
             {selectedItem && (
               <>
-                <button
-                  type="button"
-                  aria-label={`Move item ${selectedIndex + 1} up`}
-                  disabled={selectedIndex === 0}
-                  onClick={() => editor.move(selectedItem.id, selectedIndex - 1)}
-                >
-                  ↑
-                </button>
-                <button
-                  type="button"
-                  aria-label={`Move item ${selectedIndex + 1} down`}
-                  disabled={selectedIndex === items.length - 1}
-                  onClick={() => editor.move(selectedItem.id, selectedIndex + 1)}
-                >
-                  ↓
-                </button>
                 <button
                   type="button"
                   onClick={() => {
@@ -394,52 +367,6 @@ export function RundownScreen(props: RundownProps) {
                 >
                   Duplicate
                 </button>
-                {/* The same panel as clicking a player on the picture, for when there is no picture
-                    to click (the item is blocked) and for anyone who prefers a button. */}
-                {playerSides(selectedItem).map((side) => (
-                  <button
-                    type="button"
-                    key={side ?? 'player'}
-                    data-testid={`swap-${side ?? 'player'}`}
-                    onClick={() => {
-                      setMenuSlot(null);
-                      setSwap({ side, slotId: side ? `${side}-player` : 'player' });
-                    }}
-                  >
-                    {side ? `Swap ${side} player` : 'Swap player'}
-                  </button>
-                ))}
-                {selectedItem.template === 'player-card' && (
-                  <button
-                    type="button"
-                    data-testid="duplicate-next"
-                    disabled={nextPlayer === null}
-                    title="A copy of this card for the next player on the same team"
-                    onClick={() => {
-                      if (!nextPlayer) return;
-                      const copy = editor.duplicate(selectedItem.id, {
-                        params: withPlayer(selectedItem, null, nextPlayer).params,
-                      });
-                      if (copy) setSelected(copy);
-                    }}
-                  >
-                    Duplicate, same team, next player
-                  </button>
-                )}
-                {selectedItem.template === 'head-to-head' && (
-                  <button
-                    type="button"
-                    data-testid="right-same-team"
-                    disabled={mateForRight === null}
-                    title="Put the right player on the left player’s team"
-                    onClick={() => {
-                      if (mateForRight)
-                        change({ params: withPlayer(selectedItem, 'right', mateForRight).params });
-                    }}
-                  >
-                    Make the right player the same team
-                  </button>
-                )}
                 {hideChoices.some(Boolean) && (
                   <details class="menu hide-menu" data-testid="hide-menu">
                     <summary>Hide a piece</summary>
@@ -460,6 +387,22 @@ export function RundownScreen(props: RundownProps) {
                 )}
                 <button
                   type="button"
+                  aria-label={`Move item ${selectedIndex + 1} up`}
+                  disabled={selectedIndex === 0}
+                  onClick={() => editor.move(selectedItem.id, selectedIndex - 1)}
+                >
+                  ↑
+                </button>
+                <button
+                  type="button"
+                  aria-label={`Move item ${selectedIndex + 1} down`}
+                  disabled={selectedIndex === items.length - 1}
+                  onClick={() => editor.move(selectedItem.id, selectedIndex + 1)}
+                >
+                  ↓
+                </button>
+                <button
+                  type="button"
                   onClick={() => {
                     editor.remove(selectedItem.id);
                     setSelected(null);
@@ -469,29 +412,118 @@ export function RundownScreen(props: RundownProps) {
                 </button>
               </>
             )}
+            <button
+              type="button"
+              disabled={editor.undoLabel() === null}
+              onClick={() => editor.undo()}
+            >
+              Undo{editor.undoLabel() ? ` ${editor.undoLabel()}` : ' change'}
+            </button>
+            <button
+              type="button"
+              disabled={editor.redoLabel() === null}
+              onClick={() => editor.redo()}
+            >
+              Redo{editor.redoLabel() ? ` ${editor.redoLabel()}` : ''}
+            </button>
           </div>
 
           {selectedItem && current && (
             <>
               <div class="stage-row">
-                <div class="stage-frame" data-testid="stage">
-                  <Thumb
-                    src={props.thumbSrc}
-                    graphic={shown?.graphic ?? null}
-                    layer={shown?.layer ?? null}
-                    width={1080}
-                    onSlots={setSlots}
-                  />
-                  <SlotLayer
-                    item={selectedItem}
-                    slots={slots}
-                    openId={menuSlot ?? swap?.slotId ?? null}
-                    onOpen={(slotId) => {
-                      setSwap(null);
-                      setPreviewPlayer(null);
-                      setMenuSlot(slotId);
-                    }}
-                  />
+                <div class="stage-main">
+                  <div class="stage-frame" data-testid="stage">
+                    <Thumb
+                      src={props.thumbSrc}
+                      graphic={shown?.graphic ?? null}
+                      layer={shown?.layer ?? null}
+                      width={1080}
+                      onSlots={setSlots}
+                    />
+                    <SlotLayer
+                      item={selectedItem}
+                      slots={slots}
+                      openId={menuSlot ?? swap?.slotId ?? null}
+                      onOpen={(slotId) => {
+                        setSwap(null);
+                        setPreviewPlayer(null);
+                        setMenuSlot(slotId);
+                      }}
+                    />
+                  </div>
+                  <p class="stage-status">
+                    <span class={`status ${current.status}`}>
+                      {STATUS_TEXT[current.status]}
+                      {current.reasons.length > 0 &&
+                        `: ${current.reasons.map((x) => x.text).join('; ')}`}
+                    </span>
+                    {currentCache &&
+                      currentCache.total > 0 &&
+                      currentCache.missing.length === 0 && (
+                        <span class="cache ok">Images saved for offline</span>
+                      )}
+                    {current.layer && <span class="muted">{LAYER_TEXT[current.layer]}</span>}
+                  </p>
+                  <div class="quick-actions">
+                    {/* The same panel as clicking a player on the picture, for when there is no picture
+                    to click (the item is blocked) and for anyone who prefers a button. */}
+                    {playerSides(selectedItem).map((side) => (
+                      <button
+                        type="button"
+                        key={side ?? 'player'}
+                        data-testid={`swap-${side ?? 'player'}`}
+                        onClick={() => {
+                          setMenuSlot(null);
+                          setSwap({ side, slotId: side ? `${side}-player` : 'player' });
+                        }}
+                      >
+                        {side ? `Swap ${side} player` : 'Swap player'}
+                      </button>
+                    ))}
+                    {selectedItem.template === 'player-card' && (
+                      <button
+                        type="button"
+                        data-testid="duplicate-next"
+                        disabled={nextPlayer === null}
+                        title="A copy of this card for the next player on the same team"
+                        onClick={() => {
+                          if (!nextPlayer) return;
+                          const copy = editor.duplicate(selectedItem.id, {
+                            params: withPlayer(selectedItem, null, nextPlayer).params,
+                          });
+                          if (copy) setSelected(copy);
+                        }}
+                      >
+                        Duplicate, same team, next player
+                      </button>
+                    )}
+                    {selectedItem.template === 'head-to-head' && (
+                      <button
+                        type="button"
+                        data-testid="right-same-team"
+                        disabled={mateForRight === null}
+                        title="Put the right player on the left player’s team"
+                        onClick={() => {
+                          if (mateForRight)
+                            change({
+                              params: withPlayer(selectedItem, 'right', mateForRight).params,
+                            });
+                        }}
+                      >
+                        Make the right player the same team
+                      </button>
+                    )}
+                  </div>
+                  <details class="more" open>
+                    <summary>More options</summary>
+                    <ItemEditor
+                      key={selectedItem.id}
+                      item={selectedItem}
+                      resolved={current}
+                      env={env}
+                      editor={editor}
+                    />
+                  </details>
                 </div>
                 {menuSlot && !swap && (
                   <PieceMenuView
@@ -518,27 +550,6 @@ export function RundownScreen(props: RundownProps) {
                   />
                 )}
               </div>
-              <p class="stage-status">
-                <span class={`status ${current.status}`}>
-                  {STATUS_TEXT[current.status]}
-                  {current.reasons.length > 0 &&
-                    `: ${current.reasons.map((x) => x.text).join('; ')}`}
-                </span>
-                {currentCache && currentCache.total > 0 && currentCache.missing.length === 0 && (
-                  <span class="cache ok">Images saved for offline</span>
-                )}
-                {current.layer && <span class="muted">{LAYER_TEXT[current.layer]}</span>}
-              </p>
-              <details class="more" open>
-                <summary>More options</summary>
-                <ItemEditor
-                  key={selectedItem.id}
-                  item={selectedItem}
-                  resolved={current}
-                  env={env}
-                  editor={editor}
-                />
-              </details>
             </>
           )}
         </div>
