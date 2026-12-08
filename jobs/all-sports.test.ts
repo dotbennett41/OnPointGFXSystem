@@ -186,7 +186,7 @@ describe('the real configuration', () => {
     expect(teams.colors['wku']?.primary?.replace('#', '').toLowerCase()).toBe('b01e24');
   });
 
-  it('uses the feed's secondary color where its primary is black', async () => {
+  it('uses the feed alternate color where its primary is black', async () => {
     // ESPN sends 000000 as the primary for these, and a real color as the alternate.
     const teams = await loadTeamConfig();
     const primary = (id: string) => teams.colors[id]?.primary?.replace('#', '').toLowerCase();
