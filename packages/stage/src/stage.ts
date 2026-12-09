@@ -6,6 +6,17 @@
 // graphic up. Motion is CSS: this code only adds and removes classes (see stage.css), so the
 // browser runs it on the compositor and a template can restyle any of it.
 
+import {
+  finiteAnimations,
+  measurePanes,
+  numberPanes,
+  presetClass,
+  splitText,
+  splitTitleWords,
+  type LayerMotion,
+  type ResolvedMotion,
+} from './motion.ts';
+
 export const STAGE_WIDTH = 1920;
 export const STAGE_HEIGHT = 1080;
 
@@ -51,7 +62,17 @@ export interface Stage {
   setSafeGuide(on: boolean): void;
   /** Title-safe margin as a fraction of the stage on each side. Sets --safe-x and --safe-y. */
   setSafeMargin(fraction: number): void;
+  /**
+   * Chooses the motion the stage plays: the presets for each layer. Null keeps the original plain
+   * fade. Graphics already on air finish with the motion they came in with.
+   */
+  setMotion(motion: ResolvedMotion | null): void;
 }
+
+/** A graphic that never finishes its exit is cut after this long. A stuck animation cannot hold the air. */
+export const EXIT_CAP_MS = 4000;
+/** The same for a transition between two graphics, which runs longer. */
+export const TRANSITION_CAP_MS = 7000;
 
 /** Reads "300ms" or "0.3s" from a custom property. Returns the fallback for anything else. */
 export function parseDuration(value: string, fallbackMs: number): number {
@@ -64,6 +85,12 @@ export function parseDuration(value: string, fallbackMs: number): number {
 interface Entry {
   graphic: Graphic;
   timer: ReturnType<typeof setTimeout> | null;
+  /** The presets this graphic came in with, or null when it runs the plain fade. */
+  motion: LayerMotion | null;
+}
+
+interface Transition {
+  finish(): void;
 }
 
 export function createStage(host: HTMLElement, options: StageOptions = {}): Stage {
@@ -84,6 +111,12 @@ export function createStage(host: HTMLElement, options: StageOptions = {}): Stag
   const layerEls = {} as Record<LayerName, HTMLElement>;
   const live = {} as Record<LayerName, Entry | null>;
   const leaving = new Set<Entry>();
+  const transitions = { bug: null, lower: null, full: null } as Record<
+    LayerName,
+    Transition | null
+  >;
+  let motion: ResolvedMotion | null = null;
+  let motionTokens: string[] = [];
   for (const name of LAYERS) {
     const el = doc.createElement('div');
     el.className = 'xp-layer';
@@ -102,19 +135,116 @@ export function createStage(host: HTMLElement, options: StageOptions = {}): Stag
     leaving.delete(entry);
   }
 
+  /** Numbers the panes, splits the title into words and measures, ready for a preset to play. */
+  function prepare(el: HTMLElement, needs: readonly string[] = []): number {
+    const panes = numberPanes(el);
+    splitTitleWords(el);
+    if (needs.some((name) => name === 'p-lines' || name === 'p-words')) splitText(el);
+    measurePanes(el, STAGE_WIDTH, STAGE_HEIGHT);
+    return panes.length;
+  }
+
+  /** Calls done when every finite animation on these elements has ended, or at the cap. */
+  function settle(
+    els: HTMLElement[],
+    capMs: number,
+    fallbackMs: number,
+    done: () => void,
+  ): ReturnType<typeof setTimeout> {
+    const animations = els.flatMap(finiteAnimations);
+    let called = false;
+    const once = () => {
+      if (called) return;
+      called = true;
+      clearTimeout(timer);
+      done();
+    };
+    const timer = setTimeout(once, animations.length > 0 ? capMs : fallbackMs);
+    if (animations.length > 0) {
+      void Promise.allSettled(animations.map((animation) => animation.finished)).then(once);
+    }
+    return timer;
+  }
+
+  const plainMs = () => Math.round(ms(root, '--dur', 700) * 0.6);
+
   function exit(entry: Entry): void {
     const el = entry.graphic.element;
     if (entry.timer) clearTimeout(entry.timer);
-    el.classList.add('xp-out');
     leaving.add(entry);
-    entry.timer = setTimeout(() => retire(entry), ms(el, '--exit-ms', 300));
+    if (!entry.motion) {
+      el.classList.add('xp-out');
+      entry.timer = setTimeout(() => retire(entry), ms(el, '--exit-ms', 300));
+      return;
+    }
+    prepare(el, entry.motion.exit);
+    el.classList.add('xp-out', ...entry.motion.exit.map(presetClass));
+    void el.offsetWidth;
+    const animated = finiteAnimations(el).length > 0;
+    // A graphic with no tagged parts for these presets still fades, so an exit is never a hard cut.
+    if (!animated) el.classList.add('xp-plain-out');
+    entry.timer = settle([el], EXIT_CAP_MS, plainMs(), () => retire(entry));
+  }
+
+  function finishTransition(layer: LayerName): void {
+    transitions[layer]?.finish();
   }
 
   function clear(layer: LayerName): void {
+    finishTransition(layer);
     const entry = live[layer];
     if (!entry) return;
     live[layer] = null;
     exit(entry);
+  }
+
+  /** Enter with the layer's presets. */
+  function enterMotion(layer: LayerName, entry: Entry, lm: LayerMotion): void {
+    const el = entry.graphic.element;
+    el.classList.add('xp-graphic', 'xp-motion', 'xp-enter');
+    layerEls[layer].append(el);
+    prepare(el, lm.enter);
+    el.classList.add('xp-in', ...lm.enter.map(presetClass));
+    void el.offsetWidth;
+    if (finiteAnimations(el).length === 0) el.classList.add('xp-plain-in');
+  }
+
+  /** The new graphic arrives while the old one leaves, played by one transition preset on the layer. */
+  function startTransition(layer: LayerName, prev: Entry, entry: Entry, name: string): void {
+    const layerEl = layerEls[layer];
+    const oldEl = prev.graphic.element;
+    const newEl = entry.graphic.element;
+    if (prev.timer) clearTimeout(prev.timer);
+    leaving.add(prev);
+    newEl.classList.add('xp-graphic', 'xp-motion', 'xp-in', 'xp-gb');
+    layerEl.append(newEl);
+    const oldCount = prepare(oldEl, []);
+    prepare(newEl, []);
+    oldEl.classList.add('xp-ga');
+    layerEl.style.setProperty('--go-n', String(Math.max(1, oldCount)));
+    const preset = presetClass(name);
+    layerEl.classList.add(preset);
+    void layerEl.offsetWidth;
+
+    const transition: Transition = {
+      finish() {
+        if (transitions[layer] !== transition) return;
+        transitions[layer] = null;
+        retire(prev);
+        layerEl.classList.remove(preset);
+        layerEl.style.removeProperty('--go-n');
+        newEl.classList.remove('xp-gb');
+      },
+    };
+    transitions[layer] = transition;
+    const animations = [oldEl, newEl].flatMap(finiteAnimations);
+    if (animations.length === 0) {
+      // Nothing in these graphics answers this preset, so cut over with a fade instead of hanging.
+      newEl.classList.add('xp-plain-in');
+      transition.finish();
+      return;
+    }
+    prev.timer = settle([oldEl, newEl], TRANSITION_CAP_MS, plainMs(), () => transition.finish());
   }
 
   return {
@@ -122,18 +252,37 @@ export function createStage(host: HTMLElement, options: StageOptions = {}): Stag
 
     take(layer, graphic, { animate = true } = {}) {
       if (layer === 'full') clear('lower');
-      clear(layer);
+      finishTransition(layer);
+      const prev = live[layer];
+      const lm = motion?.layers[layer] ?? null;
+      const entry: Entry = { graphic, timer: null, motion: lm };
       const el = graphic.element;
+
+      if (lm && animate && prev?.motion && lm.transition) {
+        live[layer] = entry;
+        startTransition(layer, prev, entry, lm.transition);
+        return;
+      }
+
+      clear(layer);
+      live[layer] = entry;
+      if (lm && animate) {
+        enterMotion(layer, entry, lm);
+        return;
+      }
       el.classList.add('xp-graphic');
+      if (lm) el.classList.add('xp-motion');
       layerEls[layer].append(el);
-      if (animate) {
+      if (lm) {
+        prepare(el, []);
+        el.classList.add('xp-in', 'xp-instant');
+      } else if (animate) {
         el.classList.add('xp-enter');
         void el.offsetWidth; // commit the starting style so the transition has somewhere to start
         el.classList.add('xp-in');
       } else {
         el.classList.add('xp-in', 'xp-instant');
       }
-      live[layer] = { graphic, timer: null };
     },
 
     update(layer, id, change) {
@@ -163,6 +312,7 @@ export function createStage(host: HTMLElement, options: StageOptions = {}): Stag
     clear,
 
     panic() {
+      for (const name of LAYERS) finishTransition(name);
       for (const name of LAYERS) {
         const entry = live[name];
         live[name] = null;
@@ -185,6 +335,16 @@ export function createStage(host: HTMLElement, options: StageOptions = {}): Stag
 
     setSafeGuide(on) {
       guide.hidden = !on;
+    },
+
+    setMotion(next) {
+      motion = next;
+      for (const name of motionTokens) root.style.removeProperty(name);
+      motionTokens = Object.keys(next?.tokens ?? {});
+      for (const [name, value] of Object.entries(next?.tokens ?? {})) {
+        root.style.setProperty(name, value);
+      }
+      root.dataset['motion'] = next?.name ?? 'plain';
     },
 
     setSafeMargin(fraction) {

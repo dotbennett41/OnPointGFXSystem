@@ -53,7 +53,7 @@ export function startOutput(options: OutputAppOptions): OutputApp {
   const log: MountContext['log'] = (level, message) => link?.log(level, message);
 
   const stage = createStage(options.host, { mode: options.mode ?? 'transparent', onLog: log });
-  if (options.theme) applyThemeConfig(stage, options.theme);
+  if (options.theme) applyThemeConfig(stage, options.theme, log);
   const held = new Map<LayerName, Held>();
 
   function templateFor(name: string, layer: LayerName): AnyTemplate {

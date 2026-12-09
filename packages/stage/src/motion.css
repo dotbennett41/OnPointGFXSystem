@@ -1,0 +1,1034 @@
+/*
+ * The stage's motion library: the 52 presets approved in review, as plain CSS.
+ *
+ * Only transform, opacity and clip-path move, and every color is a theme token, so it keys cleanly and a
+ * theme restyles nothing here. A theme chooses presets BY NAME in theme.json ("motion"); the stage adds
+ * them to the graphic as classes with an xp- prefix (the name "in-open" becomes the class xp-in-open).
+ * Templates contain no durations and no keyframes. They only tag their parts with data-p:
+ *
+ *   pane   a tall block that moves as one (data-side, data-first, data-last and --i are set by the stage)
+ *   head   the title block as a whole (title, sub, tag and rule go inside it)
+ *   title  the title text (the stage splits it into words when a preset needs that)
+ *   sub, tag, rule, wm (the watermark), win (the winner bar), score, tab, pill, row
+ *   text   full-screen text (the stage splits it into lines and words)
+ *   lt, plate, ltbody, acc, ltname, lttitle   lower third parts
+ *   bug, bplate, blabel                       corner bug parts
+ *
+ * Tokens come from the theme (see themes/<name>/theme.css): --dur, --stagger, --gap, --ease, --wm-opacity.
+ * The stage measures every pane just before a graphic plays and sets --pw, --ph, --off-l, --off-r,
+ * --off-u and --off-d on it (the distance from the pane to each screen edge), which the slide moves use.
+ */
+
+.xp-stage {
+  --m-t: var(--dur, 700ms);
+  --m-sg: var(--stagger, 90ms);
+  --m-gap: var(--gap, 20px);
+  --m-ease: var(--ease, cubic-bezier(0.2, 0.7, 0.2, 1));
+  --m-ease-in: var(--ease-in, cubic-bezier(0.5, 0, 0.9, 0.5));
+  --m-ease-back: var(--ease-back, cubic-bezier(0.34, 1.45, 0.64, 1));
+  --m-ease-snap: var(--ease-snap, cubic-bezier(0.16, 1, 0.3, 1));
+}
+
+/* A graphic in motion mode runs only the classes the stage gives it, never the plain fade. */
+.xp-graphic.xp-motion {
+  transition: none;
+  will-change: auto;
+}
+.xp-graphic.xp-motion.xp-enter:not(.xp-in),
+.xp-graphic.xp-motion.xp-out {
+  opacity: 1;
+  transform: none;
+}
+
+/* A graphic with no tagged parts for the chosen presets still fades, so nothing ever cuts hard. */
+.xp-graphic.xp-motion.xp-plain-in {
+  animation: xp-k-fade calc(var(--m-t) * 0.6) linear both;
+}
+.xp-graphic.xp-motion.xp-plain-out {
+  animation: xp-k-out-fade calc(var(--m-t) * 0.6) linear both;
+}
+
+@keyframes xp-k-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes xp-k-out-fade {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+@keyframes xp-k-draw {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: none;
+  }
+}
+@keyframes xp-k-wipe-r {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+@keyframes xp-k-wipe-u {
+  from {
+    clip-path: inset(100% 0 0 0);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+@keyframes xp-k-out-wipe-r {
+  from {
+    clip-path: inset(0);
+  }
+  to {
+    clip-path: inset(0 0 0 100%);
+  }
+}
+@keyframes xp-k-out-wipe-l {
+  from {
+    clip-path: inset(0);
+  }
+  to {
+    clip-path: inset(0 100% 0 0);
+  }
+}
+@keyframes xp-k-t-out {
+  to {
+    opacity: 0;
+  }
+}
+@keyframes xp-k-t-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* ================================================================== ENTRANCES: whole graphic */
+
+@keyframes xp-k-grow {
+  from {
+    opacity: 0;
+    transform: scale(0.4);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.xp-in-scale-pop {
+  animation: xp-k-grow calc(var(--m-t) * 1.1) var(--m-ease-back) both;
+} /* pop and grow from small */
+.xp-in-fade {
+  animation: xp-k-fade var(--m-t) linear both;
+}
+.xp-in-wipe-right {
+  animation: xp-k-wipe-r calc(var(--m-t) * 1.35) var(--m-ease-snap) both;
+} /* slower */
+.xp-in-wipe-up {
+  animation: xp-k-wipe-u calc(var(--m-t) * 1.35) var(--m-ease-snap) both;
+} /* slower */
+
+/* A hard-edged light bar crosses the graphic as it fades in. */
+@keyframes xp-k-sweep {
+  from {
+    transform: skewX(-14deg) translateX(-160%);
+  }
+  to {
+    transform: skewX(-14deg) translateX(1500%);
+  }
+}
+.xp-in-sweep {
+  animation: xp-k-fade calc(var(--m-t) * 0.5) linear both;
+}
+.xp-in-sweep::after {
+  content: '';
+  position: absolute;
+  top: -5%;
+  bottom: -5%;
+  left: 0;
+  width: 7%;
+  background: var(--highlight, #f3f5f7);
+  opacity: 0.85;
+  z-index: 9;
+  animation: xp-k-sweep calc(var(--m-t) * 1.2) var(--m-ease-snap) both;
+}
+
+/* ================================================================== ENTRANCES: pane by pane */
+
+@keyframes xp-k-pane-rise {
+  from {
+    opacity: 0;
+    transform: translateY(70px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes xp-k-pane-blinds {
+  from {
+    clip-path: inset(100% 0 0 0);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+@keyframes xp-k-pane-open {
+  from {
+    clip-path: inset(50% 0 50% 0);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+@keyframes xp-k-pane-pop {
+  from {
+    opacity: 0;
+    transform: scale(0.86);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes xp-k-pane-zoom {
+  from {
+    opacity: 0;
+    transform: scale(1.1);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes xp-k-pane-up {
+  from {
+    transform: translateY(var(--off-d));
+  }
+  to {
+    transform: none;
+  }
+}
+@keyframes xp-k-pane-drop {
+  from {
+    transform: translateY(calc(-1 * var(--off-u)));
+  }
+  to {
+    transform: none;
+  }
+}
+
+.xp-in-cascade [data-p~='pane'] {
+  animation: xp-k-pane-rise var(--m-t) var(--m-ease) both;
+  animation-delay: calc(var(--i, 0) * var(--m-sg));
+}
+.xp-in-blinds [data-p~='pane'] {
+  animation: xp-k-pane-blinds var(--m-t) var(--m-ease-snap) both;
+  animation-delay: calc(var(--i, 0) * var(--m-sg));
+}
+.xp-in-pane-open [data-p~='pane'] {
+  animation: xp-k-pane-open var(--m-t) var(--m-ease-snap) both;
+  animation-delay: calc(var(--i, 0) * var(--m-sg));
+}
+.xp-in-pane-pop [data-p~='pane'] {
+  animation: xp-k-pane-pop var(--m-t) var(--m-ease-back) both;
+  animation-delay: calc(var(--i, 0) * var(--m-sg));
+}
+.xp-in-zoom-settle [data-p~='pane'] {
+  animation: xp-k-pane-zoom var(--m-t) var(--m-ease) both;
+  animation-delay: calc(var(--i, 0) * var(--m-sg));
+}
+.xp-in-slide-up [data-p~='pane'] {
+  animation: xp-k-pane-up var(--m-t) var(--m-ease-snap) both;
+  animation-delay: calc(var(--i, 0) * var(--m-sg));
+}
+.xp-in-drop [data-p~='pane'] {
+  animation: xp-k-pane-drop var(--m-t) var(--m-ease-snap) both;
+  animation-delay: calc(var(--i, 0) * var(--m-sg));
+}
+
+/* Slide from underneath. The first pane comes in from the screen edge. Each next pane slides out
+   from behind the one before it: it moves, but only the part past its own edge is drawn. */
+@keyframes xp-k-edge-l {
+  from {
+    transform: translateX(calc(-1 * var(--off-l)));
+  }
+  to {
+    transform: none;
+  }
+}
+@keyframes xp-k-edge-r {
+  from {
+    transform: translateX(var(--off-r));
+  }
+  to {
+    transform: none;
+  }
+}
+@keyframes xp-k-under-l {
+  from {
+    transform: translateX(calc(-1 * (var(--pw) + var(--m-gap))));
+    clip-path: inset(0 0 0 calc(var(--pw) + var(--m-gap)));
+  }
+  to {
+    transform: none;
+    clip-path: inset(0 0 0 0);
+  }
+}
+@keyframes xp-k-under-r {
+  from {
+    transform: translateX(calc(var(--pw) + var(--m-gap)));
+    clip-path: inset(0 calc(var(--pw) + var(--m-gap)) 0 0);
+  }
+  to {
+    transform: none;
+    clip-path: inset(0 0 0 0);
+  }
+}
+.xp-in-slide-left [data-p~='pane'] {
+  animation: xp-k-under-l var(--m-t) var(--m-ease-snap) both;
+  animation-delay: calc(var(--i, 0) * var(--m-sg) * 2);
+}
+.xp-in-slide-left [data-p~='pane'][data-first] {
+  animation-name: xp-k-edge-l;
+}
+.xp-in-slide-right [data-p~='pane'] {
+  animation: xp-k-under-r var(--m-t) var(--m-ease-snap) both;
+  animation-delay: calc((var(--n, 3) - 1 - var(--i, 0)) * var(--m-sg) * 2);
+}
+.xp-in-slide-right [data-p~='pane'][data-last] {
+  animation-name: xp-k-edge-r;
+}
+
+/* Open from the middle: the middle pane pops in first, then the side panes open outward from it. */
+@keyframes xp-k-mid-pop {
+  from {
+    opacity: 0;
+    transform: scale(0.7);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes xp-k-side-l {
+  from {
+    clip-path: inset(0 0 0 100%);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+@keyframes xp-k-side-r {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+.xp-in-open [data-p~='pane'][data-side='m'] {
+  animation: xp-k-mid-pop calc(var(--m-t) * 0.8) var(--m-ease-back) both;
+}
+.xp-in-open [data-p~='pane'][data-side='l'] {
+  animation: xp-k-side-l calc(var(--m-t) * 1.2) var(--m-ease-snap) both;
+  animation-delay: calc(var(--m-t) * 0.5);
+}
+.xp-in-open [data-p~='pane'][data-side='r'] {
+  animation: xp-k-side-r calc(var(--m-t) * 1.2) var(--m-ease-snap) both;
+  animation-delay: calc(var(--m-t) * 0.5);
+}
+
+/* ================================================================== EXITS */
+
+@keyframes xp-k-out-sink {
+  from {
+    opacity: 1;
+    transform: none;
+  }
+  to {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+}
+.xp-out-fade {
+  animation: xp-k-out-fade var(--m-t) linear both;
+}
+.xp-out-sink {
+  animation: xp-k-out-sink var(--m-t) var(--m-ease-in) both;
+}
+
+@keyframes xp-k-pane-fall {
+  from {
+    opacity: 1;
+    transform: none;
+  }
+  to {
+    opacity: 0;
+    transform: translateY(70px);
+  }
+}
+@keyframes xp-k-pane-collapse {
+  from {
+    clip-path: inset(0);
+  }
+  to {
+    clip-path: inset(50% 0 50% 0);
+  }
+}
+@keyframes xp-k-pane-cover {
+  from {
+    clip-path: inset(0);
+  }
+  to {
+    clip-path: inset(100% 0 0 0);
+  }
+}
+@keyframes xp-k-pane-down {
+  from {
+    transform: none;
+  }
+  to {
+    transform: translateY(var(--off-d));
+  }
+}
+@keyframes xp-k-pane-away {
+  from {
+    transform: none;
+  }
+  to {
+    transform: translateY(calc(-1 * var(--off-u)));
+  }
+}
+/* Last pane in leaves first. --n is the number of panes. */
+.xp-out-cascade [data-p~='pane'] {
+  animation: xp-k-pane-fall var(--m-t) var(--m-ease-in) both;
+  animation-delay: calc((var(--n, 3) - 1 - var(--i, 0)) * var(--m-sg) * 0.7);
+}
+.xp-out-collapse [data-p~='pane'] {
+  animation: xp-k-pane-collapse var(--m-t) var(--m-ease-in) both;
+  animation-delay: calc((var(--n, 3) - 1 - var(--i, 0)) * var(--m-sg) * 0.7);
+}
+.xp-out-blinds [data-p~='pane'] {
+  animation: xp-k-pane-cover var(--m-t) var(--m-ease-in) both;
+  animation-delay: calc(var(--i, 0) * var(--m-sg) * 0.7);
+}
+.xp-out-slide-down [data-p~='pane'] {
+  animation: xp-k-pane-down var(--m-t) var(--m-ease-in) both;
+  animation-delay: calc(var(--i, 0) * var(--m-sg));
+}
+.xp-out-slide-up [data-p~='pane'] {
+  animation: xp-k-pane-away var(--m-t) var(--m-ease-in) both;
+  animation-delay: calc(var(--i, 0) * var(--m-sg));
+}
+.xp-out-wipe-right [data-p~='pane'] {
+  animation: xp-k-out-wipe-r calc(var(--m-t) * 0.65) var(--m-ease-in) both;
+  animation-delay: calc(var(--i, 0) * var(--m-t) * 0.65);
+}
+.xp-out-wipe-left [data-p~='pane'] {
+  animation: xp-k-out-wipe-l calc(var(--m-t) * 0.65) var(--m-ease-in) both;
+  animation-delay: calc((var(--n, 3) - 1 - var(--i, 0)) * var(--m-t) * 0.65);
+}
+
+/* Slide out underneath, one pane at a time, each finishing before the next starts. Slide left: right pane
+   draws back into the middle, then the middle into the left pane, then the left pane leaves by the edge.
+   Slide right is the mirror. */
+@keyframes xp-k-out-edge-l {
+  from {
+    transform: none;
+  }
+  to {
+    transform: translateX(calc(-1 * var(--off-l)));
+  }
+}
+@keyframes xp-k-out-edge-r {
+  from {
+    transform: none;
+  }
+  to {
+    transform: translateX(var(--off-r));
+  }
+}
+@keyframes xp-k-out-under-l {
+  from {
+    transform: none;
+    clip-path: inset(0 0 0 0);
+  }
+  to {
+    transform: translateX(calc(-1 * (var(--pw) + var(--m-gap))));
+    clip-path: inset(0 0 0 calc(var(--pw) + var(--m-gap)));
+  }
+}
+@keyframes xp-k-out-under-r {
+  from {
+    transform: none;
+    clip-path: inset(0 0 0 0);
+  }
+  to {
+    transform: translateX(calc(var(--pw) + var(--m-gap)));
+    clip-path: inset(0 calc(var(--pw) + var(--m-gap)) 0 0);
+  }
+}
+.xp-out-slide-left [data-p~='pane'] {
+  animation: xp-k-out-under-l calc(var(--m-t) * 0.65) var(--m-ease-in) both;
+  animation-delay: calc((var(--n, 3) - 1 - var(--i, 0)) * var(--m-t) * 0.65);
+}
+.xp-out-slide-left [data-p~='pane'][data-first] {
+  animation-name: xp-k-out-edge-l;
+}
+.xp-out-slide-right [data-p~='pane'] {
+  animation: xp-k-out-under-r calc(var(--m-t) * 0.65) var(--m-ease-in) both;
+  animation-delay: calc(var(--i, 0) * var(--m-t) * 0.65);
+}
+.xp-out-slide-right [data-p~='pane'][data-last] {
+  animation-name: xp-k-out-edge-r;
+}
+
+/* Close to the middle: the sides close in first, then the middle pops out. */
+@keyframes xp-k-close-l {
+  from {
+    clip-path: inset(0);
+  }
+  to {
+    clip-path: inset(0 0 0 100%);
+  }
+}
+@keyframes xp-k-close-r {
+  from {
+    clip-path: inset(0);
+  }
+  to {
+    clip-path: inset(0 100% 0 0);
+  }
+}
+@keyframes xp-k-mid-out {
+  from {
+    opacity: 1;
+    transform: none;
+  }
+  to {
+    opacity: 0;
+    transform: scale(0.7);
+  }
+}
+.xp-out-close [data-p~='pane'][data-side='l'] {
+  animation: xp-k-close-l calc(var(--m-t) * 1.2) var(--m-ease-in) both;
+}
+.xp-out-close [data-p~='pane'][data-side='r'] {
+  animation: xp-k-close-r calc(var(--m-t) * 1.2) var(--m-ease-in) both;
+}
+.xp-out-close [data-p~='pane'][data-side='m'] {
+  animation: xp-k-mid-out calc(var(--m-t) * 0.8) var(--m-ease-in) both;
+  animation-delay: calc(var(--m-t) * 0.9);
+}
+
+/* ================================================================== PARTS */
+
+@keyframes xp-k-from-left {
+  from {
+    opacity: 0;
+    transform: translateX(-70px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes xp-k-track {
+  from {
+    opacity: 0;
+    letter-spacing: 0.3em;
+  }
+  to {
+    opacity: 1;
+    letter-spacing: 0.01em;
+  }
+}
+@keyframes xp-k-drop-tab {
+  from {
+    transform: translateY(-110%);
+  }
+  to {
+    transform: none;
+  }
+}
+@keyframes xp-k-pill {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, 20px) scale(0.7);
+  }
+  100% {
+    opacity: 1;
+    transform: translate(-50%, 0) scale(1);
+  }
+}
+@keyframes xp-k-row-in {
+  from {
+    opacity: 0;
+    transform: translateX(80px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes xp-k-wm-zoom {
+  from {
+    opacity: 0;
+    transform: scale(1.25);
+  }
+  to {
+    opacity: var(--wm-opacity, 0.2);
+    transform: none;
+  }
+}
+@keyframes xp-k-word-up {
+  from {
+    transform: translateY(110%);
+  }
+  to {
+    transform: none;
+  }
+}
+@keyframes xp-k-mask-up {
+  from {
+    transform: translateY(110%);
+  }
+  to {
+    transform: none;
+  }
+}
+
+/* Titles. Each title preset also draws the thin rule under it, left to right, like p-rule-draw. */
+[data-p~='title'] .xp-w {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: bottom;
+  padding: 0.04em 0.02em;
+  margin: -0.04em -0.02em;
+}
+[data-p~='title'] .xp-w > span {
+  display: inline-block;
+}
+.xp-p-title-words [data-p~='title'] .xp-w > span {
+  animation: xp-k-word-up var(--m-t) var(--m-ease-snap) both;
+  animation-delay: calc(var(--k, 0) * var(--m-sg) * 0.8);
+}
+.xp-p-title-slide [data-p~='title'] {
+  animation: xp-k-from-left var(--m-t) var(--m-ease-snap) both;
+}
+.xp-p-title-track [data-p~='title'] {
+  animation: xp-k-track calc(var(--m-t) * 1.3) var(--m-ease) both;
+}
+.xp-p-rule-draw [data-p~='rule'],
+.xp-p-title-words [data-p~='rule'],
+.xp-p-title-slide [data-p~='rule'],
+.xp-p-title-track [data-p~='rule'] {
+  transform-origin: left center;
+  animation: xp-k-draw calc(var(--m-t) * 1.2) var(--m-ease-snap) both;
+  animation-delay: calc(var(--m-t) * 0.15);
+}
+/* Listed after the title presets so it wins when both are on. Timed like the side panes of in-open
+   (same start, same length, same easing), so the bar and the panes open together. */
+.xp-p-rule-center [data-p~='rule'] {
+  transform-origin: center;
+  animation: xp-k-draw calc(var(--m-t) * 1.2) var(--m-ease-snap) both;
+  animation-delay: calc(var(--m-t) * 0.5);
+}
+
+.xp-p-tab-drop [data-p~='tab'] {
+  animation: xp-k-drop-tab var(--m-t) var(--m-ease-snap) both;
+  animation-delay: calc(var(--m-t) * 0.5 + var(--i, 0) * var(--m-sg));
+}
+.xp-p-pill-pop [data-p~='pill'] {
+  animation: xp-k-pill var(--m-t) var(--m-ease-back) both;
+  animation-delay: calc(var(--m-t) * 0.6 + var(--i, 0) * var(--m-sg));
+}
+.xp-p-rows-stagger [data-p~='row'] {
+  animation: xp-k-row-in var(--m-t) var(--m-ease-snap) both;
+  animation-delay: calc(var(--i, 0) * var(--m-sg) * 0.6);
+}
+.xp-p-wm-zoom [data-p~='wm'] {
+  animation: xp-k-wm-zoom calc(var(--m-t) * 1.6) var(--m-ease) both;
+}
+@keyframes xp-k-drift {
+  from {
+    transform: scale(1) translateY(0);
+  }
+  to {
+    transform: scale(1.07) translateY(-1.5%);
+  }
+}
+.xp-p-wm-drift [data-p~='wm'] {
+  animation: xp-k-drift 9000ms ease-in-out infinite alternate;
+}
+
+/* Winner bar: slides across the top of the winning pane, left to right. */
+.xp-p-win-grow [data-p~='win'] {
+  transform-origin: left center;
+  animation: xp-k-draw calc(var(--m-t) * 1.1) var(--m-ease-snap) both;
+  animation-delay: calc(var(--m-t) * 0.8);
+}
+
+/* Scores. The score is one element, tagged data-p="score". The winning pane carries data-win. Set --score-origin
+   on a template whose score is right-aligned (it defaults to the bottom left corner). */
+@keyframes xp-k-punch {
+  0% {
+    transform: none;
+  }
+  38% {
+    transform: scale(1.18);
+  }
+  100% {
+    transform: none;
+  }
+}
+/* Roll: the score moves up from below its own box while only the part inside that box is drawn. */
+@keyframes xp-k-score-roll {
+  from {
+    transform: translateY(100%);
+    clip-path: inset(0 0 100% 0);
+  }
+  to {
+    transform: none;
+    clip-path: inset(0);
+  }
+}
+.xp-p-score-punch [data-win] [data-p~='score'] {
+  transform-origin: var(--score-origin, left bottom);
+  animation: xp-k-punch calc(var(--m-t) * 0.9) var(--m-ease) both;
+  animation-delay: calc(var(--m-t) * 1.1);
+}
+.xp-p-score-roll [data-p~='score'] {
+  animation: xp-k-score-roll calc(var(--m-t) * 1.1) var(--m-ease-snap) both;
+  animation-delay: calc(var(--m-t) * 0.7 + var(--i, 0) * var(--m-sg) * 0.5);
+}
+
+/* Full-screen text. Lines:  <span class="ln" style="--l:0"><span class="li"> words </span></span>
+   Words:  <span class="wd" style="--k:0">word</span>   Marked words: <span class="mk">..</span> */
+@keyframes xp-k-word-fade {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes xp-k-mark {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: none;
+  }
+}
+[data-p~='text'] .xp-ln {
+  display: block;
+  overflow: hidden;
+  padding: 0.05em 0;
+  margin: -0.05em 0;
+}
+[data-p~='text'] .xp-li {
+  display: block;
+}
+[data-p~='text'] .xp-mk {
+  position: relative;
+  z-index: 0;
+}
+[data-p~='text'] .xp-mk::before {
+  content: '';
+  position: absolute;
+  left: -0.12em;
+  right: -0.12em;
+  top: 0.06em;
+  bottom: 0.02em;
+  background: var(--mark-color, var(--accent, #9fb3c8));
+  z-index: -1;
+  transform-origin: left;
+  transform: scaleX(0);
+}
+.xp-p-lines [data-p~='text'] .xp-li {
+  animation: xp-k-mask-up var(--m-t) var(--m-ease-snap) both;
+  animation-delay: calc(var(--l, 0) * var(--m-sg) * 1.6);
+}
+.xp-p-words [data-p~='text'] .xp-wd {
+  display: inline-block;
+  animation: xp-k-word-fade calc(var(--m-t) * 0.8) var(--m-ease) both;
+  animation-delay: calc(var(--k, 0) * var(--m-sg) * 0.35);
+}
+.xp-p-mark [data-p~='text'] .xp-mk::before {
+  animation: xp-k-mark var(--m-t) var(--m-ease-snap) both;
+  animation-delay: calc(var(--m-t) * 1.4);
+}
+
+/* ================================================================== BETWEEN TWO GRAPHICS */
+/* One layer: old graphic .xp-ga leaving, new graphic .xp-gb arriving. */
+
+.xp-tr-cut .xp-ga {
+  visibility: hidden;
+}
+.xp-tr-crossfade .xp-ga {
+  animation: xp-k-t-out var(--m-t) linear both;
+}
+.xp-tr-crossfade .xp-gb {
+  animation: xp-k-t-in var(--m-t) linear both;
+}
+.xp-tr-wipe-over .xp-ga {
+  animation: xp-k-t-out calc(var(--m-t) * 0.7) linear both;
+}
+.xp-tr-wipe-over .xp-gb {
+  animation: xp-k-wipe-r var(--m-t) var(--m-ease-snap) both;
+}
+
+/* Push: the old panes go out one by one and the new panes come in one by one. */
+@keyframes xp-k-go-l {
+  to {
+    transform: translateX(calc(-1 * var(--off-l)));
+  }
+}
+@keyframes xp-k-come-r {
+  from {
+    transform: translateX(var(--off-r));
+  }
+  to {
+    transform: none;
+  }
+}
+@keyframes xp-k-go-u {
+  to {
+    transform: translateY(calc(-1 * var(--off-u)));
+  }
+}
+@keyframes xp-k-come-d {
+  from {
+    transform: translateY(var(--off-d));
+  }
+  to {
+    transform: none;
+  }
+}
+.xp-tr-push-left {
+  --go-end: calc(var(--m-t) + (var(--go-n, 3) - 1) * var(--m-sg) * 0.6);
+}
+.xp-tr-push-left .xp-ga [data-p~='pane'] {
+  animation: xp-k-go-l var(--m-t) var(--m-ease-in) both;
+  animation-delay: calc(var(--i, 0) * var(--m-sg) * 0.6);
+}
+.xp-tr-push-left .xp-gb [data-p~='pane'] {
+  animation: xp-k-come-r calc(var(--m-t) * 1.3) var(--m-ease-snap) both;
+  animation-delay: calc(var(--go-end) + var(--m-t) * 0.75 + var(--i, 0) * var(--m-sg) * 0.6);
+}
+
+/* Push left and push up share one title block build: the bar, tag and title box stay put, the title words
+   roll up into the new ones and the subtitle crossfades. Only the panes differ in direction. */
+/* Push up with a fixed title block. The bar, tag and title box stay where they are. The old panes rise and
+   disappear under the title box (each is drawn only below its own top edge as it moves). Then the title text
+   rolls up into the new title, and the new panes come up from the bottom of the screen one by one.
+   Both graphics need the same title block position for this one. */
+.xp-tr-push-up {
+  --go-end: calc(var(--m-t) * 1.1 + (var(--go-n, 3) - 1) * var(--m-sg) * 0.6);
+}
+@keyframes xp-k-up-under {
+  from {
+    transform: none;
+    clip-path: inset(0 0 0 0);
+  }
+  to {
+    transform: translateY(calc(-1 * (var(--ph) + var(--m-gap))));
+    clip-path: inset(calc(var(--ph) + var(--m-gap)) 0 0 0);
+  }
+}
+@keyframes xp-k-roll-out {
+  from {
+    transform: none;
+  }
+  to {
+    transform: translateY(-110%);
+  }
+}
+.xp-tr-push-up .xp-ga [data-p~='pane'] {
+  animation: xp-k-up-under calc(var(--m-t) * 1.1) var(--m-ease-in) both;
+  animation-delay: calc(var(--i, 0) * var(--m-sg) * 0.6);
+}
+.xp-tr-push-left .xp-ga [data-p~='title'] .xp-w > span,
+.xp-tr-push-up .xp-ga [data-p~='title'] .xp-w > span {
+  animation: xp-k-roll-out calc(var(--m-t) * 0.8) var(--m-ease-in) both;
+  animation-delay: calc(var(--go-end) + var(--k, 0) * var(--m-sg) * 0.5);
+}
+.xp-tr-push-left .xp-gb [data-p~='title'] .xp-w > span,
+.xp-tr-push-up .xp-gb [data-p~='title'] .xp-w > span {
+  animation: xp-k-word-up var(--m-t) var(--m-ease-snap) both;
+  animation-delay: calc(var(--go-end) + var(--m-t) * 0.25 + var(--k, 0) * var(--m-sg) * 0.5);
+}
+.xp-tr-push-left .xp-ga [data-p~='sub'],
+.xp-tr-push-up .xp-ga [data-p~='sub'] {
+  animation: xp-k-out-fade calc(var(--m-t) * 0.5) linear both;
+  animation-delay: calc(var(--go-end) + var(--m-t) * 0.1);
+}
+.xp-tr-push-left .xp-gb [data-p~='sub'],
+.xp-tr-push-up .xp-gb [data-p~='sub'] {
+  animation: xp-k-t-in calc(var(--m-t) * 0.5) linear both;
+  animation-delay: calc(var(--go-end) + var(--m-t) * 0.4);
+}
+.xp-tr-push-up .xp-gb [data-p~='pane'] {
+  animation: xp-k-come-d calc(var(--m-t) * 1.2) var(--m-ease-snap) both;
+  animation-delay: calc(var(--go-end) + var(--m-t) * 0.75 + var(--i, 0) * var(--m-sg) * 0.6);
+}
+
+/* ================================================================== LOWER THIRD AND CORNER BUG (unchanged) */
+
+@keyframes xp-k-slide-l {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: none;
+  }
+}
+@keyframes xp-k-out-l {
+  from {
+    transform: none;
+  }
+  to {
+    transform: translateX(-100%);
+  }
+}
+@keyframes xp-k-out-u {
+  from {
+    transform: none;
+  }
+  to {
+    transform: translateY(-100%);
+  }
+}
+@keyframes xp-k-rise {
+  from {
+    opacity: 0;
+    transform: translateY(32px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes xp-k-lt-text {
+  from {
+    transform: translateY(110%);
+  }
+  to {
+    transform: none;
+  }
+}
+.xp-lt-wipe [data-p~='plate'] {
+  animation: xp-k-wipe-r calc(var(--m-t) * 0.8) var(--m-ease-snap) both;
+}
+.xp-lt-wipe [data-p~='ltbody'] {
+  animation: xp-k-wipe-r var(--m-t) var(--m-ease-snap) both;
+  animation-delay: calc(var(--m-t) * 0.15);
+}
+.xp-lt-wipe [data-p~='acc'] {
+  transform-origin: left;
+  animation: xp-k-draw var(--m-t) var(--m-ease-snap) both;
+  animation-delay: calc(var(--m-t) * 0.3);
+}
+.xp-lt-wipe [data-p~='ltname'] > span {
+  display: inline-block;
+  animation: xp-k-lt-text var(--m-t) var(--m-ease-snap) both;
+  animation-delay: calc(var(--m-t) * 0.4);
+}
+.xp-lt-wipe [data-p~='lttitle'] > span {
+  display: inline-block;
+  animation: xp-k-lt-text var(--m-t) var(--m-ease-snap) both;
+  animation-delay: calc(var(--m-t) * 0.55);
+}
+.xp-lt-wipe-out [data-p~='lt'] {
+  animation: xp-k-out-wipe-l calc(var(--m-t) * 0.8) var(--m-ease-in) both;
+}
+.xp-lt-slide [data-p~='lt'] {
+  animation: xp-k-slide-l var(--m-t) var(--m-ease-snap) both;
+}
+.xp-lt-slide-out [data-p~='lt'] {
+  animation: xp-k-out-l var(--m-t) var(--m-ease-in) both;
+}
+.xp-lt-rise [data-p~='lt'] {
+  animation: xp-k-rise var(--m-t) var(--m-ease) both;
+}
+.xp-lt-rise-out [data-p~='lt'] {
+  animation: xp-k-out-sink var(--m-t) var(--m-ease-in) both;
+}
+.xp-lt-stack [data-p~='plate'] {
+  animation: xp-k-from-left var(--m-t) var(--m-ease-snap) both;
+}
+.xp-lt-stack [data-p~='ltbody'] {
+  animation: xp-k-wipe-r var(--m-t) var(--m-ease-snap) both;
+  animation-delay: calc(var(--m-t) * 0.35);
+}
+.xp-lt-stack-out [data-p~='ltbody'] {
+  animation: xp-k-out-wipe-l calc(var(--m-t) * 0.7) var(--m-ease-in) both;
+}
+.xp-lt-stack-out [data-p~='plate'] {
+  animation: xp-k-out-l calc(var(--m-t) * 0.7) var(--m-ease-in) both;
+  animation-delay: calc(var(--m-t) * 0.3);
+}
+
+@keyframes xp-k-bug-drop {
+  from {
+    transform: translateY(-160%);
+  }
+  to {
+    transform: none;
+  }
+}
+@keyframes xp-k-bug-corner {
+  from {
+    opacity: 0;
+    transform: translate(60px, -40px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.xp-bug-expand [data-p~='bplate'] {
+  animation: xp-k-bug-drop var(--m-t) var(--m-ease-back) both;
+}
+.xp-bug-expand [data-p~='blabel'] {
+  animation: xp-k-wipe-r var(--m-t) var(--m-ease-snap) both;
+  animation-delay: calc(var(--m-t) * 0.45);
+}
+.xp-bug-expand-out [data-p~='blabel'] {
+  animation: xp-k-out-wipe-l calc(var(--m-t) * 0.7) var(--m-ease-in) both;
+}
+.xp-bug-expand-out [data-p~='bplate'] {
+  animation: xp-k-out-u calc(var(--m-t) * 0.7) var(--m-ease-in) both;
+  animation-delay: calc(var(--m-t) * 0.4);
+}
+.xp-bug-corner [data-p~='bug'] {
+  animation: xp-k-bug-corner var(--m-t) var(--m-ease-snap) both;
+}
+.xp-bug-corner-out [data-p~='bug'] {
+  animation: xp-k-out-fade calc(var(--m-t) * 0.6) linear both;
+}
+.xp-bug-fade [data-p~='bug'] {
+  animation: xp-k-fade var(--m-t) linear both;
+}
+.xp-bug-fade-out [data-p~='bug'] {
+  animation: xp-k-out-fade var(--m-t) linear both;
+}

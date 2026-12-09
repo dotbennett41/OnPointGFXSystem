@@ -1,5 +1,6 @@
 import { z } from 'zod';
 import { parseColor, pickTextColor } from './contrast.ts';
+import { MotionConfig, resolveMotion } from './motion.ts';
 import type { Stage } from './stage.ts';
 
 // theme.json: the few numbers a stylesheet cannot carry. Everything visual lives in theme.css.
@@ -11,6 +12,8 @@ export const ThemeConfig = z.object({
   bug: z.object({ top: z.number(), right: z.number() }).default({ top: 0, right: 0 }),
   /** Where lower thirds sit, in pixels from the title-safe edge. */
   lowerThird: z.object({ left: z.number(), bottom: z.number() }).default({ left: 0, bottom: 48 }),
+  /** How graphics move: a built-in package by name (clean, broadcast, punchy, tech-wipe), or "plain". */
+  motion: MotionConfig.default({ package: 'plain', packages: {} }),
 });
 export type ThemeConfig = z.infer<typeof ThemeConfig>;
 
@@ -76,9 +79,17 @@ export async function loadTheme(options: LoadThemeOptions): Promise<ThemeConfig>
   return config;
 }
 
-/** Puts a theme's numbers on the stage: the title-safe margin and where the bug and lower thirds sit. */
-export function applyThemeConfig(stage: Stage, config: ThemeConfig): void {
+/**
+ * Puts a theme's numbers on the stage: the title-safe margin, where the bug and lower thirds sit,
+ * and the motion package. A motion problem is reported through `log` and the plain fade is used.
+ */
+export function applyThemeConfig(
+  stage: Stage,
+  config: ThemeConfig,
+  log?: (level: 'info' | 'warn' | 'error', message: string) => void,
+): void {
   stage.setSafeMargin(config.safeMargin);
+  stage.setMotion(resolveMotion(config.motion, log));
   applyVars(stage.root, {
     '--bug-top': `${config.bug.top}px`,
     '--bug-right': `${config.bug.right}px`,

@@ -2,6 +2,7 @@
 // designer to look at. /packages/templates/preview/index.html?template=final-score&case=full
 import { applyThemeConfig, createStage, loadTheme, type OutputMode } from '@extra-point/stage';
 import '../../stage/src/stage.css';
+import '../../stage/src/motion.css';
 import { allCases } from '../src/cases.ts';
 import { templates } from '../src/index.ts';
 
@@ -36,7 +37,7 @@ async function run(): Promise<void> {
 
   const theme = await loadTheme({ baseUrl: `/themes/${params.get('theme') ?? 'studio-gray'}/` });
   const stage = createStage(document.getElementById('host') as HTMLElement, { mode, onLog: log });
-  applyThemeConfig(stage, theme);
+  applyThemeConfig(stage, theme, (level, message) => log(level, message));
   if (params.get('guide') === '1') stage.setSafeGuide(true);
 
   const token = (name: string) =>

@@ -15,6 +15,7 @@ import {
   type ThemeConfig,
 } from '@extra-point/stage';
 import '../../../packages/stage/src/stage.css';
+import '../../../packages/stage/src/motion.css';
 import { templates } from '@extra-point/templates';
 import { registerOffline } from '../../shared/offline.ts';
 import './page.css';
