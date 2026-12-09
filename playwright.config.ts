@@ -21,7 +21,7 @@ export default defineConfig({
     {
       name: 'templates',
       testDir: 'packages/templates/e2e',
-      testMatch: 'templates.spec.ts',
+      testMatch: ['templates.spec.ts', 'motion.spec.ts'],
       // Pinned so fonts and anti-aliasing match from run to run.
       use: {
         baseURL: 'http://127.0.0.1:5199',

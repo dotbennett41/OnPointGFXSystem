@@ -1,23 +1,22 @@
-/* Final score: full screen. Every color, font and duration is a theme token. */
+/* Final score: full screen, Reading Pane layout. Two tall team panes with a narrow middle pane
+   between them. Every color, font and duration is a theme token. */
 
 .xp-t-final-score {
-  --fs-score-size: 300px;
-  --fs-plate-size: 168px;
-  --fs-name-size: 76px;
+  --fs-inset-x: 180px;
+  --fs-inset-y: 80px;
+  --fs-name-size: 92px;
+  --fs-record-size: 44px;
+  --fs-score-size: 380px;
+  --fs-pad: 48px 44px 40px;
+  --fs-status-size: 60px;
 }
-/* Less room when a headline and a line score are both showing. */
+/* Less room when a headline is showing. */
 .xp-t-final-score[data-headline] {
-  --fs-score-size: 250px;
-  --fs-plate-size: 148px;
-}
-.xp-t-final-score[data-line] {
-  --fs-score-size: 240px;
-  --fs-plate-size: 140px;
-}
-.xp-t-final-score[data-headline][data-line] {
-  --fs-score-size: 190px;
-  --fs-plate-size: 116px;
-  --fs-name-size: 64px;
+  --fs-name-size: 76px;
+  --fs-record-size: 36px;
+  --fs-score-size: 300px;
+  --fs-pad: 36px 40px 32px;
+  --fs-status-size: 56px;
 }
 
 .xp-t-final-score .fs-backdrop {
@@ -25,227 +24,168 @@
   inset: 0;
   background: var(--backdrop);
 }
-
 .xp-t-final-score .fs-frame {
   position: absolute;
-  inset: var(--safe-y) var(--safe-x);
+  inset: var(--fs-inset-y) var(--fs-inset-x);
   display: flex;
   flex-direction: column;
   gap: 28px;
 }
-/* The teams sit in the middle of whatever room the headline and line score leave. */
-.xp-t-final-score .fs-teams {
-  margin-block: auto;
-}
 
-/* Headline band: drawn only when there is text. */
-.xp-t-final-score .fs-headline {
-  flex: none;
-  padding-bottom: 14px;
-  border-bottom: var(--rule-width) solid var(--accent);
-}
-.xp-t-final-score .fs-headline-text {
-  width: 100%;
-  font-family: var(--font-display);
-  font-weight: var(--weight-display);
-  font-size: 84px;
-  line-height: 1.02;
-  letter-spacing: var(--tracking-display);
-  text-transform: uppercase;
-  color: var(--text-primary);
-  overflow: hidden;
-}
-
+/* The panes: a team on each side and a narrow pane between. */
 .xp-t-final-score .fs-teams {
-  flex: none;
+  flex: 1;
+  min-height: 0;
   display: grid;
-  grid-template-columns: 1fr 264px 1fr;
-  align-items: center;
+  grid-template-columns: 1fr 250px 1fr;
+  gap: 20px;
+}
+/* Without a headline the panes keep to a height that sits in the middle of the screen. */
+.xp-t-final-score:not([data-headline]) .fs-teams {
+  flex: none;
+  height: 880px;
+  margin-block: auto;
 }
 
 .xp-t-final-score .fs-team {
   min-width: 0;
   display: flex;
   flex-direction: column;
-  gap: 18px;
-  padding: 32px 36px 28px;
-  background: var(--team-color);
-  color: var(--team-on-color);
-  border: var(--border-width) solid var(--panel-line);
-  border-radius: var(--radius);
+  padding: var(--fs-pad);
 }
-.xp-t-final-score .fs-team[data-side='away'] {
-  --team-color: var(--away-color);
-  --team-on-color: var(--away-on-color);
+.xp-t-final-score .fs-team[data-team='away'] {
+  --pane-color: var(--away-color);
+  --pane-on-color: var(--away-on-color);
 }
-.xp-t-final-score .fs-team[data-side='home'] {
-  --team-color: var(--home-color);
-  --team-on-color: var(--home-on-color);
-}
-.xp-t-final-score .fs-team[data-winner] {
-  border-color: var(--highlight);
-}
-/* No score: the status in the middle carries the message, and the tiles shrink to their logos. */
-
-.xp-t-final-score .fs-id {
-  display: flex;
-  align-items: center;
-  gap: 28px;
-}
-.xp-t-final-score .fs-plate {
-  flex: none;
-  width: var(--fs-plate-size);
-  height: var(--fs-plate-size);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: var(--plate);
-  color: var(--on-plate);
-  border-radius: var(--radius);
-  overflow: hidden;
-}
-.xp-t-final-score .fs-logo {
-  width: 82%;
-  height: 82%;
-  object-fit: contain;
-}
-.xp-t-final-score .fs-mono {
-  font-family: var(--font-display);
-  font-weight: var(--weight-display);
-  font-size: calc(var(--fs-plate-size) * 0.42);
-  letter-spacing: var(--tracking-display);
-}
-.xp-t-final-score .fs-logo[hidden],
-.xp-t-final-score .fs-mono[hidden] {
-  display: none;
+.xp-t-final-score .fs-team[data-team='home'] {
+  --pane-color: var(--home-color);
+  --pane-on-color: var(--home-on-color);
 }
 
-.xp-t-final-score .fs-names {
-  flex: 1;
-  min-width: 0;
-}
 .xp-t-final-score .fs-name {
   font-family: var(--font-display);
   font-weight: var(--weight-display);
   font-size: var(--fs-name-size);
-  line-height: 1.05;
+  line-height: 0.96;
   letter-spacing: var(--tracking-display);
   text-transform: uppercase;
-  white-space: nowrap;
+  text-wrap: balance;
   overflow: hidden;
 }
 .xp-t-final-score .fs-record {
-  margin-top: 4px;
+  margin-top: 6px;
   font-family: var(--font-body);
   font-weight: var(--weight-body);
-  font-size: 40px;
+  font-size: var(--fs-record-size);
   line-height: 1.1;
   letter-spacing: var(--tracking-label);
 }
-
 .xp-t-final-score .fs-score {
+  margin-top: auto;
   font-family: var(--font-numeral);
   font-weight: var(--weight-display);
   font-variant-numeric: tabular-nums;
   font-size: var(--fs-score-size);
-  line-height: 0.82;
-  text-align: right;
+  line-height: 0.78;
+  letter-spacing: -0.01em;
 }
-
-.xp-t-final-score .fs-mid {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  margin: 0 14px;
-  padding: 16px 10px;
-  text-align: center;
-  background: var(--panel);
-  border: var(--border-width) solid var(--panel-line);
-  border-radius: var(--radius);
-}
-/* No score: the chip alone carries the message. */
-.xp-t-final-score[data-noscore] .fs-mid {
-  border-color: var(--accent);
-}
-.xp-t-final-score .fs-status {
-  font-family: var(--font-display);
-  font-weight: var(--weight-display);
-  font-size: 58px;
-  line-height: 1.05;
-  letter-spacing: var(--tracking-label);
-  text-transform: uppercase;
-  color: var(--text-primary);
-  min-width: 0;
-  flex: 1;
-}
-
-/* Line score: one row per team. */
-.xp-t-final-score .fs-line {
-  flex: none;
-  align-self: center;
-  min-width: 55%;
-  border-collapse: separate;
-  border-spacing: 0;
-  background: var(--panel);
-  border: var(--border-width) solid var(--panel-line);
-  border-radius: var(--radius);
-  font-family: var(--font-numeral);
-  font-variant-numeric: tabular-nums;
-  color: var(--text-primary);
-}
-.xp-t-final-score .fs-line th,
-.xp-t-final-score .fs-line td {
-  padding: 6px 20px;
-  text-align: center;
-  font-weight: var(--weight-display);
-  font-size: 44px;
-  line-height: 1.1;
-}
-.xp-t-final-score .fs-line thead th {
-  font-size: 26px;
-  letter-spacing: var(--tracking-label);
-  color: var(--text-secondary);
-}
-.xp-t-final-score .fs-line .fs-line-team {
-  width: 180px;
-  text-align: left;
-  padding-left: 24px;
-  letter-spacing: var(--tracking-display);
-}
-.xp-t-final-score .fs-line .fs-line-total {
-  width: 140px;
-  border-left: var(--border-width) solid var(--panel-line);
-}
-.xp-t-final-score .fs-line[hidden] {
+.xp-t-final-score .fs-score[hidden],
+.xp-t-final-score .fs-record[hidden] {
   display: none;
 }
 
+/* The middle pane: the status between two rules, and the detail under it. */
+.xp-t-final-score .fs-mid {
+  --pane-color: var(--panel);
+  --pane-on-color: var(--text-primary);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 26px;
+  padding: 24px 10px;
+  text-align: center;
+}
+.xp-t-final-score .fs-statusbox {
+  width: 100%;
+  padding-block: 26px;
+  border-block: var(--rule-width) solid var(--accent);
+}
+.xp-t-final-score .fs-status {
+  width: 100%;
+  font-family: var(--font-display);
+  font-weight: var(--weight-display);
+  font-size: var(--fs-status-size);
+  line-height: 1.05;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  min-width: 0;
+}
 .xp-t-final-score .fs-detail {
-  flex: none;
+  width: 100%;
   font-family: var(--font-body);
   font-weight: var(--weight-body);
-  font-size: 30px;
-  line-height: 1.1;
-  letter-spacing: var(--tracking-label);
+  font-size: 24px;
+  line-height: 1.25;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--text-secondary);
 }
 .xp-t-final-score .fs-detail[hidden],
-.xp-t-final-score .fs-headline[hidden] {
+.xp-t-final-score .fs-line[hidden] {
   display: none;
 }
 
-/* Motion: the whole card rises in, the score pops when it changes. */
-.xp-t-final-score.xp-update .fs-score {
-  animation: fs-pop var(--update-ms) var(--ease);
+/* With a line score the middle pane runs top to bottom: status, the periods, then the detail. */
+.xp-t-final-score[data-line] .fs-mid {
+  justify-content: flex-start;
+  padding-top: 40px;
+  gap: 22px;
 }
-@keyframes fs-pop {
-  from {
-    opacity: 0.2;
-    transform: translateY(12px);
-  }
-  to {
-    opacity: 1;
-    transform: none;
-  }
+.xp-t-final-score[data-line] .fs-statusbox {
+  border-block: 0;
+  padding-block: 0;
+}
+.xp-t-final-score[data-line] .fs-detail {
+  margin-top: auto;
+}
+
+/* Line score: one row per period, a column for each team. Rows share the room the pane has. */
+.xp-t-final-score .fs-line {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: var(--font-numeral);
+  font-variant-numeric: tabular-nums;
+  font-weight: var(--weight-display);
+  --fs-row-size: min(58px, calc(320px / var(--fs-rows, 4)));
+}
+.xp-t-final-score .fs-line th,
+.xp-t-final-score .fs-line td {
+  padding-block: calc(var(--fs-row-size) * 0.2);
+  text-align: center;
+  font-size: var(--fs-row-size);
+  line-height: 1;
+  border-bottom: var(--border-width) solid var(--panel-line);
+}
+.xp-t-final-score .fs-line thead th {
+  font-family: var(--font-body);
+  font-weight: var(--weight-body);
+  font-size: min(21px, var(--fs-row-size));
+  letter-spacing: var(--tracking-label);
+  color: var(--text-secondary);
+  border-bottom-width: calc(var(--border-width) * 2);
+}
+.xp-t-final-score .fs-line .fs-line-period {
+  font-family: var(--font-body);
+  font-weight: var(--weight-body);
+  font-size: min(20px, var(--fs-row-size));
+  letter-spacing: var(--tracking-label);
+  color: var(--text-secondary);
+}
+.xp-t-final-score .fs-line .fs-line-total td {
+  border-bottom: 0;
+  border-top: calc(var(--border-width) * 2) solid var(--panel-line);
+}
+.xp-t-final-score .fs-line tbody tr:nth-last-child(2) td {
+  border-bottom: 0;
 }

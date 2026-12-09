@@ -107,3 +107,87 @@
 .xp-photo[data-photo='cutout'] > .xp-photo-mono {
   display: none;
 }
+
+/* ---- Reading Pane pieces: title block, panes, watermark, winner bar ----
+   A pane is a tall block in a team's color. Its logo sits behind the text as a watermark. The
+   template sets --pane-color and --pane-on-color, and the theme sets --wm-opacity. */
+
+.xp-head {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.xp-head[hidden] {
+  display: none;
+}
+.xp-head-title {
+  width: 100%;
+  font-family: var(--font-display);
+  font-weight: var(--weight-display);
+  font-size: 84px;
+  line-height: 1.02;
+  letter-spacing: var(--tracking-display);
+  text-transform: uppercase;
+  color: var(--text-primary);
+  overflow: hidden;
+}
+/* Each title word sits in its own mask so a motion preset can roll it up. */
+.xp-head-title .xp-w {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: top;
+}
+.xp-head-title .xp-w > span {
+  display: inline-block;
+}
+.xp-head-rule {
+  height: var(--rule-width);
+  background: var(--accent);
+  transform-origin: left center;
+}
+
+.xp-pane {
+  position: relative;
+  overflow: hidden;
+  background: var(--pane-color, var(--neutral));
+  color: var(--pane-on-color, var(--text-primary));
+  border-radius: var(--radius);
+}
+.xp-pane > :not(.xp-wm):not(.xp-pane-win) {
+  position: relative;
+}
+.xp-wm {
+  position: absolute;
+  inset: 6%;
+  width: 88%;
+  height: 88%;
+  object-fit: contain;
+  opacity: var(--wm-opacity, 0.2);
+  pointer-events: none;
+}
+/* With no logo, the abbreviation stands in as a faint mark. */
+.xp-wm-mono {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-display);
+  font-weight: var(--weight-display);
+  font-size: 200px;
+  line-height: 1;
+  white-space: nowrap;
+}
+.xp-wm[hidden] {
+  display: none;
+}
+/* The winner's bar across the top of its pane. */
+.xp-pane-win {
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 12px;
+  background: var(--highlight);
+  transform-origin: left center;
+}
+.xp-pane:not([data-winner]) > .xp-pane-win {
+  display: none;
+}

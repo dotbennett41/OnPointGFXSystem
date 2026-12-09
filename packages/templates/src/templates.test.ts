@@ -185,10 +185,12 @@ describe('final score', () => {
     const { element } = mount('final-score', find('extra-innings-with-headline'));
     const line = slotEl(element, 'line') as HTMLTableElement;
     expect(line.hidden).toBe(false);
-    // Team label, twelve innings, total.
-    expect(line.rows[0]?.cells.length).toBe(14);
-    expect(line.rows[2]?.cells[0]?.textContent).toBe('WKU');
-    expect(line.rows[2]?.cells[13]?.textContent).toBe('7');
+    // A header row, twelve innings and a total, down the narrow middle pane.
+    expect(line.rows.length).toBe(14);
+    expect(line.rows[0]?.cells.length).toBe(3);
+    expect(line.rows[0]?.cells[2]?.textContent).toBe('WKU');
+    expect(line.rows[13]?.cells[0]?.textContent).toBe('T');
+    expect(line.rows[13]?.cells[2]?.textContent).toBe('7');
     expect(text(element, 'status')).toBe('FINAL/12');
   });
 
@@ -206,7 +208,8 @@ describe('final score', () => {
       },
     };
     const { element, logs } = mount('final-score', data);
-    expect((slotEl(element, 'line') as HTMLTableElement).rows[0]?.cells.length).toBe(16);
+    // A header row, fourteen periods and a total.
+    expect((slotEl(element, 'line') as HTMLTableElement).rows.length).toBe(16);
     expect(logs.some((m) => m.includes('last 14'))).toBe(true);
   });
 

@@ -685,7 +685,7 @@
   animation-delay: calc(var(--m-t) * 0.8);
 }
 
-/* Scores. The score is one element, tagged data-p="score". The winning pane carries data-win. Set --score-origin
+/* Scores. The score is one element, tagged data-p="score". The winning pane carries data-winner. Set --score-origin
    on a template whose score is right-aligned (it defaults to the bottom left corner). */
 @keyframes xp-k-punch {
   0% {
@@ -709,7 +709,7 @@
     clip-path: inset(0);
   }
 }
-.xp-p-score-punch [data-win] [data-p~='score'] {
+.xp-p-score-punch [data-winner] [data-p~='score'] {
   transform-origin: var(--score-origin, left bottom);
   animation: xp-k-punch calc(var(--m-t) * 0.9) var(--m-ease) both;
   animation-delay: calc(var(--m-t) * 1.1);

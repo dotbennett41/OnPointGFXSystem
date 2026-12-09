@@ -1,6 +1,15 @@
 // A page that draws one template with one case, for the layout and screenshot tests and for a
 // designer to look at. /packages/templates/preview/index.html?template=final-score&case=full
-import { applyThemeConfig, createStage, loadTheme, type OutputMode } from '@extra-point/stage';
+import {
+  MotionConfig,
+  applyThemeConfig,
+  createStage,
+  loadTheme,
+  resolveMotion,
+  type Graphic,
+  type OutputMode,
+  type Stage,
+} from '@extra-point/stage';
 import '../../stage/src/stage.css';
 import '../../stage/src/motion.css';
 import { allCases } from '../src/cases.ts';
@@ -10,6 +19,10 @@ interface PreviewResult {
   done: boolean;
   logs: string[];
   error: string | null;
+  /** The stage, for motion checks: take, clear and screenshot a frame in the middle of a move. */
+  stage?: Stage;
+  /** Mounts another case and returns the graphic, ready to take. */
+  mountCase?: (template: string, caseId: string) => Graphic & { fit(): void };
 }
 declare global {
   interface Window {
@@ -44,6 +57,29 @@ async function run(): Promise<void> {
     getComputedStyle(document.documentElement).getPropertyValue(name).trim();
   const panel = token('--panel');
   const backdrop = token('--backdrop');
+  // ?motion=tech-wipe plays that package instead of the theme's own, for motion checks.
+  const motionParam = params.get('motion');
+  if (motionParam) {
+    stage.setMotion(
+      resolveMotion(MotionConfig.parse({ package: motionParam }), (l, m) => log(l, m)),
+    );
+  }
+  result.stage = stage;
+  result.mountCase = (templateName, caseId) => {
+    const found = allCases.find((c) => c.template === templateName && c.id === caseId);
+    const other = templates[templateName];
+    if (!found || !other) throw new Error(`No case ${templateName} / ${caseId}`);
+    const data = (other.schema as { parse(v: unknown): never }).parse(found.data);
+    const made = (
+      other as unknown as {
+        mount(
+          d: unknown,
+          c: { panel: string; backdrop: string; log: typeof log },
+        ): { element: HTMLElement; fit(): void };
+      }
+    ).mount(data, { panel, backdrop, log });
+    return { id: caseId, element: made.element, fit: () => made.fit() };
+  };
   const parsed = (template.schema as { parse(v: unknown): never }).parse(wanted.data);
   const instance = (
     template as unknown as {

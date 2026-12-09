@@ -1,6 +1,6 @@
-import { applyVars, teamVars } from '@extra-point/stage';
 import type { Template, TemplateInstance } from '../contract.ts';
 import { fitSlot, fromHtml, setOptionalText, slot } from '../dom.ts';
+import { drawHeadline, drawPlate, drawTeamColor, fitHeadline } from '../shared/parts.ts';
 import { FinalScoreData, type Side } from './data.ts';
 import manifest from './manifest.json' with { type: 'json' };
 import html from './template.html?raw';
@@ -43,28 +43,9 @@ export const finalScore: Template<FinalScoreData> = {
       p.score.hidden = !showScore;
       p.card.toggleAttribute('data-winner', winner);
 
-      // A logo that is missing, or fails to load, becomes the abbreviation in the plate.
-      p.mono.textContent = team.abbrev;
-      const showMono = () => {
-        p.logo.hidden = true;
-        p.mono.hidden = false;
-      };
-      if (team.logo) {
-        p.logo.hidden = false;
-        p.mono.hidden = true;
-        p.logo.onerror = () => {
-          ctx.log('warn', `Logo for ${team.name} did not load: ${team.logo}`);
-          showMono();
-        };
-        if (p.logo.getAttribute('src') !== team.logo) p.logo.src = team.logo;
-      } else {
-        p.logo.removeAttribute('src');
-        showMono();
-      }
-
-      const { vars, warnings } = teamVars(side, team.colors);
-      applyVars(root, vars);
-      for (const warning of warnings) ctx.log('warn', `${team.name}: ${warning}`);
+      // A logo that is missing, or fails to load, becomes the abbreviation behind the text.
+      drawPlate({ logo: p.logo, mono: p.mono }, team, ctx);
+      drawTeamColor(root, side, team, ctx);
     }
 
     function drawLine(next: FinalScoreData, showScore: boolean) {
@@ -90,17 +71,26 @@ export const finalScore: Template<FinalScoreData> = {
         if (className) el.className = className;
         return el;
       };
+      // One row per period and a column for each team, so it fits the narrow middle pane.
       const head = lineEl.createTHead().insertRow();
-      head.append(cell('th', '', 'fs-line-team'));
-      for (const label of line.labels.slice(from)) head.append(cell('th', label));
-      head.append(cell('th', 'T', 'fs-line-total'));
+      head.append(cell('th', ''), cell('th', next.away.abbrev), cell('th', next.home.abbrev));
       const body = lineEl.createTBody();
-      for (const side of ['away', 'home'] as const) {
+      line.labels.slice(from).forEach((label, k) => {
         const row = body.insertRow();
-        row.append(cell('td', next[side].abbrev, 'fs-line-team'));
-        for (const n of line[side].slice(from)) row.append(cell('td', String(n)));
-        row.append(cell('td', String(next[side].score ?? ''), 'fs-line-total'));
-      }
+        row.append(
+          cell('td', label, 'fs-line-period'),
+          cell('td', String(line.away[from + k])),
+          cell('td', String(line.home[from + k])),
+        );
+      });
+      const total = body.insertRow();
+      total.className = 'fs-line-total';
+      total.append(
+        cell('td', 'T', 'fs-line-period'),
+        cell('td', String(next.away.score ?? '')),
+        cell('td', String(next.home.score ?? '')),
+      );
+      root.style.setProperty('--fs-rows', String(line.labels.length - from + 2));
     }
 
     function draw(next: FinalScoreData) {
@@ -115,8 +105,7 @@ export const finalScore: Template<FinalScoreData> = {
       drawSide('home', next.home, showScore, decided && !awayWins);
       statusEl.textContent = next.statusLabel;
       drawLine(next, showScore);
-      const headline = setOptionalText(headlineEl, next.headline, headlineBand);
-      root.toggleAttribute('data-headline', headline !== null);
+      drawHeadline(root, headlineBand, headlineEl, next.headline);
       setOptionalText(detailEl, next.detail);
     }
     draw(data);
@@ -124,38 +113,55 @@ export const finalScore: Template<FinalScoreData> = {
     return {
       element: root,
       fit() {
-        const nameMax = parseFloat(getComputedStyle(root).getPropertyValue('--fs-name-size')) || 76;
+        const nameMax = parseFloat(getComputedStyle(root).getPropertyValue('--fs-name-size')) || 92;
         for (const side of ['away', 'home'] as const) {
           const team = current[side];
           const forms = [team.name, team.shortName ?? '', team.abbrev];
+          // A long name may take a second line before it shrinks.
           fitSlot(
             ui[side].name,
             forms,
-            { maxPx: nameMax, minPx: 34 },
+            { maxPx: nameMax, minPx: 40, maxLines: 2 },
             ctx.log,
             `${team.name} name`,
           );
         }
+        // A three-digit score shrinks to stay inside its pane.
+        const scoreMax =
+          parseFloat(getComputedStyle(root).getPropertyValue('--fs-score-size')) || 380;
+        for (const side of ['away', 'home'] as const) {
+          const score = current[side].score;
+          if (!ui[side].score.hidden && score !== null) {
+            fitSlot(
+              ui[side].score,
+              [String(score)],
+              { maxPx: scoreMax, minPx: 160 },
+              ctx.log,
+              'Score',
+            );
+          }
+        }
         // One word stays on one line and shrinks; a phrase may take two lines.
         statusEl.style.whiteSpace = /\s/.test(current.statusLabel) ? 'normal' : 'nowrap';
+        const statusMax =
+          parseFloat(getComputedStyle(root).getPropertyValue('--fs-status-size')) || 60;
         fitSlot(
           statusEl,
           [current.statusLabel],
-          { maxPx: 58, minPx: 28, maxLines: 2 },
+          { maxPx: statusMax, minPx: 28, maxLines: 2 },
           ctx.log,
           'Status',
         );
-        if (current.headline) {
+        fitHeadline(headlineEl, current.headline, ctx);
+        if (current.detail) {
           fitSlot(
-            headlineEl,
-            [current.headline],
-            { maxPx: 84, minPx: 44, maxLines: 2 },
+            detailEl,
+            [current.detail],
+            { maxPx: 24, minPx: 16, maxLines: 4 },
             ctx.log,
-            'Headline',
+            'Detail',
           );
         }
-        if (current.detail)
-          fitSlot(detailEl, [current.detail], { maxPx: 30, minPx: 20 }, ctx.log, 'Detail');
       },
       update(next) {
         draw(next);
