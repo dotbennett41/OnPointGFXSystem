@@ -3,7 +3,7 @@
     "schemaVersion": 1,
     "season": "2026-27",
     "version": "2026-27-r11",
-    "generatedAt": "2026-12-09T14:15:01.147Z",
+    "generatedAt": "2026-12-09T18:46:10.877Z",
     "homeTeamId": "wku"
   },
   "teams": {
@@ -62,7 +62,7 @@
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-09T14:15:01.147Z"
+        "fetchedAt": "2026-12-09T18:46:10.877Z"
       }
     },
     "middle-tennessee": {
@@ -120,7 +120,7 @@
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-09T14:15:01.147Z"
+        "fetchedAt": "2026-12-09T18:46:10.877Z"
       }
     },
     "kennesaw-state": {
@@ -178,7 +178,7 @@
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-09T14:15:01.147Z"
+        "fetchedAt": "2026-12-09T18:46:10.877Z"
       }
     },
     "florida-international": {
@@ -236,7 +236,7 @@
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-09T14:15:01.147Z"
+        "fetchedAt": "2026-12-09T18:46:10.877Z"
       }
     },
     "missouri-state": {
@@ -294,7 +294,7 @@
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-09T14:15:01.147Z"
+        "fetchedAt": "2026-12-09T18:46:10.877Z"
       }
     },
     "delaware": {
@@ -352,7 +352,7 @@
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-09T14:15:01.147Z"
+        "fetchedAt": "2026-12-09T18:46:10.877Z"
       }
     },
     "liberty": {
@@ -410,7 +410,7 @@
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-09T14:15:01.147Z"
+        "fetchedAt": "2026-12-09T18:46:10.877Z"
       }
     },
     "jacksonville-state": {
@@ -468,7 +468,7 @@
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-09T14:15:01.147Z"
+        "fetchedAt": "2026-12-09T18:46:10.877Z"
       }
     },
     "sam-houston": {
@@ -526,7 +526,7 @@
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-09T14:15:01.147Z"
+        "fetchedAt": "2026-12-09T18:46:10.877Z"
       }
     },
     "new-mexico-state": {
@@ -584,7 +584,7 @@
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-09T14:15:01.147Z"
+        "fetchedAt": "2026-12-09T18:46:10.877Z"
       }
     },
     "morehead-state": {
@@ -617,7 +617,7 @@
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-09T14:15:01.147Z"
+        "fetchedAt": "2026-12-09T18:46:10.877Z"
       }
     },
     "kentucky-wesleyan": {
@@ -645,7 +645,7 @@
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-09T14:15:01.147Z"
+        "fetchedAt": "2026-12-09T18:46:10.877Z"
       }
     },
     "tennessee-tech": {
@@ -678,7 +678,7 @@
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-09T14:15:01.147Z"
+        "fetchedAt": "2026-12-09T18:46:10.877Z"
       }
     },
     "campbellsville": {
@@ -706,7 +706,7 @@
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-09T14:15:01.147Z"
+        "fetchedAt": "2026-12-09T18:46:10.877Z"
       }
     },
     "tulsa": {
@@ -734,7 +734,7 @@
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-09T14:15:01.147Z"
+        "fetchedAt": "2026-12-09T18:46:10.877Z"
       }
     },
     "richmond": {
@@ -762,7 +762,7 @@
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-09T14:15:01.147Z"
+        "fetchedAt": "2026-12-09T18:46:10.877Z"
       }
     },
     "george-washington": {
@@ -790,7 +790,7 @@
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-09T14:15:01.147Z"
+        "fetchedAt": "2026-12-09T18:46:10.877Z"
       }
     },
     "illinois": {
@@ -823,7 +823,7 @@
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-09T14:15:01.147Z"
+        "fetchedAt": "2026-12-09T18:46:10.877Z"
       }
     },
     "belmont": {
@@ -856,7 +856,7 @@
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-09T14:15:01.147Z"
+        "fetchedAt": "2026-12-09T18:46:10.877Z"
       }
     },
     "evansville": {
@@ -894,7 +894,7 @@
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-09T14:15:01.147Z"
+        "fetchedAt": "2026-12-09T18:46:10.877Z"
       }
     },
     "uab": {
@@ -927,7 +927,7 @@
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-09T14:15:01.147Z"
+        "fetchedAt": "2026-12-09T18:46:10.877Z"
       }
     },
     "lipscomb": {
@@ -965,7 +965,7 @@
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-09T14:15:01.147Z"
+        "fetchedAt": "2026-12-09T18:46:10.877Z"
       }
     },
     "tulane": {
@@ -993,7 +993,7 @@
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-09T14:15:01.147Z"
+        "fetchedAt": "2026-12-09T18:46:10.877Z"
       }
     },
     "bethel-tn": {
@@ -1021,7 +1021,7 @@
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-09T14:15:01.147Z"
+        "fetchedAt": "2026-12-09T18:46:10.877Z"
       }
     },
     "chattanooga": {
@@ -61933,7 +61933,7 @@
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-09T14:15:01.147Z"
+        "fetchedAt": "2026-12-09T18:46:10.877Z"
       }
     },
     "wku-mbb-5313164": {
@@ -61956,7 +61956,7 @@
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-09T14:15:01.147Z"
+        "fetchedAt": "2026-12-09T18:46:10.877Z"
       }
     },
     "wku-mbb-5312342": {
@@ -61979,7 +61979,7 @@
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-09T14:15:01.147Z"
+        "fetchedAt": "2026-12-09T18:46:10.877Z"
       }
     },
     "wku-mbb-5313163": {
@@ -62002,7 +62002,7 @@
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-09T14:15:01.147Z"
+        "fetchedAt": "2026-12-09T18:46:10.877Z"
       }
     },
     "wku-mbb-5460049": {
@@ -62025,7 +62025,7 @@
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-09T14:15:01.147Z"
+        "fetchedAt": "2026-12-09T18:46:10.877Z"
       }
     },
     "wku-mbb-5239835": {
@@ -62048,7 +62048,7 @@
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-09T14:15:01.147Z"
+        "fetchedAt": "2026-12-09T18:46:10.877Z"
       }
     },
     "wku-mbb-5176780": {
@@ -62071,7 +62071,7 @@
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-09T14:15:01.147Z"
+        "fetchedAt": "2026-12-09T18:46:10.877Z"
       }
     },
     "wku-mbb-5460047": {
@@ -62094,7 +62094,7 @@
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-09T14:15:01.147Z"
+        "fetchedAt": "2026-12-09T18:46:10.877Z"
       }
     },
     "wku-mbb-5314570": {
@@ -62117,7 +62117,7 @@
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-09T14:15:01.147Z"
+        "fetchedAt": "2026-12-09T18:46:10.877Z"
       }
     },
     "wku-mbb-5313165": {
@@ -62140,7 +62140,7 @@
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-09T14:15:01.147Z"
+        "fetchedAt": "2026-12-09T18:46:10.877Z"
       }
     },
     "wku-mbb-5242615": {
@@ -62163,7 +62163,7 @@
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-09T14:15:01.147Z"
+        "fetchedAt": "2026-12-09T18:46:10.877Z"
       }
     },
     "wku-mbb-5101846": {
@@ -62186,7 +62186,7 @@
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-09T14:15:01.147Z"
+        "fetchedAt": "2026-12-09T18:46:10.877Z"
       }
     },
     "wku-mbb-5460048": {
@@ -62209,7 +62209,7 @@
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-09T14:15:01.147Z"
+        "fetchedAt": "2026-12-09T18:46:10.877Z"
       }
     },
     "wku-mbb-5241470": {
@@ -62232,7 +62232,7 @@
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-09T14:15:01.147Z"
+        "fetchedAt": "2026-12-09T18:46:10.877Z"
       }
     },
     "kennesaw-state-mbb-5176773": {
@@ -62255,7 +62255,7 @@
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-09T14:15:01.147Z"
+        "fetchedAt": "2026-12-09T18:46:10.877Z"
       }
     },
     "kennesaw-state-mbb-5222134": {
@@ -62278,7 +62278,7 @@
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-09T14:15:01.147Z"
+        "fetchedAt": "2026-12-09T18:46:10.877Z"
       }
     },
     "kennesaw-state-mbb-5460604": {
@@ -62301,7 +62301,7 @@
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-09T14:15:01.147Z"
+        "fetchedAt": "2026-12-09T18:46:10.877Z"
       }
     },
     "kennesaw-state-mbb-5460602": {
@@ -62324,7 +62324,7 @@
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-09T14:15:01.147Z"
+        "fetchedAt": "2026-12-09T18:46:10.877Z"
       }
     },
     "kennesaw-state-mbb-5180677": {
@@ -62347,7 +62347,7 @@
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-09T14:15:01.147Z"
+        "fetchedAt": "2026-12-09T18:46:10.877Z"
       }
     },
     "kennesaw-state-mbb-5312340": {
@@ -62370,7 +62370,7 @@
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-09T14:15:01.147Z"
+        "fetchedAt": "2026-12-09T18:46:10.877Z"
       }
     },
     "kennesaw-state-mbb-5242128": {
@@ -62393,7 +62393,7 @@
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-09T14:15:01.147Z"
+        "fetchedAt": "2026-12-09T18:46:10.877Z"
       }
     },
     "kennesaw-state-mbb-4848623": {
@@ -62416,7 +62416,7 @@
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-09T14:15:01.147Z"
+        "fetchedAt": "2026-12-09T18:46:10.877Z"
       }
     },
     "kennesaw-state-mbb-5312345": {
@@ -62439,7 +62439,7 @@
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-09T14:15:01.147Z"
+        "fetchedAt": "2026-12-09T18:46:10.877Z"
       }
     },
     "kennesaw-state-mbb-5312350": {
@@ -62462,7 +62462,7 @@
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-09T14:15:01.147Z"
+        "fetchedAt": "2026-12-09T18:46:10.877Z"
       }
     },
     "kennesaw-state-mbb-5312348": {
@@ -62485,7 +62485,7 @@
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-09T14:15:01.147Z"
+        "fetchedAt": "2026-12-09T18:46:10.877Z"
       }
     },
     "kennesaw-state-mbb-5460605": {
@@ -62508,7 +62508,7 @@
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-09T14:15:01.147Z"
+        "fetchedAt": "2026-12-09T18:46:10.877Z"
       }
     },
     "kennesaw-state-mbb-5313669": {
@@ -62531,7 +62531,7 @@
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-09T14:15:01.147Z"
+        "fetchedAt": "2026-12-09T18:46:10.877Z"
       }
     },
     "kennesaw-state-mbb-5460606": {
@@ -62554,7 +62554,7 @@
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-09T14:15:01.147Z"
+        "fetchedAt": "2026-12-09T18:46:10.877Z"
       }
     },
     "kennesaw-state-mbb-5312349": {
@@ -62577,7 +62577,7 @@
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-09T14:15:01.147Z"
+        "fetchedAt": "2026-12-09T18:46:10.877Z"
       }
     },
     "florida-international-mbb-5222132": {
@@ -62600,7 +62600,7 @@
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-09T14:15:01.147Z"
+        "fetchedAt": "2026-12-09T18:46:10.877Z"
       }
     },
     "florida-international-mbb-5460626": {
@@ -62623,7 +62623,7 @@
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-09T14:15:01.147Z"
+        "fetchedAt": "2026-12-09T18:46:10.877Z"
       }
     },
     "florida-international-mbb-5312050": {
@@ -62646,7 +62646,7 @@
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-09T14:15:01.147Z"
+        "fetchedAt": "2026-12-09T18:46:10.877Z"
       }
     },
     "florida-international-mbb-5243088": {
@@ -62669,7 +62669,7 @@
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-09T14:15:01.147Z"
+        "fetchedAt": "2026-12-09T18:46:10.877Z"
       }
     },
     "florida-international-mbb-5317319": {
@@ -62692,7 +62692,7 @@
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-09T14:15:01.147Z"
+        "fetchedAt": "2026-12-09T18:46:10.877Z"
       }
     },
     "florida-international-mbb-5312337": {
@@ -62715,7 +62715,7 @@
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-09T14:15:01.147Z"
+        "fetchedAt": "2026-12-09T18:46:10.877Z"
       }
     },
     "florida-international-mbb-5460625": {
@@ -62738,7 +62738,7 @@
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-09T14:15:01.147Z"
+        "fetchedAt": "2026-12-09T18:46:10.877Z"
       }
     },
     "florida-international-mbb-5237344": {
@@ -62761,7 +62761,7 @@
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-09T14:15:01.147Z"
+        "fetchedAt": "2026-12-09T18:46:10.877Z"
       }
     },
     "florida-international-mbb-5460622": {
@@ -62784,7 +62784,7 @@
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-09T14:15:01.147Z"
+        "fetchedAt": "2026-12-09T18:46:10.877Z"
       }
     },
     "florida-international-mbb-5460624": {
@@ -62807,7 +62807,7 @@
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-09T14:15:01.147Z"
+        "fetchedAt": "2026-12-09T18:46:10.877Z"
       }
     },
     "florida-international-mbb-5313511": {
@@ -62830,7 +62830,7 @@
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-09T14:15:01.147Z"
+        "fetchedAt": "2026-12-09T18:46:10.877Z"
       }
     },
     "florida-international-mbb-4873210": {
@@ -62853,7 +62853,7 @@
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-09T14:15:01.147Z"
+        "fetchedAt": "2026-12-09T18:46:10.877Z"
       }
     },
     "florida-international-mbb-5460623": {
@@ -62876,7 +62876,7 @@
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-09T14:15:01.147Z"
+        "fetchedAt": "2026-12-09T18:46:10.877Z"
       }
     },
     "florida-international-mbb-5313292": {
@@ -62899,7 +62899,7 @@
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-09T14:15:01.147Z"
+        "fetchedAt": "2026-12-09T18:46:10.877Z"
       }
     },
     "florida-international-mbb-5101667": {
@@ -62922,7 +62922,7 @@
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-09T14:15:01.147Z"
+        "fetchedAt": "2026-12-09T18:46:10.877Z"
       }
     },
     "middle-tennessee-mbb-5460082": {
@@ -62945,7 +62945,7 @@
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-09T14:15:01.147Z"
+        "fetchedAt": "2026-12-09T18:46:10.877Z"
       }
     },
     "middle-tennessee-mbb-5329578": {
@@ -62968,7 +62968,7 @@
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-09T14:15:01.147Z"
+        "fetchedAt": "2026-12-09T18:46:10.877Z"
       }
     },
     "middle-tennessee-mbb-5149117": {
@@ -62991,7 +62991,7 @@
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-09T14:15:01.147Z"
+        "fetchedAt": "2026-12-09T18:46:10.877Z"
       }
     },
     "middle-tennessee-mbb-5231350": {
@@ -63014,7 +63014,7 @@
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-09T14:15:01.147Z"
+        "fetchedAt": "2026-12-09T18:46:10.877Z"
       }
     },
     "middle-tennessee-mbb-5460084": {
@@ -63037,7 +63037,7 @@
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-09T14:15:01.147Z"
+        "fetchedAt": "2026-12-09T18:46:10.877Z"
       }
     },
     "middle-tennessee-mbb-5239798": {
@@ -63060,7 +63060,7 @@
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-09T14:15:01.147Z"
+        "fetchedAt": "2026-12-09T18:46:10.877Z"
       }
     },
     "middle-tennessee-mbb-4848642": {
@@ -63083,7 +63083,7 @@
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-09T14:15:01.147Z"
+        "fetchedAt": "2026-12-09T18:46:10.877Z"
       }
     },
     "middle-tennessee-mbb-5313681": {
@@ -63106,7 +63106,7 @@
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-09T14:15:01.147Z"
+        "fetchedAt": "2026-12-09T18:46:10.877Z"
       }
     },
     "middle-tennessee-mbb-5313679": {
@@ -63129,7 +63129,7 @@
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-09T14:15:01.147Z"
+        "fetchedAt": "2026-12-09T18:46:10.877Z"
       }
     },
     "middle-tennessee-mbb-5175352": {
@@ -63152,7 +63152,7 @@
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-09T14:15:01.147Z"
+        "fetchedAt": "2026-12-09T18:46:10.877Z"
       }
     },
     "middle-tennessee-mbb-5093264": {
@@ -63175,7 +63175,7 @@
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-09T14:15:01.147Z"
+        "fetchedAt": "2026-12-09T18:46:10.877Z"
       }
     },
     "middle-tennessee-mbb-5176379": {
@@ -63198,7 +63198,7 @@
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-09T14:15:01.147Z"
+        "fetchedAt": "2026-12-09T18:46:10.877Z"
       }
     },
     "middle-tennessee-mbb-5460083": {
@@ -63221,7 +63221,7 @@
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-09T14:15:01.147Z"
+        "fetchedAt": "2026-12-09T18:46:10.877Z"
       }
     },
     "middle-tennessee-mbb-5176188": {
@@ -63244,7 +63244,7 @@
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-09T14:15:01.147Z"
+        "fetchedAt": "2026-12-09T18:46:10.877Z"
       }
     },
     "delaware-mbb-5314182": {
@@ -63267,7 +63267,7 @@
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-09T14:15:01.147Z"
+        "fetchedAt": "2026-12-09T18:46:10.877Z"
       }
     },
     "delaware-mbb-5181545": {
@@ -63290,7 +63290,7 @@
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-09T14:15:01.147Z"
+        "fetchedAt": "2026-12-09T18:46:10.877Z"
       }
     },
     "delaware-mbb-5177732": {
@@ -63313,7 +63313,7 @@
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-09T14:15:01.147Z"
+        "fetchedAt": "2026-12-09T18:46:10.877Z"
       }
     },
     "delaware-mbb-5105846": {
@@ -63336,7 +63336,7 @@
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-09T14:15:01.147Z"
+        "fetchedAt": "2026-12-09T18:46:10.877Z"
       }
     },
     "delaware-mbb-5105895": {
@@ -63359,7 +63359,7 @@
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-09T14:15:01.147Z"
+        "fetchedAt": "2026-12-09T18:46:10.877Z"
       }
     },
     "delaware-mbb-5460628": {
@@ -63382,7 +63382,7 @@
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-09T14:15:01.147Z"
+        "fetchedAt": "2026-12-09T18:46:10.877Z"
       }
     },
     "delaware-mbb-5312331": {
@@ -63405,7 +63405,7 @@
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-09T14:15:01.147Z"
+        "fetchedAt": "2026-12-09T18:46:10.877Z"
       }
     },
     "delaware-mbb-4848622": {
@@ -63428,7 +63428,7 @@
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-09T14:15:01.147Z"
+        "fetchedAt": "2026-12-09T18:46:10.877Z"
       }
     },
     "delaware-mbb-5312333": {
@@ -63451,7 +63451,7 @@
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-09T14:15:01.147Z"
+        "fetchedAt": "2026-12-09T18:46:10.877Z"
       }
     },
     "delaware-mbb-5239620": {
@@ -63474,7 +63474,7 @@
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-09T14:15:01.147Z"
+        "fetchedAt": "2026-12-09T18:46:10.877Z"
       }
     },
     "delaware-mbb-4895787": {
@@ -63497,7 +63497,7 @@
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-09T14:15:01.147Z"
+        "fetchedAt": "2026-12-09T18:46:10.877Z"
       }
     },
     "delaware-mbb-5238155": {
@@ -63520,7 +63520,7 @@
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-09T14:15:01.147Z"
+        "fetchedAt": "2026-12-09T18:46:10.877Z"
       }
     },
     "delaware-mbb-5061599": {
@@ -63543,7 +63543,7 @@
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-09T14:15:01.147Z"
+        "fetchedAt": "2026-12-09T18:46:10.877Z"
       }
     },
     "delaware-mbb-5312332": {
@@ -63566,7 +63566,7 @@
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-09T14:15:01.147Z"
+        "fetchedAt": "2026-12-09T18:46:10.877Z"
       }
     },
     "delaware-mbb-5460627": {
@@ -63589,7 +63589,7 @@
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-09T14:15:01.147Z"
+        "fetchedAt": "2026-12-09T18:46:10.877Z"
       }
     },
     "liberty-mbb-5240746": {
@@ -63612,7 +63612,7 @@
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-09T14:15:01.147Z"
+        "fetchedAt": "2026-12-09T18:46:10.877Z"
       }
     },
     "liberty-mbb-5240745": {
@@ -63635,7 +63635,7 @@
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-09T14:15:01.147Z"
+        "fetchedAt": "2026-12-09T18:46:10.877Z"
       }
     },
     "liberty-mbb-5254332": {
@@ -63658,7 +63658,7 @@
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-09T14:15:01.147Z"
+        "fetchedAt": "2026-12-09T18:46:10.877Z"
       }
     },
     "liberty-mbb-5460094": {
@@ -63681,7 +63681,7 @@
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-09T14:15:01.147Z"
+        "fetchedAt": "2026-12-09T18:46:10.877Z"
       }
     },
     "liberty-mbb-5460097": {
@@ -63704,7 +63704,7 @@
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-09T14:15:01.147Z"
+        "fetchedAt": "2026-12-09T18:46:10.877Z"
       }
     },
     "liberty-mbb-5254331": {
@@ -63727,7 +63727,7 @@
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-09T14:15:01.147Z"
+        "fetchedAt": "2026-12-09T18:46:10.877Z"
       }
     },
     "liberty-mbb-5460096": {
@@ -63750,7 +63750,7 @@
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-09T14:15:01.147Z"
+        "fetchedAt": "2026-12-09T18:46:10.877Z"
       }
     },
     "liberty-mbb-5254335": {
@@ -63773,7 +63773,7 @@
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-09T14:15:01.147Z"
+        "fetchedAt": "2026-12-09T18:46:10.877Z"
       }
     },
     "liberty-mbb-5460093": {
@@ -63796,7 +63796,7 @@
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-09T14:15:01.147Z"
+        "fetchedAt": "2026-12-09T18:46:10.877Z"
       }
     },
     "liberty-mbb-5238192": {
@@ -63819,7 +63819,7 @@
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-09T14:15:01.147Z"
+        "fetchedAt": "2026-12-09T18:46:10.877Z"
       }
     },
     "liberty-mbb-5313665": {
@@ -63842,7 +63842,7 @@
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-09T14:15:01.147Z"
+        "fetchedAt": "2026-12-09T18:46:10.877Z"
       }
     },
     "liberty-mbb-5460095": {
@@ -63865,7 +63865,7 @@
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-09T14:15:01.147Z"
+        "fetchedAt": "2026-12-09T18:46:10.877Z"
       }
     },
     "liberty-mbb-5308470": {
@@ -63888,7 +63888,7 @@
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-09T14:15:01.147Z"
+        "fetchedAt": "2026-12-09T18:46:10.877Z"
       }
     },
     "liberty-mbb-5460098": {
@@ -63911,7 +63911,7 @@
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-09T14:15:01.147Z"
+        "fetchedAt": "2026-12-09T18:46:10.877Z"
       }
     },
     "liberty-mbb-5313663": {
@@ -63934,7 +63934,7 @@
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-09T14:15:01.147Z"
+        "fetchedAt": "2026-12-09T18:46:10.877Z"
       }
     },
     "missouri-state-mbb-5311837": {
@@ -63957,7 +63957,7 @@
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-09T14:15:01.147Z"
+        "fetchedAt": "2026-12-09T18:46:10.877Z"
       }
     },
     "missouri-state-mbb-5460067": {
@@ -63980,7 +63980,7 @@
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-09T14:15:01.147Z"
+        "fetchedAt": "2026-12-09T18:46:10.877Z"
       }
     },
     "missouri-state-mbb-5313697": {
@@ -64003,7 +64003,7 @@
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-09T14:15:01.147Z"
+        "fetchedAt": "2026-12-09T18:46:10.877Z"
       }
     },
     "missouri-state-mbb-5313695": {
@@ -64026,7 +64026,7 @@
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-09T14:15:01.147Z"
+        "fetchedAt": "2026-12-09T18:46:10.877Z"
       }
     },
     "missouri-state-mbb-5176083": {
@@ -64049,7 +64049,7 @@
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-09T14:15:01.147Z"
+        "fetchedAt": "2026-12-09T18:46:10.877Z"
       }
     },
     "missouri-state-mbb-5460060": {
@@ -64072,7 +64072,7 @@
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-09T14:15:01.147Z"
+        "fetchedAt": "2026-12-09T18:46:10.877Z"
       }
     },
     "missouri-state-mbb-5254163": {
@@ -64095,7 +64095,7 @@
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-09T14:15:01.147Z"
+        "fetchedAt": "2026-12-09T18:46:10.877Z"
       }
     },
     "missouri-state-mbb-5460062": {
@@ -64118,7 +64118,7 @@
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-09T14:15:01.147Z"
+        "fetchedAt": "2026-12-09T18:46:10.877Z"
       }
     },
     "missouri-state-mbb-5460065": {
@@ -64141,7 +64141,7 @@
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-09T14:15:01.147Z"
+        "fetchedAt": "2026-12-09T18:46:10.877Z"
       }
     },
     "missouri-state-mbb-5460063": {
@@ -64164,7 +64164,7 @@
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-09T14:15:01.147Z"
+        "fetchedAt": "2026-12-09T18:46:10.877Z"
       }
     },
     "missouri-state-mbb-5460064": {
@@ -64187,7 +64187,7 @@
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-09T14:15:01.147Z"
+        "fetchedAt": "2026-12-09T18:46:10.877Z"
       }
     },
     "missouri-state-mbb-5460061": {
@@ -64210,7 +64210,7 @@
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-09T14:15:01.147Z"
+        "fetchedAt": "2026-12-09T18:46:10.877Z"
       }
     },
     "missouri-state-mbb-5189273": {
@@ -64233,7 +64233,7 @@
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-09T14:15:01.147Z"
+        "fetchedAt": "2026-12-09T18:46:10.877Z"
       }
     },
     "missouri-state-mbb-5313693": {
@@ -64256,7 +64256,7 @@
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-09T14:15:01.147Z"
+        "fetchedAt": "2026-12-09T18:46:10.877Z"
       }
     },
     "missouri-state-mbb-5460066": {
@@ -64279,7 +64279,7 @@
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-09T14:15:01.147Z"
+        "fetchedAt": "2026-12-09T18:46:10.877Z"
       }
     },
     "jacksonville-state-mbb-5460610": {
@@ -64302,7 +64302,7 @@
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-09T14:15:01.147Z"
+        "fetchedAt": "2026-12-09T18:46:10.877Z"
       }
     },
     "jacksonville-state-mbb-5313917": {
@@ -64325,7 +64325,7 @@
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-09T14:15:01.147Z"
+        "fetchedAt": "2026-12-09T18:46:10.877Z"
       }
     },
     "jacksonville-state-mbb-4869766": {
@@ -64348,7 +64348,7 @@
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-09T14:15:01.147Z"
+        "fetchedAt": "2026-12-09T18:46:10.877Z"
       }
     },
     "jacksonville-state-mbb-5241533": {
@@ -64371,7 +64371,7 @@
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-09T14:15:01.147Z"
+        "fetchedAt": "2026-12-09T18:46:10.877Z"
       }
     },
     "jacksonville-state-mbb-5174936": {
@@ -64394,7 +64394,7 @@
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-09T14:15:01.147Z"
+        "fetchedAt": "2026-12-09T18:46:10.877Z"
       }
     },
     "jacksonville-state-mbb-5460611": {
@@ -64417,7 +64417,7 @@
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-09T14:15:01.147Z"
+        "fetchedAt": "2026-12-09T18:46:10.877Z"
       }
     },
     "jacksonville-state-mbb-5460609": {
@@ -64440,7 +64440,7 @@
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-09T14:15:01.147Z"
+        "fetchedAt": "2026-12-09T18:46:10.877Z"
       }
     },
     "jacksonville-state-mbb-5177705": {
@@ -64463,7 +64463,7 @@
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-09T14:15:01.147Z"
+        "fetchedAt": "2026-12-09T18:46:10.877Z"
       }
     },
     "jacksonville-state-mbb-5240271": {
@@ -64486,7 +64486,7 @@
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-09T14:15:01.147Z"
+        "fetchedAt": "2026-12-09T18:46:10.877Z"
       }
     },
     "jacksonville-state-mbb-5460612": {
@@ -64509,7 +64509,7 @@
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-09T14:15:01.147Z"
+        "fetchedAt": "2026-12-09T18:46:10.877Z"
       }
     },
     "jacksonville-state-mbb-4683768": {
@@ -64532,7 +64532,7 @@
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-09T14:15:01.147Z"
+        "fetchedAt": "2026-12-09T18:46:10.877Z"
       }
     },
     "jacksonville-state-mbb-5144131": {
@@ -64555,7 +64555,7 @@
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-09T14:15:01.147Z"
+        "fetchedAt": "2026-12-09T18:46:10.877Z"
       }
     },
     "jacksonville-state-mbb-5176082": {
@@ -64578,7 +64578,7 @@
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-09T14:15:01.147Z"
+        "fetchedAt": "2026-12-09T18:46:10.877Z"
       }
     },
     "jacksonville-state-mbb-5312341": {
@@ -64601,7 +64601,7 @@
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-09T14:15:01.147Z"
+        "fetchedAt": "2026-12-09T18:46:10.877Z"
       }
     },
     "jacksonville-state-mbb-5105487": {
@@ -64624,7 +64624,7 @@
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-09T14:15:01.147Z"
+        "fetchedAt": "2026-12-09T18:46:10.877Z"
       }
     },
     "sam-houston-mbb-5060702": {
@@ -64647,7 +64647,7 @@
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-09T14:15:01.147Z"
+        "fetchedAt": "2026-12-09T18:46:10.877Z"
       }
     },
     "sam-houston-mbb-5241724": {
@@ -64670,7 +64670,7 @@
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-09T14:15:01.147Z"
+        "fetchedAt": "2026-12-09T18:46:10.877Z"
       }
     },
     "sam-houston-mbb-5314534": {
@@ -64693,7 +64693,7 @@
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-09T14:15:01.147Z"
+        "fetchedAt": "2026-12-09T18:46:10.877Z"
       }
     },
     "sam-houston-mbb-5239655": {
@@ -64716,7 +64716,7 @@
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-09T14:15:01.147Z"
+        "fetchedAt": "2026-12-09T18:46:10.877Z"
       }
     },
     "sam-houston-mbb-5460696": {
@@ -64739,7 +64739,7 @@
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-09T14:15:01.147Z"
+        "fetchedAt": "2026-12-09T18:46:10.877Z"
       }
     },
     "sam-houston-mbb-5308433": {
@@ -64762,7 +64762,7 @@
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-09T14:15:01.147Z"
+        "fetchedAt": "2026-12-09T18:46:10.877Z"
       }
     },
     "sam-houston-mbb-5460697": {
@@ -64785,7 +64785,7 @@
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-09T14:15:01.147Z"
+        "fetchedAt": "2026-12-09T18:46:10.877Z"
       }
     },
     "sam-houston-mbb-5460695": {
@@ -64808,7 +64808,7 @@
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-09T14:15:01.147Z"
+        "fetchedAt": "2026-12-09T18:46:10.877Z"
       }
     },
     "sam-houston-mbb-5314533": {
@@ -64831,7 +64831,7 @@
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-09T14:15:01.147Z"
+        "fetchedAt": "2026-12-09T18:46:10.877Z"
       }
     },
     "sam-houston-mbb-5248173": {
@@ -64854,7 +64854,7 @@
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-09T14:15:01.147Z"
+        "fetchedAt": "2026-12-09T18:46:10.877Z"
       }
     },
     "sam-houston-mbb-5460694": {
@@ -64877,7 +64877,7 @@
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-09T14:15:01.147Z"
+        "fetchedAt": "2026-12-09T18:46:10.877Z"
       }
     },
     "sam-houston-mbb-4873102": {
@@ -64900,7 +64900,7 @@
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-09T14:15:01.147Z"
+        "fetchedAt": "2026-12-09T18:46:10.877Z"
       }
     },
     "sam-houston-mbb-5309820": {
@@ -64923,7 +64923,7 @@
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-09T14:15:01.147Z"
+        "fetchedAt": "2026-12-09T18:46:10.877Z"
       }
     },
     "sam-houston-mbb-5242610": {
@@ -64946,7 +64946,7 @@
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-09T14:15:01.147Z"
+        "fetchedAt": "2026-12-09T18:46:10.877Z"
       }
     },
     "sam-houston-mbb-5313861": {
@@ -64969,7 +64969,7 @@
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-09T14:15:01.147Z"
+        "fetchedAt": "2026-12-09T18:46:10.877Z"
       }
     },
     "new-mexico-state-mbb-5460052": {
@@ -64992,7 +64992,7 @@
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-09T14:15:01.147Z"
+        "fetchedAt": "2026-12-09T18:46:10.877Z"
       }
     },
     "new-mexico-state-mbb-5460051": {
@@ -65015,7 +65015,7 @@
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-09T14:15:01.147Z"
+        "fetchedAt": "2026-12-09T18:46:10.877Z"
       }
     },
     "new-mexico-state-mbb-5105656": {
@@ -65038,7 +65038,7 @@
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-09T14:15:01.147Z"
+        "fetchedAt": "2026-12-09T18:46:10.877Z"
       }
     },
     "new-mexico-state-mbb-5313667": {
@@ -65061,7 +65061,7 @@
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-09T14:15:01.147Z"
+        "fetchedAt": "2026-12-09T18:46:10.877Z"
       }
     },
     "new-mexico-state-mbb-5310562": {
@@ -65084,7 +65084,7 @@
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-09T14:15:01.147Z"
+        "fetchedAt": "2026-12-09T18:46:10.877Z"
       }
     },
     "new-mexico-state-mbb-5313277": {
@@ -65107,7 +65107,7 @@
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-09T14:15:01.147Z"
+        "fetchedAt": "2026-12-09T18:46:10.877Z"
       }
     },
     "new-mexico-state-mbb-5312977": {
@@ -65130,7 +65130,7 @@
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-09T14:15:01.147Z"
+        "fetchedAt": "2026-12-09T18:46:10.877Z"
       }
     },
     "new-mexico-state-mbb-5242603": {
@@ -65153,7 +65153,7 @@
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-09T14:15:01.147Z"
+        "fetchedAt": "2026-12-09T18:46:10.877Z"
       }
     },
     "new-mexico-state-mbb-5108891": {
@@ -65176,7 +65176,7 @@
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-09T14:15:01.147Z"
+        "fetchedAt": "2026-12-09T18:46:10.877Z"
       }
     },
     "new-mexico-state-mbb-5242601": {
@@ -65199,7 +65199,7 @@
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-09T14:15:01.147Z"
+        "fetchedAt": "2026-12-09T18:46:10.877Z"
       }
     },
     "new-mexico-state-mbb-4565207": {
@@ -65222,7 +65222,7 @@
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-09T14:15:01.147Z"
+        "fetchedAt": "2026-12-09T18:46:10.877Z"
       }
     },
     "new-mexico-state-mbb-5314526": {
@@ -65245,7 +65245,7 @@
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-09T14:15:01.147Z"
+        "fetchedAt": "2026-12-09T18:46:10.877Z"
       }
     },
     "new-mexico-state-mbb-5143603": {
@@ -65268,7 +65268,7 @@
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-09T14:15:01.147Z"
+        "fetchedAt": "2026-12-09T18:46:10.877Z"
       }
     },
     "new-mexico-state-mbb-5241251": {
@@ -65291,7 +65291,7 @@
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-09T14:15:01.147Z"
+        "fetchedAt": "2026-12-09T18:46:10.877Z"
       }
     },
     "new-mexico-state-mbb-5222141": {
@@ -65314,7 +65314,7 @@
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-09T14:15:01.147Z"
+        "fetchedAt": "2026-12-09T18:46:10.877Z"
       }
     }
   }
