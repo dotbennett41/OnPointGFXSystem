@@ -37,9 +37,9 @@ Every optional field has a defined fallback, written in `manifest.json` and test
 | score (not played)                                                  | the status chip alone                                     |
 | lower-third title                                                   | nothing, no empty bar                                     |
 | standings: conference record, games back or points                  | the column is not drawn                                   |
-| standings: more than 8 rows                                         | two columns                                               |
+| standings: more than 6 rows                                         | two panes, rows tighten from 7 a pane                     |
 | around the conference: game not played                              | the status (date and time, or POSTPONED), no score        |
-| around the conference: more than 4 games                            | two columns                                               |
+| around the conference: more than 4 games                            | two rows of shorter cards                                 |
 | schedule: start time not set                                        | TBA                                                       |
 | schedule: no game has a TV channel                                  | the TV column is not drawn                                |
 | schedule: opponent record                                           | nothing                                                   |
@@ -53,6 +53,14 @@ Every optional field has a defined fallback, written in `manifest.json` and test
 | head to head: different positions                                   | only the stats both players have                          |
 | head to head: no shared stats, no stats, or a season against a game | not built: the control app says why, it never goes to air |
 | head to head: a tie, or a made-attempted stat                       | neither side is highlighted                               |
+
+## Layout and motion
+
+All twelve share the Reading Pane layout, built from the pieces in `src/shared`: a title block with a
+rule (`xp-head`), tall panes in a team color with the school logo as a faint watermark (`xp-pane`,
+`xp-wm`) and a bar across a winner's pane. A template marks its moving parts with `data-p` tags and
+contains no durations or keyframes: the theme picks the motion by name (see packages/stage/README.md).
+The small show tag in a title block is the theme's `--show-tag`, so no show name lives in a template.
 
 ## Rules
 
@@ -78,7 +86,8 @@ npx vite --config packages/templates/vite.config.ts
 ```
 
 Then open `/packages/templates/preview/index.html?template=final-score&case=headline`. Other
-parameters: `mode=green|key|transparent`, `guide=1` for the title-safe outline.
+parameters: `mode=green|key|transparent`, `guide=1` for the title-safe outline, `theme=extra-point`
+for the other look and `motion=tech-wipe` (or clean, broadcast, punchy) to play that package.
 
 ## Tests
 

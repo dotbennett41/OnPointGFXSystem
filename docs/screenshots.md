@@ -2,7 +2,8 @@
 
 Every template has a list of edge cases in `packages/templates/src/cases.ts`: the longest school
 names, a missing logo, three-digit scores, a headline that needs two lines, a game that was not
-played, and so on. Each case is drawn in a real browser at 1920×1080 and checked.
+played, and so on. Each case is drawn in a real browser at 1920×1080 and checked, once in each theme. Studio Gray's
+pictures keep their plain names, and The Extra Point's end in `@extra-point`.
 
 ## What is checked on every run
 
@@ -19,6 +20,8 @@ npx playwright install chromium   # once
 npx playwright test
 ```
 
+The motion tests (`motion.spec.ts`) also take stills part way through each package's moves, for
+every template, and the site tests catch the real output page mid-take and mid-lower-third.
 The pictures land in `test-results/shots/`. Look at them. A check that passes can still look wrong.
 
 ## Approved images

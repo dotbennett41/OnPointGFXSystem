@@ -96,7 +96,14 @@ with its mockup.
 Every template looks finished in the new theme, switching takes one setting, and apart from the one-time
 restructure above, no template code changes to support a theme.
 
-## Open questions
+## Decisions (2026-12-09)
+
+The three departures above were approved. Also decided: Tech wipe is the Extra Point theme's package (the
+other three stay selectable); no score-update animation, since there is no live coverage and scores do
+not change on air; Push left matches Push up (fixed title block); the show's logo and brand colors come
+later, so placeholders stand in.
+
+## Open questions (as they stood when the plan was written)
 
 - The show's real logo and brand colors have not been supplied. The corner bug and the "The Extra Point"
   tag use the placeholder mark and plain text until they are. Phase 5 can finish without them, but it

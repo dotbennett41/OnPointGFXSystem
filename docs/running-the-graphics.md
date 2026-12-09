@@ -44,9 +44,13 @@ outline and a checkerboard are for looking at the output in an ordinary browser:
 | `bridge`     | `auto` for the bridge that served the page, or `ws://host:8787` |
 | `token`      | The bridge token, if one is set                                 |
 | `channel`    | Name for same-browser mode (default `extra-point`)              |
-| `theme`      | Theme folder, default `studio-gray`                             |
+| `theme`      | Theme folder: `studio-gray` (default) or `extra-point`          |
 | `bg=checker` | A checkerboard behind a transparent output, for looking at it   |
 | `guide=1`    | The title-safe outline, for looking at it                       |
+
+**Switching the look is one setting: `theme`.** Put `theme=extra-point` on the output address in OBS. To
+see the same look in the control app's pictures, open the control page with `?theme=extra-point` too:
+its previews and the output addresses it shows then carry the setting.
 
 With no `bridge`, the control and output pages talk over BroadcastChannel, which only works
 between two windows of the **same browser**. OBS's browser source is a different program, so OBS

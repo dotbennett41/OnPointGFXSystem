@@ -218,6 +218,57 @@ async function runningPc(browser: Parameters<Contexts['openControl']>[0]) {
   return { ctl, lowerAt: rows.findIndex((t) => t.includes('Sam Rivera')) + 1 };
 }
 
+test('the Extra Point theme on the real output page: motion runs, and Panic cuts it mid-move', async ({
+  browser,
+}) => {
+  const out = await pages.openOutput(browser, origin, 'bridge=auto&theme=extra-point');
+  const { ctl, lowerAt } = await runningPc(browser);
+  const key = (k: string) => ctl.page.keyboard.press(k);
+  const drawn = out.page.locator('[class*="xp-t-"]');
+
+  // The full-screen graphic plays its Tech wipe entrance: it is in motion mode, and a still caught
+  // part way through shows panes that have not all arrived.
+  await key('2');
+  await key('Enter');
+  await key('Enter');
+  const graphic = out.page.locator('.xp-t-final-score');
+  await expect(graphic).toBeVisible();
+  await expect(graphic).toHaveClass(/xp-motion/);
+  await out.page.waitForTimeout(350);
+  await out.page.screenshot({ path: 'test-results/shots/site-extra-point-mid-take.png' });
+  // Every move ends: nothing is left running (the stage keeps its classes, so wait on the animations).
+  await out.page.waitForFunction(
+    () =>
+      document
+        .querySelector('.xp-t-final-score')!
+        .getAnimations({ subtree: true })
+        .every((a) => a.playState === 'finished'),
+    undefined,
+    { timeout: 8000 },
+  );
+  await out.page.screenshot({ path: 'test-results/shots/site-extra-point-final-score.png' });
+
+  // The lower third rolls in over it and is cut with the rest.
+  for (const digit of String(lowerAt)) await key(digit);
+  await key('Enter');
+  await key('Enter');
+  await expect(out.page.locator('.xp-t-lower-name')).toBeVisible();
+  await out.page.waitForTimeout(300);
+  await out.page.screenshot({ path: 'test-results/shots/site-extra-point-lower-mid.png' });
+  await key('Shift+Escape');
+  await expect(ctl.page.getByTestId('message')).toHaveText('Panic: everything cut');
+  await expect(drawn).toHaveCount(0);
+
+  // Panic in the middle of the entrance: nothing appears late.
+  await key('2');
+  await key('Enter');
+  await key('Enter');
+  await key('Shift+Escape');
+  await out.page.waitForTimeout(1500);
+  await expect(drawn).toHaveCount(0);
+  expect(ctl.errors).toEqual([]);
+});
+
 test('panic clear works from every state', async ({ browser }) => {
   const out = await pages.openOutput(browser, origin);
   const { ctl, lowerAt } = await runningPc(browser);

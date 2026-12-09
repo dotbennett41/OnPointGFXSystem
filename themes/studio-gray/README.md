@@ -6,11 +6,11 @@ with the same files, and no template changes.
 
 ## Files
 
-| File         | Does                                                                                           |
-| ------------ | ---------------------------------------------------------------------------------------------- |
-| `theme.css`  | Every token (colors, fonts, shape, motion) and the `@font-face` rules                          |
-| `theme.json` | Layout the CSS cannot hold: title-safe margin, where the bug and lower third sit               |
-| `fonts/`     | Barlow and Barlow Condensed (SIL Open Font License, see `fonts/OFL.txt`), served from the repo |
+| File         | Does                                                                                                 |
+| ------------ | ---------------------------------------------------------------------------------------------------- |
+| `theme.css`  | Every token (colors, fonts, shape, motion) and the `@font-face` rules                                |
+| `theme.json` | Layout the CSS cannot hold: title-safe margin, where the bug and lower third sit, the motion package |
+| `fonts/`     | Barlow and Barlow Condensed (SIL Open Font License, see `fonts/OFL.txt`), served from the repo       |
 
 ## Tokens a template may use
 
@@ -19,7 +19,9 @@ with the same files, and no template changes.
 - **Emphasis:** `--accent`, `--highlight`, `--danger`.
 - **Type:** `--font-display`, `--font-body`, `--font-numeral`, `--weight-display`, `--weight-body`, `--tracking-display`, `--tracking-label`.
 - **Shape:** `--radius`, `--radius-small`, `--border-width`, `--rule-width`.
-- **Motion:** `--enter-ms`, `--exit-ms`, `--update-ms`, `--stagger-ms`, `--ease`, `--enter-offset`.
+- **Watermark:** `--wm-opacity` (how strongly a school logo shows behind a pane's text; Studio Gray leaves the default 0.2).
+- **The show:** `--show-tag` (a quoted string for the small tag in title blocks; none here, so none is drawn) and `--show-color` (the corner bug's label strip; falls back to the panel).
+- **Motion:** the `motion` package in `theme.json` picks the moves (Studio Gray uses Clean). Timing is `--dur`, `--stagger`, `--gap` and `--ease`; Studio Gray leaves them at the stage's defaults. `--enter-ms`, `--exit-ms`, `--update-ms`, `--stagger-ms` and `--enter-offset` drive the plain fade used by a theme with no package.
 
 Team colors are not here. They come from data and arrive as `--home-color`, `--home-on-color`,
 `--away-color` and `--away-on-color`.
