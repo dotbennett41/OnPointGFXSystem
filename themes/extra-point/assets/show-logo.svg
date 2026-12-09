@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-label="The Extra Point (placeholder logo)">
+  <!-- Placeholder show logo: goalposts and a ball. Replaced when the show's real logo is supplied. -->
+  <path d="M30 14v44a30 30 0 0 0 60 0V14" fill="none" stroke="#1f2328" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M60 88v22" stroke="#1f2328" stroke-width="9" stroke-linecap="round"/>
+  <ellipse cx="60" cy="40" rx="15" ry="10" transform="rotate(-35 60 40)" fill="#9fb3c8" stroke="#1f2328" stroke-width="4"/>
+</svg>

@@ -632,6 +632,34 @@ test('the output page is transparent for OBS, and green or key when asked', asyn
   await expect(odd.page.locator('body')).toHaveAttribute('data-mode', 'transparent');
 });
 
+test('one setting switches the look: ?theme= loads that theme and its motion', async ({
+  browser,
+}) => {
+  const read = (page: Page) =>
+    page.evaluate(() => ({
+      theme: document.querySelector<HTMLLinkElement>('link[data-theme]')?.dataset['theme'],
+      tag: getComputedStyle(document.documentElement).getPropertyValue('--show-tag').trim(),
+      radius: getComputedStyle(document.documentElement).getPropertyValue('--radius').trim(),
+    }));
+
+  const gray = await openOutput(browser, 'bridge=auto');
+  await expect(gray.page.locator('body')).toHaveAttribute('data-ready', 'bridge');
+  expect(await read(gray.page)).toEqual({ theme: 'Studio Gray', tag: '', radius: '10px' });
+
+  const xp = await openOutput(browser, 'bridge=auto&theme=extra-point');
+  await expect(xp.page.locator('body')).toHaveAttribute('data-ready', 'bridge');
+  expect(await read(xp.page)).toEqual({
+    theme: 'The Extra Point',
+    tag: "'The Extra Point'",
+    radius: '6px',
+  });
+
+  // The control page passes the same setting to its previews and to the output links it shows.
+  const ctl = await openControl(browser, 'theme=extra-point');
+  const frame = ctl.page.locator('iframe[src*="static=1"]').first();
+  await expect(frame).toHaveAttribute('src', /theme=extra-point/);
+});
+
 test('with no data the control page says so, and clear and panic still work', async ({
   browser,
 }) => {

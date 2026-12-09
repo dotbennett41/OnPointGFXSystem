@@ -47,6 +47,12 @@ export interface ShellProps extends Omit<AppProps, 'controller'> {
 const showTemplate = ShowTemplate.parse(showTemplateJson);
 
 /** "today", "1 day ago", "3 days ago": how old the data is, for the chip. */
+/** The theme folder this page was opened with (?theme=), the same setting the output page reads. */
+function themeName(): string {
+  const name = new URLSearchParams(location.search).get('theme') ?? 'studio-gray';
+  return /^[a-z0-9-]+$/.test(name) ? name : 'studio-gray';
+}
+
 export function ageText(generatedAt: number, now: number): string | null {
   if (!Number.isFinite(generatedAt)) return null;
   const days = Math.max(0, Math.floor((now - generatedAt) / 86_400_000));
@@ -77,7 +83,7 @@ export function Shell(props: ShellProps) {
       snapshot: applied.snapshot,
       timezone: data.timezone,
       assetUrl: makeAssetUrl('../data/'),
-      showLogo: '../themes/studio-gray/assets/show-logo.svg',
+      showLogo: `../themes/${themeName()}/assets/show-logo.svg`,
       sports: sportsFromConfig(),
     };
   };

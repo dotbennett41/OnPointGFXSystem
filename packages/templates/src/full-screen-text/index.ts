@@ -60,7 +60,7 @@ export const fullScreenText: Template<FullScreenTextData> = {
           fitSlot(
             attributionEl,
             [current.attribution],
-            { maxPx: 34, minPx: 22 },
+            { maxPx: 34, minPx: 22, maxLines: 2 },
             ctx.log,
             'Attribution',
           );

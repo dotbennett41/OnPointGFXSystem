@@ -43,7 +43,7 @@ export function outputUrl(
   page: string,
 ): string {
   const url = new URL('../output/', page);
-  for (const name of ['bridge', 'token', 'channel']) {
+  for (const name of ['bridge', 'token', 'channel', 'theme']) {
     const value = shared.get(name);
     if (value) url.searchParams.set(name, value);
   }

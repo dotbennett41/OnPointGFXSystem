@@ -132,7 +132,8 @@
   text-transform: uppercase;
   color: var(--text-secondary);
   overflow: hidden;
-  white-space: nowrap;
+  /* One line when it fits. A long one wraps to two before it shrinks, since the show tag shares the row. */
+  text-wrap: balance;
 }
 .xp-t-text[data-kind='quote'] .ft-attribution::before {
   content: '\2014\00a0';

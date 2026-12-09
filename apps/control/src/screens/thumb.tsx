@@ -31,6 +31,9 @@ export function outputStaticUrl(page: string): string {
   const url = new URL('../output/', page);
   url.searchParams.set('static', '1');
   url.searchParams.set('bg', 'checker');
+  // The control page's own ?theme= carries through, so one setting looks the same everywhere.
+  const theme = new URL(page).searchParams.get('theme');
+  if (theme) url.searchParams.set('theme', theme);
   return url.href;
 }
 

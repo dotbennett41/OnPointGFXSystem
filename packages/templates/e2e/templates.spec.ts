@@ -44,39 +44,45 @@ async function open(page: Page, template: string, id: string, extra = '') {
   return result;
 }
 
-for (const c of allCases) {
-  test(`${c.template} / ${c.id}`, async ({ page }, info) => {
-    const errors: string[] = [];
-    page.on('pageerror', (e) => errors.push(e.message));
-    const { logs } = await open(page, c.template, c.id);
+// Every case is drawn in both themes: the same templates, and only the theme setting differs. Studio
+// Gray keeps the original file names, so its approved images stay where they are.
+const THEMES = ['studio-gray', 'extra-point'] as const;
 
-    const facts = await layoutFacts(page);
+for (const theme of THEMES)
+  for (const c of allCases) {
+    const suffix = theme === 'studio-gray' ? '' : `@${theme}`;
+    test(`${c.template} / ${c.id}${suffix}`, async ({ page }, info) => {
+      const errors: string[] = [];
+      page.on('pageerror', (e) => errors.push(e.message));
+      const { logs } = await open(page, c.template, c.id, `&theme=${theme}`);
 
-    expect.soft(facts.overflowFit, 'text that did not fit even at its smallest').toEqual([]);
-    expect.soft(facts.clipped, 'text wider than its box').toEqual([]);
-    expect.soft(facts.outsideSafe, 'content outside the title-safe area').toEqual([]);
-    expect.soft(facts.lowContrast, 'text under 4.5 to 1 on its background').toEqual([]);
-    expect.soft(facts.greenish, 'chroma green in a graphic').toEqual([]);
-    expect(errors).toEqual([]);
+      const facts = await layoutFacts(page);
 
-    const expectedKey = `${c.template}/${c.id}` in EXPECTED_LOGS ? `${c.template}/${c.id}` : c.id;
-    const wanted = EXPECTED_LOGS[expectedKey] ?? [];
-    for (const word of wanted) expect(logs.join('\n')).toContain(word);
-    if (!(expectedKey in EXPECTED_LOGS)) {
-      // Unexpected warnings in a clean case are a sign the data or the theme is off.
-      const noise = logs.filter((l) => !l.startsWith('info'));
-      expect.soft(noise, 'log lines from a case that should be clean').toEqual([]);
-    }
+      expect.soft(facts.overflowFit, 'text that did not fit even at its smallest').toEqual([]);
+      expect.soft(facts.clipped, 'text wider than its box').toEqual([]);
+      expect.soft(facts.outsideSafe, 'content outside the title-safe area').toEqual([]);
+      expect.soft(facts.lowContrast, 'text under 4.5 to 1 on its background').toEqual([]);
+      expect.soft(facts.greenish, 'chroma green in a graphic').toEqual([]);
+      expect(errors).toEqual([]);
 
-    await page.screenshot({ path: `test-results/shots/${c.template}-${c.id}.png` });
-    if (process.env['XP_COMPARE'] === '1') {
-      await expect(page).toHaveScreenshot(`${c.template}-${c.id}.png`, {
-        maxDiffPixelRatio: 0.002,
-      });
-    }
-    info.annotations.push({ type: 'log', description: logs.join(' | ') });
-  });
-}
+      const expectedKey = `${c.template}/${c.id}` in EXPECTED_LOGS ? `${c.template}/${c.id}` : c.id;
+      const wanted = EXPECTED_LOGS[expectedKey] ?? [];
+      for (const word of wanted) expect(logs.join('\n')).toContain(word);
+      if (!(expectedKey in EXPECTED_LOGS)) {
+        // Unexpected warnings in a clean case are a sign the data or the theme is off.
+        const noise = logs.filter((l) => !l.startsWith('info'));
+        expect.soft(noise, 'log lines from a case that should be clean').toEqual([]);
+      }
+
+      await page.screenshot({ path: `test-results/shots/${c.template}-${c.id}${suffix}.png` });
+      if (process.env['XP_COMPARE'] === '1') {
+        await expect(page).toHaveScreenshot(`${c.template}-${c.id}${suffix}.png`, {
+          maxDiffPixelRatio: 0.002,
+        });
+      }
+      info.annotations.push({ type: 'log', description: logs.join(' | ') });
+    });
+  }
 
 test.describe('output modes', () => {
   test('green mode fills the stage with chroma green, key mode is white on black', async ({
