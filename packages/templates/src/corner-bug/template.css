@@ -1,60 +1,79 @@
-/* Corner bug. Every color, font and duration is a theme token. */
+/* Corner bug: a light plate with the show's mark, and a strip beside it for the segment label. The
+   strip takes the show's color (--show-color, which a theme sets). Every color, font and duration
+   is a theme token. */
 
 .xp-t-bug {
-  --plate-size: 84px;
-  --cb-label-width: 330px;
+  --cb-size: 130px;
+  --cb-label-max: 640px;
 }
 
-.xp-t-bug .cb-panel {
+.xp-t-bug .cb-wrap {
   position: absolute;
   top: calc(var(--safe-y) + var(--bug-top, 0px));
   right: calc(var(--safe-x) + var(--bug-right, 0px));
   display: flex;
-  align-items: center;
-  gap: 20px;
-  padding: 10px;
-  background: var(--panel);
-  border: var(--border-width) solid var(--panel-line);
-  border-radius: var(--radius);
+  gap: var(--gap, 6px);
+  height: var(--cb-size);
 }
 
+.xp-t-bug .cb-plate {
+  flex: none;
+  min-width: var(--cb-size);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 14px;
+  background: var(--plate);
+  color: var(--on-plate);
+  border-radius: var(--radius);
+}
+.xp-t-bug .cb-logo {
+  width: calc(var(--cb-size) * 0.7);
+  height: calc(var(--cb-size) * 0.7);
+  object-fit: contain;
+}
 /* The show's name in text, when there is no logo. */
 .xp-t-bug .cb-name {
-  padding: 0 14px;
   font-family: var(--font-display);
   font-weight: var(--weight-display);
   font-size: 44px;
   line-height: 1.05;
   letter-spacing: var(--tracking-display);
   text-transform: uppercase;
-  color: var(--text-primary);
   white-space: nowrap;
 }
 
+.xp-t-bug .cb-strip {
+  display: flex;
+  align-items: center;
+  max-width: var(--cb-label-max);
+  padding: 0 34px;
+  background: var(--show-color, var(--panel));
+  color: var(--on-show-color, var(--text-primary));
+  border-radius: var(--radius);
+}
 .xp-t-bug .cb-label {
-  width: var(--cb-label-width);
-  padding-right: 14px;
+  min-width: 0;
+  max-width: 100%;
   font-family: var(--font-display);
-  font-weight: var(--weight-body);
-  font-size: 34px;
-  line-height: 1.1;
-  letter-spacing: var(--tracking-label);
+  font-weight: var(--weight-display);
+  font-size: 48px;
+  line-height: 1.05;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: var(--text-secondary);
   overflow: hidden;
   white-space: nowrap;
 }
-
 .xp-t-bug [hidden] {
   display: none;
 }
 
-/* The bug slides in from the right edge. */
+/* Without motion, the bug slides in from the right edge. */
 .xp-graphic.xp-t-bug.xp-enter:not(.xp-in),
 .xp-graphic.xp-t-bug.xp-out {
   transform: translateX(calc(var(--enter-offset) * 3));
 }
-.xp-t-bug.xp-update .cb-label {
+.xp-t-bug.xp-update .cb-strip {
   animation: cb-update var(--update-ms) var(--ease);
 }
 @keyframes cb-update {

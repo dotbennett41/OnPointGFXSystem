@@ -4,14 +4,26 @@ import { topicFromInput } from './from-schema.ts';
 // Edge cases for template 3.
 
 const t = (id: string) => teams[id]!;
-const make = (id: string, topic: string, team: string | null): TemplateCase => ({
+const make = (
+  id: string,
+  topic: string,
+  team: string | null,
+  label: string | null = null,
+): TemplateCase => ({
   id,
   template: 'lower-third-topic',
-  data: topicFromInput({ topic, team: team ? t(team) : null }),
+  data: topicFromInput({ topic, label, team: team ? t(team) : null }),
 });
 
 export const topicCases: TemplateCase[] = [
   make('with-team', 'Hilltoppers open conference play', 'wku'),
+  make('with-team-and-label', 'WKU hosts UAB on Saturday, 6 p.m. CT', 'wku', 'Next up'),
+  make(
+    'very-long-label',
+    'Season preview',
+    'liberty',
+    'A label that the producer typed far too long for the line',
+  ),
   make('no-team', 'Around the horn: week 14', null),
   make(
     'two-lines',

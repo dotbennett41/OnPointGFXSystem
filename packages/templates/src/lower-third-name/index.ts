@@ -1,5 +1,6 @@
 import type { Template, TemplateInstance } from '../contract.ts';
 import { fitSlot, fromHtml, setOptionalText, shortPerson, slot } from '../dom.ts';
+import { drawPlate, drawTeamColor, wrapText } from '../shared/parts.ts';
 import manifest from './manifest.json' with { type: 'json' };
 import html from './template.html?raw';
 import './template.css';
@@ -17,12 +18,26 @@ export const lowerThirdName: Template<LowerThirdNameData> = {
     const element = fromHtml(html, 'xp-t-lower-name');
     const nameEl = slot(element, 'name');
     const titleEl = slot(element, 'title');
+    const panel = slot(element, 'name').parentElement!;
+    const logo = slot<HTMLImageElement>(element, 'team-logo');
+    const mono = slot(element, 'team-mono');
     let current = data;
 
     const draw = (next: LowerThirdNameData) => {
       current = next;
       nameEl.textContent = next.name;
+      wrapText(nameEl);
       setOptionalText(titleEl, next.title);
+      wrapText(titleEl);
+      element.toggleAttribute('data-noteam', next.team === null);
+      if (next.team) {
+        drawTeamColor(panel, 'pane', next.team, ctx);
+        drawPlate({ logo, mono }, next.team, ctx);
+      } else {
+        // A team picked before and cleared since must not leave its color behind.
+        panel.style.removeProperty('--pane-color');
+        panel.style.removeProperty('--pane-on-color');
+      }
     };
     draw(data);
 
@@ -33,12 +48,21 @@ export const lowerThirdName: Template<LowerThirdNameData> = {
         fitSlot(
           nameEl,
           [current.name, shortPerson(current.name)],
-          { maxPx: 80, minPx: 44 },
+          { maxPx: 92, minPx: 36 },
           ctx.log,
           'Name',
         );
-        if (current.title)
-          fitSlot(titleEl, [current.title], { maxPx: 38, minPx: 24 }, ctx.log, 'Title');
+        wrapText(nameEl);
+        if (current.title) {
+          fitSlot(
+            titleEl,
+            [current.title],
+            { maxPx: 40, minPx: 24, maxLines: 2 },
+            ctx.log,
+            'Title',
+          );
+          wrapText(titleEl);
+        }
       },
       update(next) {
         draw(next);

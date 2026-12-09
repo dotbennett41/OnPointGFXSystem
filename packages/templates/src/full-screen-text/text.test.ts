@@ -35,21 +35,25 @@ describe('full-screen text', () => {
       expect(mount({ kind, text: 'x' }).element.dataset['kind']).toBe(kind);
   });
 
-  it('draws the line under the text only when there is a caption or a team', () => {
-    expect(slot(mount({ kind: 'note', text: 'x' }).element, 'by').hidden).toBe(true);
-    expect(
-      slot(mount({ kind: 'quote', text: 'x', attribution: 'Coach' }).element, 'by').hidden,
-    ).toBe(false);
-    const teamOnly = mount({ kind: 'stat', text: '17-3', team: teams['wku'] }).element;
-    expect(slot(teamOnly, 'by').hidden).toBe(false);
-    expect(slot(teamOnly, 'attribution').hidden).toBe(true);
+  it('draws the attribution only when there is one, and the tab for a quote or a stat', () => {
+    const note = mount({ kind: 'note', text: 'x' }).element;
+    expect(slot(note, 'attribution').hidden).toBe(true);
+    expect(slot(note, 'kind').hidden).toBe(true);
+    const quote = mount({ kind: 'quote', text: 'x', attribution: 'Coach' }).element;
+    expect(slot(quote, 'attribution').hidden).toBe(false);
+    expect(slot(quote, 'attribution').textContent).toBe('Coach');
+    expect(slot(quote, 'kind').textContent).toBe('Quote');
+    expect(slot(mount({ kind: 'stat', text: '17-3' }).element, 'kind').textContent).toBe('Stat');
   });
 
-  it('gives the side bar the team color, and removes it again on update', () => {
+  it('gives the team pane its color, and a slim neutral bar without a team', () => {
     const instance = mount({ kind: 'quote', text: 'x', team: teams['wku'] });
-    expect(instance.element.style.getPropertyValue('--team-color')).toBe('#c8102e');
+    const side = instance.element.querySelector<HTMLElement>('.ft-side')!;
+    expect(side.style.getPropertyValue('--pane-color')).toBe('#c8102e');
+    expect(instance.element.hasAttribute('data-noteam')).toBe(false);
     instance.update(FullScreenTextData.parse(textFromInput({ kind: 'note', text: 'y' })));
-    expect(instance.element.style.getPropertyValue('--team-color')).toBe('');
+    expect(side.style.getPropertyValue('--pane-color')).toBe('');
+    expect(instance.element.hasAttribute('data-noteam')).toBe(true);
     expect(instance.element.dataset['kind']).toBe('note');
     expect(slot(instance.element, 'text').textContent).toBe('y');
   });

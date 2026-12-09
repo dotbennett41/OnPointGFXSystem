@@ -5,6 +5,7 @@ export { FinalScoreData } from './final-score/data.ts';
 export { finalScoreFromGame, statusLabel, formatWhen } from './final-score/from-schema.ts';
 export type { FinalScoreInput } from './final-score/from-schema.ts';
 export { LowerThirdNameData } from './lower-third-name/data.ts';
+export { nameFromInput } from './lower-third-name/from-schema.ts';
 export { TemplateManifest } from './contract.ts';
 
 // Every template's data shape and builder, so the control app builds any item without loading

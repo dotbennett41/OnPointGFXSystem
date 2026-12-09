@@ -1,74 +1,82 @@
-/* Lower third: name. Every color, font and duration is a theme token. */
+/* Lower third: name. A block in the team's color with the school logo faint behind the name, or a
+   neutral panel when there is no team. Every color, font and duration is a theme token. */
 
 .xp-t-lower-name {
-  --lt-width: 960px;
+  --ln-width: 800px;
+  --ln-height: 250px;
 }
 
-.xp-t-lower-name .lt-panel {
+.xp-t-lower-name .ln-wrap {
   position: absolute;
   left: calc(var(--safe-x) + var(--lt-left, 0px));
   bottom: calc(var(--safe-y) + var(--lt-bottom, 40px));
-  width: var(--lt-width);
+  width: var(--ln-width);
+}
+
+.xp-t-lower-name .ln-panel {
   display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  min-height: var(--ln-height);
+  padding: 28px 44px 30px;
+  background: var(--pane-color, var(--neutral));
+}
+/* With no team the panel is the plain dark one, and no mark sits behind the name. */
+.xp-t-lower-name[data-noteam] .ln-panel {
   background: var(--panel);
-  border-radius: var(--radius);
-  overflow: hidden;
+}
+.xp-t-lower-name[data-noteam] .ln-panel > .xp-wm {
+  display: none;
 }
 
-.xp-t-lower-name .lt-bar {
-  flex: none;
-  width: 18px;
-  background: var(--accent);
+/* The logo is large and cropped by the panel, on the right behind the name. */
+.xp-t-lower-name .ln-panel > .xp-wm {
+  inset: 0 -4% 0 auto;
+  width: 64%;
+  height: 100%;
+  object-fit: contain;
+  object-position: right center;
+}
+.xp-t-lower-name .ln-panel > .xp-wm-mono {
+  justify-content: flex-end;
+  font-size: 180px;
 }
 
-.xp-t-lower-name .lt-text {
-  flex: 1;
-  min-width: 0;
-  padding: 22px 36px 24px 32px;
-}
-
-.xp-t-lower-name .lt-name {
+.xp-t-lower-name .ln-name {
   font-family: var(--font-display);
   font-weight: var(--weight-display);
-  font-size: 80px;
+  font-size: 92px;
   line-height: 1.05;
   letter-spacing: var(--tracking-display);
   text-transform: uppercase;
-  color: var(--text-primary);
   overflow: hidden;
-  text-overflow: ellipsis;
   white-space: nowrap;
 }
-
-.xp-t-lower-name .lt-title {
+.xp-t-lower-name .ln-title {
   margin-top: 6px;
   font-family: var(--font-display);
   font-weight: var(--weight-body);
-  font-size: 38px;
+  font-size: 40px;
   line-height: 1.1;
   letter-spacing: var(--tracking-label);
   text-transform: uppercase;
-  color: var(--text-secondary);
   overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
 }
-
 .xp-t-lower-name [hidden] {
   display: none;
 }
 
-/* Motion: slide in from the left, out the same way, and a quick fade when the text changes. */
+/* Without motion, slide in from the left, out the same way, and a quick fade when the text changes. */
 .xp-graphic.xp-t-lower-name.xp-enter:not(.xp-in) {
   transform: translateX(calc(var(--enter-offset) * -3));
 }
 .xp-graphic.xp-t-lower-name.xp-out {
   transform: translateX(calc(var(--enter-offset) * -3));
 }
-.xp-t-lower-name.xp-update .lt-text {
-  animation: lt-update var(--update-ms) var(--ease);
+.xp-t-lower-name.xp-update .ln-panel {
+  animation: ln-update var(--update-ms) var(--ease);
 }
-@keyframes lt-update {
+@keyframes ln-update {
   from {
     opacity: 0.3;
   }

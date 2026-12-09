@@ -15,7 +15,7 @@ export const cornerBug: Template<CornerBugData> = {
 
   mount(data, ctx): TemplateInstance<CornerBugData> {
     const root = fromHtml(html, 'xp-t-bug');
-    const plate = slot(root, 'plate');
+    const strip = slot(root, 'strip');
     const logo = slot<HTMLImageElement>(root, 'logo');
     const nameEl = slot(root, 'name');
     const labelEl = slot(root, 'label');
@@ -23,14 +23,14 @@ export const cornerBug: Template<CornerBugData> = {
 
     // The show's name stands in for a logo that is missing or does not load.
     const showName = (on: boolean) => {
-      plate.hidden = on;
+      logo.hidden = on;
       nameEl.hidden = !on;
     };
 
     const draw = (next: CornerBugData) => {
       current = next;
       nameEl.textContent = next.showName;
-      setOptionalText(labelEl, next.label);
+      setOptionalText(labelEl, next.label, strip);
       if (!next.logo) {
         logo.removeAttribute('src');
         showName(true);

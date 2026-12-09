@@ -3,13 +3,18 @@
   "number": 2,
   "name": "Lower third: name",
   "layer": "lower",
-  "boundTo": "Manual text",
+  "boundTo": "Manual text, optional team",
   "sports": "all",
   "required": ["name"],
-  "optional": ["title"],
+  "optional": ["title", "team", "team.logo", "team.colors"],
   "editable": [
     { "field": "name", "label": "Name", "maxLines": 1, "softMaxChars": 28 },
     { "field": "title", "label": "Title or role", "maxLines": 1, "softMaxChars": 44 }
   ],
-  "fallbacks": ["title: the title line is not drawn and the panel closes up around the name"]
+  "fallbacks": [
+    "title: the title line is not drawn and the name sits alone in the panel",
+    "team: a plain dark panel and no logo",
+    "team logo: the school's abbreviation as a faint mark",
+    "team color: a neutral panel"
+  ]
 }

@@ -13,8 +13,8 @@
   ],
   "fallbacks": [
     "attribution: not drawn",
-    "team: a neutral side bar and no logo",
-    "team logo: the school's abbreviation in a plate",
-    "team color: a neutral side bar"
+    "team: a slim neutral bar in place of the team pane, and no logo",
+    "team logo: the school's abbreviation as a faint mark",
+    "team color: a neutral pane"
   ]
 }

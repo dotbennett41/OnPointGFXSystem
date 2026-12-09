@@ -4,11 +4,13 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
 import { allCases } from './cases.ts';
+import { teams } from './case-data.ts';
 import { TemplateManifest } from './contract.ts';
 import { lintTemplateCss, lintTemplateHtml } from './lint.ts';
 import { templates } from './index.ts';
 import { FinalScoreData } from './final-score/data.ts';
 import { finalScore } from './final-score/index.ts';
+import { nameFromInput } from './lower-third-name/from-schema.ts';
 import { lowerThirdName } from './lower-third-name/index.ts';
 import { fitSlot, shortPerson } from './dom.ts';
 import { TEMPLATE_SLOTS, slotIdsInHtml } from './slots.ts';
@@ -262,6 +264,18 @@ describe('lower third: name', () => {
   });
   it('trims the name', () => {
     expect(lowerThirdName.schema.parse({ name: '  Sam Rivera ' }).name).toBe('Sam Rivera');
+  });
+  it('draws the team color and logo with a team, and a plain panel without one', () => {
+    const panel = (el: HTMLElement) => slotEl(el, 'name')!.parentElement!;
+    const withTeam = mount(
+      'lower-third-name',
+      nameFromInput({ name: 'Sam Rivera', team: teams['wku'] }),
+    );
+    expect(panel(withTeam.element).style.getPropertyValue('--pane-color')).toBe('#c8102e');
+    expect(withTeam.element.hasAttribute('data-noteam')).toBe(false);
+    withTeam.update(lowerThirdName.schema.parse({ name: 'Sam Rivera' }));
+    expect(panel(withTeam.element).style.getPropertyValue('--pane-color')).toBe('');
+    expect(withTeam.element.hasAttribute('data-noteam')).toBe(true);
   });
 });
 

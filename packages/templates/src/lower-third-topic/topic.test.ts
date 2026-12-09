@@ -19,6 +19,7 @@ const mount = (input: Parameters<typeof topicFromInput>[0], logs: string[] = [])
   return instance;
 };
 const plate = (el: HTMLElement) => el.querySelector<HTMLElement>('[data-slot="plate"]')!;
+const color = (el: HTMLElement) => plate(el).style.getPropertyValue('--pane-color');
 
 describe('lower third: topic', () => {
   it('trims the topic and carries the team', () => {
@@ -32,22 +33,28 @@ describe('lower third: topic', () => {
     expect(lowerThirdTopic.schema.safeParse({ topic: '   ' }).success).toBe(false);
   });
 
-  it('draws the team color and plate with a team, and a neutral bar without one', () => {
+  it('draws the team color on the square with a team, and a slim neutral bar without one', () => {
     const withTeam = mount({ topic: 'Hello', team: teams['wku'] }).element;
-    expect(plate(withTeam).hidden).toBe(false);
-    expect(withTeam.style.getPropertyValue('--team-color')).toBe('#c8102e');
+    expect(color(withTeam)).toBe('#c8102e');
     expect(withTeam.hasAttribute('data-noteam')).toBe(false);
     const alone = mount({ topic: 'Hello' }).element;
-    expect(plate(alone).hidden).toBe(true);
+    expect(color(alone)).toBe('');
     expect(alone.hasAttribute('data-noteam')).toBe(true);
-    expect(alone.style.getPropertyValue('--team-color')).toBe('');
+  });
+
+  it('draws the label only when there is one, and trims it', () => {
+    const label = (el: HTMLElement) => el.querySelector<HTMLElement>('[data-slot="label"]')!;
+    expect(label(mount({ topic: 'Hello' }).element).hidden).toBe(true);
+    const labeled = mount({ topic: 'Hello', label: '  Next up ' }).element;
+    expect(label(labeled).hidden).toBe(false);
+    expect(label(labeled).textContent).toBe('Next up');
   });
 
   it('drops the team color when the team is cleared by an update', () => {
     const instance = mount({ topic: 'Hello', team: teams['wku'] });
     instance.update(LowerThirdTopicData.parse(topicFromInput({ topic: 'Next' })));
-    expect(instance.element.style.getPropertyValue('--team-color')).toBe('');
-    expect(plate(instance.element).hidden).toBe(true);
+    expect(color(instance.element)).toBe('');
+    expect(instance.element.hasAttribute('data-noteam')).toBe(true);
     expect(instance.element.querySelector('[data-slot="topic"]')?.textContent).toBe('Next');
   });
 

@@ -1,8 +1,11 @@
-/* Full-screen text: a quote, a stat or a note. Every color, font and duration is a theme token. */
+/* Full-screen text: a quote, a stat or a note. A tall pane in the team's color with its logo faint
+   behind, and a dark pane beside it with the text large and the attribution under a rule. Without
+   a team the first pane is a slim neutral bar. Every color, font and duration is a theme token. */
 
 .xp-t-text {
-  --plate-size: 84px;
-  --ft-text-width: 1440px;
+  --ft-inset-x: 110px;
+  --ft-inset-y: 80px;
+  --ft-side-width: 520px;
 }
 
 .xp-t-text .ft-backdrop {
@@ -12,89 +15,136 @@
 }
 .xp-t-text .ft-frame {
   position: absolute;
-  inset: var(--safe-y) var(--safe-x);
-  display: flex;
-  align-items: center;
-  gap: 56px;
+  inset: var(--ft-inset-y) var(--ft-inset-x);
+  display: grid;
+  grid-template-columns: var(--ft-side-width) minmax(0, 1fr);
+  gap: 20px;
+}
+.xp-t-text[data-noteam] .ft-frame {
+  grid-template-columns: 24px minmax(0, 1fr);
 }
 
-/* The bar is the team's color, and a neutral color when there is no team. */
-.xp-t-text .ft-bar {
-  flex: none;
-  align-self: stretch;
-  width: 24px;
-  margin: 70px 0;
-  background: var(--team-color, var(--neutral));
-  border-radius: var(--radius-small);
+.xp-t-text .ft-side {
+  background: var(--pane-color, var(--neutral));
+  border-radius: var(--radius);
 }
-
-.xp-t-text .ft-body {
-  min-width: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 44px;
+.xp-t-text[data-noteam] .ft-side > .xp-wm,
+.xp-t-text[data-noteam] .ft-side > .ft-kind {
+  display: none;
 }
-
-.xp-t-text .ft-text {
-  width: var(--ft-text-width);
+/* The logo is large and cropped by the pane. */
+.xp-t-text .ft-side > .xp-wm {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 50%;
+  opacity: calc(var(--wm-opacity, 0.2) + 0.05);
+}
+.xp-t-text .ft-side > .xp-wm-mono {
+  font-size: 220px;
+}
+.xp-t-text .ft-kind {
+  position: absolute;
+  inset: 0 auto auto 0;
+  z-index: 2;
+  padding: 12px 22px 10px;
   font-family: var(--font-display);
   font-weight: var(--weight-display);
-  font-size: 96px;
-  line-height: 1.08;
-  letter-spacing: var(--tracking-display);
-  color: var(--text-primary);
+  font-size: 38px;
+  line-height: 1;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  background: var(--text-secondary);
+  color: var(--backdrop);
+  border-radius: 0 0 var(--radius-small) 0;
 }
 
-/* A quote reads as speech: a large mark above the words. */
-.xp-t-text[data-kind='quote'] .ft-body::before {
+.xp-t-text .ft-main {
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 40px;
+  padding: 70px 80px 60px;
+  overflow: hidden;
+  background: var(--panel);
+  color: var(--text-primary);
+  border-radius: var(--radius);
+}
+.xp-t-text .ft-text {
+  flex: none;
+  font-family: var(--font-display);
+  font-weight: var(--weight-display);
+  font-size: 112px;
+  line-height: 1.02;
+  letter-spacing: var(--tracking-display);
+  text-transform: uppercase;
+}
+
+/* A quote reads as speech: sentence case, a large mark above the words. */
+.xp-t-text[data-kind='quote'] .ft-text {
+  text-transform: none;
+}
+.xp-t-text[data-kind='quote'] .ft-main::before {
   content: '\201C';
   display: block;
-  height: 64px;
+  position: absolute;
+  inset: 22px auto auto 70px;
   font-family: var(--font-display);
   font-weight: var(--weight-display);
   font-size: 200px;
   line-height: 1;
   color: var(--accent);
 }
-
+.xp-t-text[data-kind='quote'] .ft-main {
+  position: relative;
+  padding-top: 130px;
+}
 /* A stat is one big value. */
 .xp-t-text[data-kind='stat'] .ft-text {
   font-family: var(--font-numeral);
   font-variant-numeric: tabular-nums;
-  text-transform: uppercase;
   line-height: 1;
 }
 
-.xp-t-text[data-kind='note'] .ft-text {
-  font-weight: var(--weight-body);
-}
-
-.xp-t-text .ft-by {
+.xp-t-text .ft-foot {
+  flex: none;
   display: flex;
-  align-items: center;
+  flex-direction: column;
+  gap: 22px;
+}
+.xp-t-text .ft-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
   gap: 24px;
 }
 .xp-t-text .ft-attribution {
-  font-family: var(--font-display);
+  flex: 1;
+  min-width: 0;
+  font-family: var(--font-body);
   font-weight: var(--weight-body);
-  font-size: 44px;
+  font-size: 34px;
   line-height: 1.1;
-  letter-spacing: var(--tracking-label);
+  letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--text-secondary);
-  max-width: 1200px;
   overflow: hidden;
   white-space: nowrap;
 }
 .xp-t-text[data-kind='quote'] .ft-attribution::before {
   content: '\2014\00a0';
 }
+.xp-t-text .ft-row .xp-head-tag {
+  padding-bottom: 0;
+}
 
 .xp-t-text [hidden] {
   display: none;
 }
-
-.xp-t-text.xp-update .ft-body {
+.xp-t-text.xp-update .ft-main {
   animation: ft-update var(--update-ms) var(--ease);
 }
 @keyframes ft-update {

@@ -6,6 +6,7 @@ import type { LowerThirdTopicData } from './data.ts';
 
 export interface TopicInput {
   topic: string;
+  label?: string | null;
   team?: Team | null;
   assetUrl?: AssetUrl;
 }
@@ -13,6 +14,7 @@ export interface TopicInput {
 export function topicFromInput(input: TopicInput): LowerThirdTopicData {
   return {
     topic: input.topic.trim(),
+    label: input.label?.trim() ? input.label.trim() : null,
     team: input.team ? teamLookFromTeam(input.team, input.assetUrl) : null,
   };
 }

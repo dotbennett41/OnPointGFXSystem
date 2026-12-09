@@ -127,3 +127,14 @@ export function splitName(name: string): { first: string; last: string } {
   const take = suffix.test(words[words.length - 1] ?? '') && words.length > 2 ? 2 : 1;
   return { first: words.slice(0, -take).join(' '), last: words.slice(-take).join(' ') };
 }
+
+/**
+ * Puts an element's text inside one span, so a motion preset can roll the text up out of the
+ * element (which masks it). Fitting rewrites an element's text, so call this after each fit.
+ */
+export function wrapText(el: HTMLElement): void {
+  const text = el.textContent ?? '';
+  const span = el.ownerDocument.createElement('span');
+  span.textContent = text;
+  el.replaceChildren(span);
+}

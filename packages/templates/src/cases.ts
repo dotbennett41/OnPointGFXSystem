@@ -1,5 +1,6 @@
 import type { Game, TeamRecord } from '@extra-point/schema';
 import { finalScoreFromGame } from './final-score/from-schema.ts';
+import { nameFromInput } from './lower-third-name/from-schema.ts';
 import { game, prov, teams, type TemplateCase } from './case-data.ts';
 import { aroundCases } from './around-the-conference/cases.ts';
 import { scheduleCases } from './upcoming-schedule/cases.ts';
@@ -200,31 +201,45 @@ export const lowerThirdCases: TemplateCase[] = [
   {
     id: 'name-and-title',
     template: 'lower-third-name',
-    data: { name: 'Sam Rivera', title: 'Play-by-play' },
+    data: nameFromInput({ name: 'Sam Rivera', title: 'Play-by-play', team: teams['wku'] }),
   },
-  { id: 'name-only', template: 'lower-third-name', data: { name: 'Jordan Ellis', title: null } },
+  { id: 'name-only', template: 'lower-third-name', data: nameFromInput({ name: 'Jordan Ellis' }) },
   {
     id: 'twenty-four-characters',
     template: 'lower-third-name',
-    data: { name: 'Bartholomew Featherstone', title: 'Sideline reporter' },
+    data: nameFromInput({
+      name: 'Bartholomew Featherstone',
+      title: 'Sideline reporter',
+      team: teams['mtsu'],
+    }),
   },
   {
     id: 'very-long-name-and-title',
     template: 'lower-third-name',
-    data: {
+    data: nameFromInput({
       name: 'Bartholomew Featherstone-Hargrove III',
       title: 'Associate head coach and director of player development',
-    },
+      team: teams['fiu'],
+    }),
   },
   {
     id: 'accents',
     template: 'lower-third-name',
-    data: { name: 'José Núñez-Peña', title: 'Análisis' },
+    data: nameFromInput({ name: 'José Núñez-Peña', title: 'Análisis', team: teams['liberty'] }),
+  },
+  {
+    id: 'team-no-logo-no-colors',
+    template: 'lower-third-name',
+    data: nameFromInput({ name: 'Sam Rivera', title: 'Guest', team: teams['plain'] }),
   },
   {
     id: 'one-unbreakable-word',
     template: 'lower-third-name',
-    data: { name: 'Wolfeschlegelsteinhausenbergerdorff', title: null },
+    data: nameFromInput({
+      name: 'Wolfeschlegelsteinhausenbergerdorff',
+      title: null,
+      team: teams['wku'],
+    }),
   },
 ];
 

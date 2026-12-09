@@ -12,10 +12,13 @@ import { FullScreenTextData } from './data.ts';
 
 /** How big each kind may be, and how many lines it may take. */
 const FIT = {
-  quote: { maxPx: 96, minPx: 44, maxLines: 6 },
-  note: { maxPx: 80, minPx: 40, maxLines: 8 },
+  quote: { maxPx: 100, minPx: 44, maxLines: 6 },
+  note: { maxPx: 96, minPx: 40, maxLines: 7 },
   stat: { maxPx: 300, minPx: 90, maxLines: 2 },
 } as const;
+
+/** The tab on the team pane. A note has none. */
+const KIND_LABEL = { quote: 'Quote', stat: 'Stat', note: '' } as const;
 
 export const fullScreenText: Template<FullScreenTextData> = {
   manifest: manifest as Template<FullScreenTextData>['manifest'],
@@ -24,9 +27,9 @@ export const fullScreenText: Template<FullScreenTextData> = {
   mount(data, ctx): TemplateInstance<FullScreenTextData> {
     const root = fromHtml(html, 'xp-t-text');
     const textEl = slot(root, 'text');
-    const by = slot(root, 'by');
     const attributionEl = slot(root, 'attribution');
-    const plate = slot(root, 'plate');
+    const kindEl = slot(root, 'kind');
+    const side = root.querySelector<HTMLElement>('.ft-side')!;
     const logo = slot<HTMLImageElement>(root, 'team-logo');
     const mono = slot(root, 'team-mono');
     let current = data;
@@ -35,17 +38,17 @@ export const fullScreenText: Template<FullScreenTextData> = {
       current = next;
       root.dataset['kind'] = next.kind;
       textEl.textContent = next.text;
-      const attribution = setOptionalText(attributionEl, next.attribution);
-      plate.hidden = next.team === null;
+      setOptionalText(attributionEl, next.attribution);
+      setOptionalText(kindEl, KIND_LABEL[next.kind]);
+      root.toggleAttribute('data-noteam', next.team === null);
       if (next.team) {
-        drawTeamColor(root, 'team', next.team, ctx);
+        drawTeamColor(side, 'pane', next.team, ctx);
         drawPlate({ logo, mono }, next.team, ctx);
       } else {
-        root.style.removeProperty('--team-color');
-        root.style.removeProperty('--team-on-color');
+        // A team picked before and cleared since must not leave its color behind.
+        side.style.removeProperty('--pane-color');
+        side.style.removeProperty('--pane-on-color');
       }
-      // The line under the text is drawn when there is a caption or a team to show.
-      by.hidden = attribution === null && next.team === null;
     };
     draw(data);
 
@@ -57,7 +60,7 @@ export const fullScreenText: Template<FullScreenTextData> = {
           fitSlot(
             attributionEl,
             [current.attribution],
-            { maxPx: 44, minPx: 28 },
+            { maxPx: 34, minPx: 22 },
             ctx.log,
             'Attribution',
           );

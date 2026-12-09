@@ -34,9 +34,11 @@ export const TEMPLATE_SLOTS: Readonly<Record<string, readonly SlotDef[]>> = {
   'lower-third-name': [
     { id: 'name', kind: 'text', label: 'Name', field: 'name' },
     { id: 'title', kind: 'text', label: 'Title', field: 'title' },
+    { id: 'team', kind: 'team', label: 'Team' },
   ],
   'lower-third-topic': [
     { id: 'topic', kind: 'text', label: 'Topic', field: 'topic' },
+    { id: 'label', kind: 'text', label: 'Label', field: 'label' },
     { id: 'team', kind: 'team', label: 'Team' },
   ],
   'corner-bug': [{ id: 'label', kind: 'text', label: 'Label', field: 'label' }],

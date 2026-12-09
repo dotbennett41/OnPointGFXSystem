@@ -276,9 +276,9 @@ test('pointing at the graphic: the real pieces are buttons, and a name or a play
     .getByRole('button', { name: /^Player card/ })
     .first()
     .click();
-  await expect(ctl.page.getByTestId('slot-player')).toBeVisible({ timeout: 10_000 });
+  await expect(ctl.page.getByTestId('slot-player').first()).toBeVisible({ timeout: 10_000 });
   const before = await ctl.page.getByTestId('crumb-person-player').textContent();
-  await ctl.page.getByTestId('slot-player').click();
+  await ctl.page.getByTestId('slot-player').first().click();
   await ctl.page.getByTestId('menu-swap').click();
   const rows = ctl.page.getByTestId('roster').locator('button:not(.here)');
   await expect(rows.first()).toBeVisible();

@@ -28,6 +28,7 @@ import {
   headToHeadFromContext,
   leadersFromSnapshot,
   matchupFromContext,
+  nameFromInput,
   playerCardFromContext,
   scheduleFromGames,
   standingsFromTable,
@@ -141,10 +142,17 @@ export const KINDS: Readonly<Record<string, Kind>> = {
     label: 'Lower third: name',
     keywords: ['name', 'lower third', 'guest', 'host', 'title'],
     needsSport: false,
-    params: None,
+    params: zod.object({ team: zod.string().nullable().default(null) }),
     dataSchema: LowerThirdNameData,
-    defaults: () => ({}),
-    build: (item) => ({ name: typed(item, 'name'), title: typed(item, 'title') || null }),
+    // A new name takes the home team's color, as in the design. The producer can pick another team or none.
+    defaults: (env) => ({ team: homeTeamId(env) }),
+    build: (item, params, env) =>
+      nameFromInput({
+        name: typed(item, 'name'),
+        title: typed(item, 'title') || null,
+        team: params['team'] ? (env.season.teams[params['team'] as string] ?? null) : null,
+        assetUrl: env.assetUrl,
+      }),
     title: (item) => `Lower third: ${typed(item, 'name') || '(no name yet)'}`,
   },
 
@@ -159,6 +167,7 @@ export const KINDS: Readonly<Record<string, Kind>> = {
     build: (item, params, env) =>
       topicFromInput({
         topic: typed(item, 'topic'),
+        label: typed(item, 'label') || null,
         team: params['team'] ? (env.season.teams[params['team'] as string] ?? null) : null,
         assetUrl: env.assetUrl,
       }),

@@ -25,26 +25,26 @@ describe('corner bug', () => {
 
   it('draws the logo and the label', () => {
     const el = mount({ logo: '/logo.svg', label: 'Weekly roundup' }).element;
-    expect(slot(el, 'plate').hidden).toBe(false);
+    expect(slot(el, 'logo').hidden).toBe(false);
     expect(slot(el, 'name').hidden).toBe(true);
     expect(slot(el, 'logo').getAttribute('src')).toBe('/logo.svg');
     expect(slot(el, 'label').textContent).toBe('Weekly roundup');
-    expect(slot(el, 'label').hidden).toBe(false);
+    expect(slot(el, 'strip').hidden).toBe(false);
   });
 
-  it('prints the show name when there is no logo, and no label bar without a label', () => {
+  it('prints the show name when there is no logo, and no label strip without a label', () => {
     const el = mount({}).element;
-    expect(slot(el, 'plate').hidden).toBe(true);
+    expect(slot(el, 'logo').hidden).toBe(true);
     expect(slot(el, 'name').hidden).toBe(false);
     expect(slot(el, 'name').textContent).toBe('The Extra Point');
-    expect(slot(el, 'label').hidden).toBe(true);
+    expect(slot(el, 'strip').hidden).toBe(true);
   });
 
   it('falls back to the show name, and says so, when the logo fails', () => {
     const logs: string[] = [];
     const el = mount({ logo: '/missing.svg' }, logs).element;
     slot(el, 'logo').dispatchEvent(new Event('error'));
-    expect(slot(el, 'plate').hidden).toBe(true);
+    expect(slot(el, 'logo').hidden).toBe(true);
     expect(slot(el, 'name').hidden).toBe(false);
     expect(logs.join('\n')).toContain('did not load');
   });
@@ -54,6 +54,6 @@ describe('corner bug', () => {
     instance.update(CornerBugData.parse({ logo: '/logo.svg', label: 'Live' }));
     expect(slot(instance.element, 'label').textContent).toBe('Live');
     instance.update(CornerBugData.parse({ logo: '/logo.svg' }));
-    expect(slot(instance.element, 'label').hidden).toBe(true);
+    expect(slot(instance.element, 'strip').hidden).toBe(true);
   });
 });
