@@ -1,6 +1,6 @@
 {
   "kind": "season",
-  "generatedAt": "2026-12-06T18:40:51.458Z",
+  "generatedAt": "2026-12-09T14:15:01.147Z",
   "week": null,
   "season": "2026-27",
   "issues": [
@@ -17,12 +17,19 @@
       "message": "Campbellsville has no team color",
       "sport": "mbb",
       "entity": "teams.campbellsville"
+    },
+    {
+      "severity": "warning",
+      "code": "headshots_missing",
+      "message": "10 of 148 conference players have no headshot: Keriawn Berry (#10), Zyree Brown (#11), Antwane Daniels (#3), Kaden Rickard (#4), Trey Simpson (#2), Amir Taylor (#23), Kyler Theophile (#13), Tobiaz Tolbert (#32), Brendan Tousignaut (#24), Alec Loustau (#25)",
+      "entity": "teams.wku",
+      "sport": "mbb"
     }
   ],
   "notes": [
-    "Headshots: 14 cut out, 0 unchanged, 14 photos downloaded",
+    "Headshots: 124 cut out, 14 unchanged, 124 photos downloaded",
     "Crosswalk: 1 of 24 teams confirmed. To confirm the rest, check season/2026-27-crosswalk.csv and add the \"confirm as\" keys to \"confirmed\" in config/teams.json",
-    "Headshots: 14 of 14 players have one",
+    "Headshots: 138 of 148 players have one",
     "Logos: 0 downloaded, 46 unchanged"
   ]
 }
