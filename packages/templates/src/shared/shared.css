@@ -191,3 +191,78 @@
 .xp-pane:not([data-winner]) > .xp-pane-win {
   display: none;
 }
+
+/* Title block with a subtitle and the show tag: used by the player templates. The tag text is a theme
+   token (--show-tag, a quoted string), so a theme with no tag draws none. */
+.xp-head-row {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+}
+.xp-head-main {
+  flex: 1;
+  min-width: 0;
+}
+.xp-head-big {
+  font-size: 100px;
+  line-height: 0.95;
+}
+.xp-head-sub {
+  margin-top: 12px;
+  font-family: var(--font-body);
+  font-weight: var(--weight-body);
+  font-size: 36px;
+  line-height: 1;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+  white-space: nowrap;
+  overflow: hidden;
+}
+.xp-head-sub[hidden] {
+  display: none;
+}
+.xp-head-tag {
+  flex: none;
+  padding-bottom: 6px;
+  font-family: var(--font-display);
+  font-weight: var(--weight-display);
+  font-size: 30px;
+  line-height: 1;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+}
+.xp-head-tag::before {
+  content: var(--show-tag, none);
+}
+
+/* A photo field that keeps the team's logo faint behind the cutout (the others drop it). */
+.xp-photo.xp-photo-wm[data-photo='cutout'] > .xp-photo-logo:not([hidden]),
+.xp-photo.xp-photo-wm[data-photo='cutout'] > .xp-photo-mono:not([hidden]) {
+  display: block;
+}
+.xp-photo.xp-photo-wm[data-photo='cutout'] > .xp-photo-mono:not([hidden]) {
+  display: flex;
+}
+
+/* A cutout that fills the lower part of a tall photo field, cropped at the sides instead of spilling past
+   the card. A template with a photo field adds the class xp-photo-fill to the cutout. */
+.xp-photo > img.xp-photo-cutout.xp-photo-fill {
+  inset: auto 0 0 0;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1.13 / 1;
+  object-fit: cover;
+  object-position: center bottom;
+  transform: none;
+}
+
+/* A player's number over a cutout, in the corner of the photo field. */
+.xp-photo[data-photo='cutout'] > .xp-photo-number:not([hidden]) {
+  inset: 20px auto auto 28px;
+  z-index: 2;
+  display: block;
+  font-size: var(--photo-number-size, 120px);
+}

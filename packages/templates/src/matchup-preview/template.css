@@ -1,18 +1,22 @@
-/* Matchup preview: full screen. Every color, font and duration is a theme token. */
+/* Matchup preview: full screen, Reading Pane layout. A tall pane for each team with its
+   comparisons at the bottom, and a narrow pane between with the date, VS and the place.
+   Every color, font and duration is a theme token. */
 
 .xp-t-matchup {
-  --plate-size: 150px;
-  --mp-team-height: 240px;
-  --mp-row-height: 84px;
-  --mp-value-size: 56px;
-  --mp-label-size: 38px;
+  --mp-inset-x: 180px;
+  --mp-inset-y: 80px;
+  --mp-name-size: 92px;
+  --mp-record-size: 44px;
+  --mp-value-size: 70px;
+  --mp-label-size: 28px;
+  --mp-pad: 48px 44px 40px;
 }
 .xp-t-matchup[data-headline] {
-  --plate-size: 118px;
-  --mp-team-height: 190px;
-  --mp-row-height: 70px;
-  --mp-value-size: 48px;
-  --mp-label-size: 34px;
+  --mp-name-size: 76px;
+  --mp-record-size: 36px;
+  --mp-value-size: 56px;
+  --mp-label-size: 26px;
+  --mp-pad: 36px 40px 32px;
 }
 
 .xp-t-matchup .mp-backdrop {
@@ -22,140 +26,144 @@
 }
 .xp-t-matchup .mp-frame {
   position: absolute;
-  inset: var(--safe-y) var(--safe-x);
+  inset: var(--mp-inset-y) var(--mp-inset-x);
   display: flex;
   flex-direction: column;
-  justify-content: center;
-  gap: 32px;
+  gap: 28px;
 }
-
 .xp-t-matchup .mp-teams {
-  flex: none;
+  flex: 1;
+  min-height: 0;
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 140px minmax(0, 1fr);
-  align-items: stretch;
+  grid-template-columns: minmax(0, 1fr) 250px minmax(0, 1fr);
+  gap: 20px;
 }
-.xp-t-matchup .mp-vs {
-  align-self: center;
-  text-align: center;
-  font-family: var(--font-display);
-  font-weight: var(--weight-display);
-  font-size: 64px;
-  letter-spacing: var(--tracking-label);
-  color: var(--accent);
+.xp-t-matchup:not([data-headline]) .mp-teams {
+  flex: none;
+  height: 880px;
+  margin-block: auto;
 }
 
-/* Each team takes its own color, as on the final score. */
 .xp-t-matchup .mp-team {
   display: flex;
-  align-items: center;
-  gap: 28px;
-  height: var(--mp-team-height);
-  padding: 0 32px;
-  border: var(--border-width) solid var(--panel-line);
-  border-radius: var(--radius);
-  background: var(--team-color, var(--neutral));
-  color: var(--team-on-color, var(--text-primary));
+  flex-direction: column;
+  padding: var(--mp-pad);
 }
-.xp-t-matchup .mp-team[data-side='home'] {
-  flex-direction: row-reverse;
-  text-align: right;
+.xp-t-matchup .mp-team[data-team='away'] {
+  --pane-color: var(--away-color);
+  --pane-on-color: var(--away-on-color);
 }
-.xp-t-matchup .mp-team-text {
-  flex: 1;
-  min-width: 0;
+.xp-t-matchup .mp-team[data-team='home'] {
+  --pane-color: var(--home-color);
+  --pane-on-color: var(--home-on-color);
 }
-.xp-t-matchup .mp-team-name {
+.xp-t-matchup .mp-name {
   font-family: var(--font-display);
   font-weight: var(--weight-display);
-  font-size: 76px;
-  line-height: 1.02;
+  font-size: var(--mp-name-size);
+  line-height: 0.96;
   letter-spacing: var(--tracking-display);
   text-transform: uppercase;
-  white-space: nowrap;
+  text-wrap: balance;
   overflow: hidden;
 }
-.xp-t-matchup .mp-team-record {
+.xp-t-matchup .mp-record {
   margin-top: 6px;
-  font-family: var(--font-numeral);
+  font-family: var(--font-body);
   font-weight: var(--weight-body);
-  font-variant-numeric: tabular-nums;
-  font-size: 56px;
-  line-height: 1.05;
+  font-size: var(--mp-record-size);
+  line-height: 1.1;
   letter-spacing: var(--tracking-label);
 }
+.xp-t-matchup .mp-record[hidden] {
+  display: none;
+}
 
+/* The comparisons sit at the bottom of the pane, each under a thin line. */
 .xp-t-matchup .mp-rows {
-  flex: none;
+  margin-top: auto;
   display: flex;
   flex-direction: column;
-  gap: 10px;
+}
+.xp-t-matchup .mp-rows[hidden] {
+  display: none;
 }
 .xp-t-matchup .mp-row {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) 380px minmax(0, 1fr);
-  gap: 16px;
-  height: var(--mp-row-height);
-}
-.xp-t-matchup .mp-value,
-.xp-t-matchup .mp-label {
-  min-width: 0;
-  border-radius: var(--radius);
-}
-.xp-t-matchup .mp-label {
+  position: relative;
   display: flex;
-  align-items: center;
-  justify-content: center;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 16px 0;
 }
-/* A block with a line height, not a flex box: the fit measures how far the text overflows. */
+.xp-t-matchup .mp-row::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto 0;
+  border-top: var(--border-width) solid currentColor;
+  opacity: 0.35;
+}
 .xp-t-matchup .mp-value {
-  text-align: center;
-  line-height: calc(var(--mp-row-height) - 2 * var(--border-width));
-  background: var(--panel);
-  border: var(--border-width) solid var(--panel-line);
+  flex: 1;
+  min-width: 0;
   font-family: var(--font-numeral);
   font-weight: var(--weight-display);
   font-variant-numeric: tabular-nums;
   font-size: var(--mp-value-size);
-  color: var(--text-primary);
+  line-height: 1;
   white-space: nowrap;
-  overflow: hidden;
 }
 .xp-t-matchup .mp-label {
-  font-family: var(--font-display);
+  flex: none;
+  max-width: 55%;
+  text-align: right;
+  font-family: var(--font-body);
   font-weight: var(--weight-body);
   font-size: var(--mp-label-size);
+  line-height: 1;
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  opacity: 0.9;
+}
+
+/* The narrow pane: the date, VS between two rules, and when and where. */
+.xp-t-matchup .mp-mid {
+  --pane-color: var(--panel);
+  --pane-on-color: var(--text-primary);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 26px;
+  padding: 24px 10px;
+  text-align: center;
+}
+.xp-t-matchup .mp-date,
+.xp-t-matchup .mp-when {
+  width: 100%;
+  font-family: var(--font-body);
+  font-weight: var(--weight-body);
+  font-size: 24px;
+  line-height: 1.25;
   letter-spacing: var(--tracking-label);
   text-transform: uppercase;
   color: var(--text-secondary);
-  white-space: nowrap;
 }
-
-/* When and where. */
 .xp-t-matchup .mp-when {
-  flex: none;
-  text-align: center;
-  font-family: var(--font-display);
-  font-weight: var(--weight-body);
-  font-size: 44px;
-  letter-spacing: var(--tracking-label);
-  text-transform: uppercase;
-  color: var(--text-primary);
-  white-space: nowrap;
-  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
 }
-
-.xp-t-matchup [hidden] {
+.xp-t-matchup .mp-when > [hidden] {
   display: none;
 }
-.xp-t-matchup.xp-update .mp-frame {
-  animation: mp-update var(--update-ms) var(--ease);
-}
-@keyframes mp-update {
-  from {
-    opacity: 0.3;
-  }
-  to {
-    opacity: 1;
-  }
+.xp-t-matchup .mp-vs {
+  width: 100%;
+  padding-block: 26px;
+  border-block: var(--rule-width) solid var(--accent);
+  font-family: var(--font-display);
+  font-weight: var(--weight-display);
+  font-size: 60px;
+  line-height: 1;
+  letter-spacing: 0.1em;
 }

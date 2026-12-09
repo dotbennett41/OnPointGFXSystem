@@ -120,15 +120,19 @@ describe('the matchup preview template', () => {
     const el = mount(find('full')).element;
     expect(slot(el, 'away-name').textContent).toBe('Liberty');
     expect(slot(el, 'home-record').textContent).toBe('8-4');
-    expect(el.querySelectorAll('.mp-row')).toHaveLength(4);
-    expect(slot(el, 'when').textContent).toBe(
-      'Fri, Dec 11 · 7:00 PM CT · E.A. Diddle Arena · ESPN+',
-    );
+    // Each team's pane has its own value for every comparison.
+    expect(el.querySelectorAll('.mp-row')).toHaveLength(8);
+    expect(slot(el, 'away-rows').querySelectorAll('.mp-row')).toHaveLength(4);
+    expect(slot(el, 'date').textContent).toBe('Fri, Dec 11');
+    expect(slot(el, 'time').textContent).toBe('7:00 PM CT');
+    expect(slot(el, 'venue').textContent).toBe('E.A. Diddle Arena');
+    expect(slot(el, 'tv').textContent).toBe('ESPN+');
   });
 
   it('draws no rows and no record when there are none, and does not draw a blank record', () => {
     const el = mount(find('no-records-at-all')).element;
-    expect(slot(el, 'rows').hidden).toBe(true);
+    expect(slot(el, 'away-rows').hidden).toBe(true);
+    expect(slot(el, 'home-rows').hidden).toBe(true);
     expect(slot(el, 'away-record').hidden).toBe(true);
   });
 

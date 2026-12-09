@@ -1,31 +1,36 @@
 <div class="mp">
   <div class="mp-backdrop" data-bleed></div>
   <div class="mp-frame">
-    <header class="xp-headline" data-slot="headline-band" data-xp-slot="headline">
-      <div class="xp-headline-text" data-slot="headline"></div>
+    <header class="mp-head xp-head" data-p="head" data-slot="headline-band" data-xp-slot="headline">
+      <div class="xp-head-title" data-p="title" data-slot="headline"></div>
+      <div class="xp-head-rule" data-p="rule"></div>
     </header>
     <div class="mp-teams" data-xp-slot="game">
-      <div class="mp-team" data-side="away" data-slot="away-block">
-        <span class="xp-plate"
-          ><img alt="" data-slot="away-logo" /><span data-slot="away-mono"></span
-        ></span>
-        <div class="mp-team-text">
-          <div class="mp-team-name" data-slot="away-name"></div>
-          <div class="mp-team-record" data-slot="away-record"></div>
+      <section class="mp-team xp-pane" data-p="pane" data-team="away" data-slot="away-block">
+        <img class="xp-wm" data-p="wm" alt="" data-slot="away-logo" />
+        <span class="xp-wm xp-wm-mono" data-p="wm" data-slot="away-mono"></span>
+        <div class="mp-name" data-slot="away-name"></div>
+        <div class="mp-record" data-slot="away-record"></div>
+        <div class="mp-rows" data-slot="away-rows" data-xp-slot="rows"></div>
+      </section>
+
+      <div class="mp-mid xp-pane" data-p="pane">
+        <div class="mp-date" data-slot="date"></div>
+        <div class="mp-vs" data-slot="vs">VS</div>
+        <div class="mp-when">
+          <div data-slot="time"></div>
+          <div data-slot="venue"></div>
+          <div data-slot="tv"></div>
         </div>
       </div>
-      <div class="mp-vs" data-slot="vs">VS</div>
-      <div class="mp-team" data-side="home" data-slot="home-block">
-        <span class="xp-plate"
-          ><img alt="" data-slot="home-logo" /><span data-slot="home-mono"></span
-        ></span>
-        <div class="mp-team-text">
-          <div class="mp-team-name" data-slot="home-name"></div>
-          <div class="mp-team-record" data-slot="home-record"></div>
-        </div>
-      </div>
+
+      <section class="mp-team xp-pane" data-p="pane" data-team="home" data-slot="home-block">
+        <img class="xp-wm" data-p="wm" alt="" data-slot="home-logo" />
+        <span class="xp-wm xp-wm-mono" data-p="wm" data-slot="home-mono"></span>
+        <div class="mp-name" data-slot="home-name"></div>
+        <div class="mp-record" data-slot="home-record"></div>
+        <div class="mp-rows" data-slot="home-rows" data-xp-slot="rows"></div>
+      </section>
     </div>
-    <div class="mp-rows" data-slot="rows" data-xp-slot="rows"></div>
-    <div class="mp-when" data-slot="when"></div>
   </div>
 </div>

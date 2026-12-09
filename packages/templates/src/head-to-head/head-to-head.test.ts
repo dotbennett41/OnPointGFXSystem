@@ -207,11 +207,13 @@ describe('the head to head template', () => {
 
   it('draws both players and a row for each shared stat', () => {
     const el = mount(find('basketball-season')).element;
-    expect(slot(el, 'left-name').textContent).toBe('Jordan Ellis');
-    expect(slot(el, 'right-name').textContent).toBe('Terrence Boyd');
+    // A small first name over a large surname, and the title says who is against whom.
+    expect(slot(el, 'left-name').textContent).toBe('Ellis');
+    expect(slot(el, 'right-name').textContent).toBe('Boyd');
+    expect(slot(el, 'title').textContent).toBe('Ellis vs Boyd');
     expect(el.querySelectorAll('.h2h-row')).toHaveLength(6);
     expect(el.dataset['rows']).toBe('6');
-    expect(slot(el, 'left-meta').textContent).toBe('#12 · G · Sr');
+    expect(slot(el, 'left-first').textContent).toBe('Jordan · G');
   });
 
   it('lights the better value only, and nothing on a tie', () => {
@@ -219,11 +221,12 @@ describe('the head to head template', () => {
     const first = el.querySelector('.h2h-row')!;
     expect(first.children[0]!.hasAttribute('data-better')).toBe(true);
     expect(first.children[2]!.hasAttribute('data-better')).toBe(false);
-    // APG is a tie in the case data.
+    // APG is a tie in the case data: neither is lit as better, and both stay bright.
     const tie = [...el.querySelectorAll('.h2h-row')].find(
       (r) => r.children[1]!.textContent === 'APG',
     )!;
     expect(tie.querySelector('[data-better]')).toBeNull();
+    expect(tie.querySelectorAll('[data-tie]')).toHaveLength(2);
   });
 
   it('draws fewer rows when there are fewer, and updates in place', () => {

@@ -30,13 +30,13 @@ export function SlotLayer(props: {
   const known = slotsOf(props.item.template);
   return (
     <div class="slot-layer" data-testid="slot-layer">
-      {props.slots.map((rect) => {
+      {props.slots.map((rect, index) => {
         const def = known.find((s) => s.id === rect.id);
         if (!def) return null;
         return (
           <button
             type="button"
-            key={rect.id}
+            key={`${rect.id}-${index}`}
             class={`slot-hit${props.openId === rect.id ? ' open' : ''}`}
             data-testid={`slot-${rect.id}`}
             aria-label={`Change ${def.label.toLowerCase()}`}

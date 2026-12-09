@@ -79,5 +79,7 @@ export const slotsOf = (template: string): readonly SlotDef[] => TEMPLATE_SLOTS[
 
 /** The slot ids written in a template's HTML, in document order. */
 export function slotIdsInHtml(html: string): string[] {
-  return [...html.matchAll(/data-xp-slot="([^"]+)"/g)].map((m) => m[1]!);
+  // A piece may be drawn in more than one place (a team's rows sit in each team's pane), so an id can
+  // repeat in the HTML. Each id is listed once.
+  return [...new Set([...html.matchAll(/data-xp-slot="([^"]+)"/g)].map((m) => m[1]!))];
 }

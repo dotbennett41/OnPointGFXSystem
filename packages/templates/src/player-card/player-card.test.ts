@@ -128,9 +128,12 @@ describe('the player card template', () => {
     const el = mount(find('basketball-last-game-win')).element;
     expect(el.querySelectorAll('.pc-stat')).toHaveLength(4);
     expect(el.dataset['stats']).toBe('4');
-    expect(slot(el, 'name').textContent).toBe('Jordan Ellis');
-    expect(slot(el, 'meta').textContent).toBe('#12 · G · Sr');
-    expect(slot(el, 'caption').textContent).toBe('vs. Liberty, W 78-71');
+    // A small first name over a large surname, class and position on the tab, the number on the photo.
+    expect(slot(el, 'first').textContent).toBe('Jordan');
+    expect(slot(el, 'name').textContent).toBe('Ellis');
+    expect(slot(el, 'meta').textContent).toBe('Sr · G');
+    expect(slot(el, 'photo-number').textContent).toBe('12');
+    expect(slot(el, 'sub').textContent).toContain('vs. Liberty, W 78-71');
     expect(slot(el, 'note').hidden).toBe(true);
   });
 
@@ -155,8 +158,7 @@ describe('the player card template', () => {
   it('redraws in place when updated from a season to a game', () => {
     const instance = mount(find('basketball-season'));
     instance.update(PlayerCardData.parse(find('basketball-last-game-win')));
-    expect(slot(instance.element, 'caption').textContent).toBe('vs. Liberty, W 78-71');
+    expect(slot(instance.element, 'sub').textContent).toContain('vs. Liberty, W 78-71');
     expect(instance.element.dataset['scope']).toBe('game');
-    expect(slot(instance.element, 'detail').hidden).toBe(false);
   });
 });

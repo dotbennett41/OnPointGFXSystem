@@ -1,27 +1,30 @@
 <div class="pc">
   <div class="pc-backdrop" data-bleed></div>
   <div class="pc-frame">
-    <div class="pc-top" data-xp-slot="player">
-      <div class="xp-photo pc-photo" data-slot="photo">
-        <img class="xp-photo-logo" alt="" data-slot="photo-logo" />
-        <span class="xp-photo-mono" data-slot="photo-mono"></span>
-        <img class="xp-photo-cutout" alt="" data-slot="photo-img" />
+    <section class="pc-card" data-p="pane" data-xp-slot="player">
+      <div class="pc-tab" data-slot="meta"></div>
+      <div class="xp-photo xp-photo-wm pc-photo" data-slot="photo">
+        <img class="xp-photo-logo" data-p="wm" alt="" data-slot="photo-logo" />
+        <span class="xp-photo-mono" data-p="wm" data-slot="photo-mono"></span>
+        <img class="xp-photo-cutout xp-photo-fill" alt="" data-slot="photo-img" />
         <span class="xp-photo-number" data-slot="photo-number"></span>
       </div>
-      <div class="pc-info">
-        <div class="pc-team">
-          <span class="xp-plate"
-            ><img alt="" data-slot="team-logo" /><span data-slot="team-mono"></span
-          ></span>
-          <span class="pc-team-name" data-slot="team-name"></span>
+    </section>
+
+    <div class="pc-main">
+      <header class="pc-head xp-head" data-p="head" data-xp-slot="player">
+        <div class="xp-head-row">
+          <div class="xp-head-main">
+            <div class="pc-first" data-slot="first"></div>
+            <div class="xp-head-title pc-last" data-p="title" data-slot="name"></div>
+            <div class="xp-head-sub" data-p="sub" data-slot="sub"></div>
+          </div>
+          <div class="xp-head-tag" data-p="tag"></div>
         </div>
-        <div class="pc-name" data-slot="name"></div>
-        <div class="pc-meta" data-slot="meta"></div>
-        <div class="pc-caption" data-slot="caption"></div>
-        <div class="pc-detail" data-slot="detail"></div>
-      </div>
+        <div class="xp-head-rule" data-p="rule"></div>
+      </header>
+      <div class="pc-stats" data-slot="stats" data-xp-slot="stats"></div>
+      <div class="pc-note" data-slot="note"></div>
     </div>
-    <div class="pc-stats" data-slot="stats" data-xp-slot="stats"></div>
-    <div class="pc-note" data-slot="note"></div>
   </div>
 </div>

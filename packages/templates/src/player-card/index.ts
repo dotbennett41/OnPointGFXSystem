@@ -1,6 +1,6 @@
 import type { Template, TemplateInstance } from '../contract.ts';
 import { fitSlot, fromHtml, setOptionalText, slot } from '../dom.ts';
-import { drawPhoto, drawPlate, drawTeamColor } from '../shared/parts.ts';
+import { drawPhoto, drawTeamColor, splitName } from '../shared/parts.ts';
 import manifest from './manifest.json' with { type: 'json' };
 import html from './template.html?raw';
 import './template.css';
@@ -24,15 +24,10 @@ export const playerCard: Template<PlayerCardData> = {
       logo: slot<HTMLImageElement>(root, 'photo-logo'),
       mono: slot(root, 'photo-mono'),
     };
-    const teamPlate = {
-      logo: slot<HTMLImageElement>(root, 'team-logo'),
-      mono: slot(root, 'team-mono'),
-    };
-    const teamName = slot(root, 'team-name');
+    const firstEl = slot(root, 'first');
     const nameEl = slot(root, 'name');
+    const subEl = slot(root, 'sub');
     const metaEl = slot(root, 'meta');
-    const captionEl = slot(root, 'caption');
-    const detailEl = slot(root, 'detail');
     const statsEl = slot(root, 'stats');
     const noteEl = slot(root, 'note');
     let current = data;
@@ -40,31 +35,28 @@ export const playerCard: Template<PlayerCardData> = {
     const draw = (next: PlayerCardData) => {
       current = next;
       const { player } = next;
-      drawTeamColor(photo, 'photo', player.team, ctx);
-      drawPhoto(photoParts, player, ctx);
-      drawPlate(teamPlate, player.team, ctx);
-      teamName.textContent = player.team.name;
-      nameEl.textContent = player.name;
-      setOptionalText(
-        metaEl,
-        [player.number ? `#${player.number}` : null, player.position, player.classYear]
-          .filter(Boolean)
-          .join(' · '),
-      );
-      captionEl.textContent = next.caption;
-      setOptionalText(detailEl, next.detail);
+      // The team color goes on the root, so the photo field and the stat bars share it.
+      drawTeamColor(root, 'photo', player.team, ctx);
+      drawPhoto(photoParts, player, ctx, { numberOverCutout: true });
+      const { first, last } = splitName(player.name);
+      setOptionalText(firstEl, first);
+      nameEl.textContent = last;
+      // Class and position on the tab. The number is drawn large on the photo.
+      setOptionalText(metaEl, [player.classYear, player.position].filter(Boolean).join(' · '));
+      subEl.textContent = [next.caption, next.detail].filter(Boolean).join(' · ');
 
       statsEl.replaceChildren(
         ...next.stats.map((s) => {
           const tile = document.createElement('div');
           tile.className = 'pc-stat';
+          tile.dataset['p'] = 'row';
           const value = document.createElement('div');
           value.className = 'pc-stat-value';
           value.textContent = s.value;
           const label = document.createElement('div');
           label.className = 'pc-stat-label';
           label.textContent = s.label;
-          tile.append(value, label);
+          tile.append(label, value);
           return tile;
         }),
       );
@@ -78,15 +70,31 @@ export const playerCard: Template<PlayerCardData> = {
     return {
       element: root,
       fit() {
-        // A long name shrinks, then becomes initial and surname. The caption only shrinks.
+        // A long surname shrinks. The first name and the caption only shrink.
+        const lastMax =
+          parseFloat(getComputedStyle(root).getPropertyValue('--pc-last-size')) || 150;
         fitSlot(
           nameEl,
-          [current.player.name, ...(current.player.shortName ? [current.player.shortName] : [])],
-          { maxPx: 132, minPx: 64 },
+          [splitName(current.player.name).last],
+          { maxPx: lastMax, minPx: 64 },
           ctx.log,
           'Name',
         );
-        fitSlot(captionEl, [current.caption], { maxPx: 46, minPx: 28 }, ctx.log, 'Caption');
+        if (!firstEl.hidden) {
+          fitSlot(
+            firstEl,
+            [firstEl.textContent ?? ''],
+            { maxPx: 38, minPx: 24 },
+            ctx.log,
+            'First name',
+          );
+        }
+        fitSlot(subEl, [subEl.textContent ?? ''], { maxPx: 36, minPx: 22 }, ctx.log, 'Caption');
+        const valueMax =
+          parseFloat(getComputedStyle(root).getPropertyValue('--pc-stat-value-size')) || 84;
+        statsEl.querySelectorAll<HTMLElement>('.pc-stat-value').forEach((el) => {
+          fitSlot(el, [el.textContent ?? ''], { maxPx: valueMax, minPx: 40 }, ctx.log, 'Stat');
+        });
       },
       update(next) {
         draw(next);

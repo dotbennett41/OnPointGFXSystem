@@ -1,5 +1,5 @@
 import type { MountContext, Template, TemplateInstance } from '../contract.ts';
-import { fitSlot, fromHtml, slot } from '../dom.ts';
+import { fitSlot, fromHtml, setOptionalText, slot } from '../dom.ts';
 import { drawHeadline, drawPlate, drawTeamColor, fitHeadline } from '../shared/parts.ts';
 import manifest from './manifest.json' with { type: 'json' };
 import html from './template.html?raw';
@@ -18,14 +18,17 @@ export const matchupPreview: Template<MatchupData> = {
 
   mount(data, ctx: MountContext): TemplateInstance<MatchupData> {
     const root = fromHtml(html, 'xp-t-matchup');
-    const rowsEl = slot(root, 'rows');
-    const whenEl = slot(root, 'when');
+    const dateEl = slot(root, 'date');
+    const timeEl = slot(root, 'time');
+    const venueEl = slot(root, 'venue');
+    const tvEl = slot(root, 'tv');
     const headlineBand = slot(root, 'headline-band');
     const headlineEl = slot(root, 'headline');
     let current = data;
 
     const parts = (s: SideName) => ({
       block: slot(root, `${s}-block`),
+      rows: slot(root, `${s}-rows`),
       plate: { logo: slot<HTMLImageElement>(root, `${s}-logo`), mono: slot(root, `${s}-mono`) },
       name: slot(root, `${s}-name`),
       record: slot(root, `${s}-record`),
@@ -34,7 +37,7 @@ export const matchupPreview: Template<MatchupData> = {
 
     const drawSide = (s: SideName, side: MatchupSide) => {
       const p = sides[s];
-      drawTeamColor(p.block, 'team', side.team, ctx);
+      drawTeamColor(root, s, side.team, ctx);
       drawPlate(p.plate, side.team, ctx);
       p.name.textContent = side.team.name;
       p.record.textContent = side.record ?? '';
@@ -52,20 +55,22 @@ export const matchupPreview: Template<MatchupData> = {
       current = next;
       drawSide('away', next.away);
       drawSide('home', next.home);
-      rowsEl.replaceChildren(
-        ...next.rows.map((row) => {
-          const node = document.createElement('div');
-          node.className = 'mp-row';
-          node.append(
-            cell('mp-value', row.away),
-            cell('mp-label', row.label),
-            cell('mp-value', row.home),
-          );
-          return node;
-        }),
-      );
-      rowsEl.hidden = next.rows.length === 0;
-      whenEl.textContent = [next.date, next.time, next.venue, next.tv].filter(Boolean).join(' · ');
+      // Each team's pane shows its own value for every comparison, under the same label.
+      for (const s of ['away', 'home'] as const) {
+        sides[s].rows.replaceChildren(
+          ...next.rows.map((row) => {
+            const node = document.createElement('div');
+            node.className = 'mp-row';
+            node.append(cell('mp-value', row[s]), cell('mp-label', row.label));
+            return node;
+          }),
+        );
+        sides[s].rows.hidden = next.rows.length === 0;
+      }
+      dateEl.textContent = next.date;
+      setOptionalText(timeEl, next.time);
+      setOptionalText(venueEl, next.venue);
+      setOptionalText(tvEl, next.tv);
       drawHeadline(root, headlineBand, headlineEl, next.headline);
     }
     draw(data);
@@ -74,28 +79,42 @@ export const matchupPreview: Template<MatchupData> = {
       element: root,
       fit() {
         fitHeadline(headlineEl, current.headline, ctx);
+        const nameMax = parseFloat(getComputedStyle(root).getPropertyValue('--mp-name-size')) || 92;
         for (const s of ['away', 'home'] as const) {
           const { team } = current[s];
           // A long school name shrinks, then becomes its short name, then its abbreviation.
           fitSlot(
             sides[s].name,
             [team.name, ...(team.shortName ? [team.shortName] : []), team.abbrev],
-            { maxPx: 76, minPx: 44 },
+            { maxPx: nameMax, minPx: 44, maxLines: 2 },
             ctx.log,
             'Team name',
           );
         }
-        rowsEl.querySelectorAll<HTMLElement>('.mp-value').forEach((el) => {
-          const text = el.textContent ?? '';
-          fitSlot(
-            el,
-            [text],
-            { maxPx: parseFloat(getComputedStyle(el).fontSize) || 56, minPx: 28 },
-            ctx.log,
-            'Value',
-          );
-        });
-        fitSlot(whenEl, [whenEl.textContent ?? ''], { maxPx: 44, minPx: 26 }, ctx.log, 'Date line');
+        for (const s of ['away', 'home'] as const) {
+          sides[s].rows.querySelectorAll<HTMLElement>('.mp-value').forEach((el) => {
+            const text = el.textContent ?? '';
+            fitSlot(
+              el,
+              [text],
+              {
+                maxPx: parseFloat(getComputedStyle(root).getPropertyValue('--mp-value-size')) || 70,
+                minPx: 28,
+              },
+              ctx.log,
+              'Value',
+            );
+          });
+        }
+        // The place may take several lines in the narrow pane; the date and time only shrink.
+        fitSlot(dateEl, [current.date], { maxPx: 24, minPx: 16, maxLines: 2 }, ctx.log, 'Date');
+        for (const [el, text] of [
+          [timeEl, current.time],
+          [venueEl, current.venue],
+          [tvEl, current.tv],
+        ] as const) {
+          if (text) fitSlot(el, [text], { maxPx: 24, minPx: 16, maxLines: 3 }, ctx.log, 'Detail');
+        }
       },
       update(next) {
         draw(next);

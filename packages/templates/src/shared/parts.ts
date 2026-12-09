@@ -84,7 +84,12 @@ export interface PhotoParts {
  * jersey number large over the team's logo. A player with neither number nor logo shows the
  * team's abbreviation. The box says which it is drawing in `data-photo`.
  */
-export function drawPhoto(parts: PhotoParts, player: PlayerLook, ctx: MountContext): void {
+export function drawPhoto(
+  parts: PhotoParts,
+  player: PlayerLook,
+  ctx: MountContext,
+  options: { numberOverCutout?: boolean } = {},
+): void {
   const fallback = () => {
     parts.box.dataset['photo'] = 'none';
     parts.img.hidden = true;
@@ -100,11 +105,25 @@ export function drawPhoto(parts: PhotoParts, player: PlayerLook, ctx: MountConte
   }
   parts.box.dataset['photo'] = 'cutout';
   parts.img.hidden = false;
-  parts.number.hidden = true;
+  // A template can keep the number in the corner over the cutout; the others hide it.
+  parts.number.hidden = !(options.numberOverCutout && player.number !== null);
+  parts.number.textContent = player.number ?? '';
   parts.img.onerror = () => {
     ctx.log('warn', `Headshot for ${player.name} did not load: ${player.headshot}`);
     parts.img.removeAttribute('src');
     fallback();
   };
   if (parts.img.getAttribute('src') !== player.headshot) parts.img.src = player.headshot;
+}
+
+/**
+ * A player's name in two parts for a layout with a small first name over a large surname. A
+ * generational suffix stays with the surname ("Fox Jr."). A one-word name is all surname.
+ */
+export function splitName(name: string): { first: string; last: string } {
+  const words = name.trim().split(/\s+/).filter(Boolean);
+  if (words.length < 2) return { first: '', last: words[0] ?? name.trim() };
+  const suffix = /^(jr\.?|sr\.?|ii|iii|iv|v)$/i;
+  const take = suffix.test(words[words.length - 1] ?? '') && words.length > 2 ? 2 : 1;
+  return { first: words.slice(0, -take).join(' '), last: words.slice(-take).join(' ') };
 }

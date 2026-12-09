@@ -7,7 +7,7 @@ import type { Player, Team } from '@extra-point/schema';
 import type { MountContext } from '../contract.ts';
 import { lintTemplateCss } from '../lint.ts';
 import { PlayerLook, TeamLook, playerLookFromPlayer, teamLookFromTeam, winLoss } from './data.ts';
-import { drawHeadline, drawPhoto, drawPlate } from './parts.ts';
+import { drawHeadline, drawPhoto, drawPlate, splitName } from './parts.ts';
 
 const logs: string[] = [];
 const ctx: MountContext = {
@@ -192,5 +192,53 @@ describe('shared.css', () => {
     );
     expect(lintTemplateCss(css, 'shared/shared.css')).toEqual([]);
     expect(css).not.toMatch(/#0f0\b|#00ff00|lime/i);
+  });
+});
+
+describe('splitName', () => {
+  it('puts the first name over the surname', () => {
+    expect(splitName('Teagan Moore')).toEqual({ first: 'Teagan', last: 'Moore' });
+    expect(splitName('Emondrek Erkins-Ford')).toEqual({ first: 'Emondrek', last: 'Erkins-Ford' });
+  });
+
+  it('keeps a generational suffix with the surname', () => {
+    expect(splitName("De'Aaron Fox Jr.")).toEqual({ first: "De'Aaron", last: 'Fox Jr.' });
+    expect(splitName('Mike Smith III')).toEqual({ first: 'Mike', last: 'Smith III' });
+  });
+
+  it('treats a one-word name as all surname, and a middle name as part of the first', () => {
+    expect(splitName('Pelé')).toEqual({ first: '', last: 'Pelé' });
+    expect(splitName('Mary Jane Watson')).toEqual({ first: 'Mary Jane', last: 'Watson' });
+  });
+});
+
+describe('drawPhoto number over the cutout', () => {
+  const parts = () => {
+    const box = document.createElement('div');
+    const mk = (tag: string) => document.createElement(tag);
+    return {
+      box,
+      img: mk('img') as HTMLImageElement,
+      number: mk('span'),
+      logo: mk('img') as HTMLImageElement,
+      mono: mk('span'),
+    };
+  };
+  const player = (headshot: string | null) =>
+    PlayerLook.parse({
+      name: 'A B',
+      number: '30',
+      headshot,
+      team: { name: 'Team', abbrev: 'TM', colors: { primary: '#b01e24', secondary: null } },
+    });
+
+  it('hides the number over a cutout unless the template asks for it', () => {
+    const a = parts();
+    drawPhoto(a, player('x.webp'), ctx);
+    expect(a.number.hidden).toBe(true);
+    const b = parts();
+    drawPhoto(b, player('x.webp'), ctx, { numberOverCutout: true });
+    expect(b.number.hidden).toBe(false);
+    expect(b.number.textContent).toBe('30');
   });
 });
