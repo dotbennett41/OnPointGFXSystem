@@ -158,44 +158,54 @@ describe('the standings template', () => {
         .concat(row('wku', n, [3, 9], [1, 8])),
     );
 
-  it('draws up to 8 rows in one column and more in two', () => {
-    const one = mount(many(8));
-    expect(count(one.element, '.st-col')).toBe(1);
-    expect(count(one.element, '.st-row')).toBe(8);
+  it('draws up to 6 rows in one pane and more in two', () => {
+    const one = mount(many(6));
+    expect(count(one.element, '.st-pane')).toBe(1);
+    expect(count(one.element, '.st-row')).toBe(6);
     expect(one.element.hasAttribute('data-two')).toBe(false);
     const two = mount(many(9));
-    expect(count(two.element, '.st-col')).toBe(2);
+    expect(count(two.element, '.st-pane')).toBe(2);
     expect(count(two.element, '.st-row')).toBe(9);
     expect(two.element.hasAttribute('data-two')).toBe(true);
+    // 10 rows are 5 to a pane; 13 are 7 and 6, which is where the rows tighten.
+    expect(mount(many(10)).element.hasAttribute('data-dense')).toBe(false);
+    expect(mount(many(13)).element.hasAttribute('data-dense')).toBe(true);
   });
 
   it('marks the home row, and draws the header columns the data has', () => {
     const el = mount(many(6)).element;
     expect(el.querySelectorAll('.st-row[data-home]')).toHaveLength(1);
-    expect(el.querySelector('.st-head')?.textContent).toContain('CONF');
+    expect(el.querySelector('.st-hdr')?.textContent).toContain('CONF');
     expect(el.hasAttribute('data-extra')).toBe(false);
+    expect(el.style.getPropertyValue('--st-cols')).toBe('2');
     const overall = mount(
       table('volleyball', [row('wku', 1, [20, 3], null), row('liberty', 2, [18, 5], null)]),
     ).element;
-    expect(overall.querySelector('.st-head')?.textContent).not.toContain('CONF');
+    expect(overall.querySelector('.st-hdr')?.textContent).not.toContain('CONF');
     expect(overall.hasAttribute('data-noconf')).toBe(true);
+    expect(overall.style.getPropertyValue('--st-cols')).toBe('1');
     expect(overall.querySelector('[data-slot="note"]')?.textContent).toBe(
       'Ordered by overall record',
     );
   });
 
-  it('draws no headline band when there is no headline, and one when there is', () => {
+  it('puts the headline in the big title and the conference in the line under it', () => {
+    const title = (el: HTMLElement) => el.querySelector('[data-slot="title"]')!.textContent;
+    const sub = (el: HTMLElement) =>
+      el.querySelector<HTMLElement>('[data-slot="subtitle"]')!.textContent;
     const none = mount(many(6)).element;
-    expect(none.querySelector<HTMLElement>('[data-slot="headline-band"]')?.hidden).toBe(true);
+    expect(none.hasAttribute('data-headline')).toBe(false);
+    expect(title(none)).toMatch(/ standings$/);
     const some = mount(many(6), 'Week 6 standings').element;
-    expect(some.querySelector<HTMLElement>('[data-slot="headline-band"]')?.hidden).toBe(false);
     expect(some.hasAttribute('data-headline')).toBe(true);
+    expect(title(some)).toBe('Week 6 standings');
+    expect(sub(some)).toMatch(/standings$/);
   });
 
   it('redraws in place when updated', () => {
     const instance = mount(many(6));
     instance.update(StandingsData.parse(from(many(10))));
     expect(count(instance.element, '.st-row')).toBe(10);
-    expect(count(instance.element, '.st-col')).toBe(2);
+    expect(count(instance.element, '.st-pane')).toBe(2);
   });
 });

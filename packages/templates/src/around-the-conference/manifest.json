@@ -18,12 +18,12 @@
   ],
   "editable": [{ "field": "headline", "label": "Headline", "maxLines": 2, "softMaxChars": 34 }],
   "fallbacks": [
-    "headline: the band is not drawn and the games take its space",
-    "fewer games: fewer rows, one column up to 4 games and two above",
+    "headline: it becomes the big title and the conference moves to the line under it",
+    "fewer games: fewer cards, one row up to 4 games and two rows above",
     "a game not played: the date and time in place of the scores",
     "postponed or canceled: that status in place of the scores",
-    "logo: the school's abbreviation in a plate",
-    "team color: a neutral stripe",
+    "logo: the school's abbreviation as a faint mark",
+    "team color: a neutral half",
     "no home team game in the list: no game is picked out"
   ]
 }

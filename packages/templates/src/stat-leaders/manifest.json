@@ -9,10 +9,10 @@
   "optional": ["subtitle", "rows.player.headshot", "rows.player.team.logo", "headline"],
   "editable": [{ "field": "headline", "label": "Headline", "maxLines": 2, "softMaxChars": 34 }],
   "fallbacks": [
-    "headshot missing: the team's logo in a plate, or its abbreviation when the logo fails",
-    "headline: the band is not drawn and the rows take its space",
-    "fewer than 5 leaders: fewer rows, no empty ones",
+    "headshot missing: the team color with the jersey number large over the logo, or the abbreviation when the logo fails",
+    "headline: it becomes the big title and the category moves to the line under it",
+    "fewer than 5 leaders: fewer cards, no empty ones",
     "tied values: the same rank, marked T2",
-    "team color: a neutral stripe"
+    "team color: a neutral card"
   ]
 }

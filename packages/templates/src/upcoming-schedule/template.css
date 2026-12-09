@@ -1,20 +1,22 @@
-/* Upcoming schedule: full screen. Every color, font and duration is a theme token. */
+/* Upcoming schedule: full screen, Reading Pane layout. A tall card for each game: the date in a
+   tab, then the opponent's color with its logo faint behind, VS or AT, the abbreviation large and
+   the time. Every color, font and duration is a theme token. */
 
 .xp-t-schedule {
-  --plate-size: 72px;
-  --us-name-size: 52px;
-  --us-date-size: 46px;
-  --us-small-size: 34px;
-  /* A row: date, vs or at, opponent, time, TV. */
-  --us-cols: 250px 70px minmax(0, 1fr) 230px 150px;
+  --us-inset-x: 110px;
+  --us-inset-y: 64px;
+  --us-card-width: 270px;
+  --us-abbr-size: 104px;
 }
-.xp-t-schedule[data-notv] {
-  --us-cols: 250px 70px minmax(0, 1fr) 230px;
+.xp-t-schedule[data-n='1'],
+.xp-t-schedule[data-n='2'],
+.xp-t-schedule[data-n='3'] {
+  --us-card-width: 380px;
+  --us-abbr-size: 128px;
 }
-.xp-t-schedule[data-many] {
-  --plate-size: 62px;
-  --us-name-size: 46px;
-  --us-date-size: 40px;
+.xp-t-schedule[data-n='4'],
+.xp-t-schedule[data-n='5'] {
+  --us-card-width: 320px;
 }
 
 .xp-t-schedule .us-backdrop {
@@ -24,143 +26,167 @@
 }
 .xp-t-schedule .us-frame {
   position: absolute;
-  inset: var(--safe-y) var(--safe-x);
+  inset: var(--us-inset-y) var(--us-inset-x) 70px;
   display: flex;
   flex-direction: column;
-  gap: 24px;
+  gap: 26px;
 }
 
-/* The team's block takes its own color, as a team's side does on the final score. */
-.xp-t-schedule .us-team {
-  flex: none;
-  display: flex;
-  align-items: center;
-  gap: 28px;
-  padding: 22px 32px;
-  background: var(--team-color, var(--neutral));
-  color: var(--team-on-color, var(--text-primary));
-  border: var(--border-width) solid var(--panel-line);
-  border-radius: var(--radius);
-  --plate-size: 110px;
-}
-.xp-t-schedule .us-team-text {
-  min-width: 0;
+.xp-t-schedule .us-cards {
   flex: 1;
-}
-.xp-t-schedule .us-team-name {
-  font-family: var(--font-display);
-  font-weight: var(--weight-display);
-  font-size: 84px;
-  line-height: 1;
-  letter-spacing: var(--tracking-display);
-  text-transform: uppercase;
-  white-space: nowrap;
-  overflow: hidden;
-}
-.xp-t-schedule .us-team-sub {
-  margin-top: 6px;
-  font-family: var(--font-body);
-  font-weight: var(--weight-body);
-  font-size: 36px;
-  line-height: 1.1;
-  letter-spacing: var(--tracking-label);
-  text-transform: uppercase;
-}
-
-.xp-t-schedule .us-rows {
-  flex: 1 1 0;
   min-height: 0;
+  display: grid;
+  grid-template-columns: repeat(var(--n, 5), minmax(0, var(--us-card-width)));
+  justify-content: center;
+  gap: 20px;
+}
+.xp-t-schedule .us-card {
+  min-width: 0;
   display: flex;
   flex-direction: column;
-  gap: 12px;
-}
-.xp-t-schedule .us-row {
-  flex: 1 1 0;
-  min-height: 0;
-  max-height: 120px;
-  display: grid;
-  grid-template-columns: var(--us-cols);
-  align-items: center;
-  column-gap: 20px;
-  padding: 0 28px 0 18px;
+  overflow: hidden;
   background: var(--panel);
   color: var(--text-primary);
-  border: var(--border-width) solid var(--panel-line);
-  border-left: 14px solid var(--row-color, var(--neutral));
-  border-radius: var(--radius-small);
+  border-radius: var(--radius);
 }
-.xp-t-schedule .us-date {
-  font-family: var(--font-numeral);
-  font-weight: var(--weight-display);
-  font-size: var(--us-date-size);
-  line-height: 1;
-  letter-spacing: var(--tracking-display);
-  text-transform: uppercase;
-  white-space: nowrap;
-  overflow: hidden;
+
+/* The date: weekday over month and day. */
+.xp-t-schedule .us-dtab {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 12px 0 10px;
+  text-align: center;
+  background: var(--text-secondary);
+  color: var(--backdrop);
 }
-.xp-t-schedule .us-site {
+.xp-t-schedule .us-dow {
   font-family: var(--font-body);
   font-weight: var(--weight-body);
-  font-size: var(--us-small-size);
-  letter-spacing: var(--tracking-label);
+  font-size: 28px;
+  line-height: 28px;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: var(--text-muted);
 }
-.xp-t-schedule .us-opp {
-  min-width: 0;
-  display: flex;
-  align-items: center;
-  gap: 18px;
-}
-.xp-t-schedule .us-opp-text {
-  min-width: 0;
-  flex: 1;
-}
-.xp-t-schedule .us-opp-name {
+.xp-t-schedule .us-md {
   font-family: var(--font-display);
   font-weight: var(--weight-display);
-  font-size: var(--us-name-size);
-  line-height: 1.05;
-  letter-spacing: var(--tracking-display);
+  font-size: 56px;
+  line-height: 56px;
   text-transform: uppercase;
   white-space: nowrap;
   overflow: hidden;
 }
-.xp-t-schedule .us-opp-record {
-  font-family: var(--font-body);
-  font-weight: var(--weight-body);
-  font-size: 28px;
-  line-height: 1.1;
-  letter-spacing: var(--tracking-label);
-  color: var(--text-secondary);
-}
-.xp-t-schedule .us-opp-record:empty {
+.xp-t-schedule .us-dow[hidden] {
   display: none;
 }
-.xp-t-schedule .us-time {
-  font-family: var(--font-numeral);
+
+/* The opponent's field. */
+.xp-t-schedule .us-field {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  padding: 26px 12px 28px;
+  border-radius: 0;
+  text-align: center;
+}
+.xp-t-schedule .us-field > .xp-wm {
+  inset: 4%;
+  width: 92%;
+  height: 92%;
+}
+/* The big abbreviation already stands in when there is no logo, so no faint copy behind it. */
+.xp-t-schedule .us-field > .xp-wm-mono {
+  display: none;
+}
+.xp-t-schedule .us-site {
+  font-family: var(--font-display);
   font-weight: var(--weight-display);
-  font-size: var(--us-date-size);
-  line-height: 1;
-  text-align: right;
+  font-size: 48px;
+  line-height: 48px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.xp-t-schedule .us-center {
+  width: 100%;
+}
+.xp-t-schedule .us-abbr {
+  width: 100%;
+  height: var(--us-abbr-size);
+  font-family: var(--font-display);
+  font-weight: var(--weight-display);
+  font-size: var(--us-abbr-size);
+  line-height: var(--us-abbr-size);
+  text-transform: uppercase;
   white-space: nowrap;
   overflow: hidden;
 }
-.xp-t-schedule .us-time[data-tba] {
-  color: var(--text-secondary);
-}
-.xp-t-schedule .us-tv {
-  justify-self: end;
-  padding: 6px 14px;
+.xp-t-schedule .us-record {
+  margin-top: 8px;
   font-family: var(--font-body);
   font-weight: var(--weight-body);
   font-size: 28px;
-  line-height: 1.1;
-  letter-spacing: var(--tracking-label);
-  color: var(--text-primary);
-  background: var(--panel-raised);
-  border: var(--border-width) solid var(--panel-line);
-  border-radius: var(--radius-small);
+  line-height: 28px;
+  letter-spacing: 0.1em;
+}
+.xp-t-schedule .us-time {
+  font-family: var(--font-body);
+  font-weight: var(--weight-body);
+  font-size: 34px;
+  line-height: 34px;
+  letter-spacing: 0.08em;
   white-space: nowrap;
+}
+.xp-t-schedule .us-time[data-tba] {
+  letter-spacing: 0.2em;
+}
+.xp-t-schedule .us-record[hidden] {
+  display: none;
+}
+
+/* The school's full name, and the channel when there is one. */
+.xp-t-schedule .us-foot {
+  flex: none;
+  padding: 14px 10px 18px;
+  text-align: center;
+  text-transform: uppercase;
+}
+.xp-t-schedule .us-name {
+  height: 34px;
+  font-family: var(--font-display);
+  font-weight: var(--weight-display);
+  font-size: 34px;
+  line-height: 34px;
+  letter-spacing: var(--tracking-display);
+  white-space: nowrap;
+  overflow: hidden;
+}
+.xp-t-schedule .us-tv {
+  margin-top: 6px;
+  height: 24px;
+  font-family: var(--font-body);
+  font-weight: var(--weight-body);
+  font-size: 24px;
+  line-height: 24px;
+  letter-spacing: 0.1em;
+  color: var(--text-secondary);
+}
+
+.xp-t-schedule [hidden] {
+  display: none;
+}
+.xp-t-schedule.xp-update .us-cards {
+  animation: us-update var(--update-ms) var(--ease);
+}
+@keyframes us-update {
+  from {
+    opacity: 0.3;
+  }
+  to {
+    opacity: 1;
+  }
 }

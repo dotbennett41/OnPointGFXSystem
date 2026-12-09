@@ -1,6 +1,6 @@
 import type { MountContext, Template, TemplateInstance } from '../contract.ts';
 import { fitSlot, fromHtml, setOptionalText, slot } from '../dom.ts';
-import { drawHeadline, drawPhoto, drawPlate, drawTeamColor, fitHeadline } from '../shared/parts.ts';
+import { drawPhoto, drawTeamColor, splitName } from '../shared/parts.ts';
 import manifest from './manifest.json' with { type: 'json' };
 import html from './template.html?raw';
 import './template.css';
@@ -18,9 +18,7 @@ export const statLeaders: Template<LeadersData> = {
     const root = fromHtml(html, 'xp-t-leaders');
     const titleEl = slot(root, 'title');
     const subtitleEl = slot(root, 'subtitle');
-    const rowsEl = slot(root, 'rows');
-    const headlineBand = slot(root, 'headline-band');
-    const headlineEl = slot(root, 'headline');
+    const cardsEl = slot(root, 'rows');
     let current = data;
 
     const el = <K extends keyof HTMLElementTagNameMap>(
@@ -34,71 +32,96 @@ export const statLeaders: Template<LeadersData> = {
       return node;
     };
 
-    function face(row: LeaderRow): HTMLElement {
-      const wrap = el('div', 'sl-face');
+    /** One leader: a tall card with the player on the team's color, the rank and value on it. */
+    function card(row: LeaderRow, showTeam: boolean): HTMLElement {
       const { player } = row;
-      if (player.headshot) {
-        const box = el('div', 'xp-photo');
-        const parts = {
-          box,
-          img: el('img', 'xp-photo-cutout'),
-          number: el('span', 'xp-photo-number'),
-          logo: el('img', 'xp-photo-logo'),
-          mono: el('span', 'xp-photo-mono'),
-        };
-        parts.img.alt = '';
-        parts.logo.alt = '';
-        box.append(parts.logo, parts.mono, parts.img, parts.number);
-        drawTeamColor(box, 'photo', player.team, ctx);
-        drawPhoto(parts, player, ctx);
-        wrap.append(box);
-      } else {
-        const plate = el('span', 'xp-plate');
-        const logo = el('img', '');
-        logo.alt = '';
-        const mono = el('span', '');
-        plate.append(logo, mono);
-        drawPlate({ logo, mono }, player.team, ctx);
-        wrap.append(plate);
-      }
-      return wrap;
-    }
+      const node = el('section', 'sl-card');
+      node.dataset['p'] = 'pane';
+      const field = el('div', 'xp-photo xp-photo-wm sl-field');
+      const parts = {
+        box: field,
+        img: el('img', 'xp-photo-cutout xp-photo-fill'),
+        number: el('span', 'xp-photo-number'),
+        logo: el('img', 'xp-photo-logo'),
+        mono: el('span', 'xp-photo-mono'),
+      };
+      parts.img.alt = '';
+      parts.logo.alt = '';
+      parts.logo.dataset['p'] = 'wm';
+      parts.mono.dataset['p'] = 'wm';
+      const tab = el('span', 'sl-tab', row.rank);
+      tab.dataset['p'] = 'tab';
+      const pill = el('span', 'sl-pill', row.value);
+      pill.dataset['p'] = 'pill';
+      field.append(parts.logo, parts.mono, parts.img, parts.number, tab, pill);
+      drawTeamColor(field, 'photo', player.team, ctx);
+      drawPhoto(parts, player, ctx);
 
-    function rowEl(row: LeaderRow, index: number, showTeam: boolean): HTMLElement {
-      const node = el('div', 'sl-row');
-      node.toggleAttribute('data-first', index === 0);
-      // The stripe takes the team's color through the same rule as everything else (--row-color).
-      drawTeamColor(node, 'row', row.player.team, ctx);
-      const who = el('div', 'sl-who');
-      who.append(el('div', 'sl-name', row.player.name));
-      if (showTeam) who.append(el('div', 'sl-team', row.player.team.name));
-      node.append(el('div', 'sl-rank', row.rank), face(row), who, el('div', 'sl-value', row.value));
+      const { first, last } = splitName(player.name);
+      const nm = el('div', 'sl-nm');
+      const firstEl = el(
+        'div',
+        'sl-first',
+        [first, player.position].filter(Boolean).join(' \u00b7 '),
+      );
+      firstEl.hidden = firstEl.textContent === '';
+      const nameEl = el('div', 'sl-name', last);
+      const teamEl = el('div', 'sl-team', player.team.name);
+      teamEl.hidden = !showTeam;
+      nm.append(firstEl, nameEl, teamEl);
+      node.append(field, nm);
       return node;
     }
 
     function draw(next: LeadersData) {
       current = next;
-      titleEl.textContent = next.title;
-      setOptionalText(subtitleEl, next.subtitle);
-      rowsEl.replaceChildren(...next.rows.map((r, i) => rowEl(r, i, next.showTeam)));
-      drawHeadline(root, headlineBand, headlineEl, next.headline);
+      // A producer's headline takes the big title; the category moves into the line under it.
+      const headline = next.headline;
+      root.toggleAttribute('data-headline', headline !== null);
+      titleEl.textContent = headline ?? next.title;
+      setOptionalText(
+        subtitleEl,
+        headline === null
+          ? next.subtitle
+          : [next.title, next.subtitle].filter(Boolean).join(' \u00b7 '),
+      );
+      root.style.setProperty('--n', String(next.rows.length));
+      cardsEl.replaceChildren(...next.rows.map((r) => card(r, next.showTeam)));
     }
     draw(data);
 
     return {
       element: root,
       fit() {
-        fitHeadline(headlineEl, current.headline, ctx);
-        fitSlot(titleEl, [current.title], { maxPx: 96, minPx: 56 }, ctx.log, 'Title');
-        rowsEl.querySelectorAll<HTMLElement>('.sl-name').forEach((nameEl, i) => {
-          const player = current.rows[i]!.player;
+        fitSlot(
+          titleEl,
+          [titleEl.textContent ?? ''],
+          { maxPx: 100, minPx: 56, maxLines: current.headline ? 2 : 1 },
+          ctx.log,
+          current.headline ? 'Headline' : 'Title',
+        );
+        if (!subtitleEl.hidden)
           fitSlot(
-            nameEl,
-            [player.name, ...(player.shortName ? [player.shortName] : [])],
-            { maxPx: parseFloat(getComputedStyle(nameEl).fontSize) || 64, minPx: 36 },
+            subtitleEl,
+            [subtitleEl.textContent ?? ''],
+            { maxPx: 36, minPx: 22 },
             ctx.log,
-            'Name',
+            'Subtitle',
           );
+        cardsEl.querySelectorAll<HTMLElement>('.sl-card').forEach((card, i) => {
+          const player = current.rows[i]!.player;
+          const nameMax =
+            parseFloat(getComputedStyle(root).getPropertyValue('--sl-last-size')) || 62;
+          // Each line of the name block shrinks to the card's width; none wraps.
+          const lines: [string, string, number, number, string][] = [
+            ['.sl-first', card.querySelector('.sl-first')?.textContent ?? '', 30, 18, 'First name'],
+            ['.sl-name', splitName(player.name).last, nameMax, 26, 'Name'],
+            ['.sl-team', player.team.name, 24, 15, 'School'],
+          ];
+          for (const [selector, text, maxPx, minPx, label] of lines) {
+            const lineEl = card.querySelector<HTMLElement>(selector)!;
+            if (!lineEl.hidden) fitSlot(lineEl, [text], { maxPx, minPx }, ctx.log, label);
+          }
         });
       },
       update(next) {

@@ -135,32 +135,43 @@ describe('the stat leaders template', () => {
     return instance;
   };
 
-  it('draws a row for each leader, with the rank, name and value', () => {
+  it('draws a card for each leader, with the rank, name and value', () => {
     const el = mount(find('team-with-headshots')).element;
-    expect(el.querySelectorAll('.sl-row')).toHaveLength(5);
-    expect(el.querySelector('.sl-row[data-first]')).not.toBeNull();
-    expect(el.querySelector('.sl-name')?.textContent).toBe('Jordan Ellis');
-    expect(el.querySelector('.sl-value')?.textContent).toBe('21.4');
-    expect(el.querySelector('.sl-team')).toBeNull();
+    expect(el.querySelectorAll('.sl-card')).toHaveLength(5);
+    expect(el.querySelector('.sl-card .sl-tab')?.textContent).toBe('1');
+    // A small first name over the surname, as in the player templates.
+    expect(el.querySelector('.sl-first')?.textContent).toContain('Jordan');
+    expect(el.querySelector('.sl-name')?.textContent).toBe('Ellis');
+    expect(el.querySelector('.sl-pill')?.textContent).toBe('21.4');
+    expect(el.querySelector<HTMLElement>('.sl-team')?.hidden).toBe(true);
+    expect(el.style.getPropertyValue('--n')).toBe('5');
   });
 
-  it('shows a headshot where there is one and the team logo where there is not', () => {
+  it('shows a headshot where there is one and the number over the logo where there is not', () => {
     const el = mount(find('conference-with-logos')).element;
-    const faces = [...el.querySelectorAll('.sl-face')];
-    expect(faces[0]!.querySelector('.xp-plate')).not.toBeNull();
-    expect(faces[1]!.querySelector('.xp-photo')).not.toBeNull();
+    const fields = [...el.querySelectorAll<HTMLElement>('.sl-field')];
+    expect(fields.length).toBeGreaterThan(1);
+    const kinds = fields.map((f) => f.dataset['photo']);
+    expect(kinds).toContain('none');
+    expect(el.querySelector<HTMLElement>('.sl-team')?.hidden).toBe(false);
     expect(el.querySelector('.sl-team')?.textContent).toBe('Liberty');
   });
 
-  it('draws the headline band only with a headline, and updates in place', () => {
+  it('puts the headline in the big title and the category in the line under it', () => {
     const none = mount(find('team-with-headshots'));
-    expect(none.element.querySelector<HTMLElement>('[data-slot="headline-band"]')?.hidden).toBe(
-      true,
-    );
+    const title = none.element.querySelector('[data-slot="title"]')!;
+    expect(none.element.hasAttribute('data-headline')).toBe(false);
+    expect(title.textContent).toBe(find('team-with-headshots').title);
     none.update(LeadersData.parse(find('headline')));
+    const headline = find('headline');
     expect(none.element.hasAttribute('data-headline')).toBe(true);
-    expect(none.element.querySelectorAll('.sl-row')).toHaveLength(5);
+    expect(title.textContent).toBe(headline.headline);
+    expect(none.element.querySelector('[data-slot="subtitle"]')?.textContent).toContain(
+      headline.title,
+    );
+    expect(none.element.querySelectorAll('.sl-card')).toHaveLength(5);
     none.update(LeadersData.parse(find('three-leaders')));
-    expect(none.element.querySelectorAll('.sl-row')).toHaveLength(3);
+    expect(none.element.querySelectorAll('.sl-card')).toHaveLength(3);
+    expect(none.element.style.getPropertyValue('--n')).toBe('3');
   });
 });

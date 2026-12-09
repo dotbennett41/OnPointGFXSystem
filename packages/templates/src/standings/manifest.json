@@ -19,12 +19,12 @@
   ],
   "editable": [{ "field": "headline", "label": "Headline", "maxLines": 2, "softMaxChars": 34 }],
   "fallbacks": [
-    "headline: the band is not drawn and the table takes its space",
-    "more than 8 rows: two columns, each half the table",
+    "headline: it becomes the big title and the conference moves to the line under it",
+    "more than 6 rows: two panes, each half the table",
     "conference record: the column is not drawn (a table ordered by overall record)",
     "games back or points: the column is not drawn",
-    "logo: the school's abbreviation in a plate",
-    "team color: a neutral stripe",
+    "logo: the school's abbreviation in its place",
+    "team color: a neutral row for the home team",
     "the home team is not in the table: no row is picked out",
     "note: not drawn"
   ]

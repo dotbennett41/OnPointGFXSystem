@@ -1,14 +1,23 @@
-/* Around the conference: full screen. Every color, font and duration is a theme token. */
+/* Around the conference: full screen, Reading Pane layout. A tall card for each game: the status
+   in a tab, then the two teams stacked, each on its own color with its logo faint behind, its
+   name and its score. Up to 4 games stand in one row; more use two shorter rows. The winner has
+   a bar across the top of its half, and the home team's game is outlined. Every color, font and
+   duration is a theme token. */
 
 .xp-t-around {
-  --plate-size: 64px;
-  --ac-name-size: 44px;
-  --ac-score-size: 58px;
+  --ac-inset-x: 110px;
+  --ac-inset-y: 64px;
+  --ac-card-width: 410px;
+  --ac-name-size: 56px;
+  --ac-score-size: 170px;
+  --ac-status-size: 36px;
+  --ac-half-pad: 26px 28px 22px;
 }
 .xp-t-around[data-two] {
-  --plate-size: 56px;
-  --ac-name-size: 38px;
-  --ac-score-size: 50px;
+  --ac-name-size: 44px;
+  --ac-score-size: 96px;
+  --ac-status-size: 26px;
+  --ac-half-pad: 14px 22px 12px;
 }
 
 .xp-t-around .ac-backdrop {
@@ -18,113 +27,130 @@
 }
 .xp-t-around .ac-frame {
   position: absolute;
-  inset: var(--safe-y) var(--safe-x);
+  inset: var(--ac-inset-y) var(--ac-inset-x) 70px;
   display: flex;
   flex-direction: column;
-  gap: 22px;
+  gap: 26px;
 }
 
-.xp-t-around .ac-title {
-  flex: none;
-  display: flex;
-  align-items: baseline;
-  gap: 24px;
-  font-family: var(--font-display);
-  font-weight: var(--weight-display);
-  text-transform: uppercase;
-  letter-spacing: var(--tracking-display);
-}
-.xp-t-around .ac-title-main {
-  font-size: 64px;
-  line-height: 1;
-  color: var(--text-primary);
-}
-.xp-t-around .ac-title-sub {
-  font-size: 40px;
-  line-height: 1;
-  color: var(--text-secondary);
-}
-.xp-t-around .ac-title-sub:empty {
-  display: none;
-}
-
-/* The games share whatever height the headline and title leave, in one column or two. */
 .xp-t-around .ac-games {
-  flex: 1 1 0;
-  min-height: 0;
-  display: flex;
-  gap: 40px;
-}
-.xp-t-around .ac-col {
-  flex: 1 1 0;
-  min-width: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
-}
-.xp-t-around .ac-game {
-  flex: 1 1 0;
-  min-height: 0;
-  max-height: 210px;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  padding: 10px 0 10px;
-  background: var(--panel);
-  border: var(--border-width) solid var(--panel-line);
-  border-radius: var(--radius);
-}
-.xp-t-around .ac-game[data-home] {
-  background: var(--panel-raised);
-  border-color: var(--highlight);
-}
-.xp-t-around .ac-team {
-  flex: 1 1 0;
+  flex: 1;
   min-height: 0;
   display: grid;
-  grid-template-columns: var(--plate-size) minmax(0, 1fr) auto;
-  align-items: center;
-  column-gap: 18px;
-  padding: 0 24px 0 16px;
-  border-left: 14px solid var(--row-color, var(--neutral));
-  color: var(--text-secondary);
+  grid-template-columns: repeat(var(--n), minmax(0, var(--ac-card-width)));
+  grid-auto-rows: minmax(0, 1fr);
+  justify-content: center;
+  gap: 20px;
 }
-.xp-t-around .ac-team[data-winner] {
+.xp-t-around[data-two] .ac-games {
+  grid-template-columns: repeat(4, minmax(0, var(--ac-card-width)));
+}
+
+.xp-t-around .ac-card {
+  position: relative;
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: var(--backdrop);
   color: var(--text-primary);
+  border-radius: var(--radius);
+}
+/* The home team's game: a frame over the whole card. */
+.xp-t-around .ac-card[data-home]::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  border: 5px solid var(--highlight);
+  border-radius: var(--radius);
+  pointer-events: none;
+}
+
+.xp-t-around .ac-status {
+  flex: none;
+  padding: 12px 10px 10px;
+  text-align: center;
+  background: var(--text-secondary);
+  color: var(--backdrop);
+}
+.xp-t-around .ac-status-text {
+  height: var(--ac-status-size);
+  font-family: var(--font-display);
+  font-weight: var(--weight-display);
+  font-size: var(--ac-status-size);
+  line-height: var(--ac-status-size);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+.xp-t-around .ac-half {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  padding: var(--ac-half-pad);
+  border-radius: 0;
+}
+.xp-t-around .ac-half + .ac-half {
+  margin-top: 6px;
+}
+.xp-t-around .ac-half > .xp-wm {
+  inset: 6%;
+  width: 88%;
+  height: 88%;
+}
+.xp-t-around .ac-half > .xp-wm-mono {
+  font-size: 140px;
+}
+.xp-t-around[data-two] .ac-half > .xp-wm-mono {
+  font-size: 90px;
 }
 .xp-t-around .ac-name {
-  min-width: 0;
+  flex: none;
+  height: var(--ac-name-size);
   font-family: var(--font-display);
   font-weight: var(--weight-display);
   font-size: var(--ac-name-size);
-  line-height: 1.05;
+  line-height: var(--ac-name-size);
   letter-spacing: var(--tracking-display);
   text-transform: uppercase;
   white-space: nowrap;
   overflow: hidden;
 }
 .xp-t-around .ac-score {
-  min-width: 2.2ch;
+  --score-origin: right bottom;
+  margin-top: auto;
+  width: 100%;
+  height: var(--ac-score-size);
   text-align: right;
   font-family: var(--font-numeral);
   font-weight: var(--weight-display);
   font-variant-numeric: tabular-nums;
   font-size: var(--ac-score-size);
-  line-height: 1;
-}
-.xp-t-around .ac-status {
-  flex: none;
-  padding: 4px 24px 0 44px;
-  font-family: var(--font-body);
-  font-weight: var(--weight-body);
-  font-size: 26px;
-  line-height: 1.1;
-  letter-spacing: var(--tracking-label);
-  text-transform: uppercase;
-  color: var(--text-muted);
+  line-height: var(--ac-score-size);
   white-space: nowrap;
   overflow: hidden;
 }
-.xp-t-around .ac-game[data-home] .ac-status {
-  color: var(--accent);
+/* The side that lost reads quieter than the side that won. */
+.xp-t-around .ac-half[data-loser] .ac-score {
+  opacity: 0.78;
+}
+
+.xp-t-around [hidden] {
+  display: none;
+}
+.xp-t-around.xp-update .ac-games {
+  animation: ac-update var(--update-ms) var(--ease);
+}
+@keyframes ac-update {
+  from {
+    opacity: 0.3;
+  }
+  to {
+    opacity: 1;
+  }
 }

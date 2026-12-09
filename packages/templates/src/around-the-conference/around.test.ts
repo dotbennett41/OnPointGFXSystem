@@ -100,14 +100,13 @@ describe('the around the conference template', () => {
   };
   const count = (el: HTMLElement, selector: string) => el.querySelectorAll(selector).length;
 
-  it('draws up to 4 games in one column and more in two', () => {
+  it('draws up to 4 games in one row and more in two', () => {
     const one = mount(Array.from({ length: 4 }, (_, i) => pair(i)));
-    expect(count(one.element, '.ac-col')).toBe(1);
-    expect(count(one.element, '.ac-game')).toBe(4);
+    expect(count(one.element, '.ac-card')).toBe(4);
     expect(one.element.hasAttribute('data-two')).toBe(false);
+    expect(one.element.style.getPropertyValue('--n')).toBe('4');
     const two = mount(Array.from({ length: 5 }, (_, i) => pair(i)));
-    expect(count(two.element, '.ac-col')).toBe(2);
-    expect(count(two.element, '.ac-game')).toBe(5);
+    expect(count(two.element, '.ac-card')).toBe(5);
     expect(two.element.hasAttribute('data-two')).toBe(true);
   });
 
@@ -117,8 +116,10 @@ describe('the around the conference template', () => {
       pair(2, { status: 'scheduled', score: null, periods: [] }),
       game({ id: 'w', awayTeamId: 'wku', homeTeamId: 'utep' }),
     ]).element;
-    expect(count(el, '.ac-team[data-winner]')).toBe(2);
-    expect(count(el, '.ac-game[data-home]')).toBe(1);
+    expect(count(el, '.ac-half[data-winner]')).toBe(2);
+    // Each half that won carries the winner bar; the half that lost is the quieter one.
+    expect(count(el, '.ac-half[data-loser]')).toBe(2);
+    expect(count(el, '.ac-card[data-home]')).toBe(1);
     const scores = [...el.querySelectorAll('.ac-score')].map((s) => s.textContent);
     expect(scores.filter((s) => s === '')).toHaveLength(2);
   });
@@ -126,18 +127,22 @@ describe('the around the conference template', () => {
   it('redraws in place when updated', () => {
     const instance = mount([pair(1)]);
     instance.update(AroundData.parse(from(Array.from({ length: 6 }, (_, i) => pair(i)))));
-    expect(count(instance.element, '.ac-game')).toBe(6);
+    expect(count(instance.element, '.ac-card')).toBe(6);
     expect(instance.element.hasAttribute('data-two')).toBe(true);
   });
 
-  it('shows the headline band only when there is a headline', () => {
-    const band = (el: HTMLElement) =>
-      el.querySelector<HTMLElement>('[data-slot="headline-band"]')?.hidden;
-    expect(band(mount([pair(1)]).element)).toBe(true);
+  it('puts the headline in the big title and the conference in the line under it', () => {
+    const title = (el: HTMLElement) => el.querySelector('[data-slot="title"]')!.textContent;
+    const sub = (el: HTMLElement) => el.querySelector('[data-slot="subtitle"]')!.textContent;
+    const plain = mount([pair(1)]).element;
+    expect(plain.hasAttribute('data-headline')).toBe(false);
+    expect(title(plain)).toBe('Conference USA');
     const withHeadline = aroundTheConference.mount(
       AroundData.parse(from([pair(1)], 'Saturday')),
       ctx,
-    );
-    expect(band(withHeadline.element)).toBe(false);
+    ).element;
+    expect(withHeadline.hasAttribute('data-headline')).toBe(true);
+    expect(title(withHeadline)).toBe('Saturday');
+    expect(sub(withHeadline)).toContain('Conference USA');
   });
 });

@@ -16,12 +16,12 @@
   ],
   "editable": [{ "field": "headline", "label": "Headline", "maxLines": 2, "softMaxChars": 34 }],
   "fallbacks": [
-    "headline: the band is not drawn and the games take its space",
+    "headline: it becomes the big title and the team moves to the line under it",
     "time not set: TBA",
     "tv: nothing is drawn in its place",
     "record: not drawn",
-    "logo: the school's abbreviation in a plate",
-    "team color: a neutral stripe",
-    "fewer than 6 games: fewer rows, no empty ones"
+    "logo: the abbreviation stands large in the card and no watermark is drawn",
+    "team color: a neutral card",
+    "fewer than 6 games: fewer cards, no empty ones"
   ]
 }

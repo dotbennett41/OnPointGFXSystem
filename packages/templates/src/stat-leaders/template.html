@@ -1,13 +1,16 @@
 <div class="sl">
   <div class="sl-backdrop" data-bleed></div>
   <div class="sl-frame">
-    <header class="xp-headline" data-slot="headline-band" data-xp-slot="headline">
-      <div class="xp-headline-text" data-slot="headline"></div>
+    <header class="sl-head xp-head" data-p="head" data-xp-slot="headline">
+      <div class="xp-head-row">
+        <div class="xp-head-main">
+          <div class="xp-head-title xp-head-big" data-p="title" data-slot="title"></div>
+          <div class="xp-head-sub" data-p="sub" data-slot="subtitle"></div>
+        </div>
+        <div class="xp-head-tag" data-p="tag"></div>
+      </div>
+      <div class="xp-head-rule" data-p="rule"></div>
     </header>
-    <div class="sl-title">
-      <span class="sl-title-main" data-slot="title"></span>
-      <span class="sl-title-sub" data-slot="subtitle"></span>
-    </div>
-    <div class="sl-rows" data-slot="rows" data-xp-slot="rows"></div>
+    <div class="sl-cards" data-slot="rows" data-xp-slot="rows"></div>
   </div>
 </div>

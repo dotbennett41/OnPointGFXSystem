@@ -1,41 +1,22 @@
-/* Standings: full screen. Every color, font and duration is a theme token. */
+/* Standings: full screen, Reading Pane layout. The table stands in tall panes, six rows to a pane:
+   up to 6 teams in one pane and more in two. The home team's row is filled with its color, its
+   logo with it. Every color, font and duration is a theme token. */
 
 .xp-t-standings {
-  --st-name-size: 46px;
-  --st-num-size: 44px;
-  --plate-size: 64px;
-  /* Columns of a row: rank, team, conference, overall, games back or points. */
-  --st-cols: 76px minmax(0, 1fr) 150px 150px 110px;
+  --st-inset-x: 110px;
+  --st-inset-y: 76px;
+  --st-pane-width: 840px;
+  --st-name-size: 50px;
+  --st-rank-size: 40px;
+  --st-num-size: 50px;
+  --st-logo-size: 62px;
+  --st-cols: 5;
 }
-.xp-t-standings[data-two] {
-  --st-cols: 66px minmax(0, 1fr) 132px 132px 96px;
-  --st-name-size: 40px;
-  --st-num-size: 38px;
-  --plate-size: 56px;
-}
-.xp-t-standings[data-noconf] {
-  --st-cols: 76px minmax(0, 1fr) 170px 110px;
-}
-.xp-t-standings[data-noconf][data-two] {
-  --st-cols: 66px minmax(0, 1fr) 150px 96px;
-}
-.xp-t-standings[data-noconf]:not([data-extra]) {
-  --st-cols: 76px minmax(0, 1fr) 200px;
-}
-.xp-t-standings[data-noconf][data-two]:not([data-extra]) {
-  --st-cols: 66px minmax(0, 1fr) 170px;
-}
-.xp-t-standings:not([data-noconf]):not([data-extra]) {
-  --st-cols: 76px minmax(0, 1fr) 170px 170px;
-}
-.xp-t-standings[data-two]:not([data-noconf]):not([data-extra]) {
-  --st-cols: 66px minmax(0, 1fr) 150px 150px;
-}
-/* A crowded column gets a little smaller. */
 .xp-t-standings[data-dense] {
-  --st-name-size: 36px;
-  --st-num-size: 34px;
-  --plate-size: 50px;
+  --st-name-size: 40px;
+  --st-rank-size: 32px;
+  --st-num-size: 40px;
+  --st-logo-size: 48px;
 }
 
 .xp-t-standings .st-backdrop {
@@ -45,117 +26,132 @@
 }
 .xp-t-standings .st-frame {
   position: absolute;
-  inset: var(--safe-y) var(--safe-x);
+  inset: var(--st-inset-y) var(--st-inset-x);
   display: flex;
   flex-direction: column;
-  gap: 22px;
-}
-
-.xp-t-standings .st-title {
-  flex: none;
-  display: flex;
-  align-items: baseline;
   gap: 24px;
-  font-family: var(--font-display);
-  font-weight: var(--weight-display);
-  text-transform: uppercase;
-  letter-spacing: var(--tracking-display);
 }
-.xp-t-standings .st-title-main {
-  font-size: 64px;
-  line-height: 1;
-  color: var(--text-primary);
-}
-.xp-t-standings .st-title-sub {
-  font-size: 40px;
-  line-height: 1;
-  color: var(--text-secondary);
-}
-.xp-t-standings .st-title-sub:empty {
-  display: none;
+.xp-t-standings .st-head .xp-head-title {
+  font-size: 84px;
 }
 
-/* The tables share whatever height the headline, title and note leave. */
 .xp-t-standings .st-tables {
-  flex: 1 1 0;
+  flex: 1;
   min-height: 0;
-  display: flex;
-  gap: 48px;
+  display: grid;
+  grid-template-columns: repeat(var(--panes, 2), minmax(0, var(--st-pane-width)));
+  grid-template-rows: minmax(0, 1fr);
+  justify-content: center;
+  align-items: stretch;
+  gap: 20px;
 }
-.xp-t-standings .st-col {
-  flex: 1 1 0;
-  min-width: 0;
+.xp-t-standings .st-pane {
+  min-height: 0;
   display: flex;
   flex-direction: column;
-  gap: 8px;
-}
-.xp-t-standings .st-head,
-.xp-t-standings .st-row {
-  display: grid;
-  grid-template-columns: var(--st-cols);
-  align-items: center;
-  column-gap: 14px;
-}
-.xp-t-standings .st-head {
-  flex: none;
-  padding: 0 20px 0 26px;
-  font-family: var(--font-body);
-  font-weight: var(--weight-body);
-  font-size: 26px;
-  letter-spacing: var(--tracking-label);
-  color: var(--text-muted);
-}
-.xp-t-standings .st-row {
-  flex: 1 1 0;
-  min-height: 0;
-  max-height: 104px;
-  padding: 0 20px 0 14px;
+  padding: 14px 16px;
+  overflow: hidden;
   background: var(--panel);
   color: var(--text-primary);
-  border: var(--border-width) solid var(--panel-line);
-  border-left: 14px solid var(--row-color, var(--neutral));
-  border-radius: var(--radius-small);
+  border-radius: var(--radius);
 }
-.xp-t-standings .st-row[data-home] {
-  background: var(--panel-raised);
-  border-color: var(--highlight);
-  border-left-color: var(--row-color, var(--neutral));
+
+/* One grid for the header and every row, so the columns line up. */
+.xp-t-standings .st-hdr,
+.xp-t-standings .st-row {
+  display: grid;
+  grid-template-columns: 56px var(--st-logo-size) minmax(0, 1fr) repeat(var(--st-cols), auto);
+  align-items: center;
+  column-gap: 12px;
 }
-.xp-t-standings .st-rank,
-.xp-t-standings .st-num {
-  font-family: var(--font-numeral);
-  font-weight: var(--weight-display);
-  font-variant-numeric: tabular-nums;
-  font-size: var(--st-num-size);
+.xp-t-standings .st-hdr {
+  flex: none;
+  height: 44px;
+  font-family: var(--font-body);
+  font-weight: var(--weight-body);
+  font-size: 22px;
   line-height: 1;
+  letter-spacing: 0.12em;
+  color: var(--text-secondary);
+  text-align: right;
+  border-bottom: 2px solid var(--panel-line);
+}
+.xp-t-standings .st-row {
+  flex: 1 1 0;
+  min-height: 0;
+  max-height: 170px;
+  position: relative;
+  margin: 0 -12px;
+  padding: 0 12px;
+  border-bottom: 2px solid var(--panel-line);
+  font-family: var(--font-display);
+  font-weight: var(--weight-display);
+  font-size: var(--st-num-size);
+  text-transform: uppercase;
+}
+.xp-t-standings .st-row:last-child {
+  border-bottom: 0;
 }
 .xp-t-standings .st-rank {
+  font-family: var(--font-body);
+  font-weight: var(--weight-body);
+  font-size: var(--st-rank-size);
+  text-align: center;
   color: var(--text-secondary);
 }
-.xp-t-standings .st-num,
-.xp-t-standings .st-head .st-num {
-  text-align: right;
-}
-.xp-t-standings .st-team {
-  min-width: 0;
+.xp-t-standings .st-logo {
+  position: relative;
+  width: var(--st-logo-size);
+  height: var(--st-logo-size);
   display: flex;
   align-items: center;
-  gap: 16px;
+  justify-content: center;
+}
+.xp-t-standings .st-logo > img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.xp-t-standings .st-logo > span {
+  font-family: var(--font-display);
+  font-weight: var(--weight-display);
+  font-size: calc(var(--st-logo-size) * 0.42);
+  color: var(--text-secondary);
+}
+.xp-t-standings .st-logo > [hidden] {
+  display: none;
 }
 .xp-t-standings .st-name {
   min-width: 0;
-  flex: 1;
-  font-family: var(--font-display);
-  font-weight: var(--weight-display);
   font-size: var(--st-name-size);
-  line-height: 1.05;
-  letter-spacing: var(--tracking-display);
-  text-transform: uppercase;
   white-space: nowrap;
   overflow: hidden;
 }
-.xp-t-standings .st-row[data-home] .st-name {
-  color: var(--highlight);
+.xp-t-standings .st-num {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  min-width: 96px;
+}
+.xp-t-standings .st-hdr .st-num {
+  min-width: 96px;
+}
+/* The overall record is quieter than the conference record, as in the mockup. */
+.xp-t-standings .st-row .st-num ~ .st-num {
+  color: var(--text-secondary);
+}
+
+/* The home team's row: its color, the logo with it. */
+.xp-t-standings .st-row[data-home] {
+  background: var(--row-color, var(--neutral));
+  color: var(--row-on-color, var(--text-primary));
+  border-radius: var(--radius-small);
+  border-bottom-color: transparent;
+}
+.xp-t-standings .st-row[data-home] .st-rank,
+.xp-t-standings .st-row[data-home] .st-num,
+.xp-t-standings .st-row[data-home] .st-num ~ .st-num,
+.xp-t-standings .st-row[data-home] .st-logo > span {
+  color: var(--row-on-color, var(--text-primary));
 }
 
 .xp-t-standings .st-note {
@@ -163,9 +159,24 @@
   font-family: var(--font-body);
   font-weight: var(--weight-body);
   font-size: 28px;
-  letter-spacing: var(--tracking-label);
+  line-height: 1.1;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
   color: var(--text-secondary);
+  white-space: nowrap;
+  overflow: hidden;
 }
-.xp-t-standings .st-note[hidden] {
+.xp-t-standings [hidden] {
   display: none;
+}
+.xp-t-standings.xp-update .st-tables {
+  animation: st-update var(--update-ms) var(--ease);
+}
+@keyframes st-update {
+  from {
+    opacity: 0.3;
+  }
+  to {
+    opacity: 1;
+  }
 }
