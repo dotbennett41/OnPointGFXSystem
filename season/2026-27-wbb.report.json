@@ -1,6 +1,6 @@
 {
   "kind": "season",
-  "generatedAt": "2026-12-06T18:51:59.304Z",
+  "generatedAt": "2026-12-10T16:08:01.164Z",
   "week": null,
   "season": "2026-27",
   "issues": [
@@ -10,12 +10,19 @@
       "message": "Christian Brothers has no logo",
       "sport": "wbb",
       "entity": "teams.christian-brothers"
+    },
+    {
+      "severity": "warning",
+      "code": "headshots_missing",
+      "message": "10 of 144 conference players have no headshot: Zha Harris (#8), Chloe Howe (#4), Nevaeh Lucious (#21), Macie Mays (#13), Antil Snoddy (#0), Peace Ashina (#12), Trinity Holsinger (#11), Layla Scott (#10), Kendyl Smith (#23), Amari Worsham (#35)",
+      "entity": "teams.wku",
+      "sport": "wbb"
     }
   ],
   "notes": [
-    "Headshots: 14 cut out, 0 unchanged, 14 photos downloaded",
+    "Headshots: 120 cut out, 14 unchanged, 120 photos downloaded",
     "Crosswalk: 1 of 23 teams confirmed. To confirm the rest, check season/2026-27-crosswalk.csv and add the \"confirm as\" keys to \"confirmed\" in config/teams.json",
-    "Headshots: 14 of 14 players have one",
+    "Headshots: 134 of 144 players have one",
     "Logos: 0 downloaded, 44 unchanged"
   ]
 }
