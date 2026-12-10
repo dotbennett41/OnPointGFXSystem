@@ -50,6 +50,12 @@ Team ids and conference groups come from ESPN and were checked in December 2026.
 
 `config/manual/volleyball.csv` and `wsoccer.csv` are in the repo with only the column names. Nobody has filled in WKU's players: they come from WKU Athletics or the team (Phase 2 step 6).
 
+## Whose rosters
+
+By default season setup collects a roster for WKU and its conference, and the weekly pull collects season stats for those players. A team WKU plays outside the conference then has no players: it is missing from the team picker in the control app, and its players show "No stats yet". `rosterTeams` in `config/scope.json` changes that: `"schedule"` also collects every team on WKU's schedule (about 12 more teams for men's basketball, 13 for women's), with a roster each in season setup and season stats in the weekly pull. It costs one roster request per team and one stats request per player, at the usual two requests a second: a few minutes more a run. Men's and women's basketball are set to `schedule`. Football stays on `conference` (about 1,200 more players). The conference leader lists are still conference only, and headshots are still made only for WKU and the conference (`headshots`), so an opponent's player shows a jersey number on the team color.
+
+After changing it, run Season setup for the sport, then the weekly pull.
+
 ## Headshots
 
 Season setup makes a cutout for each of **WKU's** players by default (`headshots` in `config/scope.json` is `home`; `conference` does every conference player, `none` turns it off). Men's and women's basketball are set to `conference`, so the conference stat leaders have faces too (about 180 photos a sport, a few minutes and a few MB). Football stays on `home`: it would be about 1,200 photos. Each cutout is `assets/headshots/<player id>.webp`, 400 x 300, cropped from the top of the player, and the player's `headshot.cutout` points at it. The player card and leader templates (Phase 3) will use it where there is one and fall back to a jersey number and logo where there is not.

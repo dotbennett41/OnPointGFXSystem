@@ -30,6 +30,7 @@ const entry = (
   label,
   inSeason: false,
   rosters: 'espn',
+  rosterTeams: 'conference',
   homeEspnId,
   conference: 'Conference USA',
   conferenceGroupId,
@@ -100,7 +101,12 @@ export const nowFor = (sport: EspnSport) => () =>
   new Date(RECORDING_PLANS[sport]?.now ?? '2026-12-05T15:00:00.000Z');
 
 // A page for a team we did not record: the WKU page with the names and ids changed.
-function syntheticTeam(sport: EspnSport, id: string, home: string): unknown {
+function syntheticTeam(
+  sport: EspnSport,
+  id: string,
+  home: string,
+  outside: readonly string[] = [],
+): unknown {
   const page = structuredClone(fixture(`${sport}-team-${home}.json`)) as {
     team: Record<string, unknown> & { logos: { href: string }[] };
   };
@@ -109,6 +115,9 @@ function syntheticTeam(sport: EspnSport, id: string, home: string): unknown {
   page.team['location'] = `School ${id}`;
   page.team['name'] = `Mascot${id}`;
   page.team['abbreviation'] = `S${id}`;
+  // A team in another conference: its page names a different group.
+  if (outside.includes(id))
+    page.team['groups'] = { id: '999', isConference: true, parent: { id: '50' } };
   for (const logo of page.team.logos) logo.href = logo.href.replace(`/${home}.png`, `/${id}.png`);
   return page;
 }
@@ -122,6 +131,8 @@ function recordedTeams(sport: EspnSport): string[] {
 }
 
 export interface FakeOptions {
+  /** ESPN ids of schedule teams that are not in WKU's conference (their team page names another group). */
+  outsideConference?: string[];
   failRosterFor?: string;
   failScheduleFor?: string;
   /** Replaces the WKU roster, for every sport. */
@@ -368,7 +379,7 @@ export function fakeClient(options: FakeOptions = {}): Client & { byteRequests: 
           return Promise.resolve(fixture(`${sport}-team-${known}.json`));
       }
       const id = /teams\/(\d+)/.exec(url)?.[1];
-      if (id) return Promise.resolve(syntheticTeam(sport, id, home));
+      if (id) return Promise.resolve(syntheticTeam(sport, id, home, options.outsideConference));
       return Promise.reject(new Error(`unexpected url ${url}`));
     },
   };

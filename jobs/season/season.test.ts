@@ -64,6 +64,56 @@ describe('runSeason', () => {
     expect(data.meta.version).toBe('2026-27-r1');
   });
 
+  describe('whose rosters are collected', () => {
+    const withRosters = (rosterTeams: 'conference' | 'schedule') =>
+      runSeason({
+        // Three teams on WKU's schedule are in another conference.
+        client: fakeClient({ outsideConference: ['2534', '45', '48'] }),
+        scope: {
+          ...scope,
+          sports: { ...scope.sports, mbb: { ...scope.sports['mbb']!, rosterTeams } },
+        },
+        teamConfig: config,
+        sport: 'mbb',
+        season: '2026-27',
+        dataDir: dir,
+        now: NOW,
+      });
+    const rostered = (data: { players: Record<string, { teamId: string }> }) =>
+      new Set(Object.values(data.players).map((p) => p.teamId));
+
+    it('is the conference and WKU by default, so a non-conference opponent has no players', async () => {
+      const { data } = await withRosters('conference');
+      const outside = Object.values(data.teams).filter(
+        (t) => t.conference !== 'Conference USA' && t.id !== 'wku',
+      );
+      expect(outside.length).toBeGreaterThan(0);
+      for (const team of outside) expect(rostered(data).has(team.id)).toBe(false);
+    });
+
+    it('also takes every team on the schedule when asked, with a roster each', async () => {
+      const { data } = await withRosters('schedule');
+      const outside = Object.values(data.teams).filter(
+        (t) => t.conference !== 'Conference USA' && t.id !== 'wku',
+      );
+      expect(outside.length).toBeGreaterThan(0);
+      for (const team of outside) expect(rostered(data).has(team.id)).toBe(true);
+    });
+
+    it('still makes headshots only for the conference, not for those opponents', async () => {
+      const { data } = await withRosters('schedule');
+      const outside = new Set(
+        Object.values(data.teams)
+          .filter((t) => t.conference !== 'Conference USA' && t.id !== 'wku')
+          .map((t) => t.id),
+      );
+      const withPhoto = Object.values(data.players).filter(
+        (p) => outside.has(p.teamId) && p.headshot.cutout,
+      );
+      expect(withPhoto).toEqual([]);
+    });
+  });
+
   it('writes the season file and a report that match the schema', async () => {
     await run();
     const saved = SeasonData.parse(

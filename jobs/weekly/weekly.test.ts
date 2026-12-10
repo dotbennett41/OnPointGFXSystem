@@ -44,6 +44,56 @@ const weekly = (options: Parameters<typeof fakeClient>[0] = {}) =>
 const read = async (file: string) =>
   JSON.parse(await readFile(path.join(dir, file), 'utf8')) as unknown;
 
+describe('runWeekly with rosterTeams "schedule"', () => {
+  it('collects stats for non-conference opponents, and keeps them out of the conference leaders', async () => {
+    const outsideConference = ['2534', '45', '48'];
+    const wide = {
+      ...scope,
+      sports: {
+        ...scope.sports,
+        mbb: { ...scope.sports['mbb']!, rosterTeams: 'schedule' as const },
+      },
+    };
+    // Start the season file again, so the teams the setup in beforeEach made members are not kept.
+    await rm(path.join(dir, 'season'), { recursive: true, force: true });
+    // Season setup first, with rosters for the whole schedule; then the weekly pull.
+    await runSeason({
+      client: fakeClient({ outsideConference }),
+      scope: wide,
+      teamConfig: config,
+      sport: 'mbb',
+      season: '2026-27',
+      dataDir: dir,
+      now: NOW,
+    });
+    await runWeekly({
+      client: fakeClient({ outsideConference }),
+      scope: wide,
+      sports: ['mbb'],
+      dataDir: dir,
+      now: NOW,
+    });
+    const latest = Manifest.parse(await read('latest.json'));
+    const snapshot = Snapshot.parse(await read(latest.snapshot));
+    const season = SeasonData.parse(await read('season/2026-27.json'));
+    const outside = new Set(
+      Object.values(season.teams)
+        .filter((t) => t.conference === null)
+        .map((t) => t.id),
+    );
+    expect(outside.size).toBeGreaterThan(0);
+    const owner = (id: string) => season.players[id]?.teamId ?? '';
+    const lineTeams = new Set(
+      snapshot.stats
+        .filter((l) => l.scope === 'season' && l.subject.kind === 'player')
+        .map((l) => owner(l.subject.id)),
+    );
+    expect([...outside].some((t) => lineTeams.has(t))).toBe(true);
+    for (const leader of snapshot.leaders.filter((l) => l.scope === 'conference'))
+      for (const row of leader.rows) expect(outside.has(owner(row.subjectId))).toBe(false);
+  });
+});
+
 describe('runWeekly', () => {
   it('writes a snapshot, a report, the latest pointer and the run status', async () => {
     const { status, report } = await weekly();

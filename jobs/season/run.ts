@@ -190,7 +190,9 @@ export async function runSeason(options: SeasonRunOptions): Promise<SeasonRunRes
 
   // 3. Rosters for our team and our conference. This sport's old players for those teams are
   //    replaced, so a player who left does not linger.
-  const rosterTeams = processed.filter((t) => t.isMember);
+  //    With `rosterTeams: "schedule"` that includes every team WKU plays, not only the conference.
+  const memberIds = new Set(processed.filter((t) => t.isMember).map((t) => t.id));
+  const rosterTeams = processed.filter((t) => t.isMember || sportScope.rosterTeams === 'schedule');
   const espnRosters = sportScope.rosters === 'espn';
   const replaced = new Set(rosterTeams.map((t) => t.id));
   players = Object.fromEntries(
@@ -256,7 +258,7 @@ export async function runSeason(options: SeasonRunOptions): Promise<SeasonRunRes
 
   // Cutouts for the players the sport's `headshots` setting names.
   if (sportScope.headshots !== 'none') {
-    const inScope = new Set(sportScope.headshots === 'home' ? [scope.homeTeamId] : replaced);
+    const inScope = new Set(sportScope.headshots === 'home' ? [scope.homeTeamId] : memberIds);
     const result = await processHeadshots({
       client,
       cutout: options.cutout ?? runCutout,
@@ -328,7 +330,7 @@ export async function runSeason(options: SeasonRunOptions): Promise<SeasonRunRes
   issues.push(...walk.issues.map((issue) => ({ ...issue, sport })));
   notes.push(...walk.notes);
   if (sportScope.headshots !== 'none') {
-    const gapTeams = sportScope.headshots === 'home' ? new Set([scope.homeTeamId]) : replaced;
+    const gapTeams = sportScope.headshots === 'home' ? new Set([scope.homeTeamId]) : memberIds;
     const gapPlayers = Object.values(players).filter(
       (p) => p.sport === sport && gapTeams.has(p.teamId),
     );

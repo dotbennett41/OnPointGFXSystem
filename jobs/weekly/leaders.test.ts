@@ -71,6 +71,23 @@ describe('buildLeaders', () => {
     expect(conference).toMatchObject({ sport: 'mbb', category: 'ppg' });
   });
 
+  it('keeps a non-conference opponent out of the conference list, but not out of the lines', async () => {
+    // Stats are collected for everyone WKU plays when `rosterTeams` is "schedule". Only the
+    // conference's players are in the conference list.
+    const result = await buildLeaders({
+      sport: 'mbb',
+      config: (await loadStatsConfig('mbb'))!,
+      categories: ['ppg'],
+      lines: [line('a', { ppg: 12.5 }), line('b', { ppg: 18 }), line('c', { ppg: 40 })],
+      players,
+      homeTeamId: 'wku',
+      inConference: (teamId) => teamId !== 'liberty',
+      asOf: '2026-12-05T15:00:00.000Z',
+    });
+    const conference = result.leaders.find((l) => l.scope === 'conference');
+    expect(conference?.rows.map((r) => r.subjectId)).toEqual(['b', 'a']);
+  });
+
   it('leaves out a player who has not played, and one with no value', async () => {
     const { leaders } = await run(
       [line('a', { ppg: 30, gp: 0 }), line('b', { ppg: null }), line('c', { ppg: 5 })],

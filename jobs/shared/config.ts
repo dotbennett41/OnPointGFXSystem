@@ -10,6 +10,11 @@ const SportScope = z.object({
   // Where the roster comes from. ESPN has none for volleyball and women's soccer, so those say
   // 'manual' and wait for WKU Athletics or a CSV file.
   rosters: z.enum(['espn', 'manual']).default('espn'),
+  // Whose rosters (and so whose player stats) are collected: WKU and its conference, or also every
+  // team on WKU's schedule. A non-conference opponent then appears in the team picker and has stats
+  // on a player card. It costs one roster request per opponent, and a stats request per player, so
+  // it is for basketball, not football. Leader lists stay conference only.
+  rosterTeams: z.enum(['conference', 'schedule']).default('conference'),
   homeEspnId: z.string(),
   conference: z.string(),
   conferenceGroupId: z.string(),

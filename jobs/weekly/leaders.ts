@@ -14,6 +14,9 @@ export function buildLeaders(options: {
   lines: readonly StatLine[];
   players: Readonly<Record<string, Player>>;
   homeTeamId: string;
+  /** Whether a team is in the conference, so a non-conference opponent with stats is left out of the
+   *  conference list. Omit it when everyone in `players` is a member. */
+  inConference?: (teamId: string) => boolean;
   asOf: string;
 }): { leaders: Leaders[]; unknown: string[] } {
   const { config, lines, players } = options;
@@ -60,7 +63,12 @@ export function buildLeaders(options: {
       'team',
       eligible.filter((e) => e.player.teamId === options.homeTeamId),
     );
-    top('conference', eligible);
+    top(
+      'conference',
+      options.inConference
+        ? eligible.filter((e) => options.inConference!(e.player.teamId))
+        : eligible,
+    );
   }
   return { leaders, unknown };
 }

@@ -227,8 +227,12 @@ async function pullSport(
   let leaders: Leaders[] = [];
   const statsConfig = await (options.loadStats ?? loadStatsConfig)(sport);
   if (statsConfig && sportScope.statCategories.length > 0) {
+    // Everyone with a roster: the conference, and the rest of WKU's schedule when the sport's
+    // `rosterTeams` setting asks for it (a roster only exists for those teams).
+    const inConference = (teamId: string) =>
+      season.teams[teamId]?.conference === sportScope.conference;
     const members = Object.values(season.players).filter(
-      (p) => p.sport === sport && season.teams[p.teamId]?.conference === sportScope.conference,
+      (p) => p.sport === sport && (sportScope.rosterTeams === 'schedule' || inConference(p.teamId)),
     );
     const result = await collectStats(client, {
       sport,
@@ -253,6 +257,7 @@ async function pullSport(
       lines: stats,
       players: season.players,
       homeTeamId: scope.homeTeamId,
+      inConference,
       asOf: fetchedAt,
     });
     leaders = built.leaders;
