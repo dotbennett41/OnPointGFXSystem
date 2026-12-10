@@ -37,6 +37,37 @@
 .xp-layer {
   pointer-events: none;
 }
+/* The background under everything. A graphic's data-bg picks the sheet's picture (the theme maps the
+   name to an image); with none, or a name the theme does not know, it is the theme's flat backdrop
+   color. --back-scrim darkens a picture so text on it reads (the theme sets it, 0 to 1). */
+.xp-back {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+.xp-back-sheet {
+  position: absolute;
+  inset: 0;
+  background-color: var(--backdrop, #16191d);
+  background-size: cover;
+  background-position: center;
+  opacity: 0;
+  transition: opacity var(--back-ms, 500ms) linear;
+}
+.xp-back-sheet.xp-on {
+  opacity: 1;
+}
+.xp-back-sheet:not([data-bg=''])::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--backdrop, #16191d);
+  opacity: var(--back-scrim, 0);
+}
+.xp-back.xp-instant .xp-back-sheet {
+  transition: none;
+}
 /* Bug on top, full screen at the back. */
 .xp-layer[data-layer='full'] {
   z-index: 1;

@@ -205,3 +205,90 @@ describe('parseDuration', () => {
     expect(parseDuration('-5ms', 7)).toBe(0);
   });
 });
+
+describe('the background', () => {
+  const withBg = (id: string, bg?: string): Graphic => {
+    const g = graphic(id);
+    if (bg !== undefined) g.element.dataset['bg'] = bg;
+    return g;
+  };
+  const sheets = () => [...host.querySelectorAll<HTMLElement>('.xp-back-sheet')];
+  const shown = () => sheets().filter((s) => s.classList.contains('xp-on'));
+
+  it('is off until a full-screen graphic arrives, and sits under every layer', () => {
+    expect(shown()).toHaveLength(0);
+    expect(host.querySelector('.xp-back')).not.toBeNull();
+    stage.take('lower', withBg('name', 'mbb'));
+    expect(shown()).toHaveLength(0);
+    stage.take('bug', withBg('bug', 'mbb'));
+    expect(shown()).toHaveLength(0);
+  });
+
+  it('comes up with the graphic and takes the name it asked for', () => {
+    stage.take('full', withBg('final', 'mbb'));
+    expect(shown()).toHaveLength(1);
+    expect(shown()[0]!.dataset['bg']).toBe('mbb');
+  });
+
+  it('is the flat color when the graphic asks for nothing', () => {
+    stage.take('full', withBg('text'));
+    expect(shown()).toHaveLength(1);
+    expect(shown()[0]!.dataset['bg']).toBe('');
+  });
+
+  it('stays put while one graphic is taken over another for the same sport', () => {
+    stage.take('full', withBg('a', 'mbb'));
+    const before = shown()[0]!;
+    stage.take('full', withBg('b', 'mbb'));
+    expect(shown()).toEqual([before]);
+    vi.advanceTimersByTime(5000);
+    expect(shown()).toEqual([before]);
+  });
+
+  it('dissolves into another background rather than cutting', () => {
+    stage.take('full', withBg('a', 'mbb'));
+    stage.take('full', withBg('b'));
+    expect(shown()).toHaveLength(1);
+    expect(shown()[0]!.dataset['bg']).toBe('');
+    stage.take('full', withBg('c', 'wbb'));
+    expect(shown()[0]!.dataset['bg']).toBe('wbb');
+  });
+
+  it('goes away after the last full-screen graphic has finished leaving, not before', () => {
+    stage.take('full', withBg('a', 'mbb'));
+    stage.clear('full');
+    expect(shown()).toHaveLength(1); // the graphic is still exiting
+    vi.advanceTimersByTime(400);
+    expect(shown()).toHaveLength(0);
+  });
+
+  it('is for full-screen graphics only: a lower third on its own gets none', () => {
+    stage.take('full', withBg('a', 'mbb'));
+    stage.take('lower', withBg('name', 'mbb'));
+    stage.clear('full');
+    vi.advanceTimersByTime(400);
+    expect(shown()).toHaveLength(0); // a lower third floats over video: no background for it
+    expect(stage.state().lower).toBe('name');
+  });
+
+  it('follows an update that changes the sport', () => {
+    stage.take('full', withBg('a', 'mbb'));
+    stage.update('full', 'a', (el) => {
+      el.dataset['bg'] = 'wbb';
+    });
+    expect(shown()[0]!.dataset['bg']).toBe('wbb');
+  });
+
+  it('is cut at once by Panic, with no fade', () => {
+    stage.take('full', withBg('a', 'mbb'));
+    stage.panic();
+    expect(shown()).toHaveLength(0);
+    expect(host.querySelector('.xp-back')!.classList.contains('xp-instant')).toBe(true);
+  });
+
+  it('shows at once, with no fade, when a reload redraws what was on air', () => {
+    stage.take('full', withBg('a', 'mbb'), { animate: false });
+    expect(shown()).toHaveLength(1);
+    expect(host.querySelector('.xp-back')!.classList.contains('xp-instant')).toBe(true);
+  });
+});

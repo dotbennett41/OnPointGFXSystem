@@ -111,6 +111,11 @@ export function resolveItem(item: RundownItem, env: RundownEnv): ResolvedItem {
     return blocked(item, title, layer, error instanceof Error ? error.message : String(error));
   }
 
+  // A full-screen graphic is drawn on its sport's background (the theme says which sports have one).
+  // The sport is the item's, so no template's own data builder has to carry it.
+  if (isObject(data) && layer === 'full' && item.sport && !('sport' in data))
+    data['sport'] = item.sport;
+
   // Pieces the producer turned off. Only top-level optional fields, so a typo cannot cut into
   // something the template needs.
   if (isObject(data)) {

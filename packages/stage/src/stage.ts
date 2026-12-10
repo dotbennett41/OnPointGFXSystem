@@ -2,6 +2,10 @@
 //   bug    corner bug, on top
 //   lower  lower thirds
 //   full   full-screen graphics
+// Under them sits a background that belongs to no layer: it fades in when a full-screen graphic
+// arrives, stays put while graphics change, and fades out after the last one has left. A graphic
+// names the background it wants with data-bg (a sport id, or nothing for the flat theme color), and
+// the theme says which picture that name means.
 // Taking a full-screen graphic clears the lower layer. Taking a lower third leaves a full-screen
 // graphic up. Motion is CSS: this code only adds and removes classes (see stage.css), so the
 // browser runs it on the compositor and a template can restyle any of it.
@@ -84,6 +88,7 @@ export function parseDuration(value: string, fallbackMs: number): number {
 
 interface Entry {
   graphic: Graphic;
+  layer: LayerName;
   timer: ReturnType<typeof setTimeout> | null;
   /** The presets this graphic came in with, or null when it runs the plain fade. */
   motion: LayerMotion | null;
@@ -105,7 +110,19 @@ export function createStage(host: HTMLElement, options: StageOptions = {}): Stag
   const guide = doc.createElement('div');
   guide.className = 'xp-safe-guide';
   guide.hidden = true;
+  // Two sheets, so one background can dissolve into another instead of cutting.
+  const back = doc.createElement('div');
+  back.className = 'xp-back';
+  const sheets = [doc.createElement('div'), doc.createElement('div')] as const;
+  for (const sheet of sheets) {
+    sheet.className = 'xp-back-sheet';
+    sheet.dataset['bg'] = '';
+    back.append(sheet);
+  }
+  layersEl.append(back);
   root.append(layersEl, guide);
+  let backShown: string | null = null; // the name on screen, or null when the background is off
+  let backSheet = 0; // which sheet is showing
   host.append(root);
 
   const layerEls = {} as Record<LayerName, HTMLElement>;
@@ -126,6 +143,38 @@ export function createStage(host: HTMLElement, options: StageOptions = {}): Stag
     live[name] = null;
   }
 
+  /**
+   * Shows the background a full-screen graphic asked for, keeps it while graphics change, and
+   * fades it out once no full-screen graphic is left (a leaving one still counts). `instant` is
+   * for Panic, which cuts everything.
+   */
+  function syncBack(instant = false): void {
+    const current = live.full;
+    const holding = [...leaving].some((entry) => entry.layer === 'full');
+    const wanted: string | null = current
+      ? (current.graphic.element.dataset['bg'] ?? '')
+      : holding
+        ? backShown
+        : null;
+    back.classList.toggle('xp-instant', instant);
+    if (wanted === backShown) return;
+    if (wanted === null) {
+      for (const sheet of sheets) sheet.classList.remove('xp-on');
+    } else if (backShown === null) {
+      backSheet = 0;
+      sheets[0].dataset['bg'] = wanted;
+      sheets[0].classList.add('xp-on');
+    } else {
+      // Another background: bring the other sheet up under the first, then let the first go.
+      const next = (backSheet + 1) % 2;
+      sheets[next]!.dataset['bg'] = wanted;
+      sheets[next]!.classList.add('xp-on');
+      sheets[backSheet]!.classList.remove('xp-on');
+      backSheet = next;
+    }
+    backShown = wanted;
+  }
+
   const ms = (el: HTMLElement, token: string, fallback: number) =>
     parseDuration(getComputedStyle(el).getPropertyValue(token), fallback);
 
@@ -133,6 +182,7 @@ export function createStage(host: HTMLElement, options: StageOptions = {}): Stag
     if (entry.timer) clearTimeout(entry.timer);
     entry.graphic.element.remove();
     leaving.delete(entry);
+    if (entry.layer === 'full') syncBack();
   }
 
   /** Numbers the panes, splits the title into words and measures, ready for a preset to play. */
@@ -255,17 +305,19 @@ export function createStage(host: HTMLElement, options: StageOptions = {}): Stag
       finishTransition(layer);
       const prev = live[layer];
       const lm = motion?.layers[layer] ?? null;
-      const entry: Entry = { graphic, timer: null, motion: lm };
+      const entry: Entry = { graphic, layer, timer: null, motion: lm };
       const el = graphic.element;
 
       if (lm && animate && prev?.motion && lm.transition) {
         live[layer] = entry;
+        if (layer === 'full') syncBack();
         startTransition(layer, prev, entry, lm.transition);
         return;
       }
 
       clear(layer);
       live[layer] = entry;
+      if (layer === 'full') syncBack(!animate);
       if (lm && animate) {
         enterMotion(layer, entry, lm);
         return;
@@ -302,6 +354,7 @@ export function createStage(host: HTMLElement, options: StageOptions = {}): Stag
         log('error', `Update for ${id} failed: ${(error as Error).message}`);
         return;
       }
+      if (layer === 'full') syncBack();
       el.classList.remove('xp-update');
       void el.offsetWidth;
       el.classList.add('xp-update');
@@ -319,6 +372,7 @@ export function createStage(host: HTMLElement, options: StageOptions = {}): Stag
         if (entry) retire(entry);
       }
       for (const entry of [...leaving]) retire(entry);
+      syncBack(true);
     },
 
     state() {

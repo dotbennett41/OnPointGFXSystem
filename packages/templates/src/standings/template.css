@@ -19,11 +19,6 @@
   --st-logo-size: 48px;
 }
 
-.xp-t-standings .st-backdrop {
-  position: absolute;
-  inset: 0;
-  background: var(--backdrop);
-}
 .xp-t-standings .st-frame {
   position: absolute;
   inset: var(--st-inset-y) var(--st-inset-x);

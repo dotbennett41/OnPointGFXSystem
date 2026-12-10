@@ -19,11 +19,6 @@
   --fs-status-size: 56px;
 }
 
-.xp-t-final-score .fs-backdrop {
-  position: absolute;
-  inset: 0;
-  background: var(--backdrop);
-}
 .xp-t-final-score .fs-frame {
   position: absolute;
   inset: var(--fs-inset-y) var(--fs-inset-x);

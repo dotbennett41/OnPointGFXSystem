@@ -24,6 +24,19 @@ fitting text and color checks. It knows nothing about sports, data or the show's
 - **Output modes.** `transparent` for OBS. `green` fills with chroma green for the HDMI fallback. `key` makes every graphic pixel white on black for a luma keyer.
 - **Title safe.** `setSafeMargin(0.05)` sets `--safe-x` and `--safe-y` (96 and 54 pixels) for templates to use. `setSafeGuide(true)` draws the outline. Previews only.
 
+## The background
+
+Under the three layers sits a background that belongs to none of them. A full-screen graphic names the
+one it wants with `data-bg` on its root (the templates set it to the item's sport id, or leave it off for
+the flat theme color). The stage brings the background up with the first full-screen graphic, keeps it
+while graphics change (so two basketball graphics back to back never flash the court), dissolves into
+another when the next graphic wants a different one, and fades it out after the last full-screen
+graphic has left. Panic and a reload redraw cut it with no fade. Lower thirds and the bug get none: they
+float over the video.
+
+The stage knows nothing about pictures. The theme maps names to images (see themes/extra-point) and sets
+`--back-scrim` (how much the picture is darkened so text reads, 0 to 1) and `--back-ms` (the fade).
+
 ## Motion presets
 
 A theme chooses how graphics move by name, in `theme.json`:

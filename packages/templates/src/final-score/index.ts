@@ -1,6 +1,12 @@
 import type { Template, TemplateInstance } from '../contract.ts';
 import { fitSlot, fromHtml, setOptionalText, slot } from '../dom.ts';
-import { drawHeadline, drawPlate, drawTeamColor, fitHeadline } from '../shared/parts.ts';
+import {
+  drawHeadline,
+  drawPlate,
+  drawTeamColor,
+  fitHeadline,
+  setBackground,
+} from '../shared/parts.ts';
 import { FinalScoreData, type Side } from './data.ts';
 import manifest from './manifest.json' with { type: 'json' };
 import html from './template.html?raw';
@@ -94,6 +100,7 @@ export const finalScore: Template<FinalScoreData> = {
     }
 
     function draw(next: FinalScoreData) {
+      setBackground(root, next.sport);
       current = next;
       const played = next.status === 'final' || next.status === 'in_progress';
       const showScore = played && next.away.score !== null && next.home.score !== null;

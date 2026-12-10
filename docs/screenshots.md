@@ -20,6 +20,9 @@ npx playwright install chromium   # once
 npx playwright test
 ```
 
+Each full-screen template also has an `on-court` case: its busiest case on the basketball background,
+so text is checked where it sits on a picture.
+
 The motion tests (`motion.spec.ts`) also take stills part way through each package's moves, for
 every template, and the site tests catch the real output page mid-take and mid-lower-third.
 The pictures land in `test-results/shots/`. Look at them. A check that passes can still look wrong.

@@ -1,6 +1,6 @@
 import type { Template, TemplateInstance } from '../contract.ts';
 import { fitSlot, fromHtml, setOptionalText, slot } from '../dom.ts';
-import { drawPhoto, drawTeamColor, splitName } from '../shared/parts.ts';
+import { drawPhoto, drawTeamColor, setBackground, splitName } from '../shared/parts.ts';
 import manifest from './manifest.json' with { type: 'json' };
 import html from './template.html?raw';
 import './template.css';
@@ -33,6 +33,7 @@ export const playerCard: Template<PlayerCardData> = {
     let current = data;
 
     const draw = (next: PlayerCardData) => {
+      setBackground(root, next.sport);
       current = next;
       const { player } = next;
       // The team color goes on the root, so the photo field and the stat bars share it.

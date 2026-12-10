@@ -1,6 +1,6 @@
 import type { Template, TemplateInstance } from '../contract.ts';
 import { fitSlot, fromHtml, slot } from '../dom.ts';
-import { drawPlate, drawTeamColor } from '../shared/parts.ts';
+import { drawPlate, drawTeamColor, setBackground } from '../shared/parts.ts';
 import { AroundData, type AroundGame, type GameTeam } from './data.ts';
 import manifest from './manifest.json' with { type: 'json' };
 import html from './template.html?raw';
@@ -70,6 +70,7 @@ export const aroundTheConference: Template<AroundData> = {
     }
 
     function draw(next: AroundData) {
+      setBackground(root, next.sport);
       current = next;
       const headline = next.headline;
       root.toggleAttribute('data-headline', headline !== null);

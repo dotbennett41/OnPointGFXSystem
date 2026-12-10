@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import type { Player, Team } from '@extra-point/schema';
+import { Sport, type Player, type Team } from '@extra-point/schema';
 
 // Pieces of data shape that more than one template uses. Like every template's data, they are
 // self-contained: the control app builds them from schema entities, and the output page draws
@@ -10,6 +10,12 @@ export const nullableText = z
   .nullable()
   .default(null)
   .transform((s) => (s && s.trim() !== '' ? s.trim() : null));
+
+/**
+ * The sport a full-screen graphic is for. The stage uses it to pick the background (the theme says
+ * which sports have a picture), so it is optional: a graphic with no sport sits on the flat color.
+ */
+export const backgroundSport = Sport.nullable().optional();
 
 export const hex = z
   .string()

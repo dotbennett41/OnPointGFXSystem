@@ -10,11 +10,6 @@
   --photo-number-size: 0px;
 }
 
-.xp-t-leaders .sl-backdrop {
-  position: absolute;
-  inset: 0;
-  background: var(--backdrop);
-}
 .xp-t-leaders .sl-frame {
   position: absolute;
   inset: var(--sl-inset-y) var(--sl-inset-x) 70px;

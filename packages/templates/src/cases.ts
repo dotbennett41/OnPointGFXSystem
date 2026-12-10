@@ -243,7 +243,7 @@ export const lowerThirdCases: TemplateCase[] = [
   },
 ];
 
-export const allCases: TemplateCase[] = [
+const baseCases: TemplateCase[] = [
   ...finalScoreCases,
   ...lowerThirdCases,
   ...standingsCases,
@@ -257,4 +257,26 @@ export const allCases: TemplateCase[] = [
   ...leadersCases,
   ...matchupCases,
 ];
+
+// The nine full-screen templates once more, each on its sport's background (the court). They are the
+// densest case of each, so a theme with a picture behind the graphics is checked where text is tightest.
+const ON_COURT: Record<string, string> = {
+  'final-score': 'headline',
+  'matchup-preview': 'full',
+  'head-to-head': 'basketball-season',
+  'player-card': 'basketball-season',
+  'stat-leaders': 'headline',
+  'upcoming-schedule': 'six-games-headline',
+  'around-the-conference': 'four-games',
+  standings: 'fourteen-rows-headline',
+  'full-screen-text': 'quote',
+};
+const courtCases: TemplateCase[] = Object.entries(ON_COURT).flatMap(([template, id]) => {
+  const found = baseCases.find((c) => c.template === template && c.id === id);
+  return found
+    ? [{ id: 'on-court', template, data: { ...(found.data as object), sport: 'mbb' } }]
+    : [];
+});
+
+export const allCases: TemplateCase[] = [...baseCases, ...courtCases];
 export const caseTeams = teams;

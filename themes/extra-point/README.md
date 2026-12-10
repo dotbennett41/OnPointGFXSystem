@@ -18,6 +18,7 @@ See docs/running-the-graphics.md. Remove it to go back to Studio Gray.
 | `theme.json`           | Title-safe margin, where the bug and lower third sit, and `"motion": {"package": "tech-wipe"}` |
 | `fonts/`               | Barlow and Barlow Condensed (SIL Open Font License), served from the repo                      |
 | `assets/show-logo.svg` | The show's logo for the corner bug. **A placeholder**, see below                               |
+| `backgrounds/`         | Full-screen backgrounds by sport. `basketball.svg` is a placeholder court                      |
 
 ## What differs from Studio Gray
 
@@ -35,9 +36,27 @@ Colors and type are the ones in the mockups, which are Studio Gray's.
 
 These are marked in `theme.css` and are the only things to change:
 
+- **The court:** `backgrounds/basketball.svg` is a drawn stand-in for the men's and women's basketball background.
 - **The logo:** `assets/show-logo.svg` is the same stand-in goalposts and ball as Studio Gray's.
 - **`--show-color`:** a dark gray stand-in for the show's brand color, used by the corner bug's label strip.
 - **Brand colors:** `--accent` and `--highlight` (the title rule and the winner bar) are Studio Gray's.
+
+## Backgrounds
+
+Full-screen graphics sit on a background chosen by sport. `theme.css` says which sports have a picture:
+
+```css
+.xp-back-sheet[data-bg='mbb'],
+.xp-back-sheet[data-bg='wbb'] {
+  background-image: url('backgrounds/basketball.svg');
+}
+```
+
+A sport with no rule sits on the flat `--backdrop` color. `--back-scrim` (0.6) darkens the picture so text
+reads on it; raise it for a busier picture. The art lives in `backgrounds/`. **`basketball.svg` is a
+placeholder court drawn from scratch** (NCAA lines on a wood tone, no stock art). Replace the file with the
+show's own art, at least 1920x1080, and change nothing else. Add another sport the same way: one rule and
+one file.
 
 ## Changing the motion
 

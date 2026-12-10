@@ -19,11 +19,6 @@
   --us-card-width: 320px;
 }
 
-.xp-t-schedule .us-backdrop {
-  position: absolute;
-  inset: 0;
-  background: var(--backdrop);
-}
 .xp-t-schedule .us-frame {
   position: absolute;
   inset: var(--us-inset-y) var(--us-inset-x) 70px;

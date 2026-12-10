@@ -62,6 +62,13 @@ rule (`xp-head`), tall panes in a team color with the school logo as a faint wat
 contains no durations or keyframes: the theme picks the motion by name (see packages/stage/README.md).
 The small show tag in a title block is the theme's `--show-tag`, so no show name lives in a template.
 
+## The background
+
+A full-screen template draws no backdrop of its own. It tells the stage which background it wants by
+setting `data-bg` to its data's optional `sport` (`setBackground` in `src/shared/parts.ts`), and the stage
+draws it behind everything and keeps it between graphics. The control app adds the item's sport to every
+full-screen graphic. A graphic with no sport sits on the theme's flat backdrop color.
+
 ## Rules
 
 - HTML and CSS only. No canvas, no animation library.

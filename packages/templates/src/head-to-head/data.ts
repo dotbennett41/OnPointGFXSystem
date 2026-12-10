@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { PlayerLook, nullableText } from '../shared/data.ts';
+import { PlayerLook, nullableText, backgroundSport } from '../shared/data.ts';
 
 // Template 12: two players side by side, with the stats both have.
 
@@ -26,6 +26,8 @@ export const H2HRow = z.object({
 export type H2HRow = z.infer<typeof H2HRow>;
 
 export const HeadToHeadData = z.object({
+  /** Which background the stage shows behind this graphic. Optional: none means the flat color. */
+  sport: backgroundSport,
   left: H2HSide,
   right: H2HSide,
   /** At least one row: with no stats in common the graphic cannot be built, so it never goes to air. */

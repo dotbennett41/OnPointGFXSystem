@@ -1,6 +1,6 @@
 import type { MountContext, Template, TemplateInstance } from '../contract.ts';
 import { fitSlot, fromHtml, setOptionalText, slot } from '../dom.ts';
-import { drawPhoto, drawTeamColor, splitName } from '../shared/parts.ts';
+import { drawPhoto, drawTeamColor, setBackground, splitName } from '../shared/parts.ts';
 import manifest from './manifest.json' with { type: 'json' };
 import html from './template.html?raw';
 import './template.css';
@@ -65,6 +65,7 @@ export const headToHead: Template<HeadToHeadData> = {
     };
 
     const draw = (next: HeadToHeadData) => {
+      setBackground(root, next.sport);
       current = next;
       drawSide('left', next.left);
       drawSide('right', next.right);

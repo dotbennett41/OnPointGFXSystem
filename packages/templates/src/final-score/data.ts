@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import { backgroundSport } from '../shared/data.ts';
 
 // The data shape for template 4. Self-contained on purpose: the control app builds it from
 // schema entities, the stage and bridge only carry it, and the output page needs no season file.
@@ -36,6 +37,8 @@ export const LineScore = z.object({
 export type LineScore = z.infer<typeof LineScore>;
 
 export const FinalScoreData = z.object({
+  /** Which background the stage shows behind this graphic. Optional: none means the flat color. */
+  sport: backgroundSport,
   status: z.enum(['final', 'in_progress', 'scheduled', 'postponed', 'canceled']),
   /** "FINAL", "FINAL/OT", "POSTPONED". Worked out by the control app, so the template stays dumb. */
   statusLabel: z.string().min(1),

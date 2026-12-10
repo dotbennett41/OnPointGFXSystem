@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { Headline, TeamLook, nullableText } from '../shared/data.ts';
+import { Headline, TeamLook, nullableText, backgroundSport } from '../shared/data.ts';
 
 // The data shape for template 7: a conference table, as it is printed, not as it is stored.
 // The control app works out the rank text, the record text and the sport's own column.
@@ -21,6 +21,8 @@ export const StandingsRow = z.object({
 export type StandingsRow = z.infer<typeof StandingsRow>;
 
 export const StandingsData = z.object({
+  /** Which background the stage shows behind this graphic. Optional: none means the flat color. */
+  sport: backgroundSport,
   /** "Conference USA". */
   title: z.string().min(1),
   /** "Men's basketball". */

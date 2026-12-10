@@ -72,6 +72,15 @@ describe('resolving items against the snapshot', () => {
     expect(r.graphic?.template).toBe('final-score');
   });
 
+  it('a full-screen graphic carries its item’s sport, for the background; a lower third does not', () => {
+    const full = resolveItem(make('final-score'), env);
+    expect((full.graphic?.data as { sport?: string }).sport).toBe('mbb');
+    const standings = resolveItem(make('standings'), env);
+    expect((standings.graphic?.data as { sport?: string } | undefined)?.sport).toBe('mbb');
+    const lower = resolveItem(make('lower-third-name', { text: { name: 'Sam Rivera' } }), env);
+    expect((lower.graphic?.data as { sport?: string } | undefined)?.sport).toBeUndefined();
+  });
+
   it('the graphic id is per item, so two items on one game do not collide', () => {
     const a = resolveItem(make('final-score'), env);
     const b = resolveItem(make('final-score'), env);

@@ -20,11 +20,6 @@
   --ac-half-pad: 14px 22px 12px;
 }
 
-.xp-t-around .ac-backdrop {
-  position: absolute;
-  inset: 0;
-  background: var(--backdrop);
-}
 .xp-t-around .ac-frame {
   position: absolute;
   inset: var(--ac-inset-y) var(--ac-inset-x) 70px;

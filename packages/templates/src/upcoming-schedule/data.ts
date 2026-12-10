@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { Headline, TeamLook, nullableText } from '../shared/data.ts';
+import { Headline, TeamLook, nullableText, backgroundSport } from '../shared/data.ts';
 
 // The data shape for template 6: a team's next games as they are printed.
 
@@ -21,6 +21,8 @@ export const ScheduleGame = z.object({
 export type ScheduleGame = z.infer<typeof ScheduleGame>;
 
 export const ScheduleData = z.object({
+  /** Which background the stage shows behind this graphic. Optional: none means the flat color. */
+  sport: backgroundSport,
   team: TeamLook,
   /** "Men's basketball". */
   sportLabel: nullableText,

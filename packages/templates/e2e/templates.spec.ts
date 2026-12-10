@@ -16,6 +16,7 @@ const EXPECTED_LOGS: Record<string, string[]> = {
   // A key can also be "template/case", for a case id another template uses too.
   'standings/fourteen-rows-ties': ['no team colors'],
   'standings/fourteen-rows-headline': ['no team colors'],
+  'standings/on-court': ['no team colors'],
   'standings/fourteen-rows': ['no team colors'],
   'standings/no-logos-no-colors': ['no team colors', 'did not load'],
   'around-the-conference/eight-games': ['no team colors'],

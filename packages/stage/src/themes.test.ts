@@ -73,6 +73,15 @@ describe('themes', () => {
       expect(css).not.toMatch(/https?:\/\//);
     });
 
+    it('has every picture its stylesheet points at', () => {
+      const css = read(name, 'theme.css');
+      const files = [...css.matchAll(/url\('([^']+\.(?:svg|png|jpe?g|webp))'\)/g)].map(
+        (m) => m[1] as string,
+      );
+      for (const file of files)
+        expect(existsSync(path.join(themesDir, name, file)), file).toBe(true);
+    });
+
     it('has a show logo for the corner bug', () => {
       expect(existsSync(path.join(themesDir, name, 'assets/show-logo.svg'))).toBe(true);
     });
@@ -89,6 +98,20 @@ describe('themes', () => {
         expect(g > r + 60 && g > b + 60, `#${hex} reads as green`).toBe(false);
       }
       expect(css).not.toMatch(/box-shadow|text-shadow|drop-shadow|blur\(/);
+      // The same goes for the pictures: a green floor would key out.
+      const dir = path.join(themesDir, name, 'backgrounds');
+      const art = existsSync(dir) ? readdirSync(dir).filter((f) => f.endsWith('.svg')) : [];
+      for (const file of art) {
+        const svg = readFileSync(path.join(dir, file), 'utf8');
+        for (const [, hex] of svg.matchAll(/#([0-9a-f]{6})\b/gi)) {
+          const [r, g, b] = [0, 2, 4].map((i) => parseInt(hex!.slice(i, i + 2), 16)) as [
+            number,
+            number,
+            number,
+          ];
+          expect(g > r + 60 && g > b + 60, `${file}: #${hex} reads as green`).toBe(false);
+        }
+      }
     });
   });
 

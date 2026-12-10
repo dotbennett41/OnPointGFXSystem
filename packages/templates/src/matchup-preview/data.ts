@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { Headline, TeamLook, nullableText } from '../shared/data.ts';
+import { Headline, TeamLook, nullableText, backgroundSport } from '../shared/data.ts';
 
 // Template 8: two teams about to play, with records, a few comparisons, and when and where.
 
@@ -21,6 +21,8 @@ export const MatchupRow = z.object({
 export type MatchupRow = z.infer<typeof MatchupRow>;
 
 export const MatchupData = z.object({
+  /** Which background the stage shows behind this graphic. Optional: none means the flat color. */
+  sport: backgroundSport,
   away: MatchupSide,
   home: MatchupSide,
   /** Only comparisons both teams have. Empty is fine: the card is then the teams and records. */

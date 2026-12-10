@@ -8,11 +8,6 @@
   --ft-side-width: 520px;
 }
 
-.xp-t-text .ft-backdrop {
-  position: absolute;
-  inset: 0;
-  background: var(--backdrop);
-}
 .xp-t-text .ft-frame {
   position: absolute;
   inset: var(--ft-inset-y) var(--ft-inset-x);

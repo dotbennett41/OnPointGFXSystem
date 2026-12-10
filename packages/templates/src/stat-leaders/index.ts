@@ -1,6 +1,6 @@
 import type { MountContext, Template, TemplateInstance } from '../contract.ts';
 import { fitSlot, fromHtml, setOptionalText, slot } from '../dom.ts';
-import { drawPhoto, drawTeamColor, splitName } from '../shared/parts.ts';
+import { drawPhoto, drawTeamColor, setBackground, splitName } from '../shared/parts.ts';
 import manifest from './manifest.json' with { type: 'json' };
 import html from './template.html?raw';
 import './template.css';
@@ -74,6 +74,7 @@ export const statLeaders: Template<LeadersData> = {
     }
 
     function draw(next: LeadersData) {
+      setBackground(root, next.sport);
       current = next;
       // A producer's headline takes the big title; the category moves into the line under it.
       const headline = next.headline;

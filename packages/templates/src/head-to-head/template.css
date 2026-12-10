@@ -13,11 +13,6 @@
   --h2h-value-size: 72px;
 }
 
-.xp-t-h2h .h2h-backdrop {
-  position: absolute;
-  inset: 0;
-  background: var(--backdrop);
-}
 .xp-t-h2h .h2h-frame {
   position: absolute;
   inset: var(--h2h-inset-y) var(--h2h-inset-x) 70px;

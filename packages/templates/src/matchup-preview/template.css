@@ -19,11 +19,6 @@
   --mp-pad: 36px 40px 32px;
 }
 
-.xp-t-matchup .mp-backdrop {
-  position: absolute;
-  inset: 0;
-  background: var(--backdrop);
-}
 .xp-t-matchup .mp-frame {
   position: absolute;
   inset: var(--mp-inset-y) var(--mp-inset-x);

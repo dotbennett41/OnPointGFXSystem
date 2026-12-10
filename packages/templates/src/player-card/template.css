@@ -19,11 +19,6 @@
   --pc-stat-label-size: 34px;
 }
 
-.xp-t-player .pc-backdrop {
-  position: absolute;
-  inset: 0;
-  background: var(--backdrop);
-}
 .xp-t-player .pc-frame {
   position: absolute;
   inset: var(--pc-inset-top) var(--pc-inset-x) var(--pc-inset-bottom);

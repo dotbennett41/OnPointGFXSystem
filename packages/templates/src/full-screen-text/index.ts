@@ -1,6 +1,6 @@
 import type { Template, TemplateInstance } from '../contract.ts';
 import { fitSlot, fromHtml, setOptionalText, slot } from '../dom.ts';
-import { drawPlate, drawTeamColor } from '../shared/parts.ts';
+import { drawPlate, drawTeamColor, setBackground } from '../shared/parts.ts';
 import manifest from './manifest.json' with { type: 'json' };
 import html from './template.html?raw';
 import './template.css';
@@ -35,6 +35,7 @@ export const fullScreenText: Template<FullScreenTextData> = {
     let current = data;
 
     const draw = (next: FullScreenTextData) => {
+      setBackground(root, next.sport);
       current = next;
       root.dataset['kind'] = next.kind;
       textEl.textContent = next.text;

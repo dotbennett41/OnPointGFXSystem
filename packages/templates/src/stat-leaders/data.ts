@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { Headline, PlayerLook, nullableText } from '../shared/data.ts';
+import { Headline, PlayerLook, nullableText, backgroundSport } from '../shared/data.ts';
 
 // Template 10: the top players in a stat category.
 
@@ -15,6 +15,8 @@ export const LeaderRow = z.object({
 export type LeaderRow = z.infer<typeof LeaderRow>;
 
 export const LeadersData = z.object({
+  /** Which background the stage shows behind this graphic. Optional: none means the flat color. */
+  sport: backgroundSport,
   /** The category: "Points per game". */
   title: z.string().min(1),
   /** Whose leaders: "Conference USA · Men's basketball". */

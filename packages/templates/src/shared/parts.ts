@@ -138,3 +138,12 @@ export function wrapText(el: HTMLElement): void {
   span.textContent = text;
   el.replaceChildren(span);
 }
+
+/**
+ * Tells the stage which background this full-screen graphic wants: the sport's id, or nothing for
+ * the flat theme color. Call it when the graphic is drawn and again on every update.
+ */
+export function setBackground(root: HTMLElement, sport: string | null | undefined): void {
+  if (sport) root.dataset['bg'] = sport;
+  else delete root.dataset['bg'];
+}

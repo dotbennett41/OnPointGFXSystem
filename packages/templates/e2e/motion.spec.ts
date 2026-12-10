@@ -249,3 +249,56 @@ for (const pkg of PACKAGES) {
     expect(errors).toEqual([]);
   });
 }
+
+// ---- The background stays put between graphics ----
+// Two full-screen graphics for the same sport taken back to back, in every package: the court comes
+// up once and is never faded out and in again. It goes only after the last graphic has left.
+
+for (const pkg of PACKAGES) {
+  test(`${pkg}: the court stays up from one graphic to the next, and goes after the last`, async ({
+    page,
+  }) => {
+    const errors: string[] = [];
+    page.on('pageerror', (e) => errors.push(e.message));
+    await page.goto(
+      `/packages/templates/preview/index.html?template=final-score&case=on-court&motion=${pkg}&theme=extra-point`,
+    );
+    await page.waitForFunction(() => window.__preview?.done === true);
+    await page.evaluate(() => window.__preview.stage?.panic());
+
+    const takeIt = (template: string) =>
+      page.evaluate((t) => {
+        const graphic = window.__preview.mountCase!(t, 'on-court');
+        document.getElementById('host')!.append(graphic.element);
+        graphic.fit();
+        graphic.element.remove();
+        window.__preview.stage!.take('full', graphic);
+      }, template);
+    const court = () =>
+      page.evaluate(() =>
+        [...document.querySelectorAll<HTMLElement>('.xp-back-sheet')]
+          .filter((s) => s.classList.contains('xp-on'))
+          .map((s) => ({ bg: s.dataset['bg'], opacity: Number(getComputedStyle(s).opacity) })),
+      );
+
+    await takeIt('final-score');
+    await page.waitForTimeout(800); // the fade-in is done
+    expect(await court()).toEqual([{ bg: 'mbb', opacity: 1 }]);
+
+    await takeIt('standings'); // the transition between them plays
+    for (const wait of [200, 400, 600, 800]) {
+      await page.waitForTimeout(wait);
+      expect(await court(), `${wait} ms into the transition`).toEqual([{ bg: 'mbb', opacity: 1 }]);
+    }
+    await page.screenshot({ path: `test-results/shots/motion-court-${pkg}-between.png` });
+
+    await page.waitForFunction(
+      () => document.querySelectorAll('[data-layer="full"] > .xp-graphic').length === 1,
+      undefined,
+      { timeout: 10000 },
+    );
+    await page.evaluate(() => window.__preview.stage!.clear('full'));
+    await expect.poll(async () => (await court()).length, { timeout: 8000 }).toBe(0);
+    expect(errors).toEqual([]);
+  });
+}

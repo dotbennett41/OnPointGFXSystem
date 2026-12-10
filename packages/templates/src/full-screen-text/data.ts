@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { TeamLook, nullableText } from '../shared/data.ts';
+import { TeamLook, nullableText, backgroundSport } from '../shared/data.ts';
 
 // Template 11: a quote, a stat or a note, typed by the producer.
 //   quote  the words in large type, with who said them below
@@ -9,6 +9,8 @@ import { TeamLook, nullableText } from '../shared/data.ts';
 export const TEXT_KINDS = ['quote', 'stat', 'note'] as const;
 
 export const FullScreenTextData = z.object({
+  /** Which background the stage shows behind this graphic. Optional: none means the flat color. */
+  sport: backgroundSport,
   kind: z.enum(TEXT_KINDS).default('quote'),
   text: z
     .string()

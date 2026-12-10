@@ -1,6 +1,12 @@
 import type { MountContext, Template, TemplateInstance } from '../contract.ts';
 import { fitSlot, fromHtml, setOptionalText, slot } from '../dom.ts';
-import { drawHeadline, drawPlate, drawTeamColor, fitHeadline } from '../shared/parts.ts';
+import {
+  drawHeadline,
+  drawPlate,
+  drawTeamColor,
+  fitHeadline,
+  setBackground,
+} from '../shared/parts.ts';
 import manifest from './manifest.json' with { type: 'json' };
 import html from './template.html?raw';
 import './template.css';
@@ -52,6 +58,7 @@ export const matchupPreview: Template<MatchupData> = {
     };
 
     function draw(next: MatchupData) {
+      setBackground(root, next.sport);
       current = next;
       drawSide('away', next.away);
       drawSide('home', next.home);

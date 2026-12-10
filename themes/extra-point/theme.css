@@ -148,6 +148,11 @@
   --border-width: 3px;
   --rule-width: 4px;
 
+  /* The background behind full-screen graphics. A graphic names its sport; the rules below say which
+     sports have a picture. --back-scrim darkens a picture so text reads on it (0 to 1). */
+  --back-scrim: 0.6;
+  --back-ms: 500ms;
+
   /* The school logo behind a pane's text */
   --wm-opacity: 0.2;
 
@@ -156,4 +161,12 @@
   --stagger: 90ms;
   --gap: 20px;
   --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+/* Backgrounds by sport id. A sport with no rule here sits on the flat --backdrop color.
+   PLACEHOLDER: backgrounds/basketball.svg is a drawn stand-in court. Replace the file (or point
+   these rules at new art, 1920x1080 or larger) and nothing else changes. */
+.xp-back-sheet[data-bg='mbb'],
+.xp-back-sheet[data-bg='wbb'] {
+  background-image: url('backgrounds/basketball.svg');
 }
