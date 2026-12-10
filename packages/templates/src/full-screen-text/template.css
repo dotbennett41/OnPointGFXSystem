@@ -39,6 +39,19 @@
 .xp-t-text .ft-side > .xp-wm-mono {
   font-size: 220px;
 }
+/* With a player, the photo fills the pane and the plain logo mark steps aside. */
+.xp-t-text[data-player] .ft-side > .xp-wm {
+  display: none;
+}
+.xp-t-text .ft-side > .ft-photo {
+  position: absolute;
+  inset: 0;
+  border-radius: 0;
+  background: transparent;
+}
+.xp-t-text .ft-photo > .xp-photo-number {
+  font-size: 220px;
+}
 /* More specific than the shared rule that makes every pane child relative, so the tab really is
    pinned to the pane's corner and does not hang above it as an inline box. */
 .xp-t-text .ft-side.xp-pane > .ft-kind {

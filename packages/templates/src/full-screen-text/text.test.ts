@@ -1,6 +1,7 @@
 // @vitest-environment happy-dom
 import { describe, expect, it } from 'vitest';
 import { teams } from '../case-data.ts';
+import { player } from '../player-card/cases.ts';
 import { FullScreenTextData } from './data.ts';
 import { textFromInput } from './from-schema.ts';
 import { fullScreenText } from './index.ts';
@@ -56,5 +57,44 @@ describe('full-screen text', () => {
     expect(instance.element.hasAttribute('data-noteam')).toBe(true);
     expect(instance.element.dataset['kind']).toBe('note');
     expect(slot(instance.element, 'text').textContent).toBe('y');
+  });
+
+  describe('with a player', () => {
+    const who = { player: player(), team: teams['wku']! };
+
+    it('takes the team from the player, and the name is the attribution unless one was typed', () => {
+      const data = textFromInput({ kind: 'quote', text: 'x', player: who });
+      expect(data.player?.name).toBe('Jordan Ellis');
+      expect(data.team?.abbrev).toBe('WKU');
+      expect(data.attribution).toBe('Jordan Ellis');
+      expect(
+        textFromInput({ kind: 'quote', text: 'x', player: who, attribution: 'Ellis, Sr.' })
+          .attribution,
+      ).toBe('Ellis, Sr.');
+    });
+
+    it('fills the pane with their photo, and without a player the logo mark is back', () => {
+      const instance = mount({ kind: 'quote', text: 'x', player: who });
+      const el = instance.element;
+      expect(el.hasAttribute('data-player')).toBe(true);
+      expect(slot(el, 'photo').hidden).toBe(false);
+      expect(slot(el, 'photo').dataset['photo']).toBe('cutout');
+      instance.update(
+        FullScreenTextData.parse(textFromInput({ kind: 'quote', text: 'x', team: teams['wku'] })),
+      );
+      expect(el.hasAttribute('data-player')).toBe(false);
+      expect(slot(el, 'photo').hidden).toBe(true);
+    });
+
+    it('a player with no photo shows the jersey number over the logo', () => {
+      const none = player({ headshot: { cutout: null, original: null, source: 'espn' } });
+      const el = mount({
+        kind: 'quote',
+        text: 'x',
+        player: { player: none, team: teams['wku']! },
+      }).element;
+      expect(slot(el, 'photo').dataset['photo']).toBe('none');
+      expect(slot(el, 'photo-number').textContent).toBe('12');
+    });
   });
 });

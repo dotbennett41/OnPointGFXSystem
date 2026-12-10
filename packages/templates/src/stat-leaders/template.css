@@ -1,6 +1,6 @@
 /* Stat leaders: full screen, Reading Pane layout. A tall card for each leader: the player on
-   their team's color with the school logo faint behind, the rank in a tab, the value in a pill,
-   and the name under. Every color, font and duration is a theme token. */
+   their team's color with the school logo faint behind, the rank in a tab, the value in a strip
+   under the photo (never over it), and the name under. Every color, font and duration is a theme token. */
 
 .xp-t-leaders {
   --sl-inset-x: 110px;
@@ -67,25 +67,22 @@
   border-radius: 0 0 var(--radius-small) 0;
 }
 .xp-t-leaders .sl-pill {
-  position: absolute;
-  inset: auto auto 16px 50%;
-  z-index: 2;
-  transform: translateX(-50%);
-  padding: 8px 20px 6px;
+  flex: none;
+  padding: 12px 10px 8px;
+  text-align: center;
   font-family: var(--font-numeral);
   font-weight: var(--weight-display);
   font-variant-numeric: tabular-nums;
   font-size: 60px;
   line-height: 1;
   white-space: nowrap;
-  background: var(--backdrop);
+  background: var(--panel);
   color: var(--text-primary);
-  border-radius: var(--radius-small);
 }
 
 .xp-t-leaders .sl-nm {
   flex: none;
-  padding: 18px 10px 22px;
+  padding: 2px 10px 22px;
   text-align: center;
   text-transform: uppercase;
 }

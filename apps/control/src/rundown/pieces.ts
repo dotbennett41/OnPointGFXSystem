@@ -157,7 +157,39 @@ function teamEntry(item: RundownItem, env: RundownEnv): PieceEntry | null {
       { value: '', label: item.template === 'upcoming-schedule' ? 'Home team' : 'None' },
       ...teams.map((t) => ({ value: t.id, label: t.school })),
     ],
-    apply: (v) => setParams(item, { team: v || null }),
+    // Another team means another set of players: the one chosen before no longer belongs.
+    apply: (v) =>
+      setParams(item, { team: v || null, ...('player' in item.params ? { player: null } : {}) }),
+  };
+}
+
+/** A quote can show one of a team's players in place of the logo. Offered once a team is chosen. */
+function quotePlayerEntry(item: RundownItem, env: RundownEnv): PieceEntry | null {
+  const teamId = item.params['team'];
+  if (item.template !== 'full-screen-text' || typeof teamId !== 'string' || !teamId) return null;
+  const sports = env.sports;
+  const people = Object.values(env.season.players)
+    .filter((p) => p.teamId === teamId && sports[p.sport])
+    .sort(
+      (a, b) =>
+        a.sport.localeCompare(b.sport) ||
+        (Number(a.jersey) || 999) - (Number(b.jersey) || 999) ||
+        a.displayName.localeCompare(b.displayName),
+    );
+  if (people.length === 0) return null;
+  return {
+    type: 'choice',
+    id: 'quote-player',
+    label: 'Show a player',
+    current: String(item.params['player'] ?? ''),
+    options: [
+      { value: '', label: 'No, the team logo' },
+      ...people.map((p) => ({
+        value: p.id,
+        label: `${p.displayName}${p.jersey ? ` · #${p.jersey}` : ''} · ${sports[p.sport]?.label ?? p.sport}`,
+      })),
+    ],
+    apply: (v) => setParams(item, { player: v || null }),
   };
 }
 
@@ -243,6 +275,7 @@ export function pieceMenu(item: RundownItem, slotId: string, env: RundownEnv): P
     }
     case 'team':
       add(teamEntry(item, env));
+      add(quotePlayerEntry(item, env));
       break;
     case 'text': {
       const field = slot.field!;

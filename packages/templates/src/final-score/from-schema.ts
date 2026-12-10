@@ -112,11 +112,20 @@ export function finalScoreFromGame(input: FinalScoreInput): FinalScoreData {
     };
   };
 
+  // Two lines, always: the date (and the time of a game not played yet) on the first, the venue on
+  // the second. The template draws each on a line of its own.
   const when = formatWhen(game.date, input.timezone);
-  const detail =
+  const day = [
+    when.date,
     game.status === 'scheduled' || game.status === 'postponed'
-      ? [when.date, game.status === 'scheduled' ? when.time : null, game.venue]
-      : [when.date, game.venue];
+      ? game.status === 'scheduled'
+        ? when.time
+        : null
+      : null,
+  ]
+    .filter(Boolean)
+    .join(' · ');
+  const detail = [day, game.venue].filter(Boolean).join('\n');
 
   return {
     status: game.status,
@@ -124,7 +133,7 @@ export function finalScoreFromGame(input: FinalScoreInput): FinalScoreData {
     away: side(game.awayTeamId, game.score?.away ?? null),
     home: side(game.homeTeamId, game.score?.home ?? null),
     lineScore: lineScore(game),
-    detail: detail.filter(Boolean).join(' · ') || null,
+    detail: detail || null,
     headline: input.headline?.trim() || null,
   };
 }

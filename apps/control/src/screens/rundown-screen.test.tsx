@@ -200,7 +200,7 @@ describe('the Rundown screen', () => {
     await type($('input[aria-label="Add an item"]'), 'lower third: name');
     await click($$('[data-testid="picker"] button')[0]!);
     expect($('.item').className).toContain('blocked');
-    // With no picture to click, the pieces are offered as buttons.
+    // With no picture to click, the pieces are parts of the shell on the picture.
     await click($('[data-testid="fix-name"]'));
     await type($<HTMLInputElement>('[data-testid="menu-text-name"]'), 'Sa');
     await type($<HTMLInputElement>('[data-testid="menu-text-name"]'), 'Sam Rivera');
@@ -214,16 +214,61 @@ describe('the Rundown screen', () => {
     expect($('.item').className).toContain('blocked');
   });
 
-  it('an empty headline has no place on the picture, so it is added from a button', async () => {
+  it('every full-screen graphic with a headline has an H on the picture that opens it', async () => {
     const { editor } = await screen();
     await click(button('New blank rundown'));
     await type($('input[aria-label="Add an item"]'), 'final score');
     await click($$('[data-testid="picker"] button')[0]!);
-    await click($('[data-testid="fix-headline"]'));
+    const h = $('[data-testid="headline-button"]');
+    expect(h.className).not.toContain('set');
+    await click(h);
     await type($('[data-testid="menu-text-headline"]'), 'Week 6');
     expect(editor.items()[0]!.text['headline']).toBe('Week 6');
-    // Once it is typed it is on the picture and the button goes.
+    // Typed: the H stays (to change it), and says so.
+    expect($('[data-testid="headline-button"]').className).toContain('set');
+    // The old row of buttons below the picture is not offered for a headline.
     expect(mount.querySelector('[data-testid="fix-headline"]')).toBeNull();
+  });
+
+  it('a graphic with no headline has no H (the player card title is the player)', async () => {
+    await screen();
+    await click(button('New blank rundown'));
+    await type($('input[aria-label="Add an item"]'), 'player card');
+    await click($$('[data-testid="picker"] button')[0]!);
+    expect(mount.querySelector('[data-testid="headline-button"]')).toBeNull();
+  });
+
+  it('an item with no picture yet shows a shell of its pieces on the picture, not buttons below it', async () => {
+    const { editor } = await screen();
+    await click(button('New blank rundown'));
+    await type($('input[aria-label="Add an item"]'), 'full-screen text');
+    await click($$('[data-testid="picker"] button')[0]!);
+    expect($('.item').className).toContain('blocked');
+    // The shell sits inside the picture, and each part opens the same menu as a click on the real one.
+    const shell = $('[data-testid="fix-pieces"]');
+    expect(shell.closest('[data-testid="stage"]')).not.toBeNull();
+    expect(shell.className).toContain('shell');
+    expect(shell.textContent).toContain('Click to type the text');
+    await click($('[data-testid="fix-text"]'));
+    await type($('[data-testid="menu-text-text"]'), 'We are WKU');
+    expect(editor.items()[0]!.text['text']).toBe('We are WKU');
+    // Once the picture can be drawn the shell is gone and the real pieces are clickable.
+    expect($('.item').className).toContain('ready');
+    expect(mount.querySelector('.shell')).toBeNull();
+  });
+
+  it('head to head starts as two grey panes, one for each player', async () => {
+    await screen();
+    await click(button('New blank rundown'));
+    await type($('input[aria-label="Add an item"]'), 'head to head');
+    await click($$('[data-testid="picker"] button')[0]!);
+    const shell = $('[data-testid="fix-pieces"]');
+    expect(shell.getAttribute('data-template')).toBe('head-to-head');
+    // The first player is already there (the shell says who); the other side still asks.
+    expect(shell.textContent).toContain('Marcus Hale');
+    expect(shell.textContent).toContain('Choose the right player');
+    expect(mount.querySelector('[data-testid="fix-left-player"]')).not.toBeNull();
+    expect(mount.querySelector('[data-testid="fix-right-player"]')).not.toBeNull();
   });
 
   it('a headline over the limit is a warning that says how long it is', async () => {

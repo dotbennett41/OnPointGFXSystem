@@ -45,7 +45,7 @@ export const FinalScoreData = z.object({
   away: Side,
   home: Side,
   lineScore: LineScore.nullable().default(null),
-  /** Venue and date, or the start time of a game not played yet. */
+  /** Two lines: the date (and the start time of a game not played yet), then the venue. */
   detail: nullableText,
   /** Typed by the producer. Never pulled from data. */
   headline: nullableText,

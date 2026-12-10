@@ -126,6 +126,15 @@
   text-transform: uppercase;
   color: var(--text-secondary);
 }
+.xp-t-final-score .fs-detail-day {
+  color: var(--text-primary);
+  font-weight: var(--weight-display);
+}
+.xp-t-final-score .fs-detail-venue {
+  margin-top: 6px;
+}
+.xp-t-final-score .fs-detail-day[hidden],
+.xp-t-final-score .fs-detail-venue[hidden],
 .xp-t-final-score .fs-detail[hidden],
 .xp-t-final-score .fs-line[hidden] {
   display: none;

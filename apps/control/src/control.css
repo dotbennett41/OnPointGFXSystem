@@ -1671,6 +1671,15 @@ summary.ghost {
 /* ---- the picture, and the menu and swap panel floating over it ---- */
 .stage-body {
   padding: 20px;
+  /* The picture is as wide as the window lets it be without pushing its status line and buttons
+     below the fold: the room under the top bar, the path bar and the status line is what limits it. */
+  --stage-w: min(100%, max(480px, calc((100vh - 300px) * 16 / 9)));
+}
+.stage-wrap,
+.stage-body .stage-foot,
+.stage-body .fix-pieces {
+  width: var(--stage-w);
+  margin-inline: auto;
 }
 .stage-wrap {
   position: relative;
@@ -2765,4 +2774,93 @@ summary.ghost {
   padding: 6px 2px 0;
   color: var(--muted);
   font-size: 14px;
+}
+
+/* ---- the empty shell, and the H button on the picture ---- */
+/* An item with no picture yet shows where its pieces will go, as two shades of grey with a prompt in
+   each; the headline has an H in the top-left corner of any picture that can carry one. Both are
+   editor-only: nothing here is ever on air. */
+.shell {
+  position: absolute;
+  inset: 0;
+  background: #14171b;
+  border-radius: 5px;
+}
+.shell-part {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 14px;
+  border: 2px dashed transparent;
+  border-radius: 6px;
+  color: var(--muted);
+  font: inherit;
+  font-size: clamp(12px, 1.7vw, 22px);
+  font-weight: 600;
+  text-align: center;
+  line-height: 1.25;
+  overflow: hidden;
+}
+.shell-part.tone-a {
+  background: #2a2f36;
+}
+.shell-part.tone-b {
+  background: #373e47;
+}
+button.shell-part {
+  cursor: pointer;
+}
+button.shell-part:hover,
+button.shell-part:focus-visible,
+button.shell-part.open {
+  border-color: var(--accent);
+  color: var(--text);
+}
+.shell-part.filled {
+  color: var(--text);
+}
+.shell-part.still {
+  color: #6f7985;
+  font-weight: 500;
+}
+.shell[data-template='head-to-head']::after {
+  content: '';
+  position: absolute;
+  top: 10%;
+  bottom: 10%;
+  left: calc(50% - 1px);
+  width: 2px;
+  background: var(--accent);
+  pointer-events: none;
+}
+
+.headline-h {
+  position: absolute;
+  z-index: 20;
+  top: 8px;
+  left: 8px;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  display: grid;
+  place-items: center;
+  border: 2px solid var(--warn);
+  border-radius: 6px;
+  background: var(--warn);
+  color: #10151a;
+  font-size: 18px;
+  font-weight: 800;
+  line-height: 1;
+  cursor: pointer;
+  box-shadow: 0 1px 6px rgb(0 0 0 / 0.5);
+}
+.headline-h.set {
+  background: #10151a;
+  color: var(--warn);
+}
+.headline-h:hover,
+.headline-h:focus-visible {
+  outline: 2px solid var(--text);
+  outline-offset: 2px;
 }

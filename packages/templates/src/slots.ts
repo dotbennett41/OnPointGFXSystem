@@ -45,7 +45,7 @@ export const TEMPLATE_SLOTS: Readonly<Record<string, readonly SlotDef[]>> = {
   'full-screen-text': [
     { id: 'text', kind: 'text', label: 'Text', field: 'text' },
     { id: 'attribution', kind: 'text', label: 'Attribution', field: 'attribution' },
-    { id: 'team', kind: 'team', label: 'Team' },
+    { id: 'team', kind: 'team', label: 'Team or player' },
   ],
   'final-score': [
     headline,

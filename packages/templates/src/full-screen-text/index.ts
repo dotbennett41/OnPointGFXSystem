@@ -1,6 +1,6 @@
 import type { Template, TemplateInstance } from '../contract.ts';
 import { fitSlot, fromHtml, setOptionalText, slot } from '../dom.ts';
-import { drawPlate, drawTeamColor, setBackground } from '../shared/parts.ts';
+import { drawPhoto, drawPlate, drawTeamColor, setBackground } from '../shared/parts.ts';
 import manifest from './manifest.json' with { type: 'json' };
 import html from './template.html?raw';
 import './template.css';
@@ -32,6 +32,14 @@ export const fullScreenText: Template<FullScreenTextData> = {
     const side = root.querySelector<HTMLElement>('.ft-side')!;
     const logo = slot<HTMLImageElement>(root, 'team-logo');
     const mono = slot(root, 'team-mono');
+    const photo = slot(root, 'photo');
+    const photoParts = {
+      box: photo,
+      img: slot<HTMLImageElement>(root, 'photo-img'),
+      number: slot(root, 'photo-number'),
+      logo: slot<HTMLImageElement>(root, 'photo-logo'),
+      mono: slot(root, 'photo-mono'),
+    };
     let current = data;
 
     const draw = (next: FullScreenTextData) => {
@@ -42,7 +50,13 @@ export const fullScreenText: Template<FullScreenTextData> = {
       setOptionalText(attributionEl, next.attribution);
       setOptionalText(kindEl, KIND_LABEL[next.kind]);
       root.toggleAttribute('data-noteam', next.team === null);
-      if (next.team) {
+      // A player's photo fills the pane in place of the logo; without one it is the logo as before.
+      root.toggleAttribute('data-player', next.player !== null);
+      photo.hidden = next.player === null;
+      if (next.player) {
+        drawTeamColor(side, 'pane', next.player.team, ctx);
+        drawPhoto(photoParts, next.player, ctx);
+      } else if (next.team) {
         drawTeamColor(side, 'pane', next.team, ctx);
         drawPlate({ logo, mono }, next.team, ctx);
       } else {

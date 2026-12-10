@@ -194,17 +194,27 @@ export const KINDS: Readonly<Record<string, Kind>> = {
     params: zod.object({
       kind: zod.enum(['quote', 'stat', 'note']).default('quote'),
       team: zod.string().nullable().default(null),
+      /** A player of that team, shown in place of the logo. */
+      player: zod.string().nullable().default(null),
     }),
     dataSchema: FullScreenTextData,
-    defaults: () => ({ kind: 'quote', team: null }),
-    build: (item, params, env) =>
-      textFromInput({
+    defaults: () => ({ kind: 'quote', team: null, player: null }),
+    build: (item, params, env) => {
+      const team = params['team'] ? (env.season.teams[params['team'] as string] ?? null) : null;
+      const who = params['player']
+        ? (env.season.players[params['player'] as string] ??
+          env.snapshot.guestPlayers[params['player'] as string])
+        : undefined;
+      const whoTeam = who ? env.season.teams[who.teamId] : undefined;
+      return textFromInput({
         kind: params['kind'] as 'quote' | 'stat' | 'note',
         text: typed(item, 'text'),
         attribution: typed(item, 'attribution') || null,
-        team: params['team'] ? (env.season.teams[params['team'] as string] ?? null) : null,
+        team,
+        player: who && whoTeam ? { player: who, team: whoTeam } : null,
         assetUrl: env.assetUrl,
-      }),
+      });
+    },
     title: (item, params) =>
       `${String(params['kind'])[0]!.toUpperCase()}${String(params['kind']).slice(1)}: ${typed(item, 'text').slice(0, 48) || '(no text yet)'}`,
   },

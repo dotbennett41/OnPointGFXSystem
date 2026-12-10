@@ -53,7 +53,7 @@ export const statLeaders: Template<LeadersData> = {
       tab.dataset['p'] = 'tab';
       const pill = el('span', 'sl-pill', row.value);
       pill.dataset['p'] = 'pill';
-      field.append(parts.logo, parts.mono, parts.img, parts.number, tab, pill);
+      field.append(parts.logo, parts.mono, parts.img, parts.number, tab);
       drawTeamColor(field, 'photo', player.team, ctx);
       drawPhoto(parts, player, ctx);
 
@@ -69,7 +69,8 @@ export const statLeaders: Template<LeadersData> = {
       const teamEl = el('div', 'sl-team', player.team.name);
       teamEl.hidden = !showTeam;
       nm.append(firstEl, nameEl, teamEl);
-      node.append(field, nm);
+      // The value sits in a strip under the photo, never over it, so it cannot cover a face.
+      node.append(field, pill, nm);
       return node;
     }
 

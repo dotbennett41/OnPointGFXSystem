@@ -147,7 +147,12 @@
 .xp-t-matchup .mp-when {
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: 12px;
+}
+/* The time leads, in the brighter text; the venue and the channel follow, each on lines of its own. */
+.xp-t-matchup .mp-when > [data-slot='time'] {
+  color: var(--text-primary);
+  font-weight: var(--weight-display);
 }
 .xp-t-matchup .mp-when > [hidden] {
   display: none;

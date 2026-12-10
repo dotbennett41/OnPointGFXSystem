@@ -40,6 +40,8 @@ export const finalScore: Template<FinalScoreData> = {
     const headlineEl = slot(root, 'headline');
     const lineEl = slot<HTMLTableElement>(root, 'line');
     const detailEl = slot(root, 'detail');
+    const dayEl = slot(root, 'detail-day');
+    const venueEl = slot(root, 'detail-venue');
 
     function drawSide(side: 'away' | 'home', team: Side, showScore: boolean, winner: boolean) {
       const p = ui[side];
@@ -99,6 +101,14 @@ export const finalScore: Template<FinalScoreData> = {
       root.style.setProperty('--fs-rows', String(line.labels.length - from + 2));
     }
 
+    // The date on one line, the venue on a line below it.
+    function drawDetail(text: string | null) {
+      const [day, ...rest] = (text ?? '').split('\n');
+      const shownDay = setOptionalText(dayEl, day ?? null);
+      const shownVenue = setOptionalText(venueEl, rest.join(' '));
+      detailEl.hidden = shownDay === null && shownVenue === null;
+    }
+
     function draw(next: FinalScoreData) {
       setBackground(root, next.sport);
       current = next;
@@ -113,7 +123,7 @@ export const finalScore: Template<FinalScoreData> = {
       statusEl.textContent = next.statusLabel;
       drawLine(next, showScore);
       drawHeadline(root, headlineBand, headlineEl, next.headline);
-      setOptionalText(detailEl, next.detail);
+      drawDetail(next.detail);
     }
     draw(data);
 
@@ -160,15 +170,17 @@ export const finalScore: Template<FinalScoreData> = {
           'Status',
         );
         fitHeadline(headlineEl, current.headline, ctx);
-        if (current.detail) {
+        const [day, ...rest] = (current.detail ?? '').split('\n');
+        if (day?.trim())
+          fitSlot(dayEl, [day.trim()], { maxPx: 24, minPx: 16, maxLines: 2 }, ctx.log, 'Date');
+        if (rest.join(' ').trim())
           fitSlot(
-            detailEl,
-            [current.detail],
-            { maxPx: 24, minPx: 16, maxLines: 4 },
+            venueEl,
+            [rest.join(' ').trim()],
+            { maxPx: 24, minPx: 16, maxLines: 3 },
             ctx.log,
-            'Detail',
+            'Venue',
           );
-        }
       },
       update(next) {
         draw(next);

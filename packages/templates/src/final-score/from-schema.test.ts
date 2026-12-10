@@ -76,7 +76,7 @@ describe('finalScoreFromGame', () => {
     expect(data.away.abbrev).toBe('LIB');
     expect(data.home.abbrev).toBe('WKU');
     expect(data.home.score).toBe(2);
-    expect(data.detail).toBe('Fri, Dec 4 · E.A. Diddle Arena');
+    expect(data.detail).toBe('Fri, Dec 4\nE.A. Diddle Arena');
   });
 
   it('leaves the record out when there is none, and the detail out when there is nothing to say', () => {
@@ -87,6 +87,7 @@ describe('finalScoreFromGame', () => {
     const data = make(game({ status: 'scheduled', score: null, periods: null }));
     expect(data.away.score).toBeNull();
     expect(data.detail).toContain('7:00 PM ET');
+    expect(data.detail?.split('\n')).toHaveLength(1);
     expect(data.lineScore).toBeNull();
   });
 

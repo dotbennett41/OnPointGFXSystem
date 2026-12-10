@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { TeamLook, nullableText, backgroundSport } from '../shared/data.ts';
+import { PlayerLook, TeamLook, nullableText, backgroundSport } from '../shared/data.ts';
 
 // Template 11: a quote, a stat or a note, typed by the producer.
 //   quote  the words in large type, with who said them below
@@ -20,5 +20,7 @@ export const FullScreenTextData = z.object({
   attribution: nullableText,
   /** A team gives the side bar its color and puts its logo by the attribution. */
   team: TeamLook.nullable().default(null),
+  /** A player instead of the logo: their photo fills the side pane, on their team's color. */
+  player: PlayerLook.nullable().default(null),
 });
 export type FullScreenTextData = z.infer<typeof FullScreenTextData>;

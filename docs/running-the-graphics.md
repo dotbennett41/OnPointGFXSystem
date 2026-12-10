@@ -120,9 +120,18 @@ The menu and the swap panel **float over the right side of the picture**, side b
 - A **team**, a **game**, a **sport**, how many **rows**, which stat: a choice in the menu.
 - An optional piece (the line score, the detail line): **Hide** or **Show**. **Hide a piece** in the bar
   above the picture does the same.
-- Text that has not been typed yet (an empty headline) takes no room on the picture, so there is a
-  button for it under the picture: **Add headline**. An item with no picture at all (a lower third with no
-  name) has buttons for every piece there instead.
+- A **headline** is typed with the yellow **H** in the top-left corner of the picture (every graphic that
+  can carry one: final score, standings, around the conference, upcoming schedule, matchup preview and stat
+  leaders). The H stays once something is typed, as a dark button, so you can change it. Player card and
+  head to head have no H: their title is the players' names. The quote has no title block.
+- An item that cannot be drawn yet (a quote with no text, a head to head with no second player, a lower
+  third with no name) shows a **shell** on the picture: a drawing of where its pieces go, in two shades
+  of grey, with a prompt in each ("Click to type the text", "Choose the right player"). Click a part to fill
+  it in. The shell is only in the editor, never on air.
+- On a **quote**, the **Team or player** piece takes a team, and once one is chosen, **Show a player** puts
+  that player's photo in the pane instead of the logo. The player's name becomes the attribution unless you
+  type one. A coach or an athletic director cannot be shown yet: the data has no staff.
+- The picture is as large as the window allows without pushing the status line below the fold.
 
 Building a lineup quickly: on a **player card**, **Copy to the next item** (or **Ctrl D**) makes the next
 card down the roster, so five WKU cards never need the team picked twice. On a **head to head**, **Make the

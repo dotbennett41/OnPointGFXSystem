@@ -6,7 +6,7 @@
   "boundTo": "Manual text",
   "sports": "all",
   "required": ["kind", "text"],
-  "optional": ["attribution", "team", "team.logo", "team.colors"],
+  "optional": ["attribution", "team", "team.logo", "team.colors", "player"],
   "editable": [
     { "field": "text", "label": "Text", "maxLines": 6, "softMaxChars": 220 },
     { "field": "attribution", "label": "Attribution", "maxLines": 1, "softMaxChars": 50 }
@@ -15,6 +15,7 @@
     "attribution: not drawn",
     "team: a slim neutral bar in place of the team pane, and no logo",
     "team logo: the school's abbreviation as a faint mark",
-    "team color: a neutral pane"
+    "team color: a neutral pane",
+    "player: the team pane as before; a player with no photo shows the jersey number over the logo"
   ]
 }

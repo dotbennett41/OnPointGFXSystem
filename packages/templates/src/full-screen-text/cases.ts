@@ -1,4 +1,5 @@
 import { teams, type TemplateCase } from '../case-data.ts';
+import { player } from '../player-card/cases.ts';
 import { textFromInput } from './from-schema.ts';
 import type { FullScreenTextData } from './data.ts';
 
@@ -19,7 +20,25 @@ const make = (
 const LONG_QUOTE =
   'We talked all week about getting stops, and the guys went out there and did it for forty minutes. I could not be prouder of how this group keeps showing up when it gets hard, and that is the thing that is going to carry us through the conference tournament.';
 
+const withPlayer = (id: string, over: Parameters<typeof player>[0], attribution: string | null) =>
+  ({
+    id,
+    template: 'full-screen-text',
+    data: textFromInput({
+      kind: 'quote',
+      text: 'We play for each other, and that is the whole thing.',
+      attribution,
+      player: { player: player(over), team: teams['wku']! },
+    }),
+  }) satisfies TemplateCase;
+
 export const textCases: TemplateCase[] = [
+  withPlayer('quote-player', {}, null),
+  withPlayer(
+    'quote-player-no-photo',
+    { headshot: { cutout: null, original: null, source: 'espn' } },
+    null,
+  ),
   make(
     'quote',
     'quote',

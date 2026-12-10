@@ -203,4 +203,40 @@ describe('the path bar', () => {
     expect(people.map((p) => p.slotId)).toEqual(['left-player', 'right-player']);
     expect(people.every((p) => p.name.length > 0)).toBe(true);
   });
+
+  describe('a quote can show a player in place of the logo', () => {
+    const quote = () => make('full-screen-text', { text: 'We play for each other' });
+
+    it('offers the team’s players only once a team is chosen', () => {
+      const none = pieceMenu(quote(), 'team', env)!.entries.map((e) => e.id);
+      expect(none).not.toContain('quote-player');
+      const teamId = Object.values(env.season.players)[0]!.teamId;
+      const withTeam = apply(quote(), { params: { ...quote().params, team: teamId } });
+      expect(pieceMenu(withTeam, 'team', env)!.entries.map((e) => e.id)).toContain('quote-player');
+    });
+
+    it('draws the photo and the name, and another team clears the player', () => {
+      const person = Object.values(env.season.players).find((p) => env.sports[p.sport])!;
+      const withTeam = apply(quote(), { params: { ...quote().params, team: person.teamId } });
+      const picked = apply(
+        withTeam,
+        (
+          entry(withTeam, 'team', 'quote-player') as never as {
+            apply: (v: string) => object;
+          }
+        ).apply(person.id),
+      );
+      const drawn = resolveItem(picked, env);
+      expect(drawn.status).not.toBe('blocked');
+      const data = drawn.graphic!.data as { player: { name: string } | null; attribution: string };
+      expect(data.player?.name).toBe(person.displayName);
+      expect(data.attribution).toBe(person.displayName);
+      const other = Object.keys(env.season.teams).find((t) => t !== person.teamId)!;
+      const switched = apply(
+        picked,
+        (entry(picked, 'team', 'team') as never as { apply: (v: string) => object }).apply(other),
+      );
+      expect(switched.params['player']).toBeNull();
+    });
+  });
 });

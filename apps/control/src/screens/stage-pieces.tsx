@@ -4,6 +4,7 @@ import type { RundownEnv } from '../rundown/env.ts';
 import type { RundownItem } from '../rundown/item.ts';
 import { KINDS } from '../rundown/kinds.ts';
 import { pieceMenu, type Patch, type PieceEntry } from '../rundown/pieces.ts';
+import { shellOf } from '../rundown/shell.ts';
 import {
   judgePlayer,
   playerIdOn,
@@ -55,6 +56,63 @@ export function SlotLayer(props: {
             }}
           >
             <span class="slot-tag">{def.label}</span>
+          </button>
+        );
+      })}
+    </div>
+  );
+}
+
+/**
+ * The empty shell: for an item with no picture yet, a drawing of where its pieces will go, made of
+ * buttons. It sits where the picture will be, so a first-time producer sees what to fill in without
+ * hunting for buttons below the screen. Only in the editor; never on air.
+ */
+export function ShellLayer(props: {
+  item: RundownItem;
+  env: RundownEnv;
+  openId: string | null;
+  onOpen: (slotId: string) => void;
+}) {
+  const parts = useMemo(() => shellOf(props.item, props.env), [props.item, props.env]);
+  const known = slotsOf(props.item.template);
+  return (
+    <div
+      class="shell"
+      data-testid="fix-pieces"
+      data-template={props.item.template}
+      aria-label="Nothing to show yet. Click a part to fill it in."
+    >
+      {parts.map((part, index) => {
+        const style = {
+          left: `${part.x * 100}%`,
+          top: `${part.y * 100}%`,
+          width: `${part.w * 100}%`,
+          height: `${part.h * 100}%`,
+        };
+        if (!part.slot) {
+          return (
+            <div key={index} class={`shell-part tone-${part.tone} still`} style={style}>
+              <span>{part.prompt}</span>
+            </div>
+          );
+        }
+        const def = known.find((s) => s.id === part.slot);
+        return (
+          <button
+            type="button"
+            key={part.slot}
+            class={`shell-part tone-${part.tone}${part.filled ? ' filled' : ''}${
+              props.openId === part.slot ? ' open' : ''
+            }`}
+            style={style}
+            data-testid={`fix-${part.slot}`}
+            aria-label={def ? `Change ${def.label.toLowerCase()}` : part.prompt}
+            aria-haspopup="dialog"
+            aria-expanded={props.openId === part.slot}
+            onClick={() => props.onOpen(part.slot!)}
+          >
+            <span>{part.filled ?? part.prompt}</span>
           </button>
         );
       })}

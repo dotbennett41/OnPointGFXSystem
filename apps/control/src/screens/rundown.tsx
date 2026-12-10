@@ -27,7 +27,8 @@ import {
 } from './icons.tsx';
 import { MotionChip } from './motion-chip.tsx';
 import { PublishPanel, type PublishPanelProps } from './publish.tsx';
-import { PieceMenuView, SlotLayer, SwapPanel } from './stage-pieces.tsx';
+import { hasHeadline } from '../rundown/shell.ts';
+import { PieceMenuView, ShellLayer, SlotLayer, SwapPanel } from './stage-pieces.tsx';
 import { Thumb, type SlotRect } from './thumb.tsx';
 
 // The Rundown screen: the list of what goes to air, in order. Each item shows a picture drawn from
@@ -186,13 +187,25 @@ export function RundownScreen(props: RundownProps) {
   };
   // Pieces you cannot point at: with no picture, every one; with a picture, the text still empty
   // (an empty headline takes no room on the picture, so there is nothing to click).
-  const fixSlots = selectedItem
-    ? slotsOf(selectedItem.template).filter((slot) =>
-        shown?.graphic
-          ? slot.kind === 'text' && slot.field && !(selectedItem.text[slot.field] ?? '').trim()
-          : slot.kind !== 'piece',
-      )
-    : [];
+  // The headline has its own H button on the picture, and a picture that cannot be drawn yet shows
+  // its shell instead, so this is only the optional text that is still empty on a drawn picture.
+  const fixSlots =
+    selectedItem && shown?.graphic
+      ? slotsOf(selectedItem.template).filter(
+          (slot) =>
+            slot.kind === 'text' &&
+            slot.id !== 'headline' &&
+            slot.field &&
+            !(selectedItem.text[slot.field] ?? '').trim(),
+        )
+      : [];
+  const hasH = selectedItem ? hasHeadline(selectedItem.template) : false;
+  const headlineSet = selectedItem ? !!(selectedItem.text['headline'] ?? '').trim() : false;
+  const openPiece = (slotId: string) => {
+    setSwap(null);
+    setPreviewPlayer(null);
+    setMenuSlot(slotId);
+  };
   const hideChoices = selectedItem
     ? slotsOf(selectedItem.template)
         .filter((s) => s.hides)
@@ -777,16 +790,34 @@ export function RundownScreen(props: RundownProps) {
                     width={1080}
                     onSlots={setSlots}
                   />
-                  <SlotLayer
-                    item={selectedItem}
-                    slots={slots}
-                    openId={menuSlot ?? swap?.slotId ?? null}
-                    onOpen={(slotId) => {
-                      setSwap(null);
-                      setPreviewPlayer(null);
-                      setMenuSlot(slotId);
-                    }}
-                  />
+                  {shown?.graphic ? (
+                    <SlotLayer
+                      item={selectedItem}
+                      slots={slots}
+                      openId={menuSlot ?? swap?.slotId ?? null}
+                      onOpen={openPiece}
+                    />
+                  ) : (
+                    <ShellLayer
+                      item={selectedItem}
+                      env={env}
+                      openId={menuSlot ?? swap?.slotId ?? null}
+                      onOpen={openPiece}
+                    />
+                  )}
+                  {hasH && (
+                    <button
+                      type="button"
+                      class={`headline-h${headlineSet ? ' set' : ''}`}
+                      data-testid="headline-button"
+                      aria-label={headlineSet ? 'Change the headline' : 'Add a headline'}
+                      aria-haspopup="dialog"
+                      title={headlineSet ? 'Change the headline' : 'Add a headline'}
+                      onClick={() => openPiece('headline')}
+                    >
+                      H
+                    </button>
+                  )}
                 </div>
                 {/* The menu and the swap panel float over the right side of the picture, side by side. */}
                 {(menuSlot || swap) && (
@@ -841,9 +872,7 @@ export function RundownScreen(props: RundownProps) {
               </div>
               {fixSlots.length > 0 && (
                 <div class="fix-pieces" data-testid="fix-pieces">
-                  <span class="muted">
-                    {shown?.graphic ? 'Nothing typed yet:' : 'There is no picture yet. Fill in:'}
-                  </span>
+                  <span class="muted">Nothing typed yet:</span>
                   {fixSlots.map((slot) => (
                     <button
                       type="button"
@@ -854,7 +883,7 @@ export function RundownScreen(props: RundownProps) {
                         setMenuSlot(slot.id);
                       }}
                     >
-                      {shown?.graphic ? `Add ${slot.label.toLowerCase()}` : slot.label}
+                      {`Add ${slot.label.toLowerCase()}`}
                     </button>
                   ))}
                 </div>
