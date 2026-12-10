@@ -1,7 +1,24 @@
 {
   "name": "The Extra Point",
   "safeMargin": 0.05,
-  "bug": { "top": 0, "right": 0 },
-  "lowerThird": { "left": 0, "bottom": 40 },
-  "motion": { "package": "tech-wipe" }
+  "bug": {
+    "top": 0,
+    "right": 0
+  },
+  "lowerThird": {
+    "left": 0,
+    "bottom": 40
+  },
+  "motion": {
+    "package": "tech-wipe",
+    "templates": {},
+    "pairs": [
+      {
+        "from": "matchup-preview",
+        "to": "head-to-head",
+        "exit": ["out-close"],
+        "enter": ["in-open"]
+      }
+    ]
+  }
 }

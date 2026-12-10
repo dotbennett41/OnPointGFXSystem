@@ -52,6 +52,29 @@ afterEach(() => {
 const text = (slot: string) => host.querySelector(`[data-slot="${slot}"]`)?.textContent;
 
 describe('output app', () => {
+  it("hands the stage the graphic's template and the operator's motion choice", async () => {
+    const { resolveMotion, MotionConfig } = await import('@extra-point/stage');
+    app.stage.setMotion(resolveMotion(MotionConfig.parse({ package: 'tech-wipe' })));
+    control.take('full', { ...finalScore(), motion: { enter: 'in-drop', exit: 'out-fade' } });
+    await flush();
+    const el = host.querySelector('.xp-t-final-score') as HTMLElement;
+    expect(el.classList.contains('xp-in-drop')).toBe(true);
+    expect(el.classList.contains('xp-in-open')).toBe(false);
+    control.clear('full');
+    await flush();
+    expect(el.classList.contains('xp-out-fade')).toBe(true);
+  });
+
+  it('a graphic with no choice keeps the theme motion', async () => {
+    const { resolveMotion, MotionConfig } = await import('@extra-point/stage');
+    app.stage.setMotion(resolveMotion(MotionConfig.parse({ package: 'tech-wipe' })));
+    control.take('full', finalScore());
+    await flush();
+    expect(
+      (host.querySelector('.xp-t-final-score') as HTMLElement).classList.contains('xp-in-open'),
+    ).toBe(true);
+  });
+
   it('draws a take, updates it in place and clears it', async () => {
     control.take('full', finalScore());
     await flush();

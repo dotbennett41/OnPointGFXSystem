@@ -99,13 +99,84 @@ export const MotionPackage = z.object({
 });
 export type MotionPackage = z.infer<typeof MotionPackage>;
 
+/**
+ * A change to the package's motion for one template, or for one back-to-back pair. `enter` names
+ * the entrance: an `in-*` preset in it replaces the package's `in-*` presets, and any `p-*` parts
+ * in it are added. `exit` replaces the package's exit.
+ */
+export const MotionRule = z.object({
+  enter: z.array(z.string()).optional(),
+  exit: z.array(z.string()).optional(),
+});
+export type MotionRule = z.infer<typeof MotionRule>;
+
+/**
+ * A rule for one graphic taken straight after another on the same layer. With `exit` or `enter`
+ * the first graphic leaves completely and then the second arrives (sequential). With only
+ * `transition` the two are handed to that transition preset. `*` matches any template.
+ */
+export const PairRule = MotionRule.extend({
+  from: z.string().min(1),
+  to: z.string().min(1),
+  transition: z.string().optional(),
+});
+export type PairRule = z.infer<typeof PairRule>;
+
 /** The motion section of theme.json: which package, and any packages the theme defines itself. */
 export const MotionConfig = z.object({
   /** "plain" keeps the stage's original fade. The built-in packages are listed in BUILT_IN_PACKAGES. */
   package: z.string().default('plain'),
   packages: z.record(z.string(), MotionPackage).default({}),
+  /** What each template does instead of the package's default. Keyed by template id. */
+  templates: z.record(z.string(), MotionRule).default({}),
+  /** What a back-to-back pair does instead of the package's transition. First match wins. */
+  pairs: z.array(PairRule).default([]),
 });
 export type MotionConfig = z.infer<typeof MotionConfig>;
+
+/**
+ * A choice made on one rundown item, which beats every rule. Each is one preset name from
+ * ENTRANCES or EXITS. Missing means Auto.
+ */
+export interface ItemMotion {
+  enter?: string;
+  exit?: string;
+}
+
+/** The whole-graphic entrances an operator can choose for one item, with the names shown to them. */
+export const ENTRANCES: ReadonlyArray<{ id: string; label: string }> = [
+  { id: 'in-open', label: 'Open from the middle' },
+  { id: 'in-fade', label: 'Fade' },
+  { id: 'in-slide-up', label: 'Rise, pane by pane' },
+  { id: 'in-drop', label: 'Drop, pane by pane' },
+  { id: 'in-slide-left', label: 'Slide in from the left' },
+  { id: 'in-slide-right', label: 'Slide in from the right' },
+  { id: 'in-zoom-settle', label: 'Zoom and settle' },
+  { id: 'in-scale-pop', label: 'Pop and grow' },
+  { id: 'in-wipe-right', label: 'Wipe to the right' },
+  { id: 'in-wipe-up', label: 'Wipe up' },
+  { id: 'in-cascade', label: 'Cascade' },
+  { id: 'in-blinds', label: 'Blinds' },
+  { id: 'in-pane-pop', label: 'Pop, pane by pane' },
+  { id: 'in-pane-open', label: 'Panes open' },
+  { id: 'in-sweep', label: 'Light sweep' },
+];
+
+/** The same for how a graphic leaves. */
+export const EXITS: ReadonlyArray<{ id: string; label: string }> = [
+  { id: 'out-close', label: 'Close to the middle' },
+  { id: 'out-fade', label: 'Fade' },
+  { id: 'out-slide-down', label: 'Drop off, pane by pane' },
+  { id: 'out-slide-up', label: 'Rise off, pane by pane' },
+  { id: 'out-slide-left', label: 'Slide out to the left' },
+  { id: 'out-slide-right', label: 'Slide out to the right' },
+  { id: 'out-wipe-right', label: 'Wipe to the right' },
+  { id: 'out-wipe-left', label: 'Wipe to the left' },
+  { id: 'out-cascade', label: 'Cascade' },
+  { id: 'out-collapse', label: 'Collapse' },
+  { id: 'out-blinds', label: 'Blinds' },
+  { id: 'out-sink', label: 'Sink' },
+];
 
 const layer = (enter: string[], exit: string[], transition?: string): LayerMotion => ({
   enter,
@@ -161,6 +232,40 @@ export interface ResolvedMotion {
   name: string;
   tokens: Readonly<Record<string, string>>;
   layers: Readonly<Record<'bug' | 'lower' | 'full', LayerMotion>>;
+  /** Per-template changes, with unknown preset names already dropped. */
+  templates: Readonly<Record<string, MotionRule>>;
+  /** Back-to-back rules, in the order the theme listed them. */
+  pairs: readonly PairRule[];
+}
+
+const isEntrance = (name: string) => name.startsWith('in-');
+
+/**
+ * What a layer's motion becomes under a rule. An `in-*` preset in the rule's `enter` replaces the
+ * package's `in-*` presets, and its `p-*` parts are added to the package's. A rule with no `in-*`
+ * leaves the package's entrance alone. A rule's `exit` replaces the package's exit.
+ */
+export function applyRule(base: LayerMotion, rule: MotionRule | undefined): LayerMotion {
+  if (!rule) return base;
+  let enter = base.enter;
+  if (rule.enter && rule.enter.length > 0) {
+    const shapes = rule.enter.some(isEntrance);
+    enter = [
+      ...new Set([...(shapes ? enter.filter((n) => !isEntrance(n)) : enter), ...rule.enter]),
+    ];
+  }
+  const exit = rule.exit && rule.exit.length > 0 ? rule.exit : base.exit;
+  return { ...base, enter, exit };
+}
+
+/** The first pair rule that fits "from" then "to". Matching is on template ids; `*` matches any. */
+export function findPair(
+  pairs: readonly PairRule[],
+  from: string | undefined,
+  to: string | undefined,
+): PairRule | undefined {
+  if (!from || !to) return undefined;
+  return pairs.find((p) => (p.from === '*' || p.from === from) && (p.to === '*' || p.to === to));
 }
 
 /**
@@ -190,10 +295,22 @@ export function resolveMotion(
     exit: keep(m.exit),
     ...(m.transition && keep([m.transition]).length ? { transition: m.transition } : {}),
   });
+  const cleanRule = (rule: MotionRule): MotionRule => ({
+    ...(rule.enter ? { enter: keep(rule.enter) } : {}),
+    ...(rule.exit ? { exit: keep(rule.exit) } : {}),
+  });
   return {
     name: config.package,
     tokens: pkg.tokens,
     layers: { full: clean(pkg.full), lower: clean(pkg.lower), bug: clean(pkg.bug) },
+    templates: Object.fromEntries(
+      Object.entries(config.templates).map(([id, rule]) => [id, cleanRule(rule)]),
+    ),
+    pairs: config.pairs.map((pair) => ({
+      ...pair,
+      ...cleanRule(pair),
+      ...(pair.transition && keep([pair.transition]).length ? {} : { transition: undefined }),
+    })),
   };
 }
 

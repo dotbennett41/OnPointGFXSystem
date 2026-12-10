@@ -85,7 +85,16 @@ export function startOutput(options: OutputAppOptions): OutputApp {
       take(layer: LayerName, graphic: Graphic, { animate }) {
         const template = templateFor(graphic.template, layer);
         const instance = template.mount(parse(template, graphic.data), { ...readTokens(), log });
-        stage.take(layer, { id: graphic.id, element: instance.element }, { animate });
+        stage.take(
+          layer,
+          {
+            id: graphic.id,
+            element: instance.element,
+            template: graphic.template,
+            ...(graphic.motion ? { motion: graphic.motion } : {}),
+          },
+          { animate },
+        );
         // Fitting measures the laid-out element, so it waits until the stage has added it.
         instance.fit();
         held.set(layer, { id: graphic.id, template, instance });

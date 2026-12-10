@@ -10,10 +10,21 @@ export const LayerName = z.enum(LAYERS);
 export type LayerName = z.infer<typeof LayerName>;
 
 /** What is on a layer: which graphic, which template draws it, and the data it was bound with. */
+/**
+ * What the operator chose for one item, as preset names from the stage's motion library. Missing
+ * means Auto: the theme decides. It rides with the graphic so an output that reloads gets it back.
+ */
+export const ItemMotion = z.object({
+  enter: z.string().min(1).optional(),
+  exit: z.string().min(1).optional(),
+});
+export type ItemMotion = z.infer<typeof ItemMotion>;
+
 export const Graphic = z.object({
   id: z.string().min(1),
   template: z.string().min(1),
   data: z.json(),
+  motion: ItemMotion.optional(),
 });
 export type Graphic = z.infer<typeof Graphic>;
 

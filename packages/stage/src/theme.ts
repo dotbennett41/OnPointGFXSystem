@@ -13,7 +13,7 @@ export const ThemeConfig = z.object({
   /** Where lower thirds sit, in pixels from the title-safe edge. */
   lowerThird: z.object({ left: z.number(), bottom: z.number() }).default({ left: 0, bottom: 48 }),
   /** How graphics move: a built-in package by name (clean, broadcast, punchy, tech-wipe), or "plain". */
-  motion: MotionConfig.default({ package: 'plain', packages: {} }),
+  motion: MotionConfig.default({ package: 'plain', packages: {}, templates: {}, pairs: [] }),
 });
 export type ThemeConfig = z.infer<typeof ThemeConfig>;
 

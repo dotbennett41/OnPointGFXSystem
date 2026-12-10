@@ -12,7 +12,7 @@ import {
   encode,
   randomId,
   type Envelope,
-  type Graphic,
+  Graphic,
   type LayerName,
   type Message,
   type OutputHandlers,
@@ -585,5 +585,17 @@ describe('WebSocketTransport', () => {
     expect(FakeSocket.instances).toHaveLength(1);
     expect(t.status).toBe('closed');
     expect((FakeSocket.instances[0] as FakeSocket).closed).toBe(true);
+  });
+});
+
+describe('a motion choice on a graphic', () => {
+  it('is optional, so a graphic without one is still valid', () => {
+    expect(Graphic.safeParse({ id: 'a', template: 't', data: {} }).success).toBe(true);
+    expect(
+      Graphic.safeParse({ id: 'a', template: 't', data: {}, motion: { enter: 'in-fade' } }).success,
+    ).toBe(true);
+    expect(
+      Graphic.safeParse({ id: 'a', template: 't', data: {}, motion: { enter: '' } }).success,
+    ).toBe(false);
   });
 });
