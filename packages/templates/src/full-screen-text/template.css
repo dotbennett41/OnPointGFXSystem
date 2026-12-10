@@ -4,7 +4,7 @@
 
 .xp-t-text {
   --ft-inset-x: 110px;
-  --ft-inset-y: 80px;
+  --ft-inset-y: 64px;
   --ft-side-width: 520px;
 }
 
@@ -39,7 +39,9 @@
 .xp-t-text .ft-side > .xp-wm-mono {
   font-size: 220px;
 }
-.xp-t-text .ft-kind {
+/* More specific than the shared rule that makes every pane child relative, so the tab really is
+   pinned to the pane's corner and does not hang above it as an inline box. */
+.xp-t-text .ft-side.xp-pane > .ft-kind {
   position: absolute;
   inset: 0 auto auto 0;
   z-index: 2;

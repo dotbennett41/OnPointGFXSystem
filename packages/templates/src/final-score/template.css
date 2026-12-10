@@ -2,8 +2,8 @@
    between them. Every color, font and duration is a theme token. */
 
 .xp-t-final-score {
-  --fs-inset-x: 180px;
-  --fs-inset-y: 80px;
+  --fs-inset-x: 110px;
+  --fs-inset-y: 64px;
   --fs-name-size: 92px;
   --fs-record-size: 44px;
   --fs-score-size: 380px;

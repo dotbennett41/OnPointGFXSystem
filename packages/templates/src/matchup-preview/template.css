@@ -3,8 +3,8 @@
    Every color, font and duration is a theme token. */
 
 .xp-t-matchup {
-  --mp-inset-x: 180px;
-  --mp-inset-y: 80px;
+  --mp-inset-x: 110px;
+  --mp-inset-y: 64px;
   --mp-name-size: 92px;
   --mp-record-size: 44px;
   --mp-value-size: 70px;
