@@ -642,11 +642,12 @@ test('one setting switches the look: ?theme= loads that theme and its motion', a
       radius: getComputedStyle(document.documentElement).getPropertyValue('--radius').trim(),
     }));
 
-  const gray = await openOutput(browser, 'bridge=auto');
+  // With nothing named, the show's own look. Studio Gray is the one setting away.
+  const gray = await openOutput(browser, 'bridge=auto&theme=studio-gray');
   await expect(gray.page.locator('body')).toHaveAttribute('data-ready', 'bridge');
   expect(await read(gray.page)).toEqual({ theme: 'Studio Gray', tag: '', radius: '10px' });
 
-  const xp = await openOutput(browser, 'bridge=auto&theme=extra-point');
+  const xp = await openOutput(browser, 'bridge=auto');
   await expect(xp.page.locator('body')).toHaveAttribute('data-ready', 'bridge');
   expect(await read(xp.page)).toEqual({
     theme: 'The Extra Point',
@@ -655,9 +656,9 @@ test('one setting switches the look: ?theme= loads that theme and its motion', a
   });
 
   // The control page passes the same setting to its previews and to the output links it shows.
-  const ctl = await openControl(browser, 'theme=extra-point');
+  const ctl = await openControl(browser, 'theme=studio-gray');
   const frame = ctl.page.locator('iframe[src*="static=1"]').first();
-  await expect(frame).toHaveAttribute('src', /theme=extra-point/);
+  await expect(frame).toHaveAttribute('src', /theme=studio-gray/);
 });
 
 test('with no data the control page says so, and clear and panic still work', async ({

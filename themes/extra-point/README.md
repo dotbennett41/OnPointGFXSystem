@@ -7,8 +7,8 @@ Studio Gray. The only difference is this folder.
 
 ## Switching to it
 
-One setting: `theme=extra-point` on the output address (and on the control page, so its previews match).
-See docs/running-the-graphics.md. Remove it to go back to Studio Gray.
+It is the default: with no `theme` setting on the output address or the control page, this is the look.
+For the plain look, put `theme=studio-gray` on both. See docs/running-the-graphics.md.
 
 ## Files
 

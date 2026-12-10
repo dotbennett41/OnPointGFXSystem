@@ -6,6 +6,7 @@ import {
   type LayerName,
 } from '@extra-point/messaging';
 import {
+  DEFAULT_THEME,
   defaultThemeConfig,
   loadTheme,
   STAGE_HEIGHT,
@@ -26,7 +27,7 @@ import { measureSlots } from './slot-rects.ts';
 //
 //   ?mode=transparent|green|key   what is behind the graphics (default transparent)
 //   ?bridge=auto&token=SECRET     talk to the bridge that served this page (see messaging connect)
-//   ?theme=studio-gray            which theme folder to load
+//   ?theme=studio-gray            which theme folder to load (default: extra-point, the show's own)
 //   ?bg=checker                   a checkerboard behind a transparent output, for looking at it
 //   ?guide=1                      the title-safe outline, for previews only
 //   ?static=1                     no connection: the page that embeds this one posts a graphic to
@@ -132,7 +133,7 @@ function startStatic(theme: ThemeConfig): void {
 
 async function start(): Promise<void> {
   let theme: ThemeConfig = defaultThemeConfig;
-  const name = params.get('theme') ?? 'studio-gray';
+  const name = params.get('theme') ?? DEFAULT_THEME;
   try {
     theme = await loadTheme({ baseUrl: new URL(`../themes/${name}/`, location.href).href });
   } catch (error) {

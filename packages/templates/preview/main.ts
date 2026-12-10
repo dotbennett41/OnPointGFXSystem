@@ -1,6 +1,7 @@
 // A page that draws one template with one case, for the layout and screenshot tests and for a
 // designer to look at. /packages/templates/preview/index.html?template=final-score&case=full
 import {
+  DEFAULT_THEME,
   MotionConfig,
   applyThemeConfig,
   createStage,
@@ -48,7 +49,7 @@ async function run(): Promise<void> {
   document.body.dataset['mode'] = mode;
   const log = (level: string, message: string) => result.logs.push(`${level}: ${message}`);
 
-  const theme = await loadTheme({ baseUrl: `/themes/${params.get('theme') ?? 'studio-gray'}/` });
+  const theme = await loadTheme({ baseUrl: `/themes/${params.get('theme') ?? DEFAULT_THEME}/` });
   const stage = createStage(document.getElementById('host') as HTMLElement, { mode, onLog: log });
   applyThemeConfig(stage, theme, (level, message) => log(level, message));
   if (params.get('guide') === '1') stage.setSafeGuide(true);

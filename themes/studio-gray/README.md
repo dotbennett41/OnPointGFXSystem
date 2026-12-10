@@ -4,6 +4,9 @@ The show's first look, deliberately plain: charcoal panels, a pale steel accent 
 bold type. It is a starting point to be replaced, not a brand. A new look is a new folder here
 with the same files, and no template changes.
 
+It is no longer the default: the show's own look, The Extra Point, is. Use this one with
+`theme=studio-gray` on the output address and the control page.
+
 ## Files
 
 | File         | Does                                                                                                 |

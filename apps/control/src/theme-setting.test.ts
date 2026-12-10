@@ -1,4 +1,6 @@
+import { DEFAULT_THEME } from '@extra-point/stage';
 import { describe, expect, it } from 'vitest';
+import { CONTROL_DEFAULT_THEME, themeFromSearch } from './theme-setting.ts';
 import { outputUrl } from './app.tsx';
 import { outputStaticUrl } from './screens/thumb.tsx';
 
@@ -28,5 +30,12 @@ describe('the theme setting', () => {
   it('leaves previews on the default theme when the page names none', () => {
     const url = new URL(outputStaticUrl('http://pc/control/'));
     expect(url.searchParams.has('theme')).toBe(false);
+  });
+
+  it('defaults to the same theme as the output page, and refuses a name that is not a folder', () => {
+    expect(CONTROL_DEFAULT_THEME).toBe(DEFAULT_THEME);
+    expect(themeFromSearch('')).toBe(DEFAULT_THEME);
+    expect(themeFromSearch('?theme=studio-gray')).toBe('studio-gray');
+    expect(themeFromSearch('?theme=../../etc')).toBe(DEFAULT_THEME);
   });
 });

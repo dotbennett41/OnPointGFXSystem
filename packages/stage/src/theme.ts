@@ -17,6 +17,9 @@ export const ThemeConfig = z.object({
 });
 export type ThemeConfig = z.infer<typeof ThemeConfig>;
 
+/** The theme used when nothing names one: the show's own look. Studio Gray is `?theme=studio-gray`. */
+export const DEFAULT_THEME = 'extra-point';
+
 export const defaultThemeConfig: ThemeConfig = ThemeConfig.parse({ name: 'default' });
 
 export class ThemeError extends Error {
