@@ -6,7 +6,7 @@ import mbbConfig from '../../../../config/stats/mbb.json' with { type: 'json' };
 import seasonJson from '../../../../fixtures/season-basic.json' with { type: 'json' };
 import snapshotJson from '../../../../fixtures/snapshot-basic.json' with { type: 'json' };
 import type { RundownEnv } from '../rundown/env.ts';
-import { newItem, type RundownItem } from '../rundown/item.ts';
+import { newBlank, newItem, type RundownItem } from '../rundown/item.ts';
 import { KINDS } from '../rundown/kinds.ts';
 import { memoryBackend, openStore } from '../state/index.ts';
 import { createDirector, liveBug, type Director, type KeyLike } from './director.ts';
@@ -229,6 +229,31 @@ describe('the director: the key map', () => {
     expect(link.state().layers.lower).not.toBeNull();
     await press('Enter'); // full again: lower goes
     expect(link.state().layers.lower).toBeNull();
+  });
+
+  it('a Blank item clears the full-screen and lower layers, keeps the bug, and moves on', async () => {
+    live([finalScore('one'), lower('two', 'Sam Rivera'), newBlank('gap'), finalScore('three')]);
+    await press('B'); // the corner bug is on
+    await press('Enter'); // full
+    await press('Enter'); // lower over it
+    calls.length = 0;
+    expect(director.getState().index).toBe(2);
+    expect(await press('Enter')).toBe(true);
+    expect(calls).toEqual(['clear full', 'clear lower']);
+    expect(link.state().layers.full).toBeNull();
+    expect(link.state().layers.lower).toBeNull();
+    expect(link.state().layers.bug).not.toBeNull();
+    expect(director.getState().index).toBe(3);
+    expect(director.getState().lastLayer).toBeNull();
+    expect(director.getState().message?.text).toBe('Screen cleared');
+  });
+
+  it('a Blank with nothing on air still goes by without an error', async () => {
+    live([newBlank('gap'), finalScore('one')]);
+    calls.length = 0;
+    expect(await press('Enter')).toBe(true);
+    expect(director.getState().message?.kind).not.toBe('error');
+    expect(director.getState().index).toBe(1);
   });
 
   it('Shift+Esc cuts everything, from any state, even in a text box', async () => {

@@ -250,6 +250,57 @@ for (const pkg of PACKAGES) {
   });
 }
 
+// ---- The Extra Point theme's own rule: matchup preview into head to head ----
+// The first graphic closes to the middle and is gone, then the second opens from the middle. This
+// uses the theme's real theme.json, so the rule is checked where it is written.
+
+test('matchup preview into head to head: the first closes, then the second opens', async ({
+  page,
+}) => {
+  const errors: string[] = [];
+  page.on('pageerror', (e) => errors.push(e.message));
+  await page.goto('/packages/templates/preview/index.html?template=final-score&case=full');
+  await page.waitForFunction(() => window.__preview?.done === true);
+  await page.evaluate(() => window.__preview.stage?.panic());
+  const takeIt = (template: string) =>
+    page.evaluate(
+      ([t, id]) => {
+        const graphic = window.__preview.mountCase!(t!, id!);
+        document.getElementById('host')!.append(graphic.element);
+        graphic.fit();
+        graphic.element.remove();
+        window.__preview.stage!.take('full', { ...graphic, template: t });
+      },
+      [template, firstCase.get(template)!],
+    );
+  const onStage = () => page.locator('[data-layer="full"] > .xp-graphic');
+
+  await takeIt('matchup-preview');
+  await page.waitForTimeout(2500);
+  await takeIt('head-to-head');
+  // The first is leaving by itself: no push, and the second is not on the stage yet.
+  await expect(onStage()).toHaveCount(1);
+  await expect(onStage().first()).toHaveClass(/xp-t-matchup/);
+  await expect(onStage().first()).toHaveClass(/xp-out-close/);
+  await expect(page.locator('[data-layer="full"]')).not.toHaveClass(/xp-tr-/);
+  // Then the second opens from the middle, alone.
+  await expect(onStage().first()).toHaveClass(/xp-t-h2h/, { timeout: 8000 });
+  await expect(onStage().first()).toHaveClass(/xp-in-open/);
+  await expect(onStage()).toHaveCount(1);
+  await page.waitForTimeout(2500);
+  await page.screenshot({ path: 'test-results/shots/motion-pair-matchup-h2h.png' });
+
+  // Panic while the first is closing means the second never turns up.
+  await takeIt('matchup-preview');
+  await page.waitForTimeout(2500);
+  await takeIt('head-to-head');
+  await page.waitForTimeout(300);
+  await page.evaluate(() => window.__preview.stage!.panic());
+  await page.waitForTimeout(2500);
+  await expect(onStage()).toHaveCount(0);
+  expect(errors).toEqual([]);
+});
+
 // ---- The background stays put between graphics ----
 // Two full-screen graphics for the same sport taken back to back, in every package: the court comes
 // up once and is never faded out and in again. It goes only after the last graphic has left.

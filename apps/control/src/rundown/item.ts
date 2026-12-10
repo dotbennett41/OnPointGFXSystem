@@ -42,8 +42,24 @@ export const RundownItem = z.object({
   hidden: z.array(z.string()),
   /** A layout variant, when the template has more than one. */
   variant: z.string().nullable(),
+  /**
+   * How this item comes in and goes out, when the producer chose. Preset names from the stage's
+   * motion library. Missing is Auto: the theme decides from the template and what came before.
+   */
+  motion: z
+    .object({ enter: z.string().min(1).optional(), exit: z.string().min(1).optional() })
+    .optional(),
 });
 export type RundownItem = z.infer<typeof RundownItem>;
+
+/**
+ * The template id of a Blank item. It draws nothing: taking it clears the full-screen and lower
+ * layers (with their exit animations) and leaves the screen transparent. The corner bug stays.
+ */
+export const BLANK = 'blank';
+export const isBlank = (item: Pick<RundownItem, 'template'>): boolean => item.template === BLANK;
+
+export const newBlank = (id: string): RundownItem => newItem(id, BLANK, null);
 
 export function newItem(
   id: string,

@@ -14,6 +14,7 @@ import {
 import type { EpisodeStamp, EpisodeTransport } from '../publish/index.ts';
 import type { RundownItem } from '../rundown/item.ts';
 import type { Store } from '../state/index.ts';
+import { BLANK } from '../rundown/item.ts';
 import { KINDS } from '../rundown/kinds.ts';
 import { useChanges, useStoreDoc } from './hooks.ts';
 import { ChevronLeft, ChevronRight, CloseIcon } from './icons.tsx';
@@ -164,6 +165,7 @@ export function LiveScreen(props: LiveScreenProps) {
 
   const kindOf = (itemId: string) => {
     const template = props.rundownItems.find((i) => i.id === itemId)?.template;
+    if (template === BLANK) return 'Clears the screen';
     return template ? (KINDS[template]?.label ?? template) : '';
   };
   const onAirWhat = (layer: LayerName) => {

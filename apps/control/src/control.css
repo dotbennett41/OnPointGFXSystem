@@ -2735,3 +2735,34 @@ summary.ghost {
 .live-app .topbar .dataline {
   flex: none;
 }
+
+/* The Motion chip: the last crumb in the path bar. */
+.pathbar .motion-menu summary.crumb {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  min-height: 36px;
+  padding: 4px 10px;
+  cursor: pointer;
+}
+.pathbar .motion-menu .menu-body {
+  min-width: 280px;
+  max-width: 340px;
+  /* The chip is the last in the row, so the menu opens toward the left, inside the window. */
+  left: auto;
+  right: 0;
+}
+.motion-note {
+  margin: 0;
+  font-size: 13px;
+}
+.gallery-setting {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  grid-column: 1 / -1;
+  padding: 6px 2px 0;
+  color: var(--muted);
+  font-size: 14px;
+}

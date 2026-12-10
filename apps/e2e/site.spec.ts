@@ -223,7 +223,8 @@ test('rundown: items draw as thumbnails by the real output page, and the rundown
   await ctl.page.reload();
   await connected(ctl.page);
   await ctl.page.getByTestId('tab-edit').click();
-  await expect(ctl.page.getByTestId('items').locator('.item')).toHaveCount(count + 1);
+  // The lower third and the Blank that comes with it.
+  await expect(ctl.page.getByTestId('items').locator('.item')).toHaveCount(count + 2);
   expect(ctl.errors).toEqual([]);
 });
 
@@ -304,7 +305,8 @@ test('Add a graphic: one picture and name for each kind, drawn by the real outpu
   await ctl.page.setViewportSize({ width: 1600, height: 960 });
   await ctl.page.getByTestId('add-graphic').click();
   const cards = ctl.page.locator('[data-testid="add-pop"] .gallery-card');
-  await expect(cards).toHaveCount(12);
+  // One card for each of the 12 kinds, and the Blank.
+  await expect(cards).toHaveCount(13);
   // No per-sport duplicates: each name appears once.
   const names = await cards.locator('.gallery-name').allTextContents();
   expect(new Set(names).size).toBe(names.length);
@@ -332,10 +334,49 @@ test('Add a graphic: one picture and name for each kind, drawn by the real outpu
   await ctl.page.getByTestId('add-graphic').click();
   await standings.click();
   await expect(ctl.page.getByTestId('add-pop')).toHaveCount(0);
-  await expect(ctl.page.getByTestId('items').locator('li')).toHaveCount(1);
+  // The graphic, and the Blank that comes with it.
+  await expect(ctl.page.getByTestId('items').locator('li')).toHaveCount(2);
   // The sport and game are chosen afterwards from the path bar.
   await expect(ctl.page.getByTestId('crumb-graphic')).toHaveValue('standings');
   expect(ctl.errors).toEqual([]);
+});
+
+test('a chosen motion plays on the real output, and a Blank clears the screen with its exit', async ({
+  browser,
+}) => {
+  const out = await openOutput(browser);
+  const ctl = await openControl(browser);
+  await connected(ctl.page);
+  await ctl.page.getByTestId('tab-edit').click();
+  await newRundown(ctl.page, 'blank');
+  await ctl.page.getByTestId('add-graphic').click();
+  await ctl.page.getByTestId('add-final-score').click();
+  // The Blank came with it, and the Motion chip starts on Auto.
+  await expect(ctl.page.getByTestId('items').locator('li')).toHaveCount(2);
+  await expect(ctl.page.getByTestId('motion-value')).toHaveText('Auto');
+  await ctl.page.getByTestId('motion-chip').locator('summary').click();
+  await ctl.page.getByTestId('motion-enter').selectOption('in-drop');
+  await expect(ctl.page.getByTestId('motion-value')).toHaveText('In: Drop, pane by pane');
+  await ctl.page.setViewportSize({ width: 1280, height: 720 });
+  await ctl.page.screenshot({ path: 'test-results/shots/site-motion-chip.png' });
+  await ctl.page.getByTestId('tab-live').click();
+  await ctl.page.locator('body').click({ position: { x: 5, y: 5 } });
+
+  await ctl.page.keyboard.press('Enter');
+  const graphic = out.page.locator('.xp-t-final-score');
+  await expect(graphic).toBeVisible();
+  // The producer's choice, not the theme's default (Open from the middle).
+  await expect(graphic).toHaveClass(/xp-in-drop/);
+  await expect(graphic).not.toHaveClass(/xp-in-open/);
+  await expect(ctl.page.getByTestId('layer-full')).toContainText('Final score');
+
+  // Enter on the Blank takes the graphic off, with its exit, and leaves nothing on air.
+  await ctl.page.keyboard.press('Enter');
+  await expect(graphic).toHaveClass(/xp-out/);
+  await expect(graphic).toHaveCount(0, { timeout: 10_000 });
+  await expect(ctl.page.getByTestId('layer-full')).not.toContainText('Final score');
+  expect(ctl.errors).toEqual([]);
+  expect(out.errors).toEqual([]);
 });
 
 test('live: a rundown runs to the output from the keys, with a quick fix and a panic', async ({
@@ -515,7 +556,8 @@ test('publish: an episode file is written once with a number, and the button say
   const second = await files();
   expect(Object.keys(second).sort()).toEqual(['episode-001.json', 'episode-002.json']);
   expect(second['episode-001.json']).toEqual(first['episode-001.json']);
-  expect(second['episode-002.json']?.items).toBe((first['episode-001.json']?.items ?? 0) + 1);
+  // The lower third, and the Blank added after it.
+  expect(second['episode-002.json']?.items).toBe((first['episode-001.json']?.items ?? 0) + 2);
 
   expect(ctl.errors).toEqual([]);
 });
@@ -577,7 +619,7 @@ test('two rooms: publish from one PC over the bridge, load on another, and a rep
     .getByRole('button', { name: 'Load version 2' })
     .click();
   await expect(control.page.getByTestId('load-running')).toContainText('Version 2');
-  expect(await liveCount()).toBe(built + 1);
+  expect(await liveCount()).toBe(built + 2);
   await expect(out.page.locator('.xp-t-final-score')).toBeVisible();
   await expect(control.page.getByTestId('layer-full')).toContainText('Final score');
   await expect(control.page.getByTestId('new-version')).toHaveCount(0);
@@ -591,7 +633,7 @@ test('two rooms: publish from one PC over the bridge, load on another, and a rep
   await control.page.reload();
   await connected(control.page);
   await expect(control.page.getByTestId('load-running')).toContainText('Version 2');
-  expect(await liveCount()).toBe(built + 1);
+  expect(await liveCount()).toBe(built + 2);
   expect(build.errors).toEqual([]);
   expect(control.errors).toEqual([]);
 });

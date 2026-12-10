@@ -6,7 +6,7 @@ import { assetsOf, cacheStatus, type CacheStatus } from '../rundown/assets.ts';
 import type { Editor } from '../rundown/editor.ts';
 import type { RundownEnv } from '../rundown/env.ts';
 import { KINDS } from '../rundown/kinds.ts';
-import type { RundownItem } from '../rundown/item.ts';
+import { isBlank, newBlank, type RundownItem } from '../rundown/item.ts';
 import { galleryEntries, pickerOptions } from '../rundown/picker.ts';
 import { contextCrumbs, pieceMenu, type Patch } from '../rundown/pieces.ts';
 import { slotsOf } from '@extra-point/templates/src/slots.ts';
@@ -25,6 +25,7 @@ import {
   TrashIcon,
   UndoIcon,
 } from './icons.tsx';
+import { MotionChip } from './motion-chip.tsx';
 import { PublishPanel, type PublishPanelProps } from './publish.tsx';
 import { PieceMenuView, SlotLayer, SwapPanel } from './stage-pieces.tsx';
 import { Thumb, type SlotRect } from './thumb.tsx';
@@ -232,8 +233,15 @@ export function RundownScreen(props: RundownProps) {
 
   const addOption = (o: (typeof options)[number]) => addItem(o.make(props.newId));
   const addItem = (item: RundownItem) => {
-    // After the one you picked, or at the end when you have not picked one.
-    editor.add(item, selected);
+    // After the one you picked, or at the end when you have not picked one. A Blank comes with it
+    // (in the same undo step) unless it is turned off, or the item is one that has no clearing to do.
+    const autoBlank = editor.blankAfterNew();
+    const withBlank = autoBlank && !isBlank(item) && item.template !== 'corner-bug';
+    // With Blanks on, a graphic and its Blank stay together: adding after a graphic lands after its Blank.
+    const at = items.findIndex((i) => i.id === selected);
+    const next = at >= 0 ? items[at + 1] : undefined;
+    const after = autoBlank && next && isBlank(next) ? next.id : selected;
+    editor.add(item, after, withBlank ? { blankId: props.newId() } : {});
     setSelected(item.id);
     setAdding('');
     setAddOpen(false);
@@ -486,7 +494,9 @@ export function RundownScreen(props: RundownProps) {
                     <div class={`muted kind${r.status === 'blocked' ? ' blocked' : ''}`}>
                       {r.status === 'blocked' && r.reasons[0]
                         ? r.reasons[0].text
-                        : (KINDS[item.template]?.label ?? item.template)}
+                        : r.blank
+                          ? 'Clears the screen'
+                          : (KINDS[item.template]?.label ?? item.template)}
                     </div>
                     {r.status === 'warning' && (
                       <div class="status warning">
@@ -547,6 +557,26 @@ export function RundownScreen(props: RundownProps) {
                       </button>
                     );
                   })}
+                  <button
+                    type="button"
+                    class="gallery-card"
+                    data-testid="add-blank"
+                    onClick={() => addItem(newBlank(props.newId()))}
+                  >
+                    <span class="gallery-blank">Clears the screen</span>
+                    <span class="gallery-name">Blank</span>
+                  </button>
+                  <label class="gallery-setting">
+                    <input
+                      type="checkbox"
+                      data-testid="blank-after-new"
+                      checked={doc.settings.blankAfterNew}
+                      onChange={(e) =>
+                        editor.setBlankAfterNew((e.target as HTMLInputElement).checked)
+                      }
+                    />
+                    Add a Blank after each new graphic
+                  </label>
                 </div>
               )}
             </div>
@@ -558,7 +588,12 @@ export function RundownScreen(props: RundownProps) {
 
         <div class="rd-stage">
           <div class="pathbar" data-testid="pathbar">
-            {selectedItem && current ? (
+            {selectedItem && current && isBlank(selectedItem) ? (
+              <span class="crumb about" data-testid="crumb-blank">
+                <small>Graphic</small>
+                <span class="val">Blank: clears the screen</span>
+              </span>
+            ) : selectedItem && current ? (
               <>
                 <label class="crumb">
                   <small>Graphic</small>
@@ -650,6 +685,12 @@ export function RundownScreen(props: RundownProps) {
                     )}
                   </>
                 ))}
+                {selectedItem.template !== 'corner-bug' && (
+                  <>
+                    <ChevronRight />
+                    <MotionChip item={selectedItem} change={change} />
+                  </>
+                )}
               </>
             ) : (
               <span class="muted">Add a graphic to start.</span>

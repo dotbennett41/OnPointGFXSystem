@@ -80,6 +80,16 @@ export const EpisodeRecord = z.object({
 });
 export type EpisodeRecord = z.infer<typeof EpisodeRecord>;
 
+/** Choices a person makes about how this PC's control app behaves. Older files have none. */
+export const Settings = z.object({
+  /**
+   * Adding a graphic to a rundown also adds a Blank item after it, so Enter takes the graphic and
+   * Enter again clears it. On by default; turn it off if the show runs without them.
+   */
+  blankAfterNew: z.boolean().default(true),
+});
+export type Settings = z.infer<typeof Settings>;
+
 export const StateDoc = z.object({
   version: z.number().int().positive(),
   machine: MachineInfo,
@@ -96,6 +106,7 @@ export const StateDoc = z.object({
   published: z.array(PublishedRecord).default([]),
   /** The episode the Live screen runs. Null runs this PC's own active rundown. */
   loaded: LoadedEpisode.nullable().default(null),
+  settings: Settings.default({ blankAfterNew: true }),
 });
 export type StateDoc = z.infer<typeof StateDoc>;
 
@@ -112,6 +123,7 @@ export function emptyState(machine: MachineInfo, now: Date): StateDoc {
     history: [],
     published: [],
     loaded: null,
+    settings: { blankAfterNew: true },
   };
 }
 

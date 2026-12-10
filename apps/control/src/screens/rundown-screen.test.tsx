@@ -139,6 +139,7 @@ describe('the Rundown screen', () => {
 
   it('adds an item from the picker, after the selected one', async () => {
     const { editor } = await screen();
+    editor.setBlankAfterNew(false);
     await click(button('New blank rundown'));
     await type($('input[aria-label="Add an item"]'), 'standings');
     await click(button("Standings · Men's basketball"));
@@ -152,6 +153,7 @@ describe('the Rundown screen', () => {
 
   it('moves, duplicates and deletes, and undo brings a deleted item back', async () => {
     const { editor } = await screen();
+    editor.setBlankAfterNew(false);
     await click(button('New blank rundown'));
     for (const q of ['standings', 'corner', 'lower third: name']) {
       await type($('input[aria-label="Add an item"]'), q);
@@ -571,7 +573,8 @@ describe('pointing at the graphic', () => {
     });
     await click($('[data-testid="add-graphic"]'));
     const cards = $$('[data-testid="add-pop"] .gallery-card');
-    expect(cards.length).toBe(KIND_LIST.length);
+    // One card for each kind, and the Blank.
+    expect(cards.length).toBe(KIND_LIST.length + 1);
     for (const card of cards) {
       // A picture, or "No preview yet" for a kind this week's data cannot draw (the fixture has no leaders).
       expect(card.querySelector('[data-testid="thumb"], .gallery-blank')).toBeTruthy();
@@ -579,7 +582,8 @@ describe('pointing at the graphic', () => {
     }
     expect($$('[data-testid="add-pop"] [data-testid="thumb"]').length).toBeGreaterThan(5);
     await click($('[data-testid="add-standings"]'));
-    expect(editor.items().map((i) => i.template)).toEqual(['standings']);
+    // A Blank comes with it, so Enter takes the graphic and Enter again clears it.
+    expect(editor.items().map((i) => i.template)).toEqual(['standings', 'blank']);
     expect(editor.items()[0]!.sport).toBe('mbb');
     // The gallery closes, and the new item is the one being edited.
     expect(mount.querySelector('[data-testid="add-pop"]')).toBeNull();
@@ -599,5 +603,94 @@ describe('pointing at the graphic', () => {
     expect($('[data-testid="piece-menu"]')).toBeTruthy();
     await click($('[data-testid="item-2"]'));
     expect(mount.querySelector('[data-testid="piece-menu"]')).toBeNull();
+  });
+});
+
+describe('Blank and Motion', () => {
+  const pickByTest = (id: string) => click($(`[data-testid="${id}"]`));
+  const setSelect = (el: HTMLSelectElement, value: string) =>
+    act(() => {
+      el.value = value;
+      el.dispatchEvent(new Event('change', { bubbles: true }));
+    });
+
+  it('adding a graphic adds a Blank after it, and a corner bug gets none', async () => {
+    const { editor } = await screen();
+    await click(button('New blank rundown'));
+    await click($('[data-testid="add-graphic"]'));
+    await pickByTest('add-standings');
+    expect(editor.items().map((i) => i.template)).toEqual(['standings', 'blank']);
+    await click($('[data-testid="add-graphic"]'));
+    await pickByTest('add-corner-bug');
+    expect(editor.items().map((i) => i.template)).toEqual(['standings', 'blank', 'corner-bug']);
+  });
+
+  it('keeps each graphic with its Blank: the next one lands after the Blank', async () => {
+    const { editor } = await screen();
+    await click(button('New blank rundown'));
+    await click($('[data-testid="add-graphic"]'));
+    await pickByTest('add-standings');
+    await click($('[data-testid="add-graphic"]'));
+    await pickByTest('add-final-score');
+    expect(editor.items().map((i) => i.template)).toEqual([
+      'standings',
+      'blank',
+      'final-score',
+      'blank',
+    ]);
+  });
+
+  it('the Blank card adds one by itself, and the checkbox turns the automatic ones off', async () => {
+    const { editor } = await screen();
+    await click(button('New blank rundown'));
+    await click($('[data-testid="add-graphic"]'));
+    await click($('[data-testid="blank-after-new"]'));
+    expect(editor.blankAfterNew()).toBe(false);
+    await pickByTest('add-standings');
+    expect(editor.items().map((i) => i.template)).toEqual(['standings']);
+    await click($('[data-testid="add-graphic"]'));
+    await pickByTest('add-blank');
+    expect(editor.items().map((i) => i.template)).toEqual(['standings', 'blank']);
+  });
+
+  it('a Blank in the list says what it does, and its path bar has no Motion chip', async () => {
+    const { editor } = await screen();
+    await click(button('New blank rundown'));
+    editor.setBlankAfterNew(false);
+    await click($('[data-testid="add-graphic"]'));
+    await pickByTest('add-blank');
+    expect($('[data-testid="items"]').textContent).toContain('Clears the screen');
+    expect($('[data-testid="crumb-blank"]').textContent).toContain('clears the screen');
+    expect(mount.querySelector('[data-testid="motion-chip"]')).toBeNull();
+    expect(mount.querySelector('[data-testid="crumb-graphic"]')).toBeNull();
+    expect(editor.items()).toHaveLength(1);
+  });
+
+  it('the Motion chip is the last one in the path bar and starts on Auto', async () => {
+    await screen();
+    await click(button('New blank rundown'));
+    await click($('[data-testid="add-graphic"]'));
+    await pickByTest('add-standings');
+    expect($('[data-testid="motion-chip"] summary').classList.contains('crumb')).toBe(true);
+    const chips = $$('[data-testid="pathbar"] summary.crumb, [data-testid="pathbar"] label.crumb');
+    expect(chips.at(-1)).toBe($('[data-testid="motion-chip"] summary'));
+    expect($('[data-testid="motion-value"]').textContent).toBe('Auto');
+  });
+
+  it('choosing how it comes in and goes out is saved on the item, and Auto takes it back', async () => {
+    const { editor } = await screen();
+    await click(button('New blank rundown'));
+    await click($('[data-testid="add-graphic"]'));
+    await pickByTest('add-standings');
+    await setSelect($('[data-testid="motion-enter"]'), 'in-drop');
+    expect(editor.items()[0]!.motion).toEqual({ enter: 'in-drop' });
+    expect($('[data-testid="motion-value"]').textContent).toBe('In: Drop, pane by pane');
+    await setSelect($('[data-testid="motion-exit"]'), 'out-fade');
+    expect(editor.items()[0]!.motion).toEqual({ enter: 'in-drop', exit: 'out-fade' });
+    expect($('[data-testid="motion-value"]').textContent).toBe('Custom');
+    await setSelect($('[data-testid="motion-enter"]'), '');
+    await setSelect($('[data-testid="motion-exit"]'), '');
+    expect(editor.items()[0]!.motion).toBeUndefined();
+    expect($('[data-testid="motion-value"]').textContent).toBe('Auto');
   });
 });

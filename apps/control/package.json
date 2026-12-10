@@ -6,6 +6,7 @@
   "dependencies": {
     "@extra-point/messaging": "*",
     "@extra-point/schema": "*",
+    "@extra-point/stage": "*",
     "@extra-point/templates": "*",
     "preact": "^11.3.0",
     "zod": "^4.6.7"

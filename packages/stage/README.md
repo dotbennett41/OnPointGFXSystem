@@ -63,6 +63,44 @@ A package can set the timing tokens `--dur`, `--stagger`, `--gap`, `--ease` and 
 `theme.css` supplies them otherwise. An exit never waits forever: it has a hard time limit, and **Panic**
 cuts everything at once, in the middle of any move.
 
+### Rules for one template, one pair, one item
+
+A package is the default. Three things can change it, and the stage applies them in this order, each
+over the one before: the package, the template's rule, the pair's rule, then the operator's choice on
+the item.
+
+```json
+{
+  "motion": {
+    "package": "tech-wipe",
+    "templates": { "final-score": { "enter": ["in-slide-up"], "exit": ["out-fade"] } },
+    "pairs": [
+      {
+        "from": "matchup-preview",
+        "to": "head-to-head",
+        "exit": ["out-close"],
+        "enter": ["in-open"]
+      }
+    ]
+  }
+}
+```
+
+- **`templates`** is keyed by template id. An `in-*` preset in `enter` replaces the package's `in-*`
+  presets and keeps its parts (`p-*`); `p-*` presets in `enter` are added. `exit` replaces the package's exit.
+- **`pairs`** match a graphic taken straight after another on the same layer, by template id (`*` matches
+  any), first match wins. With `exit` or `enter` the first graphic leaves completely (so the screen is
+  briefly clear of it) and only then the second arrives. With just `transition` the two are handed to that
+  transition preset. A pair no rule names keeps the package's transition (the push).
+- **The item's choice** is `graphic.motion = { enter, exit }`: one `in-*` and one `out-*` preset name (the
+  lists the operator sees are `ENTRANCES` and `EXITS` in `motion.ts`). It comes from the Motion chip on
+  the Rundown screen and rides on the take message, so an output that reloads gets it back. Asking for
+  a way in, or out, also makes the first graphic leave before the second arrives. A name that is not an
+  entrance or exit is logged and ignored.
+
+The stage knows a graphic's template from `Graphic.template`, which the output page passes. Panic, a clear,
+or a newer take while the first graphic is still leaving cancels the arrival of the second.
+
 Taking a full-screen graphic over another plays the package's transition with both on screen. The push
 moves keep the title block still when both graphics put it in the same place, and roll the title text
 from one to the next.

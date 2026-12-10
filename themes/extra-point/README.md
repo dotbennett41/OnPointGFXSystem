@@ -5,6 +5,14 @@ team's color with the school's logo as a faint watermark, a title block that dra
 colors, square-ish corners (6px) and the **Tech wipe** motion package. It runs the same templates as
 Studio Gray. The only difference is this folder.
 
+## Motion rules
+
+`theme.json` carries one back-to-back rule: a **matchup preview** followed by a **head to head** closes
+the first to the middle (`out-close`) and then opens the second from the middle (`in-open`). Everything
+else uses Tech wipe's own defaults. Add `motion.templates` and `motion.pairs` entries to change a template
+or a pair (see packages/stage/README.md). The operator can still choose a way in and out for one item
+with the Motion chip.
+
 ## Switching to it
 
 It is the default: with no `theme` setting on the output address or the control page, this is the look.

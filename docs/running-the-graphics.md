@@ -85,11 +85,25 @@ handle**. Drag it with the mouse, or focus it and press the **up or down arrow k
 move the row. On the right, above the large picture, are the choices that describe the graphic, each a
 dropdown: **Graphic** (change it into another kind; what you typed stays), **Sport** (when there is more
 than one), then what fits this graphic: **Stats from** (season, last game, or a chosen game) and
-**Players** (click a name to swap that player), or **Game**, **Team**, **Stat**. Then **Duplicate**,
+**Players** (click a name to swap that player), or **Game**, **Team**, **Stat**, and last **Motion**. Then **Duplicate**,
 **Hide a piece**, **Delete**, **Undo** and **Redo**. Under the picture: chips for its status, how many stats it
 shows, whether its images are saved for offline use, and what layer it is. There is no form under the
 picture: every other change is made by pointing at the graphic (next). **Ctrl D** copies the selected
 item to the next place (a player card gets the next player on the team).
+
+**Motion** is the last choice in that row. It reads **Auto**: the theme decides how the graphic comes in and
+goes out, from which graphic it is and what was on air before it (for The Extra Point, a matchup preview
+closes to the middle and then a head to head opens from it). Open it to choose **Comes in** and **Goes out**
+for this one item. A choice beats the theme, and **Auto** puts it back. A choice is kept with the item,
+so it is published with the rundown.
+
+**Blank.** Adding a graphic also adds a **Blank** item right after it (one undo step, and the next
+graphic you add lands after that Blank). Taking a Blank draws nothing: it takes the full-screen graphic and
+the lower third off, each with its own exit animation, and leaves the screen transparent. The corner bug
+stays (it has its own key, **B**). So Enter takes a graphic and Enter again clears it, and the operator
+can keep pressing Enter through the show. Corner bugs do not get one. **Add a graphic** also has a Blank
+card to add one by hand, and a checkbox, **Add a Blank after each new graphic**, to turn the automatic ones
+off on this PC. Delete a Blank you do not want like any other item.
 
 **Change what a graphic shows by pointing at it.** On the large picture, every piece that can change
 is a button: click it, right-click it, or Tab to it and press Enter.
@@ -158,7 +172,7 @@ the show keeps running if the folder or the bridge goes away.
 
 | Key           | Does                                                                            |
 | ------------- | ------------------------------------------------------------------------------- |
-| Enter         | Take the preview item to air. The preview moves to the next item                |
+| Enter         | Take the preview item to air (a Blank clears the screen). The preview moves on  |
 | Esc           | Clear the layer of the most recent take, with its exit animation                |
 | Shift + Esc   | Clear: cut every layer at once. Works on every screen. Same as the Clear button |
 | Up / Down     | Move the preview                                                                |

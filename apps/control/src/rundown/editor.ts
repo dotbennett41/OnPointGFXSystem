@@ -1,7 +1,7 @@
 import type { Sport } from '@extra-point/schema';
 import type { Store } from '../state/index.ts';
 import type { RundownRecord } from '../state/index.ts';
-import { RundownItem } from './item.ts';
+import { RundownItem, newBlank } from './item.ts';
 
 // Editing the active rundown: add, duplicate, delete, reorder, change. Every edit that changes the
 // item list can be undone, one step at a time, which is what "delete with undo" needs and also
@@ -17,7 +17,7 @@ export interface Editor {
   create(name: string, items?: RundownItem[]): string;
   setActive(id: string): void;
   rename(id: string, name: string): void;
-  add(item: RundownItem, afterId?: string | null): void;
+  add(item: RundownItem, afterId?: string | null, options?: { blankId?: string }): void;
   /** A copy just after the original, optionally with a change made in the same step. */
   duplicate(id: string, patch?: Partial<Omit<RundownItem, 'id' | 'template'>>): string | null;
   /** Makes the item another kind of graphic, in place, as one undo step. */
@@ -37,6 +37,9 @@ export interface Editor {
     options?: { coalesce?: boolean },
   ): boolean;
   undo(): string | null;
+  /** Whether adding a graphic also adds a Blank after it. */
+  blankAfterNew(): boolean;
+  setBlankAfterNew(on: boolean): void;
   /** What the next undo would undo, for the button label ("Undo delete"). */
   undoLabel(): string | null;
   /** Puts back what the last undo took away. Any new edit clears what could be redone. */
@@ -124,10 +127,13 @@ export function createEditor(store: Store, options: EditorOptions): Editor {
         if (target) target.name = name;
       });
     },
-    add(item, afterId = null) {
+    add(item, afterId = null, addOptions = {}) {
       edit('add', (items) => {
         const at = afterId ? indexOf(items, afterId) : -1;
-        items.splice(at === -1 ? items.length : at + 1, 0, item);
+        // A Blank after it, in the same undo step, so the operator can keep pressing Enter and
+        // end each graphic on a clean screen.
+        const added = addOptions.blankId ? [item, newBlank(addOptions.blankId)] : [item];
+        items.splice(at === -1 ? items.length : at + 1, 0, ...added);
         return items;
       });
     },
@@ -180,6 +186,12 @@ export function createEditor(store: Store, options: EditorOptions): Editor {
         },
         options?.coalesce ? `change:${id}` : undefined,
       );
+    },
+    blankAfterNew: () => store.get().settings.blankAfterNew,
+    setBlankAfterNew(on) {
+      store.update((doc) => {
+        doc.settings.blankAfterNew = on;
+      });
     },
     undo() {
       const last = history.pop();

@@ -7,8 +7,9 @@ import seasonJson from '../../../../fixtures/season-basic.json' with { type: 'js
 import snapshotJson from '../../../../fixtures/snapshot-basic.json' with { type: 'json' };
 import { memoryBackend, openStore } from '../state/index.ts';
 import { createEditor } from './editor.ts';
+import { chipText, choose, tidy } from './motion-choice.ts';
 import type { RundownEnv } from './env.ts';
-import { newItem, RundownItem } from './item.ts';
+import { newBlank, newItem, RundownItem } from './item.ts';
 import { KIND_LIST, KINDS } from './kinds.ts';
 import { resolveItem, summarize } from './resolve.ts';
 import { seedRundown, ShowTemplate } from './show-template.ts';
@@ -474,5 +475,69 @@ describe('the show template', () => {
     expect(seeded.left).toEqual([
       { template: 'bogus', sport: null, reason: 'There is no such template.' },
     ]);
+  });
+});
+
+describe('a Blank item', () => {
+  it('resolves as ready, draws nothing, and says it is a blank', () => {
+    const r = resolveItem(newBlank('b'), env);
+    expect(r.status).toBe('ready');
+    expect(r.blank).toBe(true);
+    expect(r.graphic).toBeNull();
+    expect(r.layer).toBeNull();
+    expect(r.title).toBe('Blank');
+    expect(summarize([r]).blocked).toBe(0);
+  });
+
+  it('is added after a new graphic in the same undo step', async () => {
+    const store = await openStore({ backend: memoryBackend(), machine: { id: 'pc', name: 'PC' } });
+    const editor = createEditor(store, { newId: id });
+    editor.create('Test');
+    const a = make('final-score');
+    editor.add(a, null, { blankId: 'blank-a' });
+    expect(editor.items().map((i) => i.template)).toEqual(['final-score', 'blank']);
+    expect(editor.items()[1]!.id).toBe('blank-a');
+    editor.undo();
+    expect(editor.items()).toEqual([]);
+  });
+
+  it('can be turned off, and is on for a PC that never chose', async () => {
+    const store = await openStore({ backend: memoryBackend(), machine: { id: 'pc', name: 'PC' } });
+    const editor = createEditor(store, { newId: id });
+    expect(editor.blankAfterNew()).toBe(true);
+    editor.setBlankAfterNew(false);
+    expect(editor.blankAfterNew()).toBe(false);
+  });
+});
+
+describe('a motion choice on an item', () => {
+  it('goes on the graphic when chosen and is left off when Auto', () => {
+    const item = make('final-score');
+    expect(resolveItem(item, env).graphic?.motion).toBeUndefined();
+    expect(resolveItem({ ...item, motion: { enter: 'in-fade' } }, env).graphic?.motion).toEqual({
+      enter: 'in-fade',
+    });
+    expect(resolveItem({ ...item, motion: {} }, env).graphic?.motion).toBeUndefined();
+  });
+
+  it('an old item with no motion field still reads, and Auto saves nothing', () => {
+    const old = { ...make('final-score') } as Partial<RundownItem>;
+    delete old.motion;
+    expect(RundownItem.safeParse(old).success).toBe(true);
+    expect(choose({}, 'enter', '')).toEqual({ motion: undefined });
+  });
+
+  it('keeps one side when the other goes back to Auto', () => {
+    const both = { motion: { enter: 'in-fade', exit: 'out-fade' } };
+    expect(choose(both, 'exit', '')).toEqual({ motion: { enter: 'in-fade' } });
+    expect(choose({}, 'exit', 'out-close')).toEqual({ motion: { exit: 'out-close' } });
+    expect(tidy({})).toBeUndefined();
+  });
+
+  it('the chip says Auto, what one side was set to, or Custom', () => {
+    expect(chipText({})).toBe('Auto');
+    expect(chipText({ motion: { enter: 'in-open' } })).toBe('In: Open from the middle');
+    expect(chipText({ motion: { exit: 'out-close' } })).toBe('Out: Close to the middle');
+    expect(chipText({ motion: { enter: 'in-open', exit: 'out-close' } })).toBe('Custom');
   });
 });

@@ -124,6 +124,18 @@ export function createDirector(deps: DirectorDeps): Director {
         );
         return false;
       }
+      if (item.blank) {
+        // Blank draws nothing: it takes the full-screen and lower graphics off, each with its own
+        // exit, and leaves the screen transparent. The corner bug has its own key.
+        const sent = [link.clear('full'), link.clear('lower')];
+        if (sent.includes(false)) {
+          fail(NOT_SENT);
+          return false;
+        }
+        change({ lastLayer: null, index: Math.min(index + 1, items.length), digits: '' });
+        ok('Screen cleared');
+        return true;
+      }
       if (!item.graphic || !item.layer) {
         fail(`Not taken: ${item.reasons[0]?.text ?? 'this item has no data to draw.'}`);
         return false;

@@ -1,7 +1,7 @@
 import type { Graphic, LayerName } from '@extra-point/messaging';
 import { manifests } from '@extra-point/templates/src/data.ts';
 import { homeTeamId, type RundownEnv } from './env.ts';
-import type { RundownItem } from './item.ts';
+import { isBlank, type RundownItem } from './item.ts';
 import { KINDS } from './kinds.ts';
 
 // Turns a rundown item into what the Rundown screen shows (a status, the reasons, a title) and what
@@ -28,8 +28,10 @@ export interface ResolvedItem {
   title: string;
   /** Which layer it goes on. Null only for a template that does not exist. */
   layer: LayerName | null;
-  /** Null when blocked. */
+  /** Null when blocked, and for a Blank item, which draws nothing. */
   graphic: Graphic | null;
+  /** A Blank item: taking it clears the screen. */
+  blank: boolean;
 }
 
 const blocked = (item: RundownItem, title: string, layer: LayerName | null, text: string) =>
@@ -40,6 +42,7 @@ const blocked = (item: RundownItem, title: string, layer: LayerName | null, text
     title,
     layer,
     graphic: null,
+    blank: false,
   }) satisfies ResolvedItem;
 
 const isObject = (v: unknown): v is Record<string, unknown> =>
@@ -73,6 +76,16 @@ function missingPieces(data: unknown, env: RundownEnv): string[] {
 }
 
 export function resolveItem(item: RundownItem, env: RundownEnv): ResolvedItem {
+  if (isBlank(item))
+    return {
+      itemId: item.id,
+      status: 'ready',
+      reasons: [],
+      title: 'Blank',
+      layer: null,
+      graphic: null,
+      blank: true,
+    };
   const kind = KINDS[item.template];
   const manifest = manifests[item.template];
   if (!kind || !manifest)
@@ -161,7 +174,10 @@ export function resolveItem(item: RundownItem, env: RundownEnv): ResolvedItem {
       id: `${item.template}:${item.id}`,
       template: item.template,
       data: checked.data as Graphic['data'],
+      // Only what the producer chose goes on air: Auto sends nothing and the theme decides.
+      ...(item.motion && (item.motion.enter || item.motion.exit) ? { motion: item.motion } : {}),
     },
+    blank: false,
   };
 }
 
