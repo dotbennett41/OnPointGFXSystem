@@ -1,0 +1,41 @@
+{
+  "kind": "weekly",
+  "generatedAt": "2026-12-11T02:33:04.417Z",
+  "week": "2026-W50",
+  "season": "2026-27",
+  "issues": [
+    {
+      "severity": "warning",
+      "code": "team_no_logo",
+      "message": "Campbellsville has no logo",
+      "sport": "mbb",
+      "entity": "teams.campbellsville"
+    },
+    {
+      "severity": "warning",
+      "code": "standings_disagree",
+      "message": "ESPN and NCAA.com disagree on overall records: Delaware 7-4 on ESPN, 6-4 on NCAA.com. One of them is behind",
+      "sport": "mbb",
+      "entity": null
+    },
+    {
+      "severity": "warning",
+      "code": "team_no_logo",
+      "message": "Christian Brothers has no logo",
+      "sport": "wbb",
+      "entity": "teams.christian-brothers"
+    }
+  ],
+  "notes": [
+    "Men's basketball: season stats for 328 players, 16 leader lists, 32 players have not played",
+    "Men's basketball: game stats from 5 of 5 box scores, 108 player lines, 1 players not on a loaded roster",
+    "Women's basketball: No conference games played yet, so standings are ordered by overall record",
+    "Women's basketball: season stats for 291 players, 16 leader lists, 40 players have not played",
+    "Women's basketball: game stats from 4 of 4 box scores, 77 player lines, 0 players not on a loaded roster",
+    "Football: conference standings come from NCAA.com",
+    "Football: season stats for 584 players, 28 leader lists, 416 players have not played",
+    "Football: game stats from 9 of 9 box scores, 613 player lines, 25 players not on a loaded roster",
+    "Volleyball: ESPN has no conference records for this sport, so standings are ordered by overall record",
+    "Women's soccer: No Western Kentucky game in the last two weeks"
+  ]
+}
