@@ -6,7 +6,9 @@ import { assetsOf, cacheStatus, type CacheStatus } from '../rundown/assets.ts';
 import type { Editor } from '../rundown/editor.ts';
 import type { RundownEnv } from '../rundown/env.ts';
 import { KINDS } from '../rundown/kinds.ts';
+import type { ResolvedMotion } from '@extra-point/stage/src/motion.ts';
 import { isBlank, newBlank, type RundownItem } from '../rundown/item.ts';
+import { describeAuto, neighborsOf } from '../rundown/motion-choice.ts';
 import { galleryEntries, pickerOptions } from '../rundown/picker.ts';
 import { contextCrumbs, pieceMenu, type Patch } from '../rundown/pieces.ts';
 import { slotsOf } from '@extra-point/templates/src/slots.ts';
@@ -29,7 +31,7 @@ import { MotionChip } from './motion-chip.tsx';
 import { PublishPanel, type PublishPanelProps } from './publish.tsx';
 import { hasHeadline } from '../rundown/shell.ts';
 import { PieceMenuView, ShellLayer, SlotLayer, SwapPanel } from './stage-pieces.tsx';
-import { Thumb, type SlotRect } from './thumb.tsx';
+import { Thumb, type PlayCue, type SlotRect } from './thumb.tsx';
 
 // The Rundown screen: the list of what goes to air, in order. Each item shows a picture drawn from
 // live data and a status, so a problem is found here, with time to fix it, not on air.
@@ -94,6 +96,10 @@ export function RundownScreen(props: RundownProps) {
   const [menuSlot, setMenuSlot] = useState<string | null>(null);
   const [swap, setSwap] = useState<{ side: Side; slotId: string } | null>(null);
   const [previewPlayer, setPreviewPlayer] = useState<string | null>(null);
+  // The theme's motion, told by the preview, and the Play button's run in it.
+  const [themeMotion, setThemeMotion] = useState<ResolvedMotion | null | undefined>(undefined);
+  const [cue, setCue] = useState<PlayCue | null>(null);
+  const [playingId, setPlayingId] = useState<number | null>(null);
 
   const items = editor.items();
   const resolved = useMemo(
@@ -138,7 +144,9 @@ export function RundownScreen(props: RundownProps) {
   }, [resolved, props.isCached]);
 
   const fromTemplate = () => {
-    const seeded = seedRundown(props.showTemplate, env, props.newId);
+    const seeded = seedRundown(props.showTemplate, env, props.newId, {
+      blanks: editor.blankAfterNew(),
+    });
     editor.create(`${props.showTemplate.name}, week ${week}`, seeded.items);
     setLeft(seeded.left);
     setSelected(null);
@@ -158,6 +166,24 @@ export function RundownScreen(props: RundownProps) {
     [selectedItem, swap, previewPlayer, env],
   );
   const shown = previewed?.graphic ? previewed : current;
+
+  const neighbors = selectedItem
+    ? neighborsOf(items, resolved, selectedItem.id)
+    : { before: null, after: null };
+  const autoText =
+    selectedItem && current?.layer
+      ? describeAuto(themeMotion, current.layer, selectedItem, neighbors)
+      : null;
+  const playMotion = () => {
+    closePieces();
+    const id = (cue?.id ?? 0) + 1;
+    setCue({
+      id,
+      before: neighbors.before?.graphic ?? null,
+      after: neighbors.after?.graphic ?? null,
+    });
+    setPlayingId(id);
+  };
 
   const closePieces = () => {
     setMenuSlot(null);
@@ -701,7 +727,14 @@ export function RundownScreen(props: RundownProps) {
                 {selectedItem.template !== 'corner-bug' && (
                   <>
                     <ChevronRight />
-                    <MotionChip item={selectedItem} change={change} />
+                    <MotionChip
+                      item={selectedItem}
+                      layer={current?.layer ?? 'full'}
+                      auto={autoText}
+                      playing={playingId !== null}
+                      onPlay={current?.graphic ? playMotion : null}
+                      change={change}
+                    />
                   </>
                 )}
               </>
@@ -789,6 +822,9 @@ export function RundownScreen(props: RundownProps) {
                     layer={shown?.layer ?? null}
                     width={1080}
                     onSlots={setSlots}
+                    onMotion={setThemeMotion}
+                    play={cue}
+                    onPlayed={(id) => setPlayingId((now) => (now === id ? null : now))}
                   />
                   {shown?.graphic ? (
                     <SlotLayer
@@ -805,7 +841,7 @@ export function RundownScreen(props: RundownProps) {
                       onOpen={openPiece}
                     />
                   )}
-                  {hasH && (
+                  {hasH && playingId === null && (
                     <button
                       type="button"
                       class={`headline-h${headlineSet ? ' set' : ''}`}

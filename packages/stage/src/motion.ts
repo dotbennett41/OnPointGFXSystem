@@ -178,6 +178,35 @@ export const EXITS: ReadonlyArray<{ id: string; label: string }> = [
   { id: 'out-sink', label: 'Sink' },
 ];
 
+/** Lower thirds are one bar, not panes, so they have their own moves. Each has a matching exit. */
+export const LOWER_ENTRANCES: ReadonlyArray<{ id: string; label: string }> = [
+  { id: 'lt-stack', label: 'Block, then bar' },
+  { id: 'lt-wipe', label: 'Wipe and rise' },
+  { id: 'lt-slide', label: 'Slide' },
+  { id: 'lt-rise', label: 'Rise' },
+];
+export const LOWER_EXITS: ReadonlyArray<{ id: string; label: string }> = [
+  { id: 'lt-stack-out', label: 'Bar, then block' },
+  { id: 'lt-wipe-out', label: 'Wipe away' },
+  { id: 'lt-slide-out', label: 'Slide off' },
+  { id: 'lt-rise-out', label: 'Drop off' },
+];
+
+/** The moves that hand one graphic straight to the next. A theme picks these, not an operator. */
+export const TRANSITIONS: ReadonlyArray<{ id: string; label: string }> = [
+  { id: 'tr-push-up', label: 'Push up' },
+  { id: 'tr-push-left', label: 'Push left' },
+  { id: 'tr-crossfade', label: 'Crossfade' },
+  { id: 'tr-wipe-over', label: 'Wipe over' },
+  { id: 'tr-cut', label: 'Cut' },
+];
+
+/** What an operator can choose for an item on this layer. */
+export const choicesFor = (layer: 'bug' | 'lower' | 'full') =>
+  layer === 'lower'
+    ? { enter: LOWER_ENTRANCES, exit: LOWER_EXITS }
+    : { enter: ENTRANCES, exit: EXITS };
+
 const layer = (enter: string[], exit: string[], transition?: string): LayerMotion => ({
   enter,
   exit,
@@ -238,11 +267,11 @@ export interface ResolvedMotion {
   pairs: readonly PairRule[];
 }
 
-const isEntrance = (name: string) => name.startsWith('in-');
+const isEntrance = (name: string) => name.startsWith('in-') || name.startsWith('lt-');
 
 /**
- * What a layer's motion becomes under a rule. An `in-*` preset in the rule's `enter` replaces the
- * package's `in-*` presets, and its `p-*` parts are added to the package's. A rule with no `in-*`
+ * What a layer's motion becomes under a rule. An `in-*` or `lt-*` preset in the rule's `enter`
+ * replaces the package's own entrance, and its `p-*` parts are added to the package's. A rule with no `in-*`
  * leaves the package's entrance alone. A rule's `exit` replaces the package's exit.
  */
 export function applyRule(base: LayerMotion, rule: MotionRule | undefined): LayerMotion {
@@ -266,6 +295,90 @@ export function findPair(
 ): PairRule | undefined {
   if (!from || !to) return undefined;
   return pairs.find((p) => (p.from === '*' || p.from === from) && (p.to === '*' || p.to === to));
+}
+
+/** What the rules need to know about a graphic. */
+export interface MotionSubject {
+  template?: string | undefined;
+  motion?: ItemMotion | undefined;
+}
+
+/**
+ * The motion one graphic plays on a layer: the package, then the template's rule, then the
+ * back-to-back rule (its entrance only), then what the operator chose for the item. Null when the
+ * theme has no motion. The stage plays this and the control app describes it, so they cannot differ.
+ */
+export function motionFor(
+  motion: ResolvedMotion | null,
+  layer: 'bug' | 'lower' | 'full',
+  subject: MotionSubject,
+  pair?: PairRule,
+  onUnknown: (name: string) => void = () => {},
+): LayerMotion | null {
+  if (!motion) return null;
+  const choices = choicesFor(layer);
+  const chosen = (name: string | undefined, side: 'enter' | 'exit'): string[] => {
+    if (!name) return [];
+    if (choices[side].some((choice) => choice.id === name)) return [name];
+    onUnknown(name);
+    return [];
+  };
+  let result = applyRule(
+    motion.layers[layer],
+    subject.template ? motion.templates[subject.template] : undefined,
+  );
+  if (pair?.enter) result = applyRule(result, { enter: pair.enter });
+  if (subject.motion)
+    result = applyRule(result, {
+      enter: chosen(subject.motion.enter, 'enter'),
+      exit: chosen(subject.motion.exit, 'exit'),
+    });
+  return result;
+}
+
+/**
+ * How one graphic gives way to another on the same layer. `sequence`: the first leaves completely
+ * and then the second arrives, because the pair or either item asked for a move. `transition`: one
+ * preset plays both at once. `overlap`: neither, so the first leaves while the second arrives.
+ */
+export type Handoff =
+  | { kind: 'sequence'; exit: readonly string[]; enter: readonly string[] }
+  | { kind: 'transition'; name: string }
+  | { kind: 'overlap'; exit: readonly string[]; enter: readonly string[] };
+
+export function handoff(
+  motion: ResolvedMotion,
+  layer: 'bug' | 'lower' | 'full',
+  from: MotionSubject,
+  to: MotionSubject,
+): Handoff {
+  const rule = findPair(motion.pairs, from.template, to.template);
+  const first = motionFor(motion, layer, from)!;
+  const second = motionFor(motion, layer, to, rule)!;
+  const asked = !!(rule?.enter || rule?.exit || to.motion?.enter || from.motion?.exit);
+  if (asked) {
+    const exit = from.motion?.exit ? first.exit : (rule?.exit ?? first.exit);
+    return { kind: 'sequence', exit, enter: second.enter };
+  }
+  const name = rule?.transition ?? second.transition;
+  if (name) return { kind: 'transition', name };
+  return { kind: 'overlap', exit: first.exit, enter: second.enter };
+}
+
+const LABELS = new Map(
+  [...ENTRANCES, ...EXITS, ...LOWER_ENTRANCES, ...LOWER_EXITS, ...TRANSITIONS].map((entry) => [
+    entry.id,
+    entry.label,
+  ]),
+);
+
+/** The name people see for a preset, or for the move inside a list of presets. Null if it has none. */
+export function motionLabel(presets: string | readonly string[]): string | null {
+  for (const name of typeof presets === 'string' ? [presets] : presets) {
+    const label = LABELS.get(name);
+    if (label) return label;
+  }
+  return null;
 }
 
 /**

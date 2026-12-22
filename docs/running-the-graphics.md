@@ -97,13 +97,20 @@ closes to the middle and then a head to head opens from it). Open it to choose *
 for this one item. A choice beats the theme, and **Auto** puts it back. A choice is kept with the item,
 so it is published with the rundown.
 
+- **What Auto does** is written in each list, for example "Auto: Open from the middle". When there is no
+  Blank between this graphic and the one before or after it, a line below says what happens between them.
+- **Play** runs the graphic in and out on the big picture, with the graphics around it. The menu steps
+  aside while it plays. Nothing goes to air. Changing anything stops it.
+- Lower thirds have their own moves, so their lists are different.
+
 **Blank.** Adding a graphic also adds a **Blank** item right after it (one undo step, and the next
 graphic you add lands after that Blank). Taking a Blank draws nothing: it takes the full-screen graphic and
 the lower third off, each with its own exit animation, and leaves the screen transparent. The corner bug
 stays (it has its own key, **B**). So Enter takes a graphic and Enter again clears it, and the operator
 can keep pressing Enter through the show. Corner bugs do not get one. **Add a graphic** also has a Blank
 card to add one by hand, and a checkbox, **Add a Blank after each new graphic**, to turn the automatic ones
-off on this PC. Delete a Blank you do not want like any other item.
+off on this PC. **New from the show template** follows the same checkbox: a Blank after each graphic when it
+is on. Delete a Blank you do not want like any other item.
 
 **Change what a graphic shows by pointing at it.** On the large picture, every piece that can change
 is a button: click it, right-click it, or Tab to it and press Enter.

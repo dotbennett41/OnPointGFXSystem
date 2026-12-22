@@ -2,13 +2,14 @@ import { z } from 'zod';
 import { Sport } from '@extra-point/schema';
 import { resolveItem } from './resolve.ts';
 import type { RundownEnv } from './env.ts';
-import { newItem, type RundownItem } from './item.ts';
+import { newBlank, newItem, type RundownItem } from './item.ts';
 import { KINDS } from './kinds.ts';
 
 // config/show-template.json seeds each new rundown with the standard segments, resolved for the
 // current week. An entry marked `each: "sport"` is made once for every sport that has games in
 // the snapshot. An entry that cannot be built this week is left out and listed, so the producer
-// sees what is missing instead of getting a rundown with dead items.
+// sees what is missing instead of getting a rundown with dead items. With `blanks`, each graphic is
+// followed by a Blank, the same as adding one by hand; the corner bug has its own key and gets none.
 
 export const ShowTemplate = z.object({
   version: z.literal(1),
@@ -31,7 +32,12 @@ export interface Seeded {
   left: { template: string; sport: string | null; reason: string }[];
 }
 
-export function seedRundown(template: ShowTemplate, env: RundownEnv, newId: () => string): Seeded {
+export function seedRundown(
+  template: ShowTemplate,
+  env: RundownEnv,
+  newId: () => string,
+  options: { blanks?: boolean } = {},
+): Seeded {
   const withGames = new Set(Object.values(env.snapshot.games).map((g) => g.sport));
   const inSeason = (Object.keys(env.sports) as Sport[]).filter((s) => withGames.has(s));
   const items: RundownItem[] = [];
@@ -75,6 +81,7 @@ export function seedRundown(template: ShowTemplate, env: RundownEnv, newId: () =
         continue;
       }
       items.push(item);
+      if (options.blanks && item.template !== 'corner-bug') items.push(newBlank(newId()));
     }
   }
   return { items, left };

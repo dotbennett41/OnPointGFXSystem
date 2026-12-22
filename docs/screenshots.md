@@ -27,6 +27,19 @@ The motion tests (`motion.spec.ts`) also take stills part way through each packa
 every template, and the site tests catch the real output page mid-take and mid-lower-third.
 The pictures land in `test-results/shots/`. Look at them. A check that passes can still look wrong.
 
+## The pictures in docs
+
+`docs/phase-5-screenshots/` is made from those stills. After changing how a template looks, take
+them again, in this order (the first command empties `test-results`):
+
+```bash
+npx playwright test --project=templates
+npx playwright test --project=site --output test-results/site
+npm run docs:shots
+```
+
+`scripts/docs-screenshots.ts` lists which test case each picture is.
+
 ## Approved images
 
 Pixel comparison catches the change nobody meant to make, such as a font that stopped loading or

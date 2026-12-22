@@ -11,10 +11,10 @@
 // browser runs it on the compositor and a template can restyle any of it.
 
 import {
-  applyRule,
   findPair,
+  handoff,
+  motionFor,
   type PairRule,
-  MOTION_PRESETS,
   finiteAnimations,
   measurePanes,
   numberPanes,
@@ -225,31 +225,11 @@ export function createStage(host: HTMLElement, options: StageOptions = {}): Stag
     return timer;
   }
 
-  /**
-   * The motion one graphic plays on a layer: the package, then the template's rule, then the
-   * back-to-back rule (its entrance only), then what the operator chose for the item.
-   */
-  function effectiveMotion(
-    layer: LayerName,
-    graphic: Graphic,
-    pair: PairRule | undefined,
-  ): LayerMotion | null {
-    const base = motion?.layers[layer];
-    if (!motion || !base) return null;
-    const names = new Set<string>(MOTION_PRESETS);
-    const chosen = (name: string | undefined, kind: 'in-' | 'out-'): string[] => {
-      if (!name) return [];
-      if (names.has(name) && name.startsWith(kind)) return [name];
-      log('warn', `Motion choice "${name}" for ${graphic.id} is not a known ${kind} preset`);
-      return [];
-    };
-    let lm = applyRule(base, graphic.template ? motion.templates[graphic.template] : undefined);
-    if (pair?.enter) lm = applyRule(lm, { enter: pair.enter });
-    const item = graphic.motion;
-    if (item)
-      lm = applyRule(lm, { enter: chosen(item.enter, 'in-'), exit: chosen(item.exit, 'out-') });
-    return lm;
-  }
+  /** What this graphic plays on this layer, with a bad choice logged and skipped. */
+  const effectiveMotion = (layer: LayerName, graphic: Graphic, pair?: PairRule) =>
+    motionFor(motion, layer, graphic, pair, (name) =>
+      log('warn', `Motion choice "${name}" for ${graphic.id} is not a known ${layer} preset`),
+    );
 
   const plainMs = () => Math.round(ms(root, '--dur', 700) * 0.6);
 
@@ -356,28 +336,22 @@ export function createStage(host: HTMLElement, options: StageOptions = {}): Stag
       const entry: Entry = { graphic, layer, timer: null, motion: lm };
       const el = graphic.element;
 
-      if (lm && animate && prev?.motion) {
-        // Something chosen for this pair or this item means the first graphic leaves completely and
-        // then the second arrives. Otherwise the layer's transition (the push) hands one to the other.
-        const chosen =
-          !!(rule?.enter || rule?.exit) || !!graphic.motion?.enter || !!prev.graphic.motion?.exit;
-        if (chosen) {
+      if (motion && lm && animate && prev?.motion) {
+        const how = handoff(motion, layer, prev.graphic, graphic);
+        if (how.kind === 'sequence') {
+          // The first graphic leaves completely and then the second arrives.
           live[layer] = entry;
           if (layer === 'full') syncBack();
-          const leave = prev.graphic.motion?.exit
-            ? prev.motion.exit
-            : (rule?.exit ?? prev.motion.exit);
-          exit(prev, leave, () => {
+          exit(prev, how.exit, () => {
             // A newer take, a clear or Panic while the first was leaving cancels this arrival.
             if (live[layer] === entry) enterMotion(layer, entry, lm);
           });
           return;
         }
-        const transition = rule?.transition ?? lm.transition;
-        if (transition) {
+        if (how.kind === 'transition') {
           live[layer] = entry;
           if (layer === 'full') syncBack();
-          startTransition(layer, prev, entry, transition);
+          startTransition(layer, prev, entry, how.name);
           return;
         }
       }

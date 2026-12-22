@@ -1,4 +1,5 @@
 import type { Graphic, LayerName } from '@extra-point/messaging';
+import type { ResolvedMotion } from '@extra-point/stage/src/motion.ts';
 import { useEffect, useRef, useState } from 'preact/hooks';
 
 // A small picture of a graphic, drawn by the output page itself in its static mode, so it is the
@@ -25,6 +26,18 @@ export interface ThumbProps {
   guide?: boolean;
   /** Told where each clickable piece is, now and whenever the picture settles or changes. */
   onSlots?: (slots: SlotRect[]) => void;
+  /** Told once what motion the theme uses, or null when it has none. */
+  onMotion?: (motion: ResolvedMotion | null) => void;
+  /** A new id plays this graphic's way in and out, between the graphics around it. */
+  play?: PlayCue | null;
+  /** Told when that has finished, or was cut short by a change. */
+  onPlayed?: (id: number) => void;
+}
+
+export interface PlayCue {
+  id: number;
+  before: Graphic | null;
+  after: Graphic | null;
 }
 
 export function outputStaticUrl(page: string): string {
@@ -37,7 +50,8 @@ export function outputStaticUrl(page: string): string {
   return url.href;
 }
 
-export function Thumb({ src, graphic, layer, width = 320, guide = false, onSlots }: ThumbProps) {
+export function Thumb(props: ThumbProps) {
+  const { src, graphic, layer, width = 320, guide = false, play = null } = props;
   const frame = useRef<HTMLIFrameElement>(null);
   const [ready, setReady] = useState(false);
   const key = graphic && layer ? JSON.stringify([layer, graphic]) : '';
@@ -45,16 +59,19 @@ export function Thumb({ src, graphic, layer, width = 320, guide = false, onSlots
   useEffect(() => {
     const onMessage = (event: MessageEvent) => {
       if (event.source !== frame.current?.contentWindow) return;
-      if (event.data?.xp === 'ready') setReady(true);
-      else if (event.data?.xp === 'slots' && Array.isArray(event.data.slots))
-        slotsRef.current?.(event.data.slots as SlotRect[]);
+      if (event.data?.xp === 'ready') {
+        setReady(true);
+        latest.current.onMotion?.((event.data.motion ?? null) as ResolvedMotion | null);
+      } else if (event.data?.xp === 'slots' && Array.isArray(event.data.slots))
+        latest.current.onSlots?.(event.data.slots as SlotRect[]);
+      else if (event.data?.xp === 'played') latest.current.onPlayed?.(event.data.id as number);
     };
     addEventListener('message', onMessage);
     return () => removeEventListener('message', onMessage);
   }, []);
-  // The latest callback, so a new function each render does not re-subscribe to messages.
-  const slotsRef = useRef(onSlots);
-  slotsRef.current = onSlots;
+  // The latest callbacks, so a new function each render does not re-subscribe to messages.
+  const latest = useRef(props);
+  latest.current = props;
 
   useEffect(() => {
     if (ready)
@@ -69,6 +86,15 @@ export function Thumb({ src, graphic, layer, width = 320, guide = false, onSlots
       location.origin,
     );
   }, [ready, key]);
+
+  // After the effect above, so pressing Play right after a change plays the changed graphic.
+  useEffect(() => {
+    if (!ready || !play || !graphic || !layer) return;
+    frame.current?.contentWindow?.postMessage(
+      { xp: 'play', id: play.id, layer, graphic, before: play.before, after: play.after },
+      location.origin,
+    );
+  }, [ready, play?.id]);
 
   return (
     <iframe

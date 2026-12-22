@@ -33,6 +33,42 @@
     },
     "middle-tennessee": {
       "primary": "036db7"
+    },
+    "kentucky-wesleyan": {
+      "primary": "3b2e81"
+    },
+    "campbellsville": {
+      "primary": "851632"
+    },
+    "bethel-tn": {
+      "primary": "613394"
+    },
+    "christian-brothers": {
+      "primary": "af2e35"
+    },
+    "kentucky-state": {
+      "primary": "006838"
+    },
+    "campbell": {
+      "primary": "ff4713"
+    },
+    "arkansas-tech": {
+      "primary": "00644e"
+    },
+    "mercyhurst": {
+      "primary": "036857"
+    },
+    "cincinnati": {
+      "primary": "e00122"
+    },
+    "eastern-illinois": {
+      "primary": "133595"
+    },
+    "mercer": {
+      "primary": "f5822a"
+    },
+    "iowa": {
+      "primary": "fcd116"
     }
   },
   "ncaaNames": {},

@@ -1,4 +1,4 @@
-import { mkdtemp, readFile, rm, stat } from 'node:fs/promises';
+import { mkdtemp, readFile, rm, stat, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
@@ -311,6 +311,25 @@ describe('teams and rosters', () => {
     });
     // Only the slot that is set changes. The hash and case are normalized away.
     expect(built.colors).toEqual({ primary: '182142', secondary: 'ffd100' });
+  });
+
+  it('color fixes reach teams of every sport, not only the one being run', async () => {
+    await run();
+    // A team only another sport plays: it is in the shared file, and this run does not fetch it.
+    const file = path.join(dir, 'season/2026-27.json');
+    const saved = JSON.parse(await readFile(file, 'utf8'));
+    saved.teams['dallas-baptist'] = {
+      ...saved.teams['wku'],
+      id: 'dallas-baptist',
+      conference: null,
+      colors: { primary: null, secondary: 'aaaaaa' },
+    };
+    await writeFile(file, JSON.stringify(saved));
+    const { result } = await runWithConfig({ 'dallas-baptist': { primary: '00153e' } });
+    expect(result.data.teams['dallas-baptist']?.colors).toEqual({
+      primary: '00153e',
+      secondary: 'aaaaaa',
+    });
   });
 
   it('rejects a color override that is not six hex digits', () => {

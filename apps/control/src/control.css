@@ -2766,6 +2766,22 @@ summary.ghost {
   margin: 0;
   font-size: 13px;
 }
+.motion-notes {
+  display: grid;
+  gap: 6px;
+}
+.motion-play {
+  justify-self: start;
+  min-width: 96px;
+}
+/* The menu hangs over the picture, so it steps aside while the motion plays. */
+.pathbar .motion-menu .menu-body {
+  transition: opacity 120ms;
+}
+.pathbar .motion-menu.playing .menu-body {
+  opacity: 0;
+  pointer-events: none;
+}
 .gallery-setting {
   display: flex;
   align-items: center;

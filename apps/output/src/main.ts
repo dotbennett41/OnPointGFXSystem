@@ -9,6 +9,7 @@ import {
   DEFAULT_THEME,
   defaultThemeConfig,
   loadTheme,
+  resolveMotion,
   STAGE_HEIGHT,
   STAGE_WIDTH,
   type OutputMode,
@@ -21,6 +22,7 @@ import { templates } from '@extra-point/templates';
 import { registerOffline } from '../../shared/offline.ts';
 import './page.css';
 import { startOutput } from './output-app.ts';
+import { playMotion, type PlayRequest } from './play.ts';
 import { measureSlots } from './slot-rects.ts';
 
 // The page OBS shows as a browser source, and the page a projector or a preview frame shows.
@@ -62,12 +64,16 @@ function scaleToWindow(stage: Stage): void {
  * says `{ xp: 'ready' }` once it can hear. The graphic appears at once, with no entrance. After a
  * graphic is drawn this page also says `{ xp: 'slots', slots }`: where each clickable piece is, as
  * fractions of the frame, so the parent can lay buttons over them (the frame itself takes no clicks).
+ * `{ xp: 'play', id, layer, graphic, before, after }` runs the graphic's way in and out with the real
+ * motion, then says `{ xp: 'played', id }` and leaves the graphic up. Any newer message ends it early.
+ * `ready` also carries the theme's motion, so the parent can say what Auto will do.
  */
 function startStatic(theme: ThemeConfig): void {
   let current: { dispose(): void; guide(on: boolean): void } | null = null;
   // The title-safe outline, for the Live preview only: `{ xp: 'guide', on }` from the parent.
   let guide = false;
   let measuring = 0;
+  let playing: { id: unknown } | null = null;
   const reportSlots = () =>
     parent.postMessage(
       { xp: 'slots', slots: measureSlots(host, { width: innerWidth, height: innerHeight }) },
@@ -88,28 +94,50 @@ function startStatic(theme: ThemeConfig): void {
     clearTimeout(measuring);
     parent.postMessage({ xp: 'slots', slots: [] }, location.origin);
   };
-  const show = (layer: LayerName, graphic: Graphic) => {
+  /** Starts a private output in this frame. `first` is up from the start, without animating. */
+  const open = (layer: LayerName, first: Graphic | null) => {
     clear();
     const hub = createMemoryHub();
     const control = createControlLink({ transport: hub.connect() });
     // Taken before the output exists, so the output finds it when it asks what is on air and
     // draws it without animating.
-    control.take(layer, graphic);
+    if (first) control.take(layer, first);
     const app = startOutput({ host, transport: hub.connect(), templates, mode, theme });
     scaleToWindow(app.stage);
-    addEventListener('resize', () => {
+    const onResize = () => {
       scaleToWindow(app.stage);
-      reportSoon();
-    });
+      if (!playing) reportSoon();
+    };
+    addEventListener('resize', onResize);
     app.stage.setSafeGuide(guide);
-    reportSoon();
     current = {
       guide: (on) => app.stage.setSafeGuide(on),
       dispose() {
+        removeEventListener('resize', onResize);
         app.dispose();
         control.dispose();
       },
     };
+    return control;
+  };
+  const show = (layer: LayerName, graphic: Graphic) => {
+    open(layer, graphic);
+    reportSoon();
+  };
+  const endPlay = () => {
+    if (!playing) return;
+    const { id } = playing;
+    playing = null;
+    parent.postMessage({ xp: 'played', id }, location.origin);
+  };
+  const play = async (id: unknown, request: PlayRequest) => {
+    const run = { id };
+    playing = run;
+    const control = open(request.layer, request.before);
+    await playMotion(control, host, request, () => playing !== run);
+    if (playing !== run) return;
+    show(request.layer, request.graphic);
+    endPlay();
   };
   addEventListener('message', (event: MessageEvent) => {
     if (event.origin !== location.origin || event.source !== parent) return;
@@ -118,8 +146,19 @@ function startStatic(theme: ThemeConfig): void {
       layer?: LayerName;
       graphic?: Graphic;
       on?: boolean;
+      id?: unknown;
+      before?: Graphic | null;
+      after?: Graphic | null;
     } | null;
-    if (message?.xp === 'show' && message.layer && message.graphic)
+    if (message?.xp === 'show' || message?.xp === 'clear' || message?.xp === 'play') endPlay();
+    if (message?.xp === 'play' && message.layer && message.graphic)
+      void play(message.id, {
+        layer: message.layer,
+        graphic: message.graphic,
+        before: message.before ?? null,
+        after: message.after ?? null,
+      });
+    else if (message?.xp === 'show' && message.layer && message.graphic)
       show(message.layer, message.graphic);
     else if (message?.xp === 'clear') clear();
     else if (message?.xp === 'guide') {
@@ -128,7 +167,7 @@ function startStatic(theme: ThemeConfig): void {
     }
   });
   document.body.dataset['ready'] = 'static';
-  parent.postMessage({ xp: 'ready' }, location.origin);
+  parent.postMessage({ xp: 'ready', motion: resolveMotion(theme.motion) }, location.origin);
 }
 
 async function start(): Promise<void> {

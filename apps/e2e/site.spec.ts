@@ -379,6 +379,52 @@ test('a chosen motion plays on the real output, and a Blank clears the screen wi
   expect(out.errors).toEqual([]);
 });
 
+test('Play runs a graphic’s motion in the editor preview, says what Auto is, and never goes to air', async ({
+  browser,
+}) => {
+  const out = await openOutput(browser);
+  const ctl = await openControl(browser);
+  await connected(ctl.page);
+  await ctl.page.getByTestId('tab-edit').click();
+  await newRundown(ctl.page, 'blank');
+  await ctl.page.getByTestId('add-graphic').click();
+  await ctl.page.getByTestId('add-final-score').click();
+  const frame = ctl.page.getByTestId('stage').frameLocator('.thumb-frame');
+  const graphic = frame.locator('.xp-t-final-score');
+  await expect(graphic).toBeVisible();
+
+  await ctl.page.getByTestId('motion-chip').locator('summary').click();
+  const enter = ctl.page.getByTestId('motion-enter');
+  await expect(enter.locator('option').first()).toHaveText('Auto: Open from the middle');
+  await expect(ctl.page.getByTestId('motion-notes')).toHaveCount(0);
+  await ctl.page.setViewportSize({ width: 1280, height: 720 });
+  await ctl.page.screenshot({ path: 'test-results/shots/site-motion-play.png' });
+
+  // Way in, way out, then the picture is back with its clickable pieces.
+  const play = ctl.page.getByTestId('motion-play');
+  await play.click();
+  await expect(play).toBeDisabled();
+  await expect(graphic).toHaveClass(/xp-in-open/);
+  await expect(graphic).toHaveClass(/xp-out-close/, { timeout: 10_000 });
+  await expect(play).toBeEnabled({ timeout: 10_000 });
+  await expect(graphic).toHaveClass(/xp-instant/);
+  await expect(ctl.page.getByTestId('slot-layer').locator('button').first()).toBeVisible();
+
+  // A change while it plays ends the run at once and shows the change.
+  await play.click();
+  await expect(play).toBeDisabled();
+  await enter.selectOption('in-drop', { force: true });
+  await expect(play).toBeEnabled({ timeout: 1000 });
+  await play.click();
+  await expect(graphic).toHaveClass(/xp-in-drop/);
+  await expect(play).toBeEnabled({ timeout: 15_000 });
+
+  // None of that reached the real output.
+  await expect(out.page.locator('.xp-t-final-score')).toHaveCount(0);
+  expect(ctl.errors).toEqual([]);
+  expect(out.errors).toEqual([]);
+});
+
 test('live: a rundown runs to the output from the keys, with a quick fix and a panic', async ({
   browser,
 }) => {

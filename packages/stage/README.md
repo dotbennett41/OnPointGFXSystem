@@ -92,11 +92,14 @@ the item.
   any), first match wins. With `exit` or `enter` the first graphic leaves completely (so the screen is
   briefly clear of it) and only then the second arrives. With just `transition` the two are handed to that
   transition preset. A pair no rule names keeps the package's transition (the push).
-- **The item's choice** is `graphic.motion = { enter, exit }`: one `in-*` and one `out-*` preset name (the
-  lists the operator sees are `ENTRANCES` and `EXITS` in `motion.ts`). It comes from the Motion chip on
+- **The item's choice** is `graphic.motion = { enter, exit }`: one preset name each. The lists the operator
+  sees come from `choicesFor(layer)` in `motion.ts`: `in-*` and `out-*` for full screen, `lt-*` for lower thirds. It comes from the Motion chip on
   the Rundown screen and rides on the take message, so an output that reloads gets it back. Asking for
   a way in, or out, also makes the first graphic leave before the second arrives. A name that is not an
   entrance or exit is logged and ignored.
+
+`motionFor` and `handoff` in `motion.ts` hold these rules. The stage plays what they return and the control
+app's Motion chip describes it, so the words and the motion cannot disagree. Change the rules there only.
 
 The stage knows a graphic's template from `Graphic.template`, which the output page passes. Panic, a clear,
 or a newer take while the first graphic is still leaving cancels the arrival of the second.

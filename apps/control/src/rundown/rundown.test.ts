@@ -453,6 +453,13 @@ describe('the show template', () => {
       expect(item.sport).toBe('mbb');
   });
 
+  it('with Blanks on, each graphic is followed by a Blank, and the corner bug is not', () => {
+    const plain = seedRundown(template, env, id).items.map((i) => i.template);
+    const kinds = seedRundown(template, env, id, { blanks: true }).items.map((i) => i.template);
+    expect(kinds).toEqual(plain.flatMap((t) => (t === 'corner-bug' ? [t] : [t, 'blank'])));
+    expect(plain).not.toContain('blank');
+  });
+
   it('leaves out what cannot be built this week and says why', () => {
     const noGames: RundownEnv = { ...env, snapshot: { ...snapshot, games: {} } };
     const seeded = seedRundown(template, noGames, id);

@@ -10,7 +10,7 @@ The design borrows one idea from Vizrt and Ross: a graphic is bound to a team, a
 
 The system has three parts. A **season setup job**, run by a student once per sport when rosters post, builds the team crosswalk, rosters, logos and headshots. A **weekly pull**, run automatically every Friday morning, writes one locked snapshot of results, standings, schedules, records and stats. A **control app** in the browser lets the producer review the data, build a rundown and run the show, with output to the switcher through a program-owned graphics PC.
 
-The build runs on real data from the first week. Phase 1 is a working skeleton that takes a real men's basketball final score to a real switcher. Soft launch targets basketball in February 2027 and full launch targets football in August 2027.
+The build runs on real data from the first week. Phase 1 is a working skeleton that takes a real men's basketball final score to a real switcher. Handoff targets late January or February 2027, during basketball season (decided 2026-12-22; it was August to October 2027).
 
 ## What changed from v1
 
@@ -74,7 +74,7 @@ Settled on Dec 4, 2026. Items 6 and 7 are assumptions to confirm in Phase 0 befo
 | 8 | Who owns the system after handoff? | The faculty advisor and one department or IT role account own the GitHub organization. A student graphics lead is named each year. |
 | 9 | Where do rosters, headshots and logos come from? | Scraped from public sites by the season setup job, WKU headshots included. Official files from Athletics can replace the WKU adapter later. |
 | 10 | New show logo in V1? | No. V1 uses the current Extra Point logo. |
-| 11 | Launch order? | Soft launch with basketball in February 2027, baseball and softball added in March, full launch with football in August 2027. |
+| 11 | Launch order? | Basketball first, with handoff in late January or February 2027. Baseball and softball follow in March, and football in August 2027, run by the crew. |
 | 12 | Can the show be built in one room and played out from another? | Yes. The producer builds and presses Publish in the build room. The control room presses Load. Quick fixes are made locally in the control room. See Two rooms: Publish and Load. |
 
 One item sits with the builder, not WKU: confirm that a personal-time donation to an alma mater fits the builder's employer's outside-activity policy before announcing the project.
@@ -467,7 +467,7 @@ extra-point-graphics/
 
 Eight phases, ordered so the riskiest assumptions are tested first and real data is on a real screen in week one. Phase 0 is human work. Phases 1 to 5 are agent work, cut into tasks the builder can review in one evening, each ending with acceptance criteria that must pass before the next starts. Phases 6 and 7 happen at WKU. Dates are targets, not promises.
 
-*Diagram: build timeline, 8 phases, 3 launch gates, Dec 2026 to Oct 2027. Not exported. See the phase list below for the dates.*
+*Diagram: build timeline, 8 phases, 3 launch gates. Not exported, and older than the dates in the phase list below.*
 
 Nothing is built between late April and mid-August. The summer gap is deliberate: the crew is away, and the system runs unattended on baseball and softball until the season ends.
 
@@ -515,14 +515,14 @@ Nothing is built between late April and mid-August. The summer gap is deliberate
 - Build themes/extra-point including motion and any animated open. Add it to every screenshot test.
 - Done when every template looks finished in the new theme, switching takes one setting, and no template code changed to support it.
 
-**Phase 6: Full integration and rehearsal at WKU. August 2027.**
+**Phase 6: Full integration and rehearsal at WKU. January 2027.** Moved up from August 2027.
 
-- Season setup run for football, volleyball and soccer by the student lead, with the builder watching.
+- Season setup run for one sport by the student lead, with the builder watching. Football, volleyball and soccer are theirs to run in August.
 - Graphics PC installed in the control room on the chosen output path. Control app bookmarked on the control PC.
 - Two full dry runs with the student crew on real Friday data. Fix everything on the rehearsal list.
-- Done when two dry runs and one real football episode air with no graphics failure caused by the system.
+- Done when two dry runs and one real basketball episode air with no graphics failure caused by the system.
 
-**Phase 7: Handoff. September to October 2027.**
+**Phase 7: Handoff. Late January to February 2027.** Moved up from September to October 2027.
 
 - Deliver docs and training. Transfer any remaining access to the advisor.
 - Run the system for 4 weeks with the builder on call, then step back.

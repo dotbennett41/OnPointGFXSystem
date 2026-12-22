@@ -26,6 +26,8 @@ Run when the sport's roster posts.
 
    Use six hex digits, with or without `#`. A team id that is not in the season data is reported as a warning, so a typo does not pass silently.
 
+   Colors reach every team in the season file, not only teams in the sport you ran. One run of any sport is enough after a color change.
+
 Graphics draw each team in its own primary color, as the data has it, even when it is dark or matches the other team. The secondary is used only if a team has no primary, and a gray block only if it has neither. Only the text on the block adapts, so it always reads.
 
 ### The seven sports

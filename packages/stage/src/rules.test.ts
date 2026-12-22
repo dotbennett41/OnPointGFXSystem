@@ -288,6 +288,19 @@ describe('a choice made on one item', () => {
     expect(logs).toEqual([]);
   });
 
+  it('a lower third takes lower-third moves, and not full-screen ones', () => {
+    stage.setMotion(resolved());
+    const a = graphic('a', 'lower-third-name', { motion: { enter: 'lt-rise' } });
+    stage.take('lower', a);
+    expect(has(a, 'xp-lt-rise')).toBe(true);
+    expect(has(a, 'xp-lt-stack')).toBe(false);
+    const b = graphic('b', 'lower-third-name', { motion: { enter: 'in-drop' } });
+    stage.clear('lower');
+    stage.take('lower', b);
+    expect(has(b, 'xp-lt-stack')).toBe(true);
+    expect(logs.join()).toContain('in-drop');
+  });
+
   it('is not used when the theme has no motion, which keeps the plain fade', () => {
     stage.setMotion(null);
     const a = graphic('a', 'standings', { motion: { enter: 'in-fade' } });
