@@ -52,6 +52,17 @@ afterEach(() => {
 const text = (slot: string) => host.querySelector(`[data-slot="${slot}"]`)?.textContent;
 
 describe('output app', () => {
+  it('sizes the text before the motion is prepared, so the title can still roll word by word', async () => {
+    const { resolveMotion, MotionConfig } = await import('@extra-point/stage');
+    app.stage.setMotion(resolveMotion(MotionConfig.parse({ package: 'tech-wipe' })));
+    const first = finalScore();
+    control.take('full', { ...first, data: { ...first.data, headline: 'Hilltoppers win' } });
+    await flush();
+    const title = host.querySelector('[data-p~="title"]') as HTMLElement;
+    expect(title.dataset['fit']).toBeDefined();
+    expect(title.querySelectorAll('.xp-w')).toHaveLength(2);
+  });
+
   it("hands the stage the graphic's template and the operator's motion choice", async () => {
     const { resolveMotion, MotionConfig } = await import('@extra-point/stage');
     app.stage.setMotion(resolveMotion(MotionConfig.parse({ package: 'tech-wipe' })));

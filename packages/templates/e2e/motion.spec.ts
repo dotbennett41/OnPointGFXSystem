@@ -353,3 +353,80 @@ for (const pkg of PACKAGES) {
     expect(errors).toEqual([]);
   });
 }
+
+// Two title blocks share one place during a push. Read together they are a smear, so at any moment
+// only one may be readable, apart from the short roll from one to the other.
+test('a push never shows two titles at once, and an exit takes the title with it', async ({
+  page,
+}) => {
+  await page.goto('/packages/templates/preview/index.html?template=final-score&case=headline');
+  await page.waitForFunction(() => window.__preview?.done === true);
+  await page.evaluate(() => window.__preview.stage!.panic());
+  const take = (template: string, id: string) =>
+    page.evaluate(
+      ([t, c]) => window.__preview.stage!.take('full', window.__preview.mountCase!(t!, c!)),
+      [template, id],
+    );
+  /** Freezes everything this far into the move and says how visible each title and bar is. */
+  const at = (ms: number) =>
+    page.evaluate((time) => {
+      const layer = document.querySelector('[data-layer="full"]')!;
+      for (const a of layer.getAnimations({ subtree: true })) {
+        if (a.playState === 'finished') continue; // the first graphic's own entrance, long done
+        a.pause();
+        a.currentTime = time;
+      }
+      const shown = (el: Element) => {
+        let opacity = 1;
+        for (let n: Element | null = el; n && n !== layer; n = n.parentElement)
+          opacity *= Number(getComputedStyle(n).opacity);
+        const word = el.querySelector('.xp-w');
+        if (word) {
+          const mask = word.getBoundingClientRect();
+          const text = word.firstElementChild!.getBoundingClientRect();
+          if (text.top >= mask.bottom - 4 || text.bottom <= mask.top + 4) return 0;
+        }
+        return opacity;
+      };
+      const all = (part: string) =>
+        [...layer.querySelectorAll(`[data-p~="head"] [data-p~="${part}"]`)].map(shown);
+      return { titles: all('title'), rules: all('rule') };
+    }, ms);
+
+  await take('final-score', 'headline');
+  await page.waitForTimeout(2500);
+  await take('stat-leaders', 'team-with-headshots');
+  for (const ms of [0, 300, 600, 850]) {
+    const { titles, rules } = await at(ms);
+    expect(titles, `titles at ${ms} ms`).toEqual([1, 0]);
+    expect(rules, `bars at ${ms} ms`).toEqual([1, 0]);
+  }
+  const end = await at(2400);
+  expect(end.titles).toEqual([0, 1]);
+  expect(end.rules).toEqual([0, 1]);
+
+  await page.evaluate(() => window.__preview.stage!.panic());
+  await take('stat-leaders', 'team-with-headshots');
+  await page.waitForTimeout(2500);
+  await page.evaluate(() => window.__preview.stage!.clear('full'));
+  expect((await at(300)).titles).toEqual([1]);
+  expect((await at(1400)).titles).toEqual([0]);
+});
+
+// Exits and pushes move the tagged parts. A piece outside all of them would sit still and then vanish.
+test('every visible piece of every template belongs to a part that motion moves', async ({
+  page,
+}) => {
+  for (const [template, id] of firstCase) {
+    await page.goto(`/packages/templates/preview/index.html?template=${template}&case=${id}`);
+    await page.waitForFunction(() => window.__preview?.done === true);
+    const loose = await page.evaluate(() => {
+      const parts = ['pane', 'head', 'lt', 'bug', 'plate'].map((p) => `[data-p~="${p}"]`).join();
+      return [...document.querySelectorAll<HTMLElement>('.xp-graphic *')]
+        .filter((el) => el.offsetWidth > 0 && el.offsetHeight > 0)
+        .filter((el) => !el.closest(parts) && !el.querySelector(parts))
+        .map((el) => el.className);
+    });
+    expect(loose, template).toEqual([]);
+  }
+});

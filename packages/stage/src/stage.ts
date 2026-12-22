@@ -44,6 +44,12 @@ export interface Graphic {
   template?: string;
   /** What the operator chose for this one item. Beats every theme rule. Missing means Auto. */
   motion?: ItemMotion;
+  /**
+   * Sizes the text to its boxes. The stage calls it once the element is on the page and before it
+   * splits titles into words and measures panes. Fitting later would undo both, and fitting before
+   * the element is on the page measures nothing.
+   */
+  fit?(): void;
 }
 
 export interface StageOptions {
@@ -194,6 +200,16 @@ export function createStage(host: HTMLElement, options: StageOptions = {}): Stag
     if (entry.layer === 'full') syncBack();
   }
 
+  /** Puts a graphic on its layer and sizes its text. A failed fit is logged, never fatal. */
+  function mount(layer: LayerName, graphic: Graphic): void {
+    layerEls[layer].append(graphic.element);
+    try {
+      graphic.fit?.();
+    } catch (error) {
+      log('error', `Fitting text for ${graphic.id} failed: ${(error as Error).message}`);
+    }
+  }
+
   /** Numbers the panes, splits the title into words and measures, ready for a preset to play. */
   function prepare(el: HTMLElement, needs: readonly string[] = []): number {
     const panes = numberPanes(el);
@@ -276,7 +292,7 @@ export function createStage(host: HTMLElement, options: StageOptions = {}): Stag
   function enterMotion(layer: LayerName, entry: Entry, lm: LayerMotion): void {
     const el = entry.graphic.element;
     el.classList.add('xp-graphic', 'xp-motion', 'xp-enter');
-    layerEls[layer].append(el);
+    mount(layer, entry.graphic);
     prepare(el, lm.enter);
     el.classList.add('xp-in', ...lm.enter.map(presetClass));
     void el.offsetWidth;
@@ -291,7 +307,7 @@ export function createStage(host: HTMLElement, options: StageOptions = {}): Stag
     if (prev.timer) clearTimeout(prev.timer);
     leaving.add(prev);
     newEl.classList.add('xp-graphic', 'xp-motion', 'xp-in', 'xp-gb');
-    layerEl.append(newEl);
+    mount(layer, entry.graphic);
     const oldCount = prepare(oldEl, []);
     prepare(newEl, []);
     oldEl.classList.add('xp-ga');
@@ -365,7 +381,7 @@ export function createStage(host: HTMLElement, options: StageOptions = {}): Stag
       }
       el.classList.add('xp-graphic');
       if (lm) el.classList.add('xp-motion');
-      layerEls[layer].append(el);
+      mount(layer, graphic);
       if (lm) {
         prepare(el, []);
         el.classList.add('xp-in', 'xp-instant');

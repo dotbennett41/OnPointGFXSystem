@@ -356,6 +356,16 @@
 
 /* ================================================================== EXITS */
 
+/* The title block is not a pane, so no exit below moves it. It fades as the last panes go, so it never
+   cuts off. The fade preset takes the whole graphic with it. */
+.xp-motion.xp-out [data-p~='head'] {
+  animation: xp-k-out-fade calc(var(--m-t) * 0.6) var(--m-ease-in) both;
+  animation-delay: calc(var(--m-t) * 0.9);
+}
+.xp-motion.xp-out-fade [data-p~='head'] {
+  animation: none;
+}
+
 @keyframes xp-k-out-sink {
   from {
     opacity: 1;
@@ -886,6 +896,30 @@
 .xp-tr-push-up .xp-gb [data-p~='sub'] {
   animation: xp-k-t-in calc(var(--m-t) * 0.5) linear both;
   animation-delay: calc(var(--go-end) + var(--m-t) * 0.4);
+}
+/* Two bars and two tags are on screen here. When both title blocks are the same height the new ones land
+   exactly on the old, so the swap is invisible: the new are fully in before the old go. When they are not
+   (a headline with no subtitle, then one with), this keeps two bars from showing through the whole move. */
+.xp-tr-push-left .xp-gb [data-p~='head'] :is([data-p~='rule'], [data-p~='tag']),
+.xp-tr-push-up .xp-gb [data-p~='head'] :is([data-p~='rule'], [data-p~='tag']) {
+  animation: xp-k-t-in calc(var(--m-t) * 0.25) linear both;
+  animation-delay: var(--go-end);
+}
+.xp-tr-push-left .xp-ga [data-p~='head'] :is([data-p~='rule'], [data-p~='tag']),
+.xp-tr-push-up .xp-ga [data-p~='head'] :is([data-p~='rule'], [data-p~='tag']) {
+  animation: xp-k-out-fade calc(var(--m-t) * 0.25) linear both;
+  animation-delay: calc(var(--go-end) + var(--m-t) * 0.25);
+}
+/* Anything else in the old block (a player's first name) goes with the last of the title. */
+.xp-tr-push-left .xp-ga [data-p~='head'],
+.xp-tr-push-up .xp-ga [data-p~='head'] {
+  animation: xp-k-out-fade calc(var(--m-t) * 0.3) linear both;
+  animation-delay: calc(var(--go-end) + var(--m-t) * 0.8);
+}
+.xp-tr-push-left .xp-gb [data-p~='head'],
+.xp-tr-push-up .xp-gb [data-p~='head'] {
+  animation: xp-k-t-in calc(var(--m-t) * 0.2) linear both;
+  animation-delay: var(--go-end);
 }
 .xp-tr-push-up .xp-gb [data-p~='pane'] {
   animation: xp-k-come-d calc(var(--m-t) * 1.2) var(--m-ease-snap) both;

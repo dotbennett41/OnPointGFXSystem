@@ -92,11 +92,10 @@ export function startOutput(options: OutputAppOptions): OutputApp {
             element: instance.element,
             template: graphic.template,
             ...(graphic.motion ? { motion: graphic.motion } : {}),
+            fit: () => instance.fit(),
           },
           { animate },
         );
-        // Fitting measures the laid-out element, so it waits until the stage has added it.
-        instance.fit();
         held.set(layer, { id: graphic.id, template, instance });
         // Taking a full-screen graphic clears the lower layer, as the stage does.
         if (layer === 'full') held.delete('lower');
