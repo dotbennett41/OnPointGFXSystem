@@ -156,6 +156,16 @@
   /* The school logo behind a pane's text */
   --wm-opacity: 0.2;
 
+  /* Behind a player's photo: one big logo, cropped by the card, as a one-color silhouette. Size is a share
+     of the card's width; x and y place its center. For the logo in the school's own colors, set the filter
+     to none and raise the opacity (about 0.34). The tile is off here (see Studio Gray for the tile). */
+  --photo-logo-size: 130%;
+  --photo-logo-x: 50%;
+  --photo-logo-y: 37%;
+  --photo-logo-opacity: 0.14;
+  --photo-logo-filter: brightness(0) invert(1);
+  --photo-tile-opacity: 0;
+
   /* Motion. The package is chosen in theme.json; these are the stage's timing tokens. */
   --dur: 700ms;
   --stagger: 90ms;

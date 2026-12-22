@@ -159,6 +159,43 @@ describe('drawPhoto', () => {
     expect(parts.number.hasAttribute('data-empty')).toBe(true);
   });
 
+  it('draws a tiled logo under a photo field that keeps its logo, pointing at the team logo', () => {
+    const parts = make();
+    parts.box.classList.add('xp-photo-wm');
+    drawPhoto(parts, look(), ctx);
+    const tile = parts.box.querySelector('svg.xp-photo-tile');
+    expect(tile).not.toBeNull();
+    expect(parts.box.firstElementChild).toBe(tile);
+    const hrefs = [...(tile?.querySelectorAll('image') ?? [])].map((i) => i.getAttribute('href'));
+    expect(hrefs.length).toBeGreaterThan(1);
+    expect(new Set(hrefs)).toEqual(new Set([look().team.logo]));
+    // Drawing again reuses the same tile.
+    drawPhoto(parts, look(), ctx);
+    expect(parts.box.querySelectorAll('svg.xp-photo-tile')).toHaveLength(1);
+  });
+
+  it('gives each tile its own pattern, so two cards keep their own logos', () => {
+    const a = make();
+    const b = make();
+    a.box.classList.add('xp-photo-wm');
+    b.box.classList.add('xp-photo-wm');
+    drawPhoto(a, look(), ctx);
+    drawPhoto(b, look(), ctx);
+    const id = (box: HTMLElement) => box.querySelector('pattern')?.getAttribute('id');
+    expect(id(a.box)).not.toBe(id(b.box));
+    expect(a.box.querySelector('rect')?.getAttribute('fill')).toBe(`url(#${id(a.box)})`);
+  });
+
+  it('hides the tile when the team has no logo, and draws none on a field that drops the logo', () => {
+    const none = make();
+    none.box.classList.add('xp-photo-wm');
+    drawPhoto(none, look({ team: { ...look().team, logo: null } }), ctx);
+    expect(none.box.querySelector('svg.xp-photo-tile')?.hasAttribute('hidden')).toBe(true);
+    const plain = make();
+    drawPhoto(plain, look(), ctx);
+    expect(plain.box.querySelector('svg.xp-photo-tile')).toBeNull();
+  });
+
   it('falls back, and logs, when the cutout does not load', () => {
     const parts = make();
     logs.length = 0;

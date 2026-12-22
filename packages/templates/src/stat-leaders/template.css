@@ -43,12 +43,6 @@
   min-height: 0;
   border-radius: 0;
 }
-.xp-t-leaders .sl-field > .xp-photo-logo {
-  inset: 8%;
-  width: 84%;
-  height: 84%;
-  opacity: var(--wm-opacity, 0.2);
-}
 .xp-t-leaders .sl-field > .xp-photo-number {
   font-size: 180px;
 }

@@ -59,7 +59,7 @@ export function layoutFacts(page: Page): Promise<LayoutFacts> {
           out.clipped.push(`${label(el)} "${el.textContent}" ${el.scrollWidth}>${el.clientWidth}`);
         }
 
-        if (!el.closest('[data-bleed]')) {
+        if (!el.closest('[data-bleed], [data-clipped]')) {
           const r = el.getBoundingClientRect();
           if (r.width > 0 && r.height > 0) {
             const tolerance = 1;

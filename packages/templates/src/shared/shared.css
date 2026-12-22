@@ -238,6 +238,34 @@
   content: var(--show-tag, none);
 }
 
+/* The logo behind a photo is set by the theme. Big logo: the logo at a large size, cropped by the field,
+   as a silhouette or in full color (--photo-logo-*). Tile: offset rows of the logo (--photo-tile-*). A
+   theme shows one and sets the other's opacity to 0. With none set, the faint centered logo stays. */
+.xp-photo.xp-photo-wm > .xp-photo-logo {
+  inset: auto;
+  left: var(--photo-logo-x, 50%);
+  top: var(--photo-logo-y, 50%);
+  width: var(--photo-logo-size, 84%);
+  height: auto;
+  aspect-ratio: 1;
+  /* The individual translate property, so a motion preset's own transform does not undo the centering. */
+  translate: -50% -50%;
+  opacity: var(--photo-logo-opacity, var(--wm-opacity, 0.2));
+  filter: var(--photo-logo-filter, none);
+}
+.xp-photo > svg.xp-photo-tile {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: var(--photo-tile-opacity, 0);
+  filter: var(--photo-tile-filter, brightness(0) invert(1));
+  pointer-events: none;
+}
+.xp-photo > svg.xp-photo-tile[hidden] {
+  display: none;
+}
+
 /* A photo field that keeps the team's logo faint behind the cutout (the others drop it). */
 .xp-photo.xp-photo-wm[data-photo='cutout'] > .xp-photo-logo:not([hidden]),
 .xp-photo.xp-photo-wm[data-photo='cutout'] > .xp-photo-mono:not([hidden]) {

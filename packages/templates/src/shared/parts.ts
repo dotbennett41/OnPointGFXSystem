@@ -69,6 +69,77 @@ export function fitHeadline(
   if (headline) fitSlot(text, [headline], { maxPx, minPx: 44, maxLines: 2 }, ctx.log, 'Headline');
 }
 
+const SVG_NS = 'http://www.w3.org/2000/svg';
+let tileCount = 0;
+
+/**
+ * The tiled logo behind a photo: offset rows of the team's logo, turned a few degrees, drawn as an
+ * inline SVG pattern so it needs no measuring and looks the same at any card size. The geometry is
+ * in the pattern's own units (a 330 by 480 card), and the SVG scales it to the box. The theme
+ * decides whether it shows (--photo-tile-opacity) and its look (--photo-tile-filter).
+ */
+function tileFor(box: HTMLElement): { svg: SVGSVGElement; images: SVGImageElement[] } {
+  const found = box.querySelector<SVGSVGElement>(':scope > svg.xp-photo-tile');
+  if (found) return { svg: found, images: [...found.querySelectorAll('image')] };
+  const size = 104;
+  const gap = 34;
+  const step = size + gap;
+  const id = `xp-tile-${(tileCount += 1)}`;
+  const svg = document.createElementNS(SVG_NS, 'svg');
+  svg.setAttribute('class', 'xp-photo-tile');
+  svg.setAttribute('viewBox', '0 0 330 480');
+  svg.setAttribute('preserveAspectRatio', 'xMidYMid slice');
+  svg.setAttribute('aria-hidden', 'true');
+  svg.dataset['p'] = 'wm';
+  // It runs past the card on purpose, and the card clips it.
+  svg.dataset['clipped'] = '';
+  const pattern = document.createElementNS(SVG_NS, 'pattern');
+  pattern.setAttribute('id', id);
+  pattern.setAttribute('patternUnits', 'userSpaceOnUse');
+  pattern.setAttribute('width', String(step));
+  pattern.setAttribute('height', String(step * 2));
+  pattern.setAttribute('patternTransform', 'rotate(-12)');
+  const images = [0, 1].map((row) => {
+    const image = document.createElementNS(SVG_NS, 'image');
+    image.setAttribute('x', String(row === 0 ? 0 : step / 2));
+    image.setAttribute('y', String(row * step));
+    image.setAttribute('width', String(size));
+    image.setAttribute('height', String(size));
+    image.setAttribute('preserveAspectRatio', 'xMidYMid meet');
+    pattern.append(image);
+    return image;
+  });
+  // The second row repeats half a step across, and a third image closes the seam at the pattern's edge.
+  const wrap = document.createElementNS(SVG_NS, 'image');
+  wrap.setAttribute('x', String(-step / 2));
+  wrap.setAttribute('y', String(step));
+  wrap.setAttribute('width', String(size));
+  wrap.setAttribute('height', String(size));
+  wrap.setAttribute('preserveAspectRatio', 'xMidYMid meet');
+  pattern.append(wrap);
+  images.push(wrap);
+  const rect = document.createElementNS(SVG_NS, 'rect');
+  rect.setAttribute('x', '-500');
+  rect.setAttribute('y', '-500');
+  rect.setAttribute('width', '1400');
+  rect.setAttribute('height', '1500');
+  rect.setAttribute('fill', `url(#${id})`);
+  svg.append(pattern, rect);
+  box.prepend(svg);
+  return { svg, images };
+}
+
+/** Points the tile at the team's logo, or hides it when the team has none. */
+function drawTile(box: HTMLElement, logo: string | null): void {
+  if (!box.classList.contains('xp-photo-wm')) return;
+  const { svg, images } = tileFor(box);
+  svg.toggleAttribute('hidden', !logo);
+  for (const image of images) {
+    if (logo) image.setAttribute('href', logo);
+    else image.removeAttribute('href');
+  }
+}
+
 export interface PhotoParts {
   /** The box, which carries the team color behind the cutout or the fallback. */
   box: HTMLElement;
@@ -98,6 +169,9 @@ export function drawPhoto(
     parts.number.toggleAttribute('data-empty', player.number === null);
   };
   drawPlate({ logo: parts.logo, mono: parts.mono }, player.team, ctx);
+  drawTile(parts.box, player.team.logo);
+  // A big logo runs past the card on purpose, and the card clips it.
+  if (parts.box.classList.contains('xp-photo-wm')) parts.logo.dataset['clipped'] = '';
   if (!player.headshot) {
     parts.img.removeAttribute('src');
     fallback();

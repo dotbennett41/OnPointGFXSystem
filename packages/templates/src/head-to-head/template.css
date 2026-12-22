@@ -47,12 +47,6 @@
   min-height: 0;
   border-radius: 0;
 }
-.xp-t-h2h .h2h-photo > .xp-photo-logo {
-  inset: 8%;
-  width: 84%;
-  height: 84%;
-  opacity: var(--wm-opacity, 0.2);
-}
 
 .xp-t-h2h .h2h-nm {
   flex: none;

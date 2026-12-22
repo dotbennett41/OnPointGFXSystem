@@ -40,12 +40,6 @@
   inset: 0;
   border-radius: 0;
 }
-.xp-t-player .pc-photo > .xp-photo-logo {
-  inset: 8%;
-  width: 84%;
-  height: 84%;
-  opacity: var(--wm-opacity, 0.2);
-}
 /* The number sits in the top right corner over a cutout. */
 .xp-t-player .pc-photo[data-photo='cutout'] > .xp-photo-number:not([hidden]) {
   inset: 20px 28px auto auto;

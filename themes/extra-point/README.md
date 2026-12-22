@@ -36,6 +36,7 @@ For the plain look, put `theme=studio-gray` on both. See docs/running-the-graphi
 | Show tag         | none            | `--show-tag: 'The Extra Point'` in title blocks |
 | Corner bug strip | the panel color | `--show-color`                                  |
 | Motion           | Clean           | Tech wipe                                       |
+| Behind a photo   | medium tile     | big logo, one-color silhouette                  |
 | Timing           | stage defaults  | `--dur` 700ms, `--stagger` 90ms, `--gap` 20px   |
 
 Colors and type are the ones in the mockups, which are Studio Gray's.
@@ -48,6 +49,24 @@ These are marked in `theme.css` and are the only things to change:
 - **The logo:** `assets/show-logo.svg` is the same stand-in goalposts and ball as Studio Gray's.
 - **`--show-color`:** a dark gray stand-in for the show's brand color, used by the corner bug's label strip.
 - **Brand colors:** `--accent` and `--highlight` (the title rule and the winner bar) are Studio Gray's.
+
+## Behind a player's photo
+
+Two looks are built, and a theme shows one: the **big logo** (Extra Point) and the **medium tile** (Studio
+Gray). In `theme.css`:
+
+```css
+--photo-logo-size: 130%; /* of the card's width; the card crops it */
+--photo-logo-x: 50%; /* where its center sits */
+--photo-logo-y: 37%;
+--photo-logo-opacity: 0.14;
+--photo-logo-filter: brightness(0) invert(1); /* a white silhouette. `none` keeps the logo's own colors */
+--photo-tile-opacity: 0; /* the tile is off here */
+```
+
+For the tile instead, set `--photo-logo-opacity: 0` and `--photo-tile-opacity: 0.13`. For the big logo in the
+school's own colors, set the filter to `none` and the opacity to about 0.34. A school with no logo file falls
+back to its abbreviation, and the tile draws nothing.
 
 ## Backgrounds
 

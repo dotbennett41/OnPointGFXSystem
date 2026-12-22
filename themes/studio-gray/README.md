@@ -23,6 +23,7 @@ It is no longer the default: the show's own look, The Extra Point, is. Use this 
 - **Type:** `--font-display`, `--font-body`, `--font-numeral`, `--weight-display`, `--weight-body`, `--tracking-display`, `--tracking-label`.
 - **Shape:** `--radius`, `--radius-small`, `--border-width`, `--rule-width`.
 - **Watermark:** `--wm-opacity` (how strongly a school logo shows behind a pane's text; Studio Gray leaves the default 0.2).
+- **Behind a player's photo:** two looks, and a theme shows one and sets the other's opacity to 0. Studio Gray shows the **medium tile** (`--photo-tile-opacity: 0.13`, big logo off with `--photo-logo-opacity: 0`). The tile is offset rows of the school logo as a one-color silhouette, turned a few degrees. `--photo-tile-filter` changes its color (`none` keeps the logo's own colors). Extra Point shows the big logo instead.
 - **The show:** `--show-tag` (a quoted string for the small tag in title blocks; none here, so none is drawn) and `--show-color` (the corner bug's label strip; falls back to the panel).
 - **Motion:** the `motion` package in `theme.json` picks the moves (Studio Gray uses Clean). Timing is `--dur`, `--stagger`, `--gap` and `--ease`; Studio Gray leaves them at the stage's defaults. `--enter-ms`, `--exit-ms`, `--update-ms`, `--stagger-ms` and `--enter-offset` drive the plain fade used by a theme with no package.
 

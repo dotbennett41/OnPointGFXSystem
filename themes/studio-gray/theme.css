@@ -134,6 +134,11 @@
   --tracking-display: 0.01em;
   --tracking-label: 0.12em;
 
+  /* Behind a player's photo: the medium logo tile (offset rows, turned a few degrees, one color).
+     The big logo is off. Extra Point does the reverse. */
+  --photo-logo-opacity: 0;
+  --photo-tile-opacity: 0.13;
+
   /* Shape */
   --radius: 10px;
   --radius-small: 6px;
