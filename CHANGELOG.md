@@ -94,3 +94,4 @@
 - **Head to head and Player card fill in for any opponent.** They used to find a team's top player only in the leader lists, which cover WKU and the conference, so a non-conference opponent blocked the graphic. Now the pick falls back to season stats, among players who were in at least half their team's games.
 - **Typing starts at once in the editor.** Clicking the H, a name or a quote puts the cursor in its box. It used to land on the menu's close button.
 - **Full-screen text keeps the court.** With a player it uses that player's sport for the background. Without one, the text's menu has a **Background** choice (Plain, or a sport).
+- **Photos for non-conference basketball opponents.** `headshots` in `config/scope.json` has a new value, `schedule`, set for men's and women's basketball. Season setup makes a cutout for every opponent's player ESPN has a photo of. Run Season setup for `mbb` and `wbb` to get them.

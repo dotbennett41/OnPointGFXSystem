@@ -67,7 +67,7 @@ can fill in.
 - **Baseball and softball stats and leaders.** ESPN has no individual stats for either, stats.ncaa.org blocks us, and ncaa-api has national top-250 lists only. Nothing to build until a source appears.
 - **Nicknames and pronunciations** need new fields on the player, which is a schema change for you to approve first.
 - **Photo swaps at the same address** are not noticed by the weekly check. A changed photo shows up when season setup is next run.
-- **Headshots** are made only for WKU's players unless `headshots` in `config/scope.json` says `conference`.
+- **Headshots** are made only for WKU's players unless `headshots` in `config/scope.json` says `conference` or `schedule`.
 - **Season data keeps old conference labels** for a team that left the conference.
 - **Failed sport.** If ESPN fails for one sport, the whole weekly run fails and the app keeps last week's data for all of them. Carrying the old data forward for just that sport is a decision for you.
 - **ncaa-api** is the public copy. Self-hosting is documented, not wired into the workflow.

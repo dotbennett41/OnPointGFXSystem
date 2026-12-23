@@ -20,7 +20,7 @@ afterEach(async () => {
   await rm(dir, { recursive: true, force: true });
 });
 
-const withHeadshots = (mode: 'home' | 'conference' | 'none'): Scope => ({
+const withHeadshots = (mode: 'home' | 'conference' | 'schedule' | 'none'): Scope => ({
   ...scope,
   sports: { ...scope.sports, mbb: { ...scope.sports['mbb']!, headshots: mode } },
 });
@@ -36,8 +36,48 @@ function fakeCutout() {
   return { cutout, calls };
 }
 
+describe('headshots "schedule"', () => {
+  it('also makes cutouts for non-conference opponents, and "conference" does not', async () => {
+    const outside = ['2534', '45', '48'];
+    const run = async (headshots: 'conference' | 'schedule') => {
+      const { cutout } = fakeCutout();
+      const { data, report } = await runSeason({
+        client: fakeClient({ outsideConference: outside }),
+        scope: {
+          ...scope,
+          sports: {
+            ...scope.sports,
+            mbb: { ...scope.sports['mbb']!, headshots, rosterTeams: 'schedule' },
+          },
+        },
+        teamConfig: config,
+        sport: 'mbb',
+        season: '2026-27',
+        dataDir: path.join(dir, headshots),
+        manualDir,
+        cutout,
+        now: NOW,
+      });
+      const away = Object.values(data.players).filter(
+        (p) => data.teams[p.teamId]?.conference !== 'Conference USA',
+      );
+      return { away, have: away.filter((p) => p.headshot.cutout), notes: report.notes.join('\n') };
+    };
+    const conference = await run('conference');
+    expect(conference.away.length).toBeGreaterThan(0);
+    expect(conference.have).toEqual([]);
+    const schedule = await run('schedule');
+    const possible = schedule.away.filter((p) => p.headshot.original);
+    expect(possible.length).toBeGreaterThan(0);
+    expect(schedule.have.length).toBe(possible.length);
+    expect(schedule.notes).toContain(
+      `Headshots of non-conference opponents: ${possible.length} of ${schedule.away.length} have one`,
+    );
+  });
+});
+
 const setup = async (options: {
-  mode?: 'home' | 'conference' | 'none';
+  mode?: 'home' | 'conference' | 'schedule' | 'none';
   cutout: CutoutFn;
   client?: ReturnType<typeof fakeClient>;
 }) => {

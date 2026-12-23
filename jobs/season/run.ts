@@ -280,7 +280,13 @@ export async function runSeason(options: SeasonRunOptions): Promise<SeasonRunRes
 
   // Cutouts for the players the sport's `headshots` setting names.
   if (sportScope.headshots !== 'none') {
-    const inScope = new Set(sportScope.headshots === 'home' ? [scope.homeTeamId] : memberIds);
+    const inScope = new Set(
+      sportScope.headshots === 'home'
+        ? [scope.homeTeamId]
+        : sportScope.headshots === 'schedule'
+          ? processed.map((t) => t.id)
+          : memberIds,
+    );
     const result = await processHeadshots({
       client,
       cutout: options.cutout ?? runCutout,
@@ -365,6 +371,16 @@ export async function runSeason(options: SeasonRunOptions): Promise<SeasonRunRes
       });
       notes.push(gaps.note);
       if (gaps.issue) issues.push({ ...gaps.issue, sport });
+    }
+    // Small schools often have no photos at ESPN. That is counted, not listed: a list of them would
+    // bury our own gaps.
+    if (sportScope.headshots === 'schedule') {
+      const outside = new Set(processed.filter((t) => !t.isMember).map((t) => t.id));
+      const theirs = Object.values(players).filter(
+        (p) => p.sport === sport && outside.has(p.teamId),
+      );
+      const have = theirs.filter((p) => p.headshot.cutout).length;
+      notes.push(`Headshots of non-conference opponents: ${have} of ${theirs.length} have one`);
     }
   }
   if (added.length > 0) notes.push(`Added ${added.length} teams: ${added.join(', ')}`);
