@@ -2,8 +2,8 @@
   "meta": {
     "schemaVersion": 1,
     "season": "2026-27",
-    "version": "2026-27-r16",
-    "generatedAt": "2026-12-22T21:52:19.905Z",
+    "version": "2026-27-r17",
+    "generatedAt": "2026-12-23T02:50:37.478Z",
     "homeTeamId": "wku"
   },
   "teams": {
@@ -21,7 +21,8 @@
       "logos": {
         "primary": "assets/logos/wku.png",
         "onDark": "assets/logos/wku-dark.png",
-        "onLight": null
+        "onLight": null,
+        "onColor": null
       },
       "sourceIds": {
         "mbb": {
@@ -62,7 +63,7 @@
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-22T21:52:19.905Z"
+        "fetchedAt": "2026-12-23T02:50:37.478Z"
       }
     },
     "middle-tennessee": {
@@ -79,7 +80,8 @@
       "logos": {
         "primary": "assets/logos/middle-tennessee.png",
         "onDark": "assets/logos/middle-tennessee-dark.png",
-        "onLight": null
+        "onLight": null,
+        "onColor": null
       },
       "sourceIds": {
         "mbb": {
@@ -120,7 +122,7 @@
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-22T21:52:19.905Z"
+        "fetchedAt": "2026-12-23T02:50:37.478Z"
       }
     },
     "kennesaw-state": {
@@ -137,7 +139,8 @@
       "logos": {
         "primary": "assets/logos/kennesaw-state.png",
         "onDark": "assets/logos/kennesaw-state-dark.png",
-        "onLight": null
+        "onLight": null,
+        "onColor": null
       },
       "sourceIds": {
         "mbb": {
@@ -178,7 +181,7 @@
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-22T21:52:19.905Z"
+        "fetchedAt": "2026-12-23T02:50:37.478Z"
       }
     },
     "florida-international": {
@@ -195,7 +198,8 @@
       "logos": {
         "primary": "assets/logos/florida-international.png",
         "onDark": "assets/logos/florida-international-dark.png",
-        "onLight": null
+        "onLight": null,
+        "onColor": null
       },
       "sourceIds": {
         "mbb": {
@@ -236,7 +240,7 @@
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-22T21:52:19.905Z"
+        "fetchedAt": "2026-12-23T02:50:37.478Z"
       }
     },
     "missouri-state": {
@@ -253,7 +257,8 @@
       "logos": {
         "primary": "assets/logos/missouri-state.png",
         "onDark": "assets/logos/missouri-state-dark.png",
-        "onLight": null
+        "onLight": null,
+        "onColor": null
       },
       "sourceIds": {
         "mbb": {
@@ -294,7 +299,7 @@
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-22T21:52:19.905Z"
+        "fetchedAt": "2026-12-23T02:50:37.478Z"
       }
     },
     "delaware": {
@@ -311,7 +316,8 @@
       "logos": {
         "primary": "assets/logos/delaware.png",
         "onDark": "assets/logos/delaware-dark.png",
-        "onLight": null
+        "onLight": null,
+        "onColor": null
       },
       "sourceIds": {
         "mbb": {
@@ -352,7 +358,7 @@
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-22T21:52:19.905Z"
+        "fetchedAt": "2026-12-23T02:50:37.478Z"
       }
     },
     "liberty": {
@@ -369,7 +375,8 @@
       "logos": {
         "primary": "assets/logos/liberty.png",
         "onDark": "assets/logos/liberty-dark.png",
-        "onLight": null
+        "onLight": null,
+        "onColor": null
       },
       "sourceIds": {
         "mbb": {
@@ -410,7 +417,7 @@
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-22T21:52:19.905Z"
+        "fetchedAt": "2026-12-23T02:50:37.478Z"
       }
     },
     "jacksonville-state": {
@@ -427,7 +434,8 @@
       "logos": {
         "primary": "assets/logos/jacksonville-state.png",
         "onDark": "assets/logos/jacksonville-state-dark.png",
-        "onLight": null
+        "onLight": null,
+        "onColor": null
       },
       "sourceIds": {
         "mbb": {
@@ -468,7 +476,7 @@
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-22T21:52:19.905Z"
+        "fetchedAt": "2026-12-23T02:50:37.478Z"
       }
     },
     "sam-houston": {
@@ -485,7 +493,8 @@
       "logos": {
         "primary": "assets/logos/sam-houston.png",
         "onDark": "assets/logos/sam-houston-dark.png",
-        "onLight": null
+        "onLight": null,
+        "onColor": "assets/logos/sam-houston-dark.png"
       },
       "sourceIds": {
         "mbb": {
@@ -526,7 +535,7 @@
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-22T21:52:19.905Z"
+        "fetchedAt": "2026-12-23T02:50:37.478Z"
       }
     },
     "new-mexico-state": {
@@ -543,7 +552,8 @@
       "logos": {
         "primary": "assets/logos/new-mexico-state.png",
         "onDark": "assets/logos/new-mexico-state-dark.png",
-        "onLight": null
+        "onLight": null,
+        "onColor": null
       },
       "sourceIds": {
         "mbb": {
@@ -584,7 +594,7 @@
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-22T21:52:19.905Z"
+        "fetchedAt": "2026-12-23T02:50:37.478Z"
       }
     },
     "morehead-state": {
@@ -601,7 +611,8 @@
       "logos": {
         "primary": "assets/logos/morehead-state.png",
         "onDark": "assets/logos/morehead-state-dark.png",
-        "onLight": null
+        "onLight": null,
+        "onColor": null
       },
       "sourceIds": {
         "mbb": {
@@ -617,7 +628,7 @@
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-22T21:52:19.905Z"
+        "fetchedAt": "2026-12-23T02:50:37.478Z"
       }
     },
     "kentucky-wesleyan": {
@@ -634,7 +645,8 @@
       "logos": {
         "primary": "assets/logos/kentucky-wesleyan.png",
         "onDark": "assets/logos/kentucky-wesleyan-dark.png",
-        "onLight": null
+        "onLight": null,
+        "onColor": null
       },
       "sourceIds": {
         "mbb": {
@@ -645,7 +657,7 @@
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-22T21:52:19.905Z"
+        "fetchedAt": "2026-12-23T02:50:37.478Z"
       }
     },
     "tennessee-tech": {
@@ -662,7 +674,8 @@
       "logos": {
         "primary": "assets/logos/tennessee-tech.png",
         "onDark": "assets/logos/tennessee-tech-dark.png",
-        "onLight": null
+        "onLight": null,
+        "onColor": null
       },
       "sourceIds": {
         "mbb": {
@@ -678,7 +691,7 @@
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-22T21:52:19.905Z"
+        "fetchedAt": "2026-12-23T02:50:37.478Z"
       }
     },
     "campbellsville": {
@@ -695,7 +708,8 @@
       "logos": {
         "primary": null,
         "onDark": null,
-        "onLight": null
+        "onLight": null,
+        "onColor": null
       },
       "sourceIds": {
         "mbb": {
@@ -706,7 +720,7 @@
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-22T21:52:19.905Z"
+        "fetchedAt": "2026-12-23T02:50:37.478Z"
       }
     },
     "tulsa": {
@@ -723,7 +737,8 @@
       "logos": {
         "primary": "assets/logos/tulsa.png",
         "onDark": "assets/logos/tulsa-dark.png",
-        "onLight": null
+        "onLight": null,
+        "onColor": null
       },
       "sourceIds": {
         "mbb": {
@@ -734,7 +749,7 @@
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-22T21:52:19.905Z"
+        "fetchedAt": "2026-12-23T02:50:37.478Z"
       }
     },
     "richmond": {
@@ -751,7 +766,8 @@
       "logos": {
         "primary": "assets/logos/richmond.png",
         "onDark": "assets/logos/richmond-dark.png",
-        "onLight": null
+        "onLight": null,
+        "onColor": null
       },
       "sourceIds": {
         "mbb": {
@@ -762,7 +778,7 @@
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-22T21:52:19.905Z"
+        "fetchedAt": "2026-12-23T02:50:37.478Z"
       }
     },
     "george-washington": {
@@ -779,7 +795,8 @@
       "logos": {
         "primary": "assets/logos/george-washington.png",
         "onDark": "assets/logos/george-washington-dark.png",
-        "onLight": null
+        "onLight": null,
+        "onColor": null
       },
       "sourceIds": {
         "mbb": {
@@ -790,7 +807,7 @@
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-22T21:52:19.905Z"
+        "fetchedAt": "2026-12-23T02:50:37.478Z"
       }
     },
     "illinois": {
@@ -807,7 +824,8 @@
       "logos": {
         "primary": "assets/logos/illinois.png",
         "onDark": "assets/logos/illinois-dark.png",
-        "onLight": null
+        "onLight": null,
+        "onColor": null
       },
       "sourceIds": {
         "mbb": {
@@ -823,7 +841,7 @@
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-22T21:52:19.905Z"
+        "fetchedAt": "2026-12-23T02:50:37.478Z"
       }
     },
     "belmont": {
@@ -840,7 +858,8 @@
       "logos": {
         "primary": "assets/logos/belmont.png",
         "onDark": "assets/logos/belmont-dark.png",
-        "onLight": null
+        "onLight": null,
+        "onColor": null
       },
       "sourceIds": {
         "mbb": {
@@ -856,7 +875,7 @@
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-22T21:52:19.905Z"
+        "fetchedAt": "2026-12-23T02:50:37.478Z"
       }
     },
     "evansville": {
@@ -873,7 +892,8 @@
       "logos": {
         "primary": "assets/logos/evansville.png",
         "onDark": "assets/logos/evansville-dark.png",
-        "onLight": null
+        "onLight": null,
+        "onColor": null
       },
       "sourceIds": {
         "mbb": {
@@ -894,7 +914,7 @@
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-22T21:52:19.905Z"
+        "fetchedAt": "2026-12-23T02:50:37.478Z"
       }
     },
     "uab": {
@@ -911,7 +931,8 @@
       "logos": {
         "primary": "assets/logos/uab.png",
         "onDark": "assets/logos/uab-dark.png",
-        "onLight": null
+        "onLight": null,
+        "onColor": null
       },
       "sourceIds": {
         "mbb": {
@@ -927,7 +948,7 @@
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-22T21:52:19.905Z"
+        "fetchedAt": "2026-12-23T02:50:37.478Z"
       }
     },
     "lipscomb": {
@@ -944,7 +965,8 @@
       "logos": {
         "primary": "assets/logos/lipscomb.png",
         "onDark": "assets/logos/lipscomb-dark.png",
-        "onLight": null
+        "onLight": null,
+        "onColor": null
       },
       "sourceIds": {
         "mbb": {
@@ -965,7 +987,7 @@
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-22T21:52:19.905Z"
+        "fetchedAt": "2026-12-23T02:50:37.478Z"
       }
     },
     "tulane": {
@@ -982,7 +1004,8 @@
       "logos": {
         "primary": "assets/logos/tulane.png",
         "onDark": "assets/logos/tulane-dark.png",
-        "onLight": null
+        "onLight": null,
+        "onColor": null
       },
       "sourceIds": {
         "mbb": {
@@ -993,7 +1016,7 @@
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-22T21:52:19.905Z"
+        "fetchedAt": "2026-12-23T02:50:37.478Z"
       }
     },
     "bethel-tn": {
@@ -1010,7 +1033,8 @@
       "logos": {
         "primary": "assets/logos/bethel-tn.png",
         "onDark": "assets/logos/bethel-tn-dark.png",
-        "onLight": null
+        "onLight": null,
+        "onColor": "assets/logos/bethel-tn-on-color.png"
       },
       "sourceIds": {
         "mbb": {
@@ -1021,7 +1045,7 @@
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-22T21:52:19.905Z"
+        "fetchedAt": "2026-12-23T02:50:37.478Z"
       }
     },
     "chattanooga": {
@@ -1038,7 +1062,8 @@
       "logos": {
         "primary": "assets/logos/chattanooga.png",
         "onDark": "assets/logos/chattanooga-dark.png",
-        "onLight": null
+        "onLight": null,
+        "onColor": null
       },
       "sourceIds": {
         "wbb": {
@@ -1094,7 +1119,8 @@
       "logos": {
         "primary": "assets/logos/vanderbilt.png",
         "onDark": "assets/logos/vanderbilt-dark.png",
-        "onLight": null
+        "onLight": null,
+        "onColor": null
       },
       "sourceIds": {
         "wbb": {
@@ -1122,7 +1148,8 @@
       "logos": {
         "primary": "assets/logos/kentucky-state.png",
         "onDark": "assets/logos/kentucky-state-dark.png",
-        "onLight": null
+        "onLight": null,
+        "onColor": null
       },
       "sourceIds": {
         "wbb": {
@@ -1150,7 +1177,8 @@
       "logos": {
         "primary": "assets/logos/southern-illinois.png",
         "onDark": "assets/logos/southern-illinois-dark.png",
-        "onLight": null
+        "onLight": null,
+        "onColor": null
       },
       "sourceIds": {
         "wbb": {
@@ -1178,7 +1206,8 @@
       "logos": {
         "primary": "assets/logos/florida-atlantic.png",
         "onDark": "assets/logos/florida-atlantic-dark.png",
-        "onLight": null
+        "onLight": null,
+        "onColor": null
       },
       "sourceIds": {
         "wbb": {
@@ -1206,7 +1235,8 @@
       "logos": {
         "primary": "assets/logos/campbell.png",
         "onDark": "assets/logos/campbell-dark.png",
-        "onLight": null
+        "onLight": null,
+        "onColor": null
       },
       "sourceIds": {
         "wbb": {
@@ -1234,7 +1264,8 @@
       "logos": {
         "primary": "assets/logos/miami-oh.png",
         "onDark": "assets/logos/miami-oh-dark.png",
-        "onLight": null
+        "onLight": null,
+        "onColor": null
       },
       "sourceIds": {
         "wbb": {
@@ -1262,7 +1293,8 @@
       "logos": {
         "primary": "assets/logos/holy-cross.png",
         "onDark": "assets/logos/holy-cross-dark.png",
-        "onLight": null
+        "onLight": null,
+        "onColor": null
       },
       "sourceIds": {
         "wbb": {
@@ -1290,7 +1322,8 @@
       "logos": {
         "primary": "assets/logos/yale.png",
         "onDark": "assets/logos/yale-dark.png",
-        "onLight": null
+        "onLight": null,
+        "onColor": null
       },
       "sourceIds": {
         "wbb": {
@@ -1323,7 +1356,8 @@
       "logos": {
         "primary": "assets/logos/arkansas-tech.png",
         "onDark": "assets/logos/arkansas-tech-dark.png",
-        "onLight": null
+        "onLight": null,
+        "onColor": null
       },
       "sourceIds": {
         "wbb": {
@@ -1351,7 +1385,8 @@
       "logos": {
         "primary": "assets/logos/nevada.png",
         "onDark": "assets/logos/nevada-dark.png",
-        "onLight": null
+        "onLight": null,
+        "onColor": "assets/logos/nevada-dark.png"
       },
       "sourceIds": {
         "football": {
@@ -1379,7 +1414,8 @@
       "logos": {
         "primary": "assets/logos/georgia.png",
         "onDark": "assets/logos/georgia-dark.png",
-        "onLight": null
+        "onLight": null,
+        "onColor": null
       },
       "sourceIds": {
         "football": {
@@ -1407,7 +1443,8 @@
       "logos": {
         "primary": "assets/logos/indiana.png",
         "onDark": "assets/logos/indiana-dark.png",
-        "onLight": null
+        "onLight": null,
+        "onColor": "assets/logos/indiana-dark.png"
       },
       "sourceIds": {
         "football": {
@@ -1440,7 +1477,8 @@
       "logos": {
         "primary": "assets/logos/mercyhurst.png",
         "onDark": "assets/logos/mercyhurst-dark.png",
-        "onLight": null
+        "onLight": null,
+        "onColor": null
       },
       "sourceIds": {
         "football": {
@@ -1468,7 +1506,8 @@
       "logos": {
         "primary": "assets/logos/louisiana-tech.png",
         "onDark": "assets/logos/louisiana-tech-dark.png",
-        "onLight": null
+        "onLight": null,
+        "onColor": null
       },
       "sourceIds": {
         "baseball": {
@@ -1501,7 +1540,8 @@
       "logos": {
         "primary": "assets/logos/dallas-baptist.png",
         "onDark": "assets/logos/dallas-baptist-dark.png",
-        "onLight": null
+        "onLight": null,
+        "onColor": null
       },
       "sourceIds": {
         "baseball": {
@@ -1529,7 +1569,8 @@
       "logos": {
         "primary": "assets/logos/byu.png",
         "onDark": "assets/logos/byu-dark.png",
-        "onLight": null
+        "onLight": null,
+        "onColor": null
       },
       "sourceIds": {
         "baseball": {
@@ -1557,7 +1598,8 @@
       "logos": {
         "primary": "assets/logos/southeast-missouri-state.png",
         "onDark": "assets/logos/southeast-missouri-state-dark.png",
-        "onLight": null
+        "onLight": null,
+        "onColor": null
       },
       "sourceIds": {
         "baseball": {
@@ -1595,7 +1637,8 @@
       "logos": {
         "primary": "assets/logos/kentucky.png",
         "onDark": "assets/logos/kentucky-dark.png",
-        "onLight": null
+        "onLight": null,
+        "onColor": null
       },
       "sourceIds": {
         "baseball": {
@@ -1623,7 +1666,8 @@
       "logos": {
         "primary": "assets/logos/cincinnati.png",
         "onDark": "assets/logos/cincinnati-dark.png",
-        "onLight": null
+        "onLight": null,
+        "onColor": null
       },
       "sourceIds": {
         "baseball": {
@@ -1651,7 +1695,8 @@
       "logos": {
         "primary": "assets/logos/indiana-state.png",
         "onDark": "assets/logos/indiana-state-dark.png",
-        "onLight": null
+        "onLight": null,
+        "onColor": null
       },
       "sourceIds": {
         "baseball": {
@@ -1684,7 +1729,8 @@
       "logos": {
         "primary": "assets/logos/eastern-kentucky.png",
         "onDark": "assets/logos/eastern-kentucky-dark.png",
-        "onLight": null
+        "onLight": null,
+        "onColor": null
       },
       "sourceIds": {
         "baseball": {
@@ -1722,7 +1768,8 @@
       "logos": {
         "primary": "assets/logos/louisville.png",
         "onDark": "assets/logos/louisville-dark.png",
-        "onLight": null
+        "onLight": null,
+        "onColor": null
       },
       "sourceIds": {
         "baseball": {
@@ -1760,7 +1807,8 @@
       "logos": {
         "primary": "assets/logos/austin-peay.png",
         "onDark": "assets/logos/austin-peay-dark.png",
-        "onLight": null
+        "onLight": null,
+        "onColor": null
       },
       "sourceIds": {
         "baseball": {
@@ -1788,7 +1836,8 @@
       "logos": {
         "primary": "assets/logos/utep.png",
         "onDark": "assets/logos/utep-dark.png",
-        "onLight": null
+        "onLight": null,
+        "onColor": null
       },
       "sourceIds": {
         "softball": {
@@ -1816,7 +1865,8 @@
       "logos": {
         "primary": "assets/logos/unc-greensboro.png",
         "onDark": "assets/logos/unc-greensboro-dark.png",
-        "onLight": null
+        "onLight": null,
+        "onColor": null
       },
       "sourceIds": {
         "softball": {
@@ -1844,7 +1894,8 @@
       "logos": {
         "primary": "assets/logos/eastern-illinois.png",
         "onDark": "assets/logos/eastern-illinois-dark.png",
-        "onLight": null
+        "onLight": null,
+        "onColor": null
       },
       "sourceIds": {
         "softball": {
@@ -1872,7 +1923,8 @@
       "logos": {
         "primary": "assets/logos/georgia-southern.png",
         "onDark": "assets/logos/georgia-southern-dark.png",
-        "onLight": null
+        "onLight": null,
+        "onColor": null
       },
       "sourceIds": {
         "softball": {
@@ -1900,7 +1952,8 @@
       "logos": {
         "primary": "assets/logos/army.png",
         "onDark": "assets/logos/army-dark.png",
-        "onLight": null
+        "onLight": null,
+        "onColor": null
       },
       "sourceIds": {
         "softball": {
@@ -1928,7 +1981,8 @@
       "logos": {
         "primary": "assets/logos/mercer.png",
         "onDark": "assets/logos/mercer-dark.png",
-        "onLight": null
+        "onLight": null,
+        "onColor": null
       },
       "sourceIds": {
         "softball": {
@@ -1956,7 +2010,8 @@
       "logos": {
         "primary": "assets/logos/iowa.png",
         "onDark": "assets/logos/iowa-dark.png",
-        "onLight": null
+        "onLight": null,
+        "onColor": null
       },
       "sourceIds": {
         "softball": {
@@ -1984,7 +2039,8 @@
       "logos": {
         "primary": "assets/logos/butler.png",
         "onDark": "assets/logos/butler-dark.png",
-        "onLight": null
+        "onLight": null,
+        "onColor": null
       },
       "sourceIds": {
         "softball": {
@@ -2012,7 +2068,8 @@
       "logos": {
         "primary": "assets/logos/western-michigan.png",
         "onDark": "assets/logos/western-michigan-dark.png",
-        "onLight": null
+        "onLight": null,
+        "onColor": null
       },
       "sourceIds": {
         "softball": {
@@ -2040,7 +2097,8 @@
       "logos": {
         "primary": "assets/logos/detroit-mercy.png",
         "onDark": "assets/logos/detroit-mercy-dark.png",
-        "onLight": null
+        "onLight": null,
+        "onColor": null
       },
       "sourceIds": {
         "softball": {
@@ -2068,7 +2126,8 @@
       "logos": {
         "primary": "assets/logos/iu-indianapolis.png",
         "onDark": "assets/logos/iu-indianapolis-dark.png",
-        "onLight": null
+        "onLight": null,
+        "onColor": null
       },
       "sourceIds": {
         "softball": {
@@ -2096,7 +2155,8 @@
       "logos": {
         "primary": "assets/logos/ball-state.png",
         "onDark": "assets/logos/ball-state-dark.png",
-        "onLight": null
+        "onLight": null,
+        "onColor": null
       },
       "sourceIds": {
         "softball": {
@@ -2134,7 +2194,8 @@
       "logos": {
         "primary": "assets/logos/oregon.png",
         "onDark": "assets/logos/oregon-dark.png",
-        "onLight": null
+        "onLight": null,
+        "onColor": null
       },
       "sourceIds": {
         "volleyball": {
@@ -2162,7 +2223,8 @@
       "logos": {
         "primary": "assets/logos/wright-state.png",
         "onDark": "assets/logos/wright-state-dark.png",
-        "onLight": null
+        "onLight": null,
+        "onColor": null
       },
       "sourceIds": {
         "volleyball": {
@@ -2190,7 +2252,8 @@
       "logos": {
         "primary": "assets/logos/dayton.png",
         "onDark": "assets/logos/dayton-dark.png",
-        "onLight": null
+        "onLight": null,
+        "onColor": "assets/logos/dayton-on-color.png"
       },
       "sourceIds": {
         "volleyball": {
@@ -2218,7 +2281,8 @@
       "logos": {
         "primary": "assets/logos/pepperdine.png",
         "onDark": "assets/logos/pepperdine-dark.png",
-        "onLight": null
+        "onLight": null,
+        "onColor": null
       },
       "sourceIds": {
         "volleyball": {
@@ -2246,7 +2310,8 @@
       "logos": {
         "primary": "assets/logos/james-madison.png",
         "onDark": "assets/logos/james-madison-dark.png",
-        "onLight": null
+        "onLight": null,
+        "onColor": null
       },
       "sourceIds": {
         "volleyball": {
@@ -2274,7 +2339,8 @@
       "logos": {
         "primary": "assets/logos/oklahoma.png",
         "onDark": "assets/logos/oklahoma-dark.png",
-        "onLight": null
+        "onLight": null,
+        "onColor": "assets/logos/oklahoma-dark.png"
       },
       "sourceIds": {
         "volleyball": {
@@ -2302,7 +2368,8 @@
       "logos": {
         "primary": "assets/logos/east-tennessee-state.png",
         "onDark": "assets/logos/east-tennessee-state-dark.png",
-        "onLight": null
+        "onLight": null,
+        "onColor": null
       },
       "sourceIds": {
         "volleyball": {
@@ -2330,7 +2397,8 @@
       "logos": {
         "primary": "assets/logos/lindenwood.png",
         "onDark": "assets/logos/lindenwood-dark.png",
-        "onLight": null
+        "onLight": null,
+        "onColor": null
       },
       "sourceIds": {
         "wsoccer": {
@@ -2358,7 +2426,8 @@
       "logos": {
         "primary": "assets/logos/uic.png",
         "onDark": "assets/logos/uic-dark.png",
-        "onLight": null
+        "onLight": null,
+        "onColor": null
       },
       "sourceIds": {
         "wsoccer": {
@@ -2386,7 +2455,8 @@
       "logos": {
         "primary": "assets/logos/depaul.png",
         "onDark": "assets/logos/depaul-dark.png",
-        "onLight": null
+        "onLight": null,
+        "onColor": null
       },
       "sourceIds": {
         "wsoccer": {
@@ -2442,7 +2512,8 @@
       "logos": {
         "primary": "assets/logos/missouri.png",
         "onDark": "assets/logos/missouri-dark.png",
-        "onLight": null
+        "onLight": null,
+        "onColor": null
       },
       "sourceIds": {
         "wsoccer": {
@@ -66234,7 +66305,7 @@
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-22T21:52:19.905Z"
+        "fetchedAt": "2026-12-23T02:50:37.478Z"
       }
     },
     "wku-mbb-5313164": {
@@ -66257,7 +66328,7 @@
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-22T21:52:19.905Z"
+        "fetchedAt": "2026-12-23T02:50:37.478Z"
       }
     },
     "wku-mbb-5312342": {
@@ -66280,7 +66351,7 @@
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-22T21:52:19.905Z"
+        "fetchedAt": "2026-12-23T02:50:37.478Z"
       }
     },
     "wku-mbb-5313163": {
@@ -66303,7 +66374,7 @@
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-22T21:52:19.905Z"
+        "fetchedAt": "2026-12-23T02:50:37.478Z"
       }
     },
     "wku-mbb-5460049": {
@@ -66326,7 +66397,7 @@
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-22T21:52:19.905Z"
+        "fetchedAt": "2026-12-23T02:50:37.478Z"
       }
     },
     "wku-mbb-5239835": {
@@ -66349,7 +66420,7 @@
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-22T21:52:19.905Z"
+        "fetchedAt": "2026-12-23T02:50:37.478Z"
       }
     },
     "wku-mbb-5176780": {
@@ -66372,7 +66443,7 @@
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-22T21:52:19.905Z"
+        "fetchedAt": "2026-12-23T02:50:37.478Z"
       }
     },
     "wku-mbb-5460047": {
@@ -66395,7 +66466,7 @@
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-22T21:52:19.905Z"
+        "fetchedAt": "2026-12-23T02:50:37.478Z"
       }
     },
     "wku-mbb-5314570": {
@@ -66418,7 +66489,7 @@
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-22T21:52:19.905Z"
+        "fetchedAt": "2026-12-23T02:50:37.478Z"
       }
     },
     "wku-mbb-5313165": {
@@ -66441,7 +66512,7 @@
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-22T21:52:19.905Z"
+        "fetchedAt": "2026-12-23T02:50:37.478Z"
       }
     },
     "wku-mbb-5242615": {
@@ -66464,7 +66535,7 @@
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-22T21:52:19.905Z"
+        "fetchedAt": "2026-12-23T02:50:37.478Z"
       }
     },
     "wku-mbb-5101846": {
@@ -66487,7 +66558,7 @@
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-22T21:52:19.905Z"
+        "fetchedAt": "2026-12-23T02:50:37.478Z"
       }
     },
     "wku-mbb-5460048": {
@@ -66510,7 +66581,7 @@
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-22T21:52:19.905Z"
+        "fetchedAt": "2026-12-23T02:50:37.478Z"
       }
     },
     "wku-mbb-5241470": {
@@ -66533,7 +66604,7 @@
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-22T21:52:19.905Z"
+        "fetchedAt": "2026-12-23T02:50:37.478Z"
       }
     },
     "kennesaw-state-mbb-5176773": {
@@ -66556,7 +66627,7 @@
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-22T21:52:19.905Z"
+        "fetchedAt": "2026-12-23T02:50:37.478Z"
       }
     },
     "kennesaw-state-mbb-5222134": {
@@ -66579,7 +66650,7 @@
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-22T21:52:19.905Z"
+        "fetchedAt": "2026-12-23T02:50:37.478Z"
       }
     },
     "kennesaw-state-mbb-5460604": {
@@ -66602,7 +66673,7 @@
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-22T21:52:19.905Z"
+        "fetchedAt": "2026-12-23T02:50:37.478Z"
       }
     },
     "kennesaw-state-mbb-5460602": {
@@ -66625,7 +66696,7 @@
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-22T21:52:19.905Z"
+        "fetchedAt": "2026-12-23T02:50:37.478Z"
       }
     },
     "kennesaw-state-mbb-5180677": {
@@ -66648,7 +66719,7 @@
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-22T21:52:19.905Z"
+        "fetchedAt": "2026-12-23T02:50:37.478Z"
       }
     },
     "kennesaw-state-mbb-5312340": {
@@ -66671,7 +66742,7 @@
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-22T21:52:19.905Z"
+        "fetchedAt": "2026-12-23T02:50:37.478Z"
       }
     },
     "kennesaw-state-mbb-5242128": {
@@ -66694,7 +66765,7 @@
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-22T21:52:19.905Z"
+        "fetchedAt": "2026-12-23T02:50:37.478Z"
       }
     },
     "kennesaw-state-mbb-4848623": {
@@ -66717,7 +66788,7 @@
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-22T21:52:19.905Z"
+        "fetchedAt": "2026-12-23T02:50:37.478Z"
       }
     },
     "kennesaw-state-mbb-5312345": {
@@ -66740,7 +66811,7 @@
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-22T21:52:19.905Z"
+        "fetchedAt": "2026-12-23T02:50:37.478Z"
       }
     },
     "kennesaw-state-mbb-5312350": {
@@ -66763,7 +66834,7 @@
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-22T21:52:19.905Z"
+        "fetchedAt": "2026-12-23T02:50:37.478Z"
       }
     },
     "kennesaw-state-mbb-5312348": {
@@ -66786,7 +66857,7 @@
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-22T21:52:19.905Z"
+        "fetchedAt": "2026-12-23T02:50:37.478Z"
       }
     },
     "kennesaw-state-mbb-5460605": {
@@ -66809,7 +66880,7 @@
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-22T21:52:19.905Z"
+        "fetchedAt": "2026-12-23T02:50:37.478Z"
       }
     },
     "kennesaw-state-mbb-5313669": {
@@ -66832,7 +66903,7 @@
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-22T21:52:19.905Z"
+        "fetchedAt": "2026-12-23T02:50:37.478Z"
       }
     },
     "kennesaw-state-mbb-5460606": {
@@ -66855,7 +66926,7 @@
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-22T21:52:19.905Z"
+        "fetchedAt": "2026-12-23T02:50:37.478Z"
       }
     },
     "kennesaw-state-mbb-5312349": {
@@ -66878,352 +66949,7 @@
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-22T21:52:19.905Z"
-      }
-    },
-    "florida-international-mbb-5222132": {
-      "id": "florida-international-mbb-5222132",
-      "teamId": "florida-international",
-      "sport": "mbb",
-      "season": "2026-27",
-      "firstName": "Trey",
-      "lastName": "Beamer",
-      "displayName": "Trey Beamer",
-      "jersey": "3",
-      "position": "G",
-      "classYear": "FR",
-      "hometown": "Martinsville, VA",
-      "height": "6' 3\"",
-      "headshot": {
-        "cutout": "assets/headshots/florida-international-mbb-5222132.webp",
-        "original": "https://a.espncdn.com/i/headshots/mens-college-basketball/players/full/5222132.png",
-        "source": "espn"
-      },
-      "prov": {
-        "source": "espn",
-        "fetchedAt": "2026-12-22T21:52:19.905Z"
-      }
-    },
-    "florida-international-mbb-5460626": {
-      "id": "florida-international-mbb-5460626",
-      "teamId": "florida-international",
-      "sport": "mbb",
-      "season": "2026-27",
-      "firstName": "Mason",
-      "lastName": "Blazer",
-      "displayName": "Mason Blazer",
-      "jersey": "11",
-      "position": "G",
-      "classYear": "JR",
-      "hometown": "Middletown, PA",
-      "height": "6' 7\"",
-      "headshot": {
-        "cutout": "assets/headshots/florida-international-mbb-5460626.webp",
-        "original": "https://a.espncdn.com/i/headshots/mens-college-basketball/players/full/5460626.png",
-        "source": "espn"
-      },
-      "prov": {
-        "source": "espn",
-        "fetchedAt": "2026-12-22T21:52:19.905Z"
-      }
-    },
-    "florida-international-mbb-5312050": {
-      "id": "florida-international-mbb-5312050",
-      "teamId": "florida-international",
-      "sport": "mbb",
-      "season": "2026-27",
-      "firstName": "Corey",
-      "lastName": "Caulker",
-      "displayName": "Corey Caulker",
-      "jersey": "5",
-      "position": "G",
-      "classYear": "SR",
-      "hometown": "Sterling, VA",
-      "height": "6' 0\"",
-      "headshot": {
-        "cutout": "assets/headshots/florida-international-mbb-5312050.webp",
-        "original": "https://a.espncdn.com/i/headshots/mens-college-basketball/players/full/5312050.png",
-        "source": "espn"
-      },
-      "prov": {
-        "source": "espn",
-        "fetchedAt": "2026-12-22T21:52:19.905Z"
-      }
-    },
-    "florida-international-mbb-5243088": {
-      "id": "florida-international-mbb-5243088",
-      "teamId": "florida-international",
-      "sport": "mbb",
-      "season": "2026-27",
-      "firstName": "Jerald",
-      "lastName": "Colonel",
-      "displayName": "Jerald Colonel",
-      "jersey": "21",
-      "position": "F",
-      "classYear": "SR",
-      "hometown": "Savannah, GA",
-      "height": "6' 9\"",
-      "headshot": {
-        "cutout": "assets/headshots/florida-international-mbb-5243088.webp",
-        "original": "https://a.espncdn.com/i/headshots/mens-college-basketball/players/full/5243088.png",
-        "source": "espn"
-      },
-      "prov": {
-        "source": "espn",
-        "fetchedAt": "2026-12-22T21:52:19.905Z"
-      }
-    },
-    "florida-international-mbb-5317319": {
-      "id": "florida-international-mbb-5317319",
-      "teamId": "florida-international",
-      "sport": "mbb",
-      "season": "2026-27",
-      "firstName": "Huascar",
-      "lastName": "Cuevas",
-      "displayName": "Huascar Cuevas",
-      "jersey": "12",
-      "position": "G",
-      "classYear": "SR",
-      "hometown": "Santo Domingo, Dominican Republic",
-      "height": "5' 11\"",
-      "headshot": {
-        "cutout": "assets/headshots/florida-international-mbb-5317319.webp",
-        "original": "https://a.espncdn.com/i/headshots/mens-college-basketball/players/full/5317319.png",
-        "source": "espn"
-      },
-      "prov": {
-        "source": "espn",
-        "fetchedAt": "2026-12-22T21:52:19.905Z"
-      }
-    },
-    "florida-international-mbb-5312337": {
-      "id": "florida-international-mbb-5312337",
-      "teamId": "florida-international",
-      "sport": "mbb",
-      "season": "2026-27",
-      "firstName": "Gvidas",
-      "lastName": "Gicevicius",
-      "displayName": "Gvidas Gicevicius",
-      "jersey": "10",
-      "position": "F",
-      "classYear": "SR",
-      "hometown": "Kaunas, Lithuania",
-      "height": "6' 8\"",
-      "headshot": {
-        "cutout": "assets/headshots/florida-international-mbb-5312337.webp",
-        "original": "https://a.espncdn.com/i/headshots/mens-college-basketball/players/full/5312337.png",
-        "source": "espn"
-      },
-      "prov": {
-        "source": "espn",
-        "fetchedAt": "2026-12-22T21:52:19.905Z"
-      }
-    },
-    "florida-international-mbb-5460625": {
-      "id": "florida-international-mbb-5460625",
-      "teamId": "florida-international",
-      "sport": "mbb",
-      "season": "2026-27",
-      "firstName": "CJ",
-      "lastName": "Hall",
-      "displayName": "CJ Hall",
-      "jersey": "7",
-      "position": "G",
-      "classYear": "SO",
-      "hometown": "Hilliard, FL",
-      "height": "6' 4\"",
-      "headshot": {
-        "cutout": "assets/headshots/florida-international-mbb-5460625.webp",
-        "original": "https://a.espncdn.com/i/headshots/mens-college-basketball/players/full/5460625.png",
-        "source": "espn"
-      },
-      "prov": {
-        "source": "espn",
-        "fetchedAt": "2026-12-22T21:52:19.905Z"
-      }
-    },
-    "florida-international-mbb-5237344": {
-      "id": "florida-international-mbb-5237344",
-      "teamId": "florida-international",
-      "sport": "mbb",
-      "season": "2026-27",
-      "firstName": "Andreas",
-      "lastName": "Holst",
-      "displayName": "Andreas Holst",
-      "jersey": "8",
-      "position": "F",
-      "classYear": "FR",
-      "hometown": "Copenhagen, Denmark",
-      "height": "7' 0\"",
-      "headshot": {
-        "cutout": "assets/headshots/florida-international-mbb-5237344.webp",
-        "original": "https://a.espncdn.com/i/headshots/mens-college-basketball/players/full/5237344.png",
-        "source": "espn"
-      },
-      "prov": {
-        "source": "espn",
-        "fetchedAt": "2026-12-22T21:52:19.905Z"
-      }
-    },
-    "florida-international-mbb-5460622": {
-      "id": "florida-international-mbb-5460622",
-      "teamId": "florida-international",
-      "sport": "mbb",
-      "season": "2026-27",
-      "firstName": "Noah",
-      "lastName": "Mendy",
-      "displayName": "Noah Mendy",
-      "jersey": "2",
-      "position": "G",
-      "classYear": "JR",
-      "hometown": "Lyon, France",
-      "height": "6' 6\"",
-      "headshot": {
-        "cutout": "assets/headshots/florida-international-mbb-5460622.webp",
-        "original": "https://a.espncdn.com/i/headshots/mens-college-basketball/players/full/5460622.png",
-        "source": "espn"
-      },
-      "prov": {
-        "source": "espn",
-        "fetchedAt": "2026-12-22T21:52:19.905Z"
-      }
-    },
-    "florida-international-mbb-5460624": {
-      "id": "florida-international-mbb-5460624",
-      "teamId": "florida-international",
-      "sport": "mbb",
-      "season": "2026-27",
-      "firstName": "Seydina",
-      "lastName": "N'Diaye",
-      "displayName": "Seydina N'Diaye",
-      "jersey": "6",
-      "position": "F",
-      "classYear": "SO",
-      "hometown": "Dakar, Senegal",
-      "height": "6' 11\"",
-      "headshot": {
-        "cutout": "assets/headshots/florida-international-mbb-5460624.webp",
-        "original": "https://a.espncdn.com/i/headshots/mens-college-basketball/players/full/5460624.png",
-        "source": "espn"
-      },
-      "prov": {
-        "source": "espn",
-        "fetchedAt": "2026-12-22T21:52:19.905Z"
-      }
-    },
-    "florida-international-mbb-5313511": {
-      "id": "florida-international-mbb-5313511",
-      "teamId": "florida-international",
-      "sport": "mbb",
-      "season": "2026-27",
-      "firstName": "Jaylin",
-      "lastName": "Payne",
-      "displayName": "Jaylin Payne",
-      "jersey": "24",
-      "position": "F",
-      "classYear": "SR",
-      "hometown": "Landover, MD",
-      "height": "6' 8\"",
-      "headshot": {
-        "cutout": "assets/headshots/florida-international-mbb-5313511.webp",
-        "original": "https://a.espncdn.com/i/headshots/mens-college-basketball/players/full/5313511.png",
-        "source": "espn"
-      },
-      "prov": {
-        "source": "espn",
-        "fetchedAt": "2026-12-22T21:52:19.905Z"
-      }
-    },
-    "florida-international-mbb-4873210": {
-      "id": "florida-international-mbb-4873210",
-      "teamId": "florida-international",
-      "sport": "mbb",
-      "season": "2026-27",
-      "firstName": "Chiang",
-      "lastName": "Ring",
-      "displayName": "Chiang Ring",
-      "jersey": "9",
-      "position": "F",
-      "classYear": "JR",
-      "hometown": "Minneapolis, MN",
-      "height": "6' 8\"",
-      "headshot": {
-        "cutout": "assets/headshots/florida-international-mbb-4873210.webp",
-        "original": "https://a.espncdn.com/i/headshots/mens-college-basketball/players/full/4873210.png",
-        "source": "espn"
-      },
-      "prov": {
-        "source": "espn",
-        "fetchedAt": "2026-12-22T21:52:19.905Z"
-      }
-    },
-    "florida-international-mbb-5460623": {
-      "id": "florida-international-mbb-5460623",
-      "teamId": "florida-international",
-      "sport": "mbb",
-      "season": "2026-27",
-      "firstName": "Justin",
-      "lastName": "Roman",
-      "displayName": "Justin Roman",
-      "jersey": "4",
-      "position": "G",
-      "classYear": "FR",
-      "hometown": "Arecibo, Puerto Rico",
-      "height": "6' 6\"",
-      "headshot": {
-        "cutout": "assets/headshots/florida-international-mbb-5460623.webp",
-        "original": "https://a.espncdn.com/i/headshots/mens-college-basketball/players/full/5460623.png",
-        "source": "espn"
-      },
-      "prov": {
-        "source": "espn",
-        "fetchedAt": "2026-12-22T21:52:19.905Z"
-      }
-    },
-    "florida-international-mbb-5313292": {
-      "id": "florida-international-mbb-5313292",
-      "teamId": "florida-international",
-      "sport": "mbb",
-      "season": "2026-27",
-      "firstName": "Tijan",
-      "lastName": "Saine Jr.",
-      "displayName": "Tijan Saine Jr.",
-      "jersey": "1",
-      "position": "G",
-      "classYear": "SR",
-      "hometown": "Everett, WA",
-      "height": "5' 10\"",
-      "headshot": {
-        "cutout": "assets/headshots/florida-international-mbb-5313292.webp",
-        "original": "https://a.espncdn.com/i/headshots/mens-college-basketball/players/full/5313292.png",
-        "source": "espn"
-      },
-      "prov": {
-        "source": "espn",
-        "fetchedAt": "2026-12-22T21:52:19.905Z"
-      }
-    },
-    "florida-international-mbb-5101667": {
-      "id": "florida-international-mbb-5101667",
-      "teamId": "florida-international",
-      "sport": "mbb",
-      "season": "2026-27",
-      "firstName": "Ramone",
-      "lastName": "Seals",
-      "displayName": "Ramone Seals",
-      "jersey": "0",
-      "position": "F",
-      "classYear": "JR",
-      "hometown": "Tampa, FL",
-      "height": "6' 6\"",
-      "headshot": {
-        "cutout": "assets/headshots/florida-international-mbb-5101667.webp",
-        "original": "https://a.espncdn.com/i/headshots/mens-college-basketball/players/full/5101667.png",
-        "source": "espn"
-      },
-      "prov": {
-        "source": "espn",
-        "fetchedAt": "2026-12-22T21:52:19.905Z"
+        "fetchedAt": "2026-12-23T02:50:37.478Z"
       }
     },
     "liberty-mbb-5240746": {
@@ -67246,7 +66972,7 @@
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-22T21:52:19.905Z"
+        "fetchedAt": "2026-12-23T02:50:37.478Z"
       }
     },
     "liberty-mbb-5240745": {
@@ -67269,7 +66995,7 @@
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-22T21:52:19.905Z"
+        "fetchedAt": "2026-12-23T02:50:37.478Z"
       }
     },
     "liberty-mbb-5254332": {
@@ -67292,7 +67018,7 @@
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-22T21:52:19.905Z"
+        "fetchedAt": "2026-12-23T02:50:37.478Z"
       }
     },
     "liberty-mbb-5460094": {
@@ -67315,7 +67041,7 @@
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-22T21:52:19.905Z"
+        "fetchedAt": "2026-12-23T02:50:37.478Z"
       }
     },
     "liberty-mbb-5460097": {
@@ -67338,7 +67064,7 @@
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-22T21:52:19.905Z"
+        "fetchedAt": "2026-12-23T02:50:37.478Z"
       }
     },
     "liberty-mbb-5254331": {
@@ -67361,7 +67087,7 @@
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-22T21:52:19.905Z"
+        "fetchedAt": "2026-12-23T02:50:37.478Z"
       }
     },
     "liberty-mbb-5460096": {
@@ -67384,7 +67110,7 @@
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-22T21:52:19.905Z"
+        "fetchedAt": "2026-12-23T02:50:37.478Z"
       }
     },
     "liberty-mbb-5254335": {
@@ -67407,7 +67133,7 @@
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-22T21:52:19.905Z"
+        "fetchedAt": "2026-12-23T02:50:37.478Z"
       }
     },
     "liberty-mbb-5460093": {
@@ -67430,7 +67156,7 @@
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-22T21:52:19.905Z"
+        "fetchedAt": "2026-12-23T02:50:37.478Z"
       }
     },
     "liberty-mbb-5238192": {
@@ -67453,7 +67179,7 @@
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-22T21:52:19.905Z"
+        "fetchedAt": "2026-12-23T02:50:37.478Z"
       }
     },
     "liberty-mbb-5313665": {
@@ -67476,7 +67202,7 @@
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-22T21:52:19.905Z"
+        "fetchedAt": "2026-12-23T02:50:37.478Z"
       }
     },
     "liberty-mbb-5460095": {
@@ -67499,7 +67225,7 @@
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-22T21:52:19.905Z"
+        "fetchedAt": "2026-12-23T02:50:37.478Z"
       }
     },
     "liberty-mbb-5308470": {
@@ -67522,7 +67248,7 @@
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-22T21:52:19.905Z"
+        "fetchedAt": "2026-12-23T02:50:37.478Z"
       }
     },
     "liberty-mbb-5460098": {
@@ -67545,7 +67271,7 @@
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-22T21:52:19.905Z"
+        "fetchedAt": "2026-12-23T02:50:37.478Z"
       }
     },
     "liberty-mbb-5313663": {
@@ -67568,7 +67294,352 @@
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-22T21:52:19.905Z"
+        "fetchedAt": "2026-12-23T02:50:37.478Z"
+      }
+    },
+    "florida-international-mbb-5222132": {
+      "id": "florida-international-mbb-5222132",
+      "teamId": "florida-international",
+      "sport": "mbb",
+      "season": "2026-27",
+      "firstName": "Trey",
+      "lastName": "Beamer",
+      "displayName": "Trey Beamer",
+      "jersey": "3",
+      "position": "G",
+      "classYear": "FR",
+      "hometown": "Martinsville, VA",
+      "height": "6' 3\"",
+      "headshot": {
+        "cutout": "assets/headshots/florida-international-mbb-5222132.webp",
+        "original": "https://a.espncdn.com/i/headshots/mens-college-basketball/players/full/5222132.png",
+        "source": "espn"
+      },
+      "prov": {
+        "source": "espn",
+        "fetchedAt": "2026-12-23T02:50:37.478Z"
+      }
+    },
+    "florida-international-mbb-5460626": {
+      "id": "florida-international-mbb-5460626",
+      "teamId": "florida-international",
+      "sport": "mbb",
+      "season": "2026-27",
+      "firstName": "Mason",
+      "lastName": "Blazer",
+      "displayName": "Mason Blazer",
+      "jersey": "11",
+      "position": "G",
+      "classYear": "JR",
+      "hometown": "Middletown, PA",
+      "height": "6' 7\"",
+      "headshot": {
+        "cutout": "assets/headshots/florida-international-mbb-5460626.webp",
+        "original": "https://a.espncdn.com/i/headshots/mens-college-basketball/players/full/5460626.png",
+        "source": "espn"
+      },
+      "prov": {
+        "source": "espn",
+        "fetchedAt": "2026-12-23T02:50:37.478Z"
+      }
+    },
+    "florida-international-mbb-5312050": {
+      "id": "florida-international-mbb-5312050",
+      "teamId": "florida-international",
+      "sport": "mbb",
+      "season": "2026-27",
+      "firstName": "Corey",
+      "lastName": "Caulker",
+      "displayName": "Corey Caulker",
+      "jersey": "5",
+      "position": "G",
+      "classYear": "SR",
+      "hometown": "Sterling, VA",
+      "height": "6' 0\"",
+      "headshot": {
+        "cutout": "assets/headshots/florida-international-mbb-5312050.webp",
+        "original": "https://a.espncdn.com/i/headshots/mens-college-basketball/players/full/5312050.png",
+        "source": "espn"
+      },
+      "prov": {
+        "source": "espn",
+        "fetchedAt": "2026-12-23T02:50:37.478Z"
+      }
+    },
+    "florida-international-mbb-5243088": {
+      "id": "florida-international-mbb-5243088",
+      "teamId": "florida-international",
+      "sport": "mbb",
+      "season": "2026-27",
+      "firstName": "Jerald",
+      "lastName": "Colonel",
+      "displayName": "Jerald Colonel",
+      "jersey": "21",
+      "position": "F",
+      "classYear": "SR",
+      "hometown": "Savannah, GA",
+      "height": "6' 9\"",
+      "headshot": {
+        "cutout": "assets/headshots/florida-international-mbb-5243088.webp",
+        "original": "https://a.espncdn.com/i/headshots/mens-college-basketball/players/full/5243088.png",
+        "source": "espn"
+      },
+      "prov": {
+        "source": "espn",
+        "fetchedAt": "2026-12-23T02:50:37.478Z"
+      }
+    },
+    "florida-international-mbb-5317319": {
+      "id": "florida-international-mbb-5317319",
+      "teamId": "florida-international",
+      "sport": "mbb",
+      "season": "2026-27",
+      "firstName": "Huascar",
+      "lastName": "Cuevas",
+      "displayName": "Huascar Cuevas",
+      "jersey": "12",
+      "position": "G",
+      "classYear": "SR",
+      "hometown": "Santo Domingo, Dominican Republic",
+      "height": "5' 11\"",
+      "headshot": {
+        "cutout": "assets/headshots/florida-international-mbb-5317319.webp",
+        "original": "https://a.espncdn.com/i/headshots/mens-college-basketball/players/full/5317319.png",
+        "source": "espn"
+      },
+      "prov": {
+        "source": "espn",
+        "fetchedAt": "2026-12-23T02:50:37.478Z"
+      }
+    },
+    "florida-international-mbb-5312337": {
+      "id": "florida-international-mbb-5312337",
+      "teamId": "florida-international",
+      "sport": "mbb",
+      "season": "2026-27",
+      "firstName": "Gvidas",
+      "lastName": "Gicevicius",
+      "displayName": "Gvidas Gicevicius",
+      "jersey": "10",
+      "position": "F",
+      "classYear": "SR",
+      "hometown": "Kaunas, Lithuania",
+      "height": "6' 8\"",
+      "headshot": {
+        "cutout": "assets/headshots/florida-international-mbb-5312337.webp",
+        "original": "https://a.espncdn.com/i/headshots/mens-college-basketball/players/full/5312337.png",
+        "source": "espn"
+      },
+      "prov": {
+        "source": "espn",
+        "fetchedAt": "2026-12-23T02:50:37.478Z"
+      }
+    },
+    "florida-international-mbb-5460625": {
+      "id": "florida-international-mbb-5460625",
+      "teamId": "florida-international",
+      "sport": "mbb",
+      "season": "2026-27",
+      "firstName": "CJ",
+      "lastName": "Hall",
+      "displayName": "CJ Hall",
+      "jersey": "7",
+      "position": "G",
+      "classYear": "SO",
+      "hometown": "Hilliard, FL",
+      "height": "6' 4\"",
+      "headshot": {
+        "cutout": "assets/headshots/florida-international-mbb-5460625.webp",
+        "original": "https://a.espncdn.com/i/headshots/mens-college-basketball/players/full/5460625.png",
+        "source": "espn"
+      },
+      "prov": {
+        "source": "espn",
+        "fetchedAt": "2026-12-23T02:50:37.478Z"
+      }
+    },
+    "florida-international-mbb-5237344": {
+      "id": "florida-international-mbb-5237344",
+      "teamId": "florida-international",
+      "sport": "mbb",
+      "season": "2026-27",
+      "firstName": "Andreas",
+      "lastName": "Holst",
+      "displayName": "Andreas Holst",
+      "jersey": "8",
+      "position": "F",
+      "classYear": "FR",
+      "hometown": "Copenhagen, Denmark",
+      "height": "7' 0\"",
+      "headshot": {
+        "cutout": "assets/headshots/florida-international-mbb-5237344.webp",
+        "original": "https://a.espncdn.com/i/headshots/mens-college-basketball/players/full/5237344.png",
+        "source": "espn"
+      },
+      "prov": {
+        "source": "espn",
+        "fetchedAt": "2026-12-23T02:50:37.478Z"
+      }
+    },
+    "florida-international-mbb-5460622": {
+      "id": "florida-international-mbb-5460622",
+      "teamId": "florida-international",
+      "sport": "mbb",
+      "season": "2026-27",
+      "firstName": "Noah",
+      "lastName": "Mendy",
+      "displayName": "Noah Mendy",
+      "jersey": "2",
+      "position": "G",
+      "classYear": "JR",
+      "hometown": "Lyon, France",
+      "height": "6' 6\"",
+      "headshot": {
+        "cutout": "assets/headshots/florida-international-mbb-5460622.webp",
+        "original": "https://a.espncdn.com/i/headshots/mens-college-basketball/players/full/5460622.png",
+        "source": "espn"
+      },
+      "prov": {
+        "source": "espn",
+        "fetchedAt": "2026-12-23T02:50:37.478Z"
+      }
+    },
+    "florida-international-mbb-5460624": {
+      "id": "florida-international-mbb-5460624",
+      "teamId": "florida-international",
+      "sport": "mbb",
+      "season": "2026-27",
+      "firstName": "Seydina",
+      "lastName": "N'Diaye",
+      "displayName": "Seydina N'Diaye",
+      "jersey": "6",
+      "position": "F",
+      "classYear": "SO",
+      "hometown": "Dakar, Senegal",
+      "height": "6' 11\"",
+      "headshot": {
+        "cutout": "assets/headshots/florida-international-mbb-5460624.webp",
+        "original": "https://a.espncdn.com/i/headshots/mens-college-basketball/players/full/5460624.png",
+        "source": "espn"
+      },
+      "prov": {
+        "source": "espn",
+        "fetchedAt": "2026-12-23T02:50:37.478Z"
+      }
+    },
+    "florida-international-mbb-5313511": {
+      "id": "florida-international-mbb-5313511",
+      "teamId": "florida-international",
+      "sport": "mbb",
+      "season": "2026-27",
+      "firstName": "Jaylin",
+      "lastName": "Payne",
+      "displayName": "Jaylin Payne",
+      "jersey": "24",
+      "position": "F",
+      "classYear": "SR",
+      "hometown": "Landover, MD",
+      "height": "6' 8\"",
+      "headshot": {
+        "cutout": "assets/headshots/florida-international-mbb-5313511.webp",
+        "original": "https://a.espncdn.com/i/headshots/mens-college-basketball/players/full/5313511.png",
+        "source": "espn"
+      },
+      "prov": {
+        "source": "espn",
+        "fetchedAt": "2026-12-23T02:50:37.478Z"
+      }
+    },
+    "florida-international-mbb-4873210": {
+      "id": "florida-international-mbb-4873210",
+      "teamId": "florida-international",
+      "sport": "mbb",
+      "season": "2026-27",
+      "firstName": "Chiang",
+      "lastName": "Ring",
+      "displayName": "Chiang Ring",
+      "jersey": "9",
+      "position": "F",
+      "classYear": "JR",
+      "hometown": "Minneapolis, MN",
+      "height": "6' 8\"",
+      "headshot": {
+        "cutout": "assets/headshots/florida-international-mbb-4873210.webp",
+        "original": "https://a.espncdn.com/i/headshots/mens-college-basketball/players/full/4873210.png",
+        "source": "espn"
+      },
+      "prov": {
+        "source": "espn",
+        "fetchedAt": "2026-12-23T02:50:37.478Z"
+      }
+    },
+    "florida-international-mbb-5460623": {
+      "id": "florida-international-mbb-5460623",
+      "teamId": "florida-international",
+      "sport": "mbb",
+      "season": "2026-27",
+      "firstName": "Justin",
+      "lastName": "Roman",
+      "displayName": "Justin Roman",
+      "jersey": "4",
+      "position": "G",
+      "classYear": "FR",
+      "hometown": "Arecibo, Puerto Rico",
+      "height": "6' 6\"",
+      "headshot": {
+        "cutout": "assets/headshots/florida-international-mbb-5460623.webp",
+        "original": "https://a.espncdn.com/i/headshots/mens-college-basketball/players/full/5460623.png",
+        "source": "espn"
+      },
+      "prov": {
+        "source": "espn",
+        "fetchedAt": "2026-12-23T02:50:37.478Z"
+      }
+    },
+    "florida-international-mbb-5313292": {
+      "id": "florida-international-mbb-5313292",
+      "teamId": "florida-international",
+      "sport": "mbb",
+      "season": "2026-27",
+      "firstName": "Tijan",
+      "lastName": "Saine Jr.",
+      "displayName": "Tijan Saine Jr.",
+      "jersey": "1",
+      "position": "G",
+      "classYear": "SR",
+      "hometown": "Everett, WA",
+      "height": "5' 10\"",
+      "headshot": {
+        "cutout": "assets/headshots/florida-international-mbb-5313292.webp",
+        "original": "https://a.espncdn.com/i/headshots/mens-college-basketball/players/full/5313292.png",
+        "source": "espn"
+      },
+      "prov": {
+        "source": "espn",
+        "fetchedAt": "2026-12-23T02:50:37.478Z"
+      }
+    },
+    "florida-international-mbb-5101667": {
+      "id": "florida-international-mbb-5101667",
+      "teamId": "florida-international",
+      "sport": "mbb",
+      "season": "2026-27",
+      "firstName": "Ramone",
+      "lastName": "Seals",
+      "displayName": "Ramone Seals",
+      "jersey": "0",
+      "position": "F",
+      "classYear": "JR",
+      "hometown": "Tampa, FL",
+      "height": "6' 6\"",
+      "headshot": {
+        "cutout": "assets/headshots/florida-international-mbb-5101667.webp",
+        "original": "https://a.espncdn.com/i/headshots/mens-college-basketball/players/full/5101667.png",
+        "source": "espn"
+      },
+      "prov": {
+        "source": "espn",
+        "fetchedAt": "2026-12-23T02:50:37.478Z"
       }
     },
     "middle-tennessee-mbb-5460082": {
@@ -67591,7 +67662,7 @@
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-22T21:52:19.905Z"
+        "fetchedAt": "2026-12-23T02:50:37.478Z"
       }
     },
     "middle-tennessee-mbb-5329578": {
@@ -67614,7 +67685,7 @@
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-22T21:52:19.905Z"
+        "fetchedAt": "2026-12-23T02:50:37.478Z"
       }
     },
     "middle-tennessee-mbb-5149117": {
@@ -67637,7 +67708,7 @@
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-22T21:52:19.905Z"
+        "fetchedAt": "2026-12-23T02:50:37.478Z"
       }
     },
     "middle-tennessee-mbb-5231350": {
@@ -67660,7 +67731,7 @@
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-22T21:52:19.905Z"
+        "fetchedAt": "2026-12-23T02:50:37.478Z"
       }
     },
     "middle-tennessee-mbb-5460084": {
@@ -67683,7 +67754,7 @@
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-22T21:52:19.905Z"
+        "fetchedAt": "2026-12-23T02:50:37.478Z"
       }
     },
     "middle-tennessee-mbb-5239798": {
@@ -67706,7 +67777,7 @@
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-22T21:52:19.905Z"
+        "fetchedAt": "2026-12-23T02:50:37.478Z"
       }
     },
     "middle-tennessee-mbb-4848642": {
@@ -67729,7 +67800,7 @@
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-22T21:52:19.905Z"
+        "fetchedAt": "2026-12-23T02:50:37.478Z"
       }
     },
     "middle-tennessee-mbb-5313681": {
@@ -67752,7 +67823,7 @@
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-22T21:52:19.905Z"
+        "fetchedAt": "2026-12-23T02:50:37.478Z"
       }
     },
     "middle-tennessee-mbb-5313679": {
@@ -67775,7 +67846,7 @@
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-22T21:52:19.905Z"
+        "fetchedAt": "2026-12-23T02:50:37.478Z"
       }
     },
     "middle-tennessee-mbb-5175352": {
@@ -67798,7 +67869,7 @@
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-22T21:52:19.905Z"
+        "fetchedAt": "2026-12-23T02:50:37.478Z"
       }
     },
     "middle-tennessee-mbb-5093264": {
@@ -67821,7 +67892,7 @@
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-22T21:52:19.905Z"
+        "fetchedAt": "2026-12-23T02:50:37.478Z"
       }
     },
     "middle-tennessee-mbb-5176379": {
@@ -67844,7 +67915,7 @@
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-22T21:52:19.905Z"
+        "fetchedAt": "2026-12-23T02:50:37.478Z"
       }
     },
     "middle-tennessee-mbb-5460083": {
@@ -67867,7 +67938,7 @@
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-22T21:52:19.905Z"
+        "fetchedAt": "2026-12-23T02:50:37.478Z"
       }
     },
     "middle-tennessee-mbb-5176188": {
@@ -67890,7 +67961,7 @@
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-22T21:52:19.905Z"
+        "fetchedAt": "2026-12-23T02:50:37.478Z"
       }
     },
     "delaware-mbb-5314182": {
@@ -67913,7 +67984,7 @@
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-22T21:52:19.905Z"
+        "fetchedAt": "2026-12-23T02:50:37.478Z"
       }
     },
     "delaware-mbb-5181545": {
@@ -67936,7 +68007,7 @@
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-22T21:52:19.905Z"
+        "fetchedAt": "2026-12-23T02:50:37.478Z"
       }
     },
     "delaware-mbb-5177732": {
@@ -67959,7 +68030,7 @@
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-22T21:52:19.905Z"
+        "fetchedAt": "2026-12-23T02:50:37.478Z"
       }
     },
     "delaware-mbb-5105846": {
@@ -67982,7 +68053,7 @@
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-22T21:52:19.905Z"
+        "fetchedAt": "2026-12-23T02:50:37.478Z"
       }
     },
     "delaware-mbb-5105895": {
@@ -68005,7 +68076,7 @@
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-22T21:52:19.905Z"
+        "fetchedAt": "2026-12-23T02:50:37.478Z"
       }
     },
     "delaware-mbb-5460628": {
@@ -68028,7 +68099,7 @@
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-22T21:52:19.905Z"
+        "fetchedAt": "2026-12-23T02:50:37.478Z"
       }
     },
     "delaware-mbb-5312331": {
@@ -68051,7 +68122,7 @@
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-22T21:52:19.905Z"
+        "fetchedAt": "2026-12-23T02:50:37.478Z"
       }
     },
     "delaware-mbb-4848622": {
@@ -68074,7 +68145,7 @@
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-22T21:52:19.905Z"
+        "fetchedAt": "2026-12-23T02:50:37.478Z"
       }
     },
     "delaware-mbb-5312333": {
@@ -68097,7 +68168,7 @@
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-22T21:52:19.905Z"
+        "fetchedAt": "2026-12-23T02:50:37.478Z"
       }
     },
     "delaware-mbb-5239620": {
@@ -68120,7 +68191,7 @@
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-22T21:52:19.905Z"
+        "fetchedAt": "2026-12-23T02:50:37.478Z"
       }
     },
     "delaware-mbb-4895787": {
@@ -68143,7 +68214,7 @@
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-22T21:52:19.905Z"
+        "fetchedAt": "2026-12-23T02:50:37.478Z"
       }
     },
     "delaware-mbb-5238155": {
@@ -68166,7 +68237,7 @@
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-22T21:52:19.905Z"
+        "fetchedAt": "2026-12-23T02:50:37.478Z"
       }
     },
     "delaware-mbb-5061599": {
@@ -68189,7 +68260,7 @@
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-22T21:52:19.905Z"
+        "fetchedAt": "2026-12-23T02:50:37.478Z"
       }
     },
     "delaware-mbb-5312332": {
@@ -68212,7 +68283,7 @@
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-22T21:52:19.905Z"
+        "fetchedAt": "2026-12-23T02:50:37.478Z"
       }
     },
     "delaware-mbb-5460627": {
@@ -68235,7 +68306,7 @@
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-22T21:52:19.905Z"
+        "fetchedAt": "2026-12-23T02:50:37.478Z"
       }
     },
     "jacksonville-state-mbb-5460610": {
@@ -68258,7 +68329,7 @@
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-22T21:52:19.905Z"
+        "fetchedAt": "2026-12-23T02:50:37.478Z"
       }
     },
     "jacksonville-state-mbb-5313917": {
@@ -68281,7 +68352,7 @@
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-22T21:52:19.905Z"
+        "fetchedAt": "2026-12-23T02:50:37.478Z"
       }
     },
     "jacksonville-state-mbb-4869766": {
@@ -68304,7 +68375,7 @@
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-22T21:52:19.905Z"
+        "fetchedAt": "2026-12-23T02:50:37.478Z"
       }
     },
     "jacksonville-state-mbb-5241533": {
@@ -68327,7 +68398,7 @@
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-22T21:52:19.905Z"
+        "fetchedAt": "2026-12-23T02:50:37.478Z"
       }
     },
     "jacksonville-state-mbb-5174936": {
@@ -68350,7 +68421,7 @@
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-22T21:52:19.905Z"
+        "fetchedAt": "2026-12-23T02:50:37.478Z"
       }
     },
     "jacksonville-state-mbb-5460611": {
@@ -68373,7 +68444,7 @@
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-22T21:52:19.905Z"
+        "fetchedAt": "2026-12-23T02:50:37.478Z"
       }
     },
     "jacksonville-state-mbb-5460609": {
@@ -68396,7 +68467,7 @@
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-22T21:52:19.905Z"
+        "fetchedAt": "2026-12-23T02:50:37.478Z"
       }
     },
     "jacksonville-state-mbb-5177705": {
@@ -68419,7 +68490,7 @@
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-22T21:52:19.905Z"
+        "fetchedAt": "2026-12-23T02:50:37.478Z"
       }
     },
     "jacksonville-state-mbb-5240271": {
@@ -68442,7 +68513,7 @@
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-22T21:52:19.905Z"
+        "fetchedAt": "2026-12-23T02:50:37.478Z"
       }
     },
     "jacksonville-state-mbb-5460612": {
@@ -68465,7 +68536,7 @@
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-22T21:52:19.905Z"
+        "fetchedAt": "2026-12-23T02:50:37.478Z"
       }
     },
     "jacksonville-state-mbb-4683768": {
@@ -68488,7 +68559,7 @@
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-22T21:52:19.905Z"
+        "fetchedAt": "2026-12-23T02:50:37.478Z"
       }
     },
     "jacksonville-state-mbb-5144131": {
@@ -68511,7 +68582,7 @@
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-22T21:52:19.905Z"
+        "fetchedAt": "2026-12-23T02:50:37.478Z"
       }
     },
     "jacksonville-state-mbb-5176082": {
@@ -68534,7 +68605,7 @@
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-22T21:52:19.905Z"
+        "fetchedAt": "2026-12-23T02:50:37.478Z"
       }
     },
     "jacksonville-state-mbb-5312341": {
@@ -68557,7 +68628,7 @@
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-22T21:52:19.905Z"
+        "fetchedAt": "2026-12-23T02:50:37.478Z"
       }
     },
     "jacksonville-state-mbb-5105487": {
@@ -68580,7 +68651,7 @@
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-22T21:52:19.905Z"
+        "fetchedAt": "2026-12-23T02:50:37.478Z"
       }
     },
     "sam-houston-mbb-5060702": {
@@ -68603,7 +68674,7 @@
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-22T21:52:19.905Z"
+        "fetchedAt": "2026-12-23T02:50:37.478Z"
       }
     },
     "sam-houston-mbb-5241724": {
@@ -68626,7 +68697,7 @@
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-22T21:52:19.905Z"
+        "fetchedAt": "2026-12-23T02:50:37.478Z"
       }
     },
     "sam-houston-mbb-5314534": {
@@ -68649,7 +68720,7 @@
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-22T21:52:19.905Z"
+        "fetchedAt": "2026-12-23T02:50:37.478Z"
       }
     },
     "sam-houston-mbb-5239655": {
@@ -68672,7 +68743,7 @@
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-22T21:52:19.905Z"
+        "fetchedAt": "2026-12-23T02:50:37.478Z"
       }
     },
     "sam-houston-mbb-5460696": {
@@ -68695,7 +68766,7 @@
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-22T21:52:19.905Z"
+        "fetchedAt": "2026-12-23T02:50:37.478Z"
       }
     },
     "sam-houston-mbb-5308433": {
@@ -68718,7 +68789,7 @@
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-22T21:52:19.905Z"
+        "fetchedAt": "2026-12-23T02:50:37.478Z"
       }
     },
     "sam-houston-mbb-5460697": {
@@ -68741,7 +68812,7 @@
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-22T21:52:19.905Z"
+        "fetchedAt": "2026-12-23T02:50:37.478Z"
       }
     },
     "sam-houston-mbb-5460695": {
@@ -68764,7 +68835,7 @@
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-22T21:52:19.905Z"
+        "fetchedAt": "2026-12-23T02:50:37.478Z"
       }
     },
     "sam-houston-mbb-5314533": {
@@ -68787,7 +68858,7 @@
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-22T21:52:19.905Z"
+        "fetchedAt": "2026-12-23T02:50:37.478Z"
       }
     },
     "sam-houston-mbb-5248173": {
@@ -68810,7 +68881,7 @@
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-22T21:52:19.905Z"
+        "fetchedAt": "2026-12-23T02:50:37.478Z"
       }
     },
     "sam-houston-mbb-5460694": {
@@ -68833,7 +68904,7 @@
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-22T21:52:19.905Z"
+        "fetchedAt": "2026-12-23T02:50:37.478Z"
       }
     },
     "sam-houston-mbb-4873102": {
@@ -68856,7 +68927,7 @@
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-22T21:52:19.905Z"
+        "fetchedAt": "2026-12-23T02:50:37.478Z"
       }
     },
     "sam-houston-mbb-5309820": {
@@ -68879,7 +68950,7 @@
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-22T21:52:19.905Z"
+        "fetchedAt": "2026-12-23T02:50:37.478Z"
       }
     },
     "sam-houston-mbb-5242610": {
@@ -68902,7 +68973,7 @@
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-22T21:52:19.905Z"
+        "fetchedAt": "2026-12-23T02:50:37.478Z"
       }
     },
     "sam-houston-mbb-5313861": {
@@ -68925,7 +68996,7 @@
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-22T21:52:19.905Z"
+        "fetchedAt": "2026-12-23T02:50:37.478Z"
       }
     },
     "missouri-state-mbb-5311837": {
@@ -68948,7 +69019,7 @@
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-22T21:52:19.905Z"
+        "fetchedAt": "2026-12-23T02:50:37.478Z"
       }
     },
     "missouri-state-mbb-5460067": {
@@ -68971,7 +69042,7 @@
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-22T21:52:19.905Z"
+        "fetchedAt": "2026-12-23T02:50:37.478Z"
       }
     },
     "missouri-state-mbb-5313697": {
@@ -68994,7 +69065,7 @@
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-22T21:52:19.905Z"
+        "fetchedAt": "2026-12-23T02:50:37.478Z"
       }
     },
     "missouri-state-mbb-5313695": {
@@ -69017,7 +69088,7 @@
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-22T21:52:19.905Z"
+        "fetchedAt": "2026-12-23T02:50:37.478Z"
       }
     },
     "missouri-state-mbb-5176083": {
@@ -69040,7 +69111,7 @@
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-22T21:52:19.905Z"
+        "fetchedAt": "2026-12-23T02:50:37.478Z"
       }
     },
     "missouri-state-mbb-5460060": {
@@ -69063,7 +69134,7 @@
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-22T21:52:19.905Z"
+        "fetchedAt": "2026-12-23T02:50:37.478Z"
       }
     },
     "missouri-state-mbb-5254163": {
@@ -69086,7 +69157,7 @@
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-22T21:52:19.905Z"
+        "fetchedAt": "2026-12-23T02:50:37.478Z"
       }
     },
     "missouri-state-mbb-5460062": {
@@ -69109,7 +69180,7 @@
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-22T21:52:19.905Z"
+        "fetchedAt": "2026-12-23T02:50:37.478Z"
       }
     },
     "missouri-state-mbb-5460065": {
@@ -69132,7 +69203,7 @@
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-22T21:52:19.905Z"
+        "fetchedAt": "2026-12-23T02:50:37.478Z"
       }
     },
     "missouri-state-mbb-5460063": {
@@ -69155,7 +69226,7 @@
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-22T21:52:19.905Z"
+        "fetchedAt": "2026-12-23T02:50:37.478Z"
       }
     },
     "missouri-state-mbb-5460064": {
@@ -69178,7 +69249,7 @@
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-22T21:52:19.905Z"
+        "fetchedAt": "2026-12-23T02:50:37.478Z"
       }
     },
     "missouri-state-mbb-5460061": {
@@ -69201,7 +69272,7 @@
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-22T21:52:19.905Z"
+        "fetchedAt": "2026-12-23T02:50:37.478Z"
       }
     },
     "missouri-state-mbb-5189273": {
@@ -69224,7 +69295,7 @@
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-22T21:52:19.905Z"
+        "fetchedAt": "2026-12-23T02:50:37.478Z"
       }
     },
     "missouri-state-mbb-5313693": {
@@ -69247,7 +69318,7 @@
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-22T21:52:19.905Z"
+        "fetchedAt": "2026-12-23T02:50:37.478Z"
       }
     },
     "missouri-state-mbb-5460066": {
@@ -69270,7 +69341,7 @@
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-22T21:52:19.905Z"
+        "fetchedAt": "2026-12-23T02:50:37.478Z"
       }
     },
     "new-mexico-state-mbb-5460052": {
@@ -69293,7 +69364,7 @@
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-22T21:52:19.905Z"
+        "fetchedAt": "2026-12-23T02:50:37.478Z"
       }
     },
     "new-mexico-state-mbb-5460051": {
@@ -69316,7 +69387,7 @@
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-22T21:52:19.905Z"
+        "fetchedAt": "2026-12-23T02:50:37.478Z"
       }
     },
     "new-mexico-state-mbb-5105656": {
@@ -69339,7 +69410,7 @@
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-22T21:52:19.905Z"
+        "fetchedAt": "2026-12-23T02:50:37.478Z"
       }
     },
     "new-mexico-state-mbb-5313667": {
@@ -69362,7 +69433,7 @@
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-22T21:52:19.905Z"
+        "fetchedAt": "2026-12-23T02:50:37.478Z"
       }
     },
     "new-mexico-state-mbb-5310562": {
@@ -69385,7 +69456,7 @@
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-22T21:52:19.905Z"
+        "fetchedAt": "2026-12-23T02:50:37.478Z"
       }
     },
     "new-mexico-state-mbb-5313277": {
@@ -69408,7 +69479,7 @@
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-22T21:52:19.905Z"
+        "fetchedAt": "2026-12-23T02:50:37.478Z"
       }
     },
     "new-mexico-state-mbb-5312977": {
@@ -69431,7 +69502,7 @@
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-22T21:52:19.905Z"
+        "fetchedAt": "2026-12-23T02:50:37.478Z"
       }
     },
     "new-mexico-state-mbb-5242603": {
@@ -69454,7 +69525,7 @@
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-22T21:52:19.905Z"
+        "fetchedAt": "2026-12-23T02:50:37.478Z"
       }
     },
     "new-mexico-state-mbb-5108891": {
@@ -69477,7 +69548,7 @@
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-22T21:52:19.905Z"
+        "fetchedAt": "2026-12-23T02:50:37.478Z"
       }
     },
     "new-mexico-state-mbb-5242601": {
@@ -69500,7 +69571,7 @@
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-22T21:52:19.905Z"
+        "fetchedAt": "2026-12-23T02:50:37.478Z"
       }
     },
     "new-mexico-state-mbb-4565207": {
@@ -69523,7 +69594,7 @@
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-22T21:52:19.905Z"
+        "fetchedAt": "2026-12-23T02:50:37.478Z"
       }
     },
     "new-mexico-state-mbb-5314526": {
@@ -69546,7 +69617,7 @@
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-22T21:52:19.905Z"
+        "fetchedAt": "2026-12-23T02:50:37.478Z"
       }
     },
     "new-mexico-state-mbb-5143603": {
@@ -69569,7 +69640,7 @@
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-22T21:52:19.905Z"
+        "fetchedAt": "2026-12-23T02:50:37.478Z"
       }
     },
     "new-mexico-state-mbb-5241251": {
@@ -69592,7 +69663,7 @@
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-22T21:52:19.905Z"
+        "fetchedAt": "2026-12-23T02:50:37.478Z"
       }
     },
     "new-mexico-state-mbb-5222141": {
@@ -69615,7 +69686,7 @@
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-22T21:52:19.905Z"
+        "fetchedAt": "2026-12-23T02:50:37.478Z"
       }
     },
     "morehead-state-mbb-5462434": {
@@ -69632,13 +69703,13 @@
       "hometown": "Fort Wayne, IN",
       "height": "6' 8\"",
       "headshot": {
-        "cutout": null,
+        "cutout": "assets/headshots/morehead-state-mbb-5462434.webp",
         "original": "https://a.espncdn.com/i/headshots/mens-college-basketball/players/full/5462434.png",
         "source": "espn"
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-22T21:52:19.905Z"
+        "fetchedAt": "2026-12-23T02:50:37.478Z"
       }
     },
     "morehead-state-mbb-5462430": {
@@ -69655,13 +69726,13 @@
       "hometown": "Las Vegas, NV",
       "height": "6' 8\"",
       "headshot": {
-        "cutout": null,
+        "cutout": "assets/headshots/morehead-state-mbb-5462430.webp",
         "original": "https://a.espncdn.com/i/headshots/mens-college-basketball/players/full/5462430.png",
         "source": "espn"
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-22T21:52:19.905Z"
+        "fetchedAt": "2026-12-23T02:50:37.478Z"
       }
     },
     "morehead-state-mbb-5462432": {
@@ -69678,13 +69749,13 @@
       "hometown": "Owensboro, KY",
       "height": "6' 1\"",
       "headshot": {
-        "cutout": null,
+        "cutout": "assets/headshots/morehead-state-mbb-5462432.webp",
         "original": "https://a.espncdn.com/i/headshots/mens-college-basketball/players/full/5462432.png",
         "source": "espn"
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-22T21:52:19.905Z"
+        "fetchedAt": "2026-12-23T02:50:37.478Z"
       }
     },
     "morehead-state-mbb-5107477": {
@@ -69701,13 +69772,13 @@
       "hometown": "Charlotte, NC",
       "height": "6' 3\"",
       "headshot": {
-        "cutout": null,
+        "cutout": "assets/headshots/morehead-state-mbb-5107477.webp",
         "original": "https://a.espncdn.com/i/headshots/mens-college-basketball/players/full/5107477.png",
         "source": "espn"
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-22T21:52:19.905Z"
+        "fetchedAt": "2026-12-23T02:50:37.478Z"
       }
     },
     "morehead-state-mbb-5247158": {
@@ -69724,13 +69795,13 @@
       "hometown": "Durham, NC",
       "height": "6' 0\"",
       "headshot": {
-        "cutout": null,
+        "cutout": "assets/headshots/morehead-state-mbb-5247158.webp",
         "original": "https://a.espncdn.com/i/headshots/mens-college-basketball/players/full/5247158.png",
         "source": "espn"
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-22T21:52:19.905Z"
+        "fetchedAt": "2026-12-23T02:50:37.478Z"
       }
     },
     "morehead-state-mbb-5314327": {
@@ -69747,13 +69818,13 @@
       "hometown": "Georgetown, KY",
       "height": "6' 6\"",
       "headshot": {
-        "cutout": null,
+        "cutout": "assets/headshots/morehead-state-mbb-5314327.webp",
         "original": "https://a.espncdn.com/i/headshots/mens-college-basketball/players/full/5314327.png",
         "source": "espn"
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-22T21:52:19.905Z"
+        "fetchedAt": "2026-12-23T02:50:37.478Z"
       }
     },
     "morehead-state-mbb-5252080": {
@@ -69770,13 +69841,13 @@
       "hometown": "Middletown, OH",
       "height": "6' 3\"",
       "headshot": {
-        "cutout": null,
+        "cutout": "assets/headshots/morehead-state-mbb-5252080.webp",
         "original": "https://a.espncdn.com/i/headshots/mens-college-basketball/players/full/5252080.png",
         "source": "espn"
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-22T21:52:19.905Z"
+        "fetchedAt": "2026-12-23T02:50:37.478Z"
       }
     },
     "morehead-state-mbb-5462433": {
@@ -69793,13 +69864,13 @@
       "hometown": "Warner Robins, GA",
       "height": "6' 2\"",
       "headshot": {
-        "cutout": null,
+        "cutout": "assets/headshots/morehead-state-mbb-5462433.webp",
         "original": "https://a.espncdn.com/i/headshots/mens-college-basketball/players/full/5462433.png",
         "source": "espn"
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-22T21:52:19.905Z"
+        "fetchedAt": "2026-12-23T02:50:37.478Z"
       }
     },
     "morehead-state-mbb-5314330": {
@@ -69816,13 +69887,13 @@
       "hometown": "Montgomery City, MO",
       "height": "6' 8\"",
       "headshot": {
-        "cutout": null,
+        "cutout": "assets/headshots/morehead-state-mbb-5314330.webp",
         "original": "https://a.espncdn.com/i/headshots/mens-college-basketball/players/full/5314330.png",
         "source": "espn"
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-22T21:52:19.905Z"
+        "fetchedAt": "2026-12-23T02:50:37.478Z"
       }
     },
     "morehead-state-mbb-5462431": {
@@ -69839,13 +69910,13 @@
       "hometown": "Athens, GA",
       "height": "5' 11\"",
       "headshot": {
-        "cutout": null,
+        "cutout": "assets/headshots/morehead-state-mbb-5462431.webp",
         "original": "https://a.espncdn.com/i/headshots/mens-college-basketball/players/full/5462431.png",
         "source": "espn"
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-22T21:52:19.905Z"
+        "fetchedAt": "2026-12-23T02:50:37.478Z"
       }
     },
     "morehead-state-mbb-5314329": {
@@ -69862,13 +69933,13 @@
       "hometown": "Augusta, GA",
       "height": "6' 8\"",
       "headshot": {
-        "cutout": null,
+        "cutout": "assets/headshots/morehead-state-mbb-5314329.webp",
         "original": "https://a.espncdn.com/i/headshots/mens-college-basketball/players/full/5314329.png",
         "source": "espn"
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-22T21:52:19.905Z"
+        "fetchedAt": "2026-12-23T02:50:37.478Z"
       }
     },
     "morehead-state-mbb-5243389": {
@@ -69885,13 +69956,13 @@
       "hometown": "Charlotte, NC",
       "height": "6' 5\"",
       "headshot": {
-        "cutout": null,
+        "cutout": "assets/headshots/morehead-state-mbb-5243389.webp",
         "original": "https://a.espncdn.com/i/headshots/mens-college-basketball/players/full/5243389.png",
         "source": "espn"
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-22T21:52:19.905Z"
+        "fetchedAt": "2026-12-23T02:50:37.478Z"
       }
     },
     "morehead-state-mbb-5462435": {
@@ -69908,13 +69979,13 @@
       "hometown": "Swansboro, NC",
       "height": "6' 7\"",
       "headshot": {
-        "cutout": null,
+        "cutout": "assets/headshots/morehead-state-mbb-5462435.webp",
         "original": "https://a.espncdn.com/i/headshots/mens-college-basketball/players/full/5462435.png",
         "source": "espn"
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-22T21:52:19.905Z"
+        "fetchedAt": "2026-12-23T02:50:37.478Z"
       }
     },
     "morehead-state-mbb-5242552": {
@@ -69931,13 +70002,13 @@
       "hometown": "Morehead, KY",
       "height": "6' 3\"",
       "headshot": {
-        "cutout": null,
+        "cutout": "assets/headshots/morehead-state-mbb-5242552.webp",
         "original": "https://a.espncdn.com/i/headshots/mens-college-basketball/players/full/5242552.png",
         "source": "espn"
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-22T21:52:19.905Z"
+        "fetchedAt": "2026-12-23T02:50:37.478Z"
       }
     },
     "morehead-state-mbb-5314328": {
@@ -69954,13 +70025,13 @@
       "hometown": "Folkston, GA",
       "height": "6' 1\"",
       "headshot": {
-        "cutout": null,
+        "cutout": "assets/headshots/morehead-state-mbb-5314328.webp",
         "original": "https://a.espncdn.com/i/headshots/mens-college-basketball/players/full/5314328.png",
         "source": "espn"
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-22T21:52:19.905Z"
+        "fetchedAt": "2026-12-23T02:50:37.478Z"
       }
     },
     "kentucky-wesleyan-mbb-5261174": {
@@ -69983,7 +70054,7 @@
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-22T21:52:19.905Z"
+        "fetchedAt": "2026-12-23T02:50:37.478Z"
       }
     },
     "kentucky-wesleyan-mbb-5176951": {
@@ -70000,13 +70071,13 @@
       "hometown": "St. Francis, MN",
       "height": "6' 9\"",
       "headshot": {
-        "cutout": null,
+        "cutout": "assets/headshots/kentucky-wesleyan-mbb-5176951.webp",
         "original": "https://a.espncdn.com/i/headshots/mens-college-basketball/players/full/5176951.png",
         "source": "espn"
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-22T21:52:19.905Z"
+        "fetchedAt": "2026-12-23T02:50:37.478Z"
       }
     },
     "kentucky-wesleyan-mbb-5465083": {
@@ -70029,7 +70100,7 @@
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-22T21:52:19.905Z"
+        "fetchedAt": "2026-12-23T02:50:37.478Z"
       }
     },
     "kentucky-wesleyan-mbb-5465086": {
@@ -70052,7 +70123,7 @@
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-22T21:52:19.905Z"
+        "fetchedAt": "2026-12-23T02:50:37.478Z"
       }
     },
     "kentucky-wesleyan-mbb-5465089": {
@@ -70075,7 +70146,7 @@
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-22T21:52:19.905Z"
+        "fetchedAt": "2026-12-23T02:50:37.478Z"
       }
     },
     "kentucky-wesleyan-mbb-5465087": {
@@ -70098,7 +70169,7 @@
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-22T21:52:19.905Z"
+        "fetchedAt": "2026-12-23T02:50:37.478Z"
       }
     },
     "kentucky-wesleyan-mbb-5465082": {
@@ -70121,7 +70192,7 @@
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-22T21:52:19.905Z"
+        "fetchedAt": "2026-12-23T02:50:37.478Z"
       }
     },
     "kentucky-wesleyan-mbb-5243023": {
@@ -70138,13 +70209,13 @@
       "hometown": "Raleigh, NC",
       "height": "6' 6\"",
       "headshot": {
-        "cutout": null,
+        "cutout": "assets/headshots/kentucky-wesleyan-mbb-5243023.webp",
         "original": "https://a.espncdn.com/i/headshots/mens-college-basketball/players/full/5243023.png",
         "source": "espn"
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-22T21:52:19.905Z"
+        "fetchedAt": "2026-12-23T02:50:37.478Z"
       }
     },
     "kentucky-wesleyan-mbb-5465084": {
@@ -70167,7 +70238,7 @@
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-22T21:52:19.905Z"
+        "fetchedAt": "2026-12-23T02:50:37.478Z"
       }
     },
     "kentucky-wesleyan-mbb-5312343": {
@@ -70184,13 +70255,13 @@
       "hometown": "Columbia, KY",
       "height": "5' 11\"",
       "headshot": {
-        "cutout": null,
+        "cutout": "assets/headshots/kentucky-wesleyan-mbb-5312343.webp",
         "original": "https://a.espncdn.com/i/headshots/mens-college-basketball/players/full/5312343.png",
         "source": "espn"
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-22T21:52:19.905Z"
+        "fetchedAt": "2026-12-23T02:50:37.478Z"
       }
     },
     "kentucky-wesleyan-mbb-5180949": {
@@ -70213,7 +70284,7 @@
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-22T21:52:19.905Z"
+        "fetchedAt": "2026-12-23T02:50:37.478Z"
       }
     },
     "kentucky-wesleyan-mbb-5108789": {
@@ -70230,13 +70301,13 @@
       "hometown": "Ramsey, IN",
       "height": "6' 5\"",
       "headshot": {
-        "cutout": null,
+        "cutout": "assets/headshots/kentucky-wesleyan-mbb-5108789.webp",
         "original": "https://a.espncdn.com/i/headshots/mens-college-basketball/players/full/5108789.png",
         "source": "espn"
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-22T21:52:19.905Z"
+        "fetchedAt": "2026-12-23T02:50:37.478Z"
       }
     },
     "kentucky-wesleyan-mbb-5180950": {
@@ -70259,7 +70330,7 @@
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-22T21:52:19.905Z"
+        "fetchedAt": "2026-12-23T02:50:37.478Z"
       }
     },
     "kentucky-wesleyan-mbb-5105902": {
@@ -70276,13 +70347,13 @@
       "hometown": "Torrelodones, Spain",
       "height": "6' 2\"",
       "headshot": {
-        "cutout": null,
+        "cutout": "assets/headshots/kentucky-wesleyan-mbb-5105902.webp",
         "original": "https://a.espncdn.com/i/headshots/mens-college-basketball/players/full/5105902.png",
         "source": "espn"
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-22T21:52:19.905Z"
+        "fetchedAt": "2026-12-23T02:50:37.478Z"
       }
     },
     "kentucky-wesleyan-mbb-5465088": {
@@ -70305,7 +70376,7 @@
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-22T21:52:19.905Z"
+        "fetchedAt": "2026-12-23T02:50:37.478Z"
       }
     },
     "kentucky-wesleyan-mbb-5465085": {
@@ -70328,7 +70399,7 @@
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-22T21:52:19.905Z"
+        "fetchedAt": "2026-12-23T02:50:37.478Z"
       }
     },
     "tennessee-tech-mbb-5462478": {
@@ -70345,13 +70416,13 @@
       "hometown": "Indianapolis, IN",
       "height": "6' 5\"",
       "headshot": {
-        "cutout": null,
+        "cutout": "assets/headshots/tennessee-tech-mbb-5462478.webp",
         "original": "https://a.espncdn.com/i/headshots/mens-college-basketball/players/full/5462478.png",
         "source": "espn"
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-22T21:52:19.905Z"
+        "fetchedAt": "2026-12-23T02:50:37.478Z"
       }
     },
     "tennessee-tech-mbb-5314733": {
@@ -70368,13 +70439,13 @@
       "hometown": "Orem, UT",
       "height": "6' 8\"",
       "headshot": {
-        "cutout": null,
+        "cutout": "assets/headshots/tennessee-tech-mbb-5314733.webp",
         "original": "https://a.espncdn.com/i/headshots/mens-college-basketball/players/full/5314733.png",
         "source": "espn"
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-22T21:52:19.905Z"
+        "fetchedAt": "2026-12-23T02:50:37.478Z"
       }
     },
     "tennessee-tech-mbb-5462480": {
@@ -70391,13 +70462,13 @@
       "hometown": "Chattahoochee Hills, GA",
       "height": "6' 8\"",
       "headshot": {
-        "cutout": null,
+        "cutout": "assets/headshots/tennessee-tech-mbb-5462480.webp",
         "original": "https://a.espncdn.com/i/headshots/mens-college-basketball/players/full/5462480.png",
         "source": "espn"
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-22T21:52:19.905Z"
+        "fetchedAt": "2026-12-23T02:50:37.478Z"
       }
     },
     "tennessee-tech-mbb-5462477": {
@@ -70414,13 +70485,13 @@
       "hometown": "Gilbert, AZ",
       "height": "5' 9\"",
       "headshot": {
-        "cutout": null,
+        "cutout": "assets/headshots/tennessee-tech-mbb-5462477.webp",
         "original": "https://a.espncdn.com/i/headshots/mens-college-basketball/players/full/5462477.png",
         "source": "espn"
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-22T21:52:19.905Z"
+        "fetchedAt": "2026-12-23T02:50:37.478Z"
       }
     },
     "tennessee-tech-mbb-4684795": {
@@ -70437,13 +70508,13 @@
       "hometown": "Asheville, NC",
       "height": "6' 9\"",
       "headshot": {
-        "cutout": null,
+        "cutout": "assets/headshots/tennessee-tech-mbb-4684795.webp",
         "original": "https://a.espncdn.com/i/headshots/mens-college-basketball/players/full/4684795.png",
         "source": "espn"
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-22T21:52:19.905Z"
+        "fetchedAt": "2026-12-23T02:50:37.478Z"
       }
     },
     "tennessee-tech-mbb-5315084": {
@@ -70460,13 +70531,13 @@
       "hometown": "Brampton, Canada",
       "height": "6' 3\"",
       "headshot": {
-        "cutout": null,
+        "cutout": "assets/headshots/tennessee-tech-mbb-5315084.webp",
         "original": "https://a.espncdn.com/i/headshots/mens-college-basketball/players/full/5315084.png",
         "source": "espn"
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-22T21:52:19.905Z"
+        "fetchedAt": "2026-12-23T02:50:37.478Z"
       }
     },
     "tennessee-tech-mbb-5313169": {
@@ -70483,13 +70554,13 @@
       "hometown": "Rapid City, SD",
       "height": "6' 4\"",
       "headshot": {
-        "cutout": null,
+        "cutout": "assets/headshots/tennessee-tech-mbb-5313169.webp",
         "original": "https://a.espncdn.com/i/headshots/mens-college-basketball/players/full/5313169.png",
         "source": "espn"
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-22T21:52:19.905Z"
+        "fetchedAt": "2026-12-23T02:50:37.478Z"
       }
     },
     "tennessee-tech-mbb-5177250": {
@@ -70506,13 +70577,13 @@
       "hometown": "Boston, MA",
       "height": "6' 5\"",
       "headshot": {
-        "cutout": null,
+        "cutout": "assets/headshots/tennessee-tech-mbb-5177250.webp",
         "original": "https://a.espncdn.com/i/headshots/mens-college-basketball/players/full/5177250.png",
         "source": "espn"
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-22T21:52:19.905Z"
+        "fetchedAt": "2026-12-23T02:50:37.478Z"
       }
     },
     "tennessee-tech-mbb-5177575": {
@@ -70529,13 +70600,13 @@
       "hometown": "Ruston, LA",
       "height": "6' 3\"",
       "headshot": {
-        "cutout": null,
+        "cutout": "assets/headshots/tennessee-tech-mbb-5177575.webp",
         "original": "https://a.espncdn.com/i/headshots/mens-college-basketball/players/full/5177575.png",
         "source": "espn"
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-22T21:52:19.905Z"
+        "fetchedAt": "2026-12-23T02:50:37.478Z"
       }
     },
     "tennessee-tech-mbb-5314364": {
@@ -70552,13 +70623,13 @@
       "hometown": "Port Saint Lucie, FL",
       "height": "6' 0\"",
       "headshot": {
-        "cutout": null,
+        "cutout": "assets/headshots/tennessee-tech-mbb-5314364.webp",
         "original": "https://a.espncdn.com/i/headshots/mens-college-basketball/players/full/5314364.png",
         "source": "espn"
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-22T21:52:19.905Z"
+        "fetchedAt": "2026-12-23T02:50:37.478Z"
       }
     },
     "tennessee-tech-mbb-5462479": {
@@ -70575,13 +70646,13 @@
       "hometown": "Suffern, NY",
       "height": "5' 10\"",
       "headshot": {
-        "cutout": null,
+        "cutout": "assets/headshots/tennessee-tech-mbb-5462479.webp",
         "original": "https://a.espncdn.com/i/headshots/mens-college-basketball/players/full/5462479.png",
         "source": "espn"
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-22T21:52:19.905Z"
+        "fetchedAt": "2026-12-23T02:50:37.478Z"
       }
     },
     "tennessee-tech-mbb-5462476": {
@@ -70598,13 +70669,13 @@
       "hometown": "Montreal, Canada",
       "height": "6' 2\"",
       "headshot": {
-        "cutout": null,
+        "cutout": "assets/headshots/tennessee-tech-mbb-5462476.webp",
         "original": "https://a.espncdn.com/i/headshots/mens-college-basketball/players/full/5462476.png",
         "source": "espn"
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-22T21:52:19.905Z"
+        "fetchedAt": "2026-12-23T02:50:37.478Z"
       }
     },
     "tennessee-tech-mbb-5313561": {
@@ -70621,13 +70692,13 @@
       "hometown": "Tampa, FL",
       "height": "6' 6\"",
       "headshot": {
-        "cutout": null,
+        "cutout": "assets/headshots/tennessee-tech-mbb-5313561.webp",
         "original": "https://a.espncdn.com/i/headshots/mens-college-basketball/players/full/5313561.png",
         "source": "espn"
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-22T21:52:19.905Z"
+        "fetchedAt": "2026-12-23T02:50:37.478Z"
       }
     },
     "tennessee-tech-mbb-5462481": {
@@ -70644,13 +70715,13 @@
       "hometown": "Birmingham, AL",
       "height": "6' 2\"",
       "headshot": {
-        "cutout": null,
+        "cutout": "assets/headshots/tennessee-tech-mbb-5462481.webp",
         "original": "https://a.espncdn.com/i/headshots/mens-college-basketball/players/full/5462481.png",
         "source": "espn"
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-22T21:52:19.905Z"
+        "fetchedAt": "2026-12-23T02:50:37.478Z"
       }
     },
     "tennessee-tech-mbb-5242123": {
@@ -70667,13 +70738,13 @@
       "hometown": "Atlanta, GA",
       "height": "6' 8\"",
       "headshot": {
-        "cutout": null,
+        "cutout": "assets/headshots/tennessee-tech-mbb-5242123.webp",
         "original": "https://a.espncdn.com/i/headshots/mens-college-basketball/players/full/5242123.png",
         "source": "espn"
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-22T21:52:19.905Z"
+        "fetchedAt": "2026-12-23T02:50:37.478Z"
       }
     },
     "campbellsville-mbb-5467572": {
@@ -70696,7 +70767,7 @@
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-22T21:52:19.905Z"
+        "fetchedAt": "2026-12-23T02:50:37.478Z"
       }
     },
     "campbellsville-mbb-5322412": {
@@ -70719,7 +70790,7 @@
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-22T21:52:19.905Z"
+        "fetchedAt": "2026-12-23T02:50:37.478Z"
       }
     },
     "campbellsville-mbb-5322413": {
@@ -70742,7 +70813,7 @@
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-22T21:52:19.905Z"
+        "fetchedAt": "2026-12-23T02:50:37.478Z"
       }
     },
     "campbellsville-mbb-5176331": {
@@ -70759,13 +70830,13 @@
       "hometown": "Milwaukee, WI",
       "height": "6' 2\"",
       "headshot": {
-        "cutout": null,
+        "cutout": "assets/headshots/campbellsville-mbb-5176331.webp",
         "original": "https://a.espncdn.com/i/headshots/mens-college-basketball/players/full/5176331.png",
         "source": "espn"
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-22T21:52:19.905Z"
+        "fetchedAt": "2026-12-23T02:50:37.478Z"
       }
     },
     "campbellsville-mbb-5467574": {
@@ -70788,7 +70859,7 @@
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-22T21:52:19.905Z"
+        "fetchedAt": "2026-12-23T02:50:37.478Z"
       }
     },
     "campbellsville-mbb-5322414": {
@@ -70811,7 +70882,7 @@
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-22T21:52:19.905Z"
+        "fetchedAt": "2026-12-23T02:50:37.478Z"
       }
     },
     "campbellsville-mbb-5467573": {
@@ -70834,7 +70905,7 @@
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-22T21:52:19.905Z"
+        "fetchedAt": "2026-12-23T02:50:37.478Z"
       }
     },
     "campbellsville-mbb-5186707": {
@@ -70857,7 +70928,7 @@
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-22T21:52:19.905Z"
+        "fetchedAt": "2026-12-23T02:50:37.478Z"
       }
     },
     "campbellsville-mbb-5252421": {
@@ -70880,7 +70951,7 @@
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-22T21:52:19.905Z"
+        "fetchedAt": "2026-12-23T02:50:37.478Z"
       }
     },
     "campbellsville-mbb-5467575": {
@@ -70903,7 +70974,7 @@
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-22T21:52:19.905Z"
+        "fetchedAt": "2026-12-23T02:50:37.478Z"
       }
     },
     "campbellsville-mbb-5322509": {
@@ -70926,7 +70997,7 @@
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-22T21:52:19.905Z"
+        "fetchedAt": "2026-12-23T02:50:37.478Z"
       }
     },
     "campbellsville-mbb-5322417": {
@@ -70949,7 +71020,7 @@
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-22T21:52:19.905Z"
+        "fetchedAt": "2026-12-23T02:50:37.478Z"
       }
     },
     "campbellsville-mbb-5247142": {
@@ -70972,7 +71043,7 @@
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-22T21:52:19.905Z"
+        "fetchedAt": "2026-12-23T02:50:37.478Z"
       }
     },
     "campbellsville-mbb-5322418": {
@@ -70995,7 +71066,7 @@
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-22T21:52:19.905Z"
+        "fetchedAt": "2026-12-23T02:50:37.478Z"
       }
     },
     "campbellsville-mbb-5322419": {
@@ -71018,7 +71089,7 @@
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-22T21:52:19.905Z"
+        "fetchedAt": "2026-12-23T02:50:37.478Z"
       }
     },
     "tulsa-mbb-5105795": {
@@ -71035,13 +71106,13 @@
       "hometown": "Hampton, GA",
       "height": "6' 8\"",
       "headshot": {
-        "cutout": null,
+        "cutout": "assets/headshots/tulsa-mbb-5105795.webp",
         "original": "https://a.espncdn.com/i/headshots/mens-college-basketball/players/full/5105795.png",
         "source": "espn"
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-22T21:52:19.905Z"
+        "fetchedAt": "2026-12-23T02:50:37.478Z"
       }
     },
     "tulsa-mbb-5240910": {
@@ -71058,13 +71129,13 @@
       "hometown": "Tulsa, OK",
       "height": "6' 4\"",
       "headshot": {
-        "cutout": null,
+        "cutout": "assets/headshots/tulsa-mbb-5240910.webp",
         "original": "https://a.espncdn.com/i/headshots/mens-college-basketball/players/full/5240910.png",
         "source": "espn"
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-22T21:52:19.905Z"
+        "fetchedAt": "2026-12-23T02:50:37.478Z"
       }
     },
     "tulsa-mbb-5240386": {
@@ -71081,13 +71152,13 @@
       "hometown": "Tulsa, OK",
       "height": "6' 2\"",
       "headshot": {
-        "cutout": null,
+        "cutout": "assets/headshots/tulsa-mbb-5240386.webp",
         "original": "https://a.espncdn.com/i/headshots/mens-college-basketball/players/full/5240386.png",
         "source": "espn"
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-22T21:52:19.905Z"
+        "fetchedAt": "2026-12-23T02:50:37.478Z"
       }
     },
     "tulsa-mbb-5458760": {
@@ -71104,13 +71175,13 @@
       "hometown": "London, England",
       "height": "6' 11\"",
       "headshot": {
-        "cutout": null,
+        "cutout": "assets/headshots/tulsa-mbb-5458760.webp",
         "original": "https://a.espncdn.com/i/headshots/mens-college-basketball/players/full/5458760.png",
         "source": "espn"
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-22T21:52:19.905Z"
+        "fetchedAt": "2026-12-23T02:50:37.478Z"
       }
     },
     "tulsa-mbb-5311956": {
@@ -71127,13 +71198,13 @@
       "hometown": "Belgrade, Serbia",
       "height": "7' 0\"",
       "headshot": {
-        "cutout": null,
+        "cutout": "assets/headshots/tulsa-mbb-5311956.webp",
         "original": "https://a.espncdn.com/i/headshots/mens-college-basketball/players/full/5311956.png",
         "source": "espn"
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-22T21:52:19.905Z"
+        "fetchedAt": "2026-12-23T02:50:37.478Z"
       }
     },
     "tulsa-mbb-5239618": {
@@ -71150,13 +71221,13 @@
       "hometown": "Devon, PA",
       "height": "6' 8\"",
       "headshot": {
-        "cutout": null,
+        "cutout": "assets/headshots/tulsa-mbb-5239618.webp",
         "original": "https://a.espncdn.com/i/headshots/mens-college-basketball/players/full/5239618.png",
         "source": "espn"
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-22T21:52:19.905Z"
+        "fetchedAt": "2026-12-23T02:50:37.478Z"
       }
     },
     "tulsa-mbb-5327866": {
@@ -71173,13 +71244,13 @@
       "hometown": "Dale, OK",
       "height": "6' 2\"",
       "headshot": {
-        "cutout": null,
+        "cutout": "assets/headshots/tulsa-mbb-5327866.webp",
         "original": "https://a.espncdn.com/i/headshots/mens-college-basketball/players/full/5327866.png",
         "source": "espn"
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-22T21:52:19.905Z"
+        "fetchedAt": "2026-12-23T02:50:37.478Z"
       }
     },
     "tulsa-mbb-4711262": {
@@ -71196,13 +71267,13 @@
       "hometown": "Del City, OK",
       "height": "6' 4\"",
       "headshot": {
-        "cutout": null,
+        "cutout": "assets/headshots/tulsa-mbb-4711262.webp",
         "original": "https://a.espncdn.com/i/headshots/mens-college-basketball/players/full/4711262.png",
         "source": "espn"
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-22T21:52:19.905Z"
+        "fetchedAt": "2026-12-23T02:50:37.478Z"
       }
     },
     "tulsa-mbb-5254171": {
@@ -71219,13 +71290,13 @@
       "hometown": "Plano, TX",
       "height": "6' 3\"",
       "headshot": {
-        "cutout": null,
+        "cutout": "assets/headshots/tulsa-mbb-5254171.webp",
         "original": "https://a.espncdn.com/i/headshots/mens-college-basketball/players/full/5254171.png",
         "source": "espn"
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-22T21:52:19.905Z"
+        "fetchedAt": "2026-12-23T02:50:37.478Z"
       }
     },
     "tulsa-mbb-5176765": {
@@ -71242,13 +71313,13 @@
       "hometown": "Leander, TX",
       "height": "6' 11\"",
       "headshot": {
-        "cutout": null,
+        "cutout": "assets/headshots/tulsa-mbb-5176765.webp",
         "original": "https://a.espncdn.com/i/headshots/mens-college-basketball/players/full/5176765.png",
         "source": "espn"
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-22T21:52:19.905Z"
+        "fetchedAt": "2026-12-23T02:50:37.478Z"
       }
     },
     "tulsa-mbb-5313654": {
@@ -71265,13 +71336,13 @@
       "hometown": "Lima, OH",
       "height": "6' 6\"",
       "headshot": {
-        "cutout": null,
+        "cutout": "assets/headshots/tulsa-mbb-5313654.webp",
         "original": "https://a.espncdn.com/i/headshots/mens-college-basketball/players/full/5313654.png",
         "source": "espn"
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-22T21:52:19.905Z"
+        "fetchedAt": "2026-12-23T02:50:37.478Z"
       }
     },
     "tulsa-mbb-5176734": {
@@ -71288,13 +71359,13 @@
       "hometown": "Fort Worth, TX",
       "height": "6' 6\"",
       "headshot": {
-        "cutout": null,
+        "cutout": "assets/headshots/tulsa-mbb-5176734.webp",
         "original": "https://a.espncdn.com/i/headshots/mens-college-basketball/players/full/5176734.png",
         "source": "espn"
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-22T21:52:19.905Z"
+        "fetchedAt": "2026-12-23T02:50:37.478Z"
       }
     },
     "tulsa-mbb-5313567": {
@@ -71311,13 +71382,13 @@
       "hometown": "Bourg-en-Bresse, France",
       "height": "6' 6\"",
       "headshot": {
-        "cutout": null,
+        "cutout": "assets/headshots/tulsa-mbb-5313567.webp",
         "original": "https://a.espncdn.com/i/headshots/mens-college-basketball/players/full/5313567.png",
         "source": "espn"
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-22T21:52:19.905Z"
+        "fetchedAt": "2026-12-23T02:50:37.478Z"
       }
     },
     "tulsa-mbb-5190926": {
@@ -71334,13 +71405,13 @@
       "hometown": "St. Louis, MO",
       "height": "6' 4\"",
       "headshot": {
-        "cutout": null,
+        "cutout": "assets/headshots/tulsa-mbb-5190926.webp",
         "original": "https://a.espncdn.com/i/headshots/mens-college-basketball/players/full/5190926.png",
         "source": "espn"
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-22T21:52:19.905Z"
+        "fetchedAt": "2026-12-23T02:50:37.478Z"
       }
     },
     "tulsa-mbb-5174319": {
@@ -71357,13 +71428,13 @@
       "hometown": "Baltimore, MD",
       "height": "6' 3\"",
       "headshot": {
-        "cutout": null,
+        "cutout": "assets/headshots/tulsa-mbb-5174319.webp",
         "original": "https://a.espncdn.com/i/headshots/mens-college-basketball/players/full/5174319.png",
         "source": "espn"
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-22T21:52:19.905Z"
+        "fetchedAt": "2026-12-23T02:50:37.478Z"
       }
     },
     "richmond-mbb-5254316": {
@@ -71380,13 +71451,13 @@
       "hometown": "Richmond, VA",
       "height": "6' 0\"",
       "headshot": {
-        "cutout": null,
+        "cutout": "assets/headshots/richmond-mbb-5254316.webp",
         "original": "https://a.espncdn.com/i/headshots/mens-college-basketball/players/full/5254316.png",
         "source": "espn"
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-22T21:52:19.905Z"
+        "fetchedAt": "2026-12-23T02:50:37.478Z"
       }
     },
     "richmond-mbb-5106702": {
@@ -71403,13 +71474,13 @@
       "hometown": "Marlton, NJ",
       "height": "6' 9\"",
       "headshot": {
-        "cutout": null,
+        "cutout": "assets/headshots/richmond-mbb-5106702.webp",
         "original": "https://a.espncdn.com/i/headshots/mens-college-basketball/players/full/5106702.png",
         "source": "espn"
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-22T21:52:19.905Z"
+        "fetchedAt": "2026-12-23T02:50:37.478Z"
       }
     },
     "richmond-mbb-5458285": {
@@ -71426,13 +71497,13 @@
       "hometown": "Sellersburg, IN",
       "height": "6' 9\"",
       "headshot": {
-        "cutout": null,
+        "cutout": "assets/headshots/richmond-mbb-5458285.webp",
         "original": "https://a.espncdn.com/i/headshots/mens-college-basketball/players/full/5458285.png",
         "source": "espn"
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-22T21:52:19.905Z"
+        "fetchedAt": "2026-12-23T02:50:37.478Z"
       }
     },
     "richmond-mbb-5458281": {
@@ -71449,13 +71520,13 @@
       "hometown": "Syracuse, NY",
       "height": "6' 8\"",
       "headshot": {
-        "cutout": null,
+        "cutout": "assets/headshots/richmond-mbb-5458281.webp",
         "original": "https://a.espncdn.com/i/headshots/mens-college-basketball/players/full/5458281.png",
         "source": "espn"
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-22T21:52:19.905Z"
+        "fetchedAt": "2026-12-23T02:50:37.478Z"
       }
     },
     "richmond-mbb-5314477": {
@@ -71472,13 +71543,13 @@
       "hometown": "Potsdam, Germany",
       "height": "6' 11\"",
       "headshot": {
-        "cutout": null,
+        "cutout": "assets/headshots/richmond-mbb-5314477.webp",
         "original": "https://a.espncdn.com/i/headshots/mens-college-basketball/players/full/5314477.png",
         "source": "espn"
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-22T21:52:19.905Z"
+        "fetchedAt": "2026-12-23T02:50:37.478Z"
       }
     },
     "richmond-mbb-5254321": {
@@ -71495,13 +71566,13 @@
       "hometown": "Bowie, MD",
       "height": "6' 5\"",
       "headshot": {
-        "cutout": null,
+        "cutout": "assets/headshots/richmond-mbb-5254321.webp",
         "original": "https://a.espncdn.com/i/headshots/mens-college-basketball/players/full/5254321.png",
         "source": "espn"
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-22T21:52:19.905Z"
+        "fetchedAt": "2026-12-23T02:50:37.478Z"
       }
     },
     "richmond-mbb-5311870": {
@@ -71518,13 +71589,13 @@
       "hometown": "Surrey, Canada",
       "height": "6' 11\"",
       "headshot": {
-        "cutout": null,
+        "cutout": "assets/headshots/richmond-mbb-5311870.webp",
         "original": "https://a.espncdn.com/i/headshots/mens-college-basketball/players/full/5311870.png",
         "source": "espn"
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-22T21:52:19.905Z"
+        "fetchedAt": "2026-12-23T02:50:37.478Z"
       }
     },
     "richmond-mbb-5060688": {
@@ -71541,13 +71612,13 @@
       "hometown": "Burke, VA",
       "height": "6' 6\"",
       "headshot": {
-        "cutout": null,
+        "cutout": "assets/headshots/richmond-mbb-5060688.webp",
         "original": "https://a.espncdn.com/i/headshots/mens-college-basketball/players/full/5060688.png",
         "source": "espn"
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-22T21:52:19.905Z"
+        "fetchedAt": "2026-12-23T02:50:37.478Z"
       }
     },
     "richmond-mbb-5101835": {
@@ -71564,13 +71635,13 @@
       "hometown": "Iowa City, IA",
       "height": "6' 9\"",
       "headshot": {
-        "cutout": null,
+        "cutout": "assets/headshots/richmond-mbb-5101835.webp",
         "original": "https://a.espncdn.com/i/headshots/mens-college-basketball/players/full/5101835.png",
         "source": "espn"
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-22T21:52:19.905Z"
+        "fetchedAt": "2026-12-23T02:50:37.478Z"
       }
     },
     "richmond-mbb-5239672": {
@@ -71587,13 +71658,13 @@
       "hometown": "Southampton, PA",
       "height": "6' 3\"",
       "headshot": {
-        "cutout": null,
+        "cutout": "assets/headshots/richmond-mbb-5239672.webp",
         "original": "https://a.espncdn.com/i/headshots/mens-college-basketball/players/full/5239672.png",
         "source": "espn"
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-22T21:52:19.905Z"
+        "fetchedAt": "2026-12-23T02:50:37.478Z"
       }
     },
     "richmond-mbb-5254319": {
@@ -71610,13 +71681,13 @@
       "hometown": "Richmond, VA",
       "height": "6' 6\"",
       "headshot": {
-        "cutout": null,
+        "cutout": "assets/headshots/richmond-mbb-5254319.webp",
         "original": "https://a.espncdn.com/i/headshots/mens-college-basketball/players/full/5254319.png",
         "source": "espn"
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-22T21:52:19.905Z"
+        "fetchedAt": "2026-12-23T02:50:37.478Z"
       }
     },
     "richmond-mbb-5176395": {
@@ -71633,13 +71704,13 @@
       "hometown": "Istanbul, Türkiye",
       "height": "6' 5\"",
       "headshot": {
-        "cutout": null,
+        "cutout": "assets/headshots/richmond-mbb-5176395.webp",
         "original": "https://a.espncdn.com/i/headshots/mens-college-basketball/players/full/5176395.png",
         "source": "espn"
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-22T21:52:19.905Z"
+        "fetchedAt": "2026-12-23T02:50:37.478Z"
       }
     },
     "richmond-mbb-5458283": {
@@ -71656,13 +71727,13 @@
       "hometown": "Columbus, OH",
       "height": "6' 4\"",
       "headshot": {
-        "cutout": null,
+        "cutout": "assets/headshots/richmond-mbb-5458283.webp",
         "original": "https://a.espncdn.com/i/headshots/mens-college-basketball/players/full/5458283.png",
         "source": "espn"
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-22T21:52:19.905Z"
+        "fetchedAt": "2026-12-23T02:50:37.478Z"
       }
     },
     "richmond-mbb-5458282": {
@@ -71679,13 +71750,13 @@
       "hometown": "Kansas City, KS",
       "height": "5' 9\"",
       "headshot": {
-        "cutout": null,
+        "cutout": "assets/headshots/richmond-mbb-5458282.webp",
         "original": "https://a.espncdn.com/i/headshots/mens-college-basketball/players/full/5458282.png",
         "source": "espn"
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-22T21:52:19.905Z"
+        "fetchedAt": "2026-12-23T02:50:37.478Z"
       }
     },
     "richmond-mbb-5173445": {
@@ -71702,13 +71773,13 @@
       "hometown": "Ocean Springs, MS",
       "height": "6' 5\"",
       "headshot": {
-        "cutout": null,
+        "cutout": "assets/headshots/richmond-mbb-5173445.webp",
         "original": "https://a.espncdn.com/i/headshots/mens-college-basketball/players/full/5173445.png",
         "source": "espn"
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-22T21:52:19.905Z"
+        "fetchedAt": "2026-12-23T02:50:37.478Z"
       }
     },
     "richmond-mbb-5174628": {
@@ -71725,13 +71796,13 @@
       "hometown": "Creedmoor, NC",
       "height": "6' 6\"",
       "headshot": {
-        "cutout": null,
+        "cutout": "assets/headshots/richmond-mbb-5174628.webp",
         "original": "https://a.espncdn.com/i/headshots/mens-college-basketball/players/full/5174628.png",
         "source": "espn"
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-22T21:52:19.905Z"
+        "fetchedAt": "2026-12-23T02:50:37.478Z"
       }
     },
     "george-washington-mbb-5177098": {
@@ -71748,13 +71819,13 @@
       "hometown": "Valencia, Venezuela",
       "height": "6' 3\"",
       "headshot": {
-        "cutout": null,
+        "cutout": "assets/headshots/george-washington-mbb-5177098.webp",
         "original": "https://a.espncdn.com/i/headshots/mens-college-basketball/players/full/5177098.png",
         "source": "espn"
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-22T21:52:19.905Z"
+        "fetchedAt": "2026-12-23T02:50:37.478Z"
       }
     },
     "george-washington-mbb-5106059": {
@@ -71771,13 +71842,13 @@
       "hometown": "Beaumont, TX",
       "height": "6' 6\"",
       "headshot": {
-        "cutout": null,
+        "cutout": "assets/headshots/george-washington-mbb-5106059.webp",
         "original": "https://a.espncdn.com/i/headshots/mens-college-basketball/players/full/5106059.png",
         "source": "espn"
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-22T21:52:19.905Z"
+        "fetchedAt": "2026-12-23T02:50:37.478Z"
       }
     },
     "george-washington-mbb-5174600": {
@@ -71794,13 +71865,13 @@
       "hometown": "Atlanta, GA",
       "height": "6' 0\"",
       "headshot": {
-        "cutout": null,
+        "cutout": "assets/headshots/george-washington-mbb-5174600.webp",
         "original": "https://a.espncdn.com/i/headshots/mens-college-basketball/players/full/5174600.png",
         "source": "espn"
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-22T21:52:19.905Z"
+        "fetchedAt": "2026-12-23T02:50:37.478Z"
       }
     },
     "george-washington-mbb-5239761": {
@@ -71817,13 +71888,13 @@
       "hometown": "Somerville, NJ",
       "height": "6' 9\"",
       "headshot": {
-        "cutout": null,
+        "cutout": "assets/headshots/george-washington-mbb-5239761.webp",
         "original": "https://a.espncdn.com/i/headshots/mens-college-basketball/players/full/5239761.png",
         "source": "espn"
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-22T21:52:19.905Z"
+        "fetchedAt": "2026-12-23T02:50:37.478Z"
       }
     },
     "george-washington-mbb-5312257": {
@@ -71840,13 +71911,13 @@
       "hometown": "Beverly, MA",
       "height": "6' 7\"",
       "headshot": {
-        "cutout": null,
+        "cutout": "assets/headshots/george-washington-mbb-5312257.webp",
         "original": "https://a.espncdn.com/i/headshots/mens-college-basketball/players/full/5312257.png",
         "source": "espn"
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-22T21:52:19.905Z"
+        "fetchedAt": "2026-12-23T02:50:37.478Z"
       }
     },
     "george-washington-mbb-4895794": {
@@ -71863,13 +71934,13 @@
       "hometown": "Winter Haven, FL",
       "height": "6' 9\"",
       "headshot": {
-        "cutout": null,
+        "cutout": "assets/headshots/george-washington-mbb-4895794.webp",
         "original": "https://a.espncdn.com/i/headshots/mens-college-basketball/players/full/4895794.png",
         "source": "espn"
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-22T21:52:19.905Z"
+        "fetchedAt": "2026-12-23T02:50:37.478Z"
       }
     },
     "george-washington-mbb-5214643": {
@@ -71886,13 +71957,13 @@
       "hometown": "Montreal, Canada",
       "height": "6' 6\"",
       "headshot": {
-        "cutout": null,
+        "cutout": "assets/headshots/george-washington-mbb-5214643.webp",
         "original": "https://a.espncdn.com/i/headshots/mens-college-basketball/players/full/5214643.png",
         "source": "espn"
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-22T21:52:19.905Z"
+        "fetchedAt": "2026-12-23T02:50:37.478Z"
       }
     },
     "george-washington-mbb-5458209": {
@@ -71909,13 +71980,13 @@
       "hometown": "Adelaide, Australia",
       "height": "6' 7\"",
       "headshot": {
-        "cutout": null,
+        "cutout": "assets/headshots/george-washington-mbb-5458209.webp",
         "original": "https://a.espncdn.com/i/headshots/mens-college-basketball/players/full/5458209.png",
         "source": "espn"
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-22T21:52:19.905Z"
+        "fetchedAt": "2026-12-23T02:50:37.478Z"
       }
     },
     "george-washington-mbb-5458206": {
@@ -71932,13 +72003,13 @@
       "hometown": "Quebec City, Canada",
       "height": "6' 2\"",
       "headshot": {
-        "cutout": null,
+        "cutout": "assets/headshots/george-washington-mbb-5458206.webp",
         "original": "https://a.espncdn.com/i/headshots/mens-college-basketball/players/full/5458206.png",
         "source": "espn"
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-22T21:52:19.905Z"
+        "fetchedAt": "2026-12-23T02:50:37.478Z"
       }
     },
     "george-washington-mbb-5176067": {
@@ -71955,13 +72026,13 @@
       "hometown": "Chester Springs, PA",
       "height": "6' 5\"",
       "headshot": {
-        "cutout": null,
+        "cutout": "assets/headshots/george-washington-mbb-5176067.webp",
         "original": "https://a.espncdn.com/i/headshots/mens-college-basketball/players/full/5176067.png",
         "source": "espn"
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-22T21:52:19.905Z"
+        "fetchedAt": "2026-12-23T02:50:37.478Z"
       }
     },
     "george-washington-mbb-5458207": {
@@ -71978,13 +72049,13 @@
       "hometown": "Brooklyn, NY",
       "height": "6' 8\"",
       "headshot": {
-        "cutout": null,
+        "cutout": "assets/headshots/george-washington-mbb-5458207.webp",
         "original": "https://a.espncdn.com/i/headshots/mens-college-basketball/players/full/5458207.png",
         "source": "espn"
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-22T21:52:19.905Z"
+        "fetchedAt": "2026-12-23T02:50:37.478Z"
       }
     },
     "george-washington-mbb-5254175": {
@@ -72001,13 +72072,13 @@
       "hometown": "Bowie, MD",
       "height": "6' 4\"",
       "headshot": {
-        "cutout": null,
+        "cutout": "assets/headshots/george-washington-mbb-5254175.webp",
         "original": "https://a.espncdn.com/i/headshots/mens-college-basketball/players/full/5254175.png",
         "source": "espn"
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-22T21:52:19.905Z"
+        "fetchedAt": "2026-12-23T02:50:37.478Z"
       }
     },
     "george-washington-mbb-5105543": {
@@ -72024,13 +72095,13 @@
       "hometown": "Overland Park, KS",
       "height": "6' 9\"",
       "headshot": {
-        "cutout": null,
+        "cutout": "assets/headshots/george-washington-mbb-5105543.webp",
         "original": "https://a.espncdn.com/i/headshots/mens-college-basketball/players/full/5105543.png",
         "source": "espn"
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-22T21:52:19.905Z"
+        "fetchedAt": "2026-12-23T02:50:37.478Z"
       }
     },
     "george-washington-mbb-5458208": {
@@ -72047,13 +72118,13 @@
       "hometown": "Ljubljana, Slovenia",
       "height": "6' 8\"",
       "headshot": {
-        "cutout": null,
+        "cutout": "assets/headshots/george-washington-mbb-5458208.webp",
         "original": "https://a.espncdn.com/i/headshots/mens-college-basketball/players/full/5458208.png",
         "source": "espn"
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-22T21:52:19.905Z"
+        "fetchedAt": "2026-12-23T02:50:37.478Z"
       }
     },
     "george-washington-mbb-5240264": {
@@ -72070,13 +72141,13 @@
       "hometown": "Belgrade, Serbia",
       "height": "6' 11\"",
       "headshot": {
-        "cutout": null,
+        "cutout": "assets/headshots/george-washington-mbb-5240264.webp",
         "original": "https://a.espncdn.com/i/headshots/mens-college-basketball/players/full/5240264.png",
         "source": "espn"
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-22T21:52:19.905Z"
+        "fetchedAt": "2026-12-23T02:50:37.478Z"
       }
     },
     "george-washington-mbb-5237300": {
@@ -72093,13 +72164,13 @@
       "hometown": "Bowie, MD",
       "height": "6' 6\"",
       "headshot": {
-        "cutout": null,
+        "cutout": "assets/headshots/george-washington-mbb-5237300.webp",
         "original": "https://a.espncdn.com/i/headshots/mens-college-basketball/players/full/5237300.png",
         "source": "espn"
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-22T21:52:19.905Z"
+        "fetchedAt": "2026-12-23T02:50:37.478Z"
       }
     },
     "illinois-mbb-5325990": {
@@ -72116,13 +72187,13 @@
       "hometown": "Rolla, MO",
       "height": "6' 4\"",
       "headshot": {
-        "cutout": null,
+        "cutout": "assets/headshots/illinois-mbb-5325990.webp",
         "original": "https://a.espncdn.com/i/headshots/mens-college-basketball/players/full/5325990.png",
         "source": "espn"
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-22T21:52:19.905Z"
+        "fetchedAt": "2026-12-23T02:50:37.478Z"
       }
     },
     "illinois-mbb-5307569": {
@@ -72139,13 +72210,13 @@
       "hometown": "O'Fallon, IL",
       "height": "6' 4\"",
       "headshot": {
-        "cutout": null,
+        "cutout": "assets/headshots/illinois-mbb-5307569.webp",
         "original": "https://a.espncdn.com/i/headshots/mens-college-basketball/players/full/5307569.png",
         "source": "espn"
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-22T21:52:19.905Z"
+        "fetchedAt": "2026-12-23T02:50:37.478Z"
       }
     },
     "illinois-mbb-5176150": {
@@ -72162,13 +72233,13 @@
       "hometown": "McCordsville, IN",
       "height": "6' 6\"",
       "headshot": {
-        "cutout": null,
+        "cutout": "assets/headshots/illinois-mbb-5176150.webp",
         "original": "https://a.espncdn.com/i/headshots/mens-college-basketball/players/full/5176150.png",
         "source": "espn"
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-22T21:52:19.905Z"
+        "fetchedAt": "2026-12-23T02:50:37.478Z"
       }
     },
     "illinois-mbb-5310771": {
@@ -72185,13 +72256,13 @@
       "hometown": "Waukee, IA",
       "height": "6' 9\"",
       "headshot": {
-        "cutout": null,
+        "cutout": "assets/headshots/illinois-mbb-5310771.webp",
         "original": "https://a.espncdn.com/i/headshots/mens-college-basketball/players/full/5310771.png",
         "source": "espn"
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-22T21:52:19.905Z"
+        "fetchedAt": "2026-12-23T02:50:37.478Z"
       }
     },
     "illinois-mbb-5311834": {
@@ -72208,13 +72279,13 @@
       "hometown": "Naperville, IL",
       "height": "6' 0\"",
       "headshot": {
-        "cutout": null,
+        "cutout": "assets/headshots/illinois-mbb-5311834.webp",
         "original": "https://a.espncdn.com/i/headshots/mens-college-basketball/players/full/5311834.png",
         "source": "espn"
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-22T21:52:19.905Z"
+        "fetchedAt": "2026-12-23T02:50:37.478Z"
       }
     },
     "illinois-mbb-5214642": {
@@ -72231,13 +72302,13 @@
       "hometown": "Vodice, Croatia",
       "height": "7' 1\"",
       "headshot": {
-        "cutout": null,
+        "cutout": "assets/headshots/illinois-mbb-5214642.webp",
         "original": "https://a.espncdn.com/i/headshots/mens-college-basketball/players/full/5214642.png",
         "source": "espn"
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-22T21:52:19.905Z"
+        "fetchedAt": "2026-12-23T02:50:37.478Z"
       }
     },
     "illinois-mbb-5174665": {
@@ -72254,13 +72325,13 @@
       "hometown": "Vodice, Croatia",
       "height": "7' 2\"",
       "headshot": {
-        "cutout": null,
+        "cutout": "assets/headshots/illinois-mbb-5174665.webp",
         "original": "https://a.espncdn.com/i/headshots/mens-college-basketball/players/full/5174665.png",
         "source": "espn"
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-22T21:52:19.905Z"
+        "fetchedAt": "2026-12-23T02:50:37.478Z"
       }
     },
     "illinois-mbb-5173645": {
@@ -72277,13 +72348,13 @@
       "hometown": "Yorkville, IL",
       "height": "6' 10\"",
       "headshot": {
-        "cutout": null,
+        "cutout": "assets/headshots/illinois-mbb-5173645.webp",
         "original": "https://a.espncdn.com/i/headshots/mens-college-basketball/players/full/5173645.png",
         "source": "espn"
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-22T21:52:19.905Z"
+        "fetchedAt": "2026-12-23T02:50:37.478Z"
       }
     },
     "illinois-mbb-5239488": {
@@ -72300,13 +72371,13 @@
       "hometown": "Chicago, IL",
       "height": "6' 1\"",
       "headshot": {
-        "cutout": null,
+        "cutout": "assets/headshots/illinois-mbb-5239488.webp",
         "original": "https://a.espncdn.com/i/headshots/mens-college-basketball/players/full/5239488.png",
         "source": "espn"
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-22T21:52:19.905Z"
+        "fetchedAt": "2026-12-23T02:50:37.478Z"
       }
     },
     "illinois-mbb-5311832": {
@@ -72323,13 +72394,13 @@
       "hometown": "Niksic, Montenegro",
       "height": "6' 9\"",
       "headshot": {
-        "cutout": null,
+        "cutout": "assets/headshots/illinois-mbb-5311832.webp",
         "original": "https://a.espncdn.com/i/headshots/mens-college-basketball/players/full/5311832.png",
         "source": "espn"
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-22T21:52:19.905Z"
+        "fetchedAt": "2026-12-23T02:50:37.478Z"
       }
     },
     "illinois-mbb-5175007": {
@@ -72346,13 +72417,13 @@
       "hometown": "Thessaloniki, Greece",
       "height": "6' 7\"",
       "headshot": {
-        "cutout": null,
+        "cutout": "assets/headshots/illinois-mbb-5175007.webp",
         "original": "https://a.espncdn.com/i/headshots/mens-college-basketball/players/full/5175007.png",
         "source": "espn"
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-22T21:52:19.905Z"
+        "fetchedAt": "2026-12-23T02:50:37.478Z"
       }
     },
     "illinois-mbb-5311991": {
@@ -72369,13 +72440,13 @@
       "hometown": "Tabasalu, Estonia",
       "height": "6' 7\"",
       "headshot": {
-        "cutout": null,
+        "cutout": "assets/headshots/illinois-mbb-5311991.webp",
         "original": "https://a.espncdn.com/i/headshots/mens-college-basketball/players/full/5311991.png",
         "source": "espn"
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-22T21:52:19.905Z"
+        "fetchedAt": "2026-12-23T02:50:37.478Z"
       }
     },
     "illinois-mbb-5308441": {
@@ -72392,13 +72463,13 @@
       "hometown": "Kankakee, IL",
       "height": "6' 5\"",
       "headshot": {
-        "cutout": null,
+        "cutout": "assets/headshots/illinois-mbb-5308441.webp",
         "original": "https://a.espncdn.com/i/headshots/mens-college-basketball/players/full/5308441.png",
         "source": "espn"
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-22T21:52:19.905Z"
+        "fetchedAt": "2026-12-23T02:50:37.478Z"
       }
     },
     "illinois-mbb-5346752": {
@@ -72415,13 +72486,13 @@
       "hometown": "Milwaukee, WI",
       "height": "6' 7\"",
       "headshot": {
-        "cutout": null,
+        "cutout": "assets/headshots/illinois-mbb-5346752.webp",
         "original": "https://a.espncdn.com/i/headshots/mens-college-basketball/players/full/5346752.png",
         "source": "espn"
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-22T21:52:19.905Z"
+        "fetchedAt": "2026-12-23T02:50:37.478Z"
       }
     },
     "belmont-mbb-5460109": {
@@ -72438,13 +72509,13 @@
       "hometown": "Murfreesboro, TN",
       "height": "6' 2\"",
       "headshot": {
-        "cutout": null,
+        "cutout": "assets/headshots/belmont-mbb-5460109.webp",
         "original": "https://a.espncdn.com/i/headshots/mens-college-basketball/players/full/5460109.png",
         "source": "espn"
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-22T21:52:19.905Z"
+        "fetchedAt": "2026-12-23T02:50:37.478Z"
       }
     },
     "belmont-mbb-5241333": {
@@ -72461,13 +72532,13 @@
       "hometown": "Peoria, IL",
       "height": "6' 9\"",
       "headshot": {
-        "cutout": null,
+        "cutout": "assets/headshots/belmont-mbb-5241333.webp",
         "original": "https://a.espncdn.com/i/headshots/mens-college-basketball/players/full/5241333.png",
         "source": "espn"
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-22T21:52:19.905Z"
+        "fetchedAt": "2026-12-23T02:50:37.478Z"
       }
     },
     "belmont-mbb-5103584": {
@@ -72484,13 +72555,13 @@
       "hometown": "Kansas City, MO",
       "height": "6' 6\"",
       "headshot": {
-        "cutout": null,
+        "cutout": "assets/headshots/belmont-mbb-5103584.webp",
         "original": "https://a.espncdn.com/i/headshots/mens-college-basketball/players/full/5103584.png",
         "source": "espn"
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-22T21:52:19.905Z"
+        "fetchedAt": "2026-12-23T02:50:37.478Z"
       }
     },
     "belmont-mbb-5460111": {
@@ -72507,13 +72578,13 @@
       "hometown": "Cumming, GA",
       "height": "6' 8\"",
       "headshot": {
-        "cutout": null,
+        "cutout": "assets/headshots/belmont-mbb-5460111.webp",
         "original": "https://a.espncdn.com/i/headshots/mens-college-basketball/players/full/5460111.png",
         "source": "espn"
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-22T21:52:19.905Z"
+        "fetchedAt": "2026-12-23T02:50:37.478Z"
       }
     },
     "belmont-mbb-4873154": {
@@ -72530,13 +72601,13 @@
       "hometown": "Memphis, TN",
       "height": "6' 2\"",
       "headshot": {
-        "cutout": null,
+        "cutout": "assets/headshots/belmont-mbb-4873154.webp",
         "original": "https://a.espncdn.com/i/headshots/mens-college-basketball/players/full/4873154.png",
         "source": "espn"
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-22T21:52:19.905Z"
+        "fetchedAt": "2026-12-23T02:50:37.478Z"
       }
     },
     "belmont-mbb-5241334": {
@@ -72553,13 +72624,13 @@
       "hometown": "Covington, GA",
       "height": "6' 4\"",
       "headshot": {
-        "cutout": null,
+        "cutout": "assets/headshots/belmont-mbb-5241334.webp",
         "original": "https://a.espncdn.com/i/headshots/mens-college-basketball/players/full/5241334.png",
         "source": "espn"
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-22T21:52:19.905Z"
+        "fetchedAt": "2026-12-23T02:50:37.478Z"
       }
     },
     "belmont-mbb-5460110": {
@@ -72576,13 +72647,13 @@
       "hometown": "Niota, IL",
       "height": "6' 10\"",
       "headshot": {
-        "cutout": null,
+        "cutout": "assets/headshots/belmont-mbb-5460110.webp",
         "original": "https://a.espncdn.com/i/headshots/mens-college-basketball/players/full/5460110.png",
         "source": "espn"
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-22T21:52:19.905Z"
+        "fetchedAt": "2026-12-23T02:50:37.478Z"
       }
     },
     "belmont-mbb-5240585": {
@@ -72599,13 +72670,13 @@
       "hometown": "Las Vegas, NV",
       "height": "6' 10\"",
       "headshot": {
-        "cutout": null,
+        "cutout": "assets/headshots/belmont-mbb-5240585.webp",
         "original": "https://a.espncdn.com/i/headshots/mens-college-basketball/players/full/5240585.png",
         "source": "espn"
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-22T21:52:19.905Z"
+        "fetchedAt": "2026-12-23T02:50:37.478Z"
       }
     },
     "belmont-mbb-5312059": {
@@ -72622,13 +72693,13 @@
       "hometown": "Oldenburg, Germany",
       "height": "7' 1\"",
       "headshot": {
-        "cutout": null,
+        "cutout": "assets/headshots/belmont-mbb-5312059.webp",
         "original": "https://a.espncdn.com/i/headshots/mens-college-basketball/players/full/5312059.png",
         "source": "espn"
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-22T21:52:19.905Z"
+        "fetchedAt": "2026-12-23T02:50:37.478Z"
       }
     },
     "belmont-mbb-5311836": {
@@ -72645,13 +72716,13 @@
       "hometown": "Nis, Serbia",
       "height": "6' 3\"",
       "headshot": {
-        "cutout": null,
+        "cutout": "assets/headshots/belmont-mbb-5311836.webp",
         "original": "https://a.espncdn.com/i/headshots/mens-college-basketball/players/full/5311836.png",
         "source": "espn"
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-22T21:52:19.905Z"
+        "fetchedAt": "2026-12-23T02:50:37.478Z"
       }
     },
     "belmont-mbb-5460108": {
@@ -72668,13 +72739,13 @@
       "hometown": "Weatherford, OK",
       "height": "6' 7\"",
       "headshot": {
-        "cutout": null,
+        "cutout": "assets/headshots/belmont-mbb-5460108.webp",
         "original": "https://a.espncdn.com/i/headshots/mens-college-basketball/players/full/5460108.png",
         "source": "espn"
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-22T21:52:19.905Z"
+        "fetchedAt": "2026-12-23T02:50:37.478Z"
       }
     },
     "belmont-mbb-5255092": {
@@ -72691,13 +72762,13 @@
       "hometown": "Valparaiso, IN",
       "height": "6' 2\"",
       "headshot": {
-        "cutout": null,
+        "cutout": "assets/headshots/belmont-mbb-5255092.webp",
         "original": "https://a.espncdn.com/i/headshots/mens-college-basketball/players/full/5255092.png",
         "source": "espn"
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-22T21:52:19.905Z"
+        "fetchedAt": "2026-12-23T02:50:37.478Z"
       }
     },
     "belmont-mbb-4683784": {
@@ -72714,13 +72785,13 @@
       "hometown": "Springfield, TN",
       "height": "6' 2\"",
       "headshot": {
-        "cutout": null,
+        "cutout": "assets/headshots/belmont-mbb-4683784.webp",
         "original": "https://a.espncdn.com/i/headshots/mens-college-basketball/players/full/4683784.png",
         "source": "espn"
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-22T21:52:19.905Z"
+        "fetchedAt": "2026-12-23T02:50:37.478Z"
       }
     },
     "belmont-mbb-5313821": {
@@ -72737,13 +72808,13 @@
       "hometown": "Metamora, IL",
       "height": "6' 5\"",
       "headshot": {
-        "cutout": null,
+        "cutout": "assets/headshots/belmont-mbb-5313821.webp",
         "original": "https://a.espncdn.com/i/headshots/mens-college-basketball/players/full/5313821.png",
         "source": "espn"
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-22T21:52:19.905Z"
+        "fetchedAt": "2026-12-23T02:50:37.478Z"
       }
     },
     "evansville-mbb-4433286": {
@@ -72760,13 +72831,13 @@
       "hometown": "Chicago, IL",
       "height": "6' 9\"",
       "headshot": {
-        "cutout": null,
+        "cutout": "assets/headshots/evansville-mbb-4433286.webp",
         "original": "https://a.espncdn.com/i/headshots/mens-college-basketball/players/full/4433286.png",
         "source": "espn"
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-22T21:52:19.905Z"
+        "fetchedAt": "2026-12-23T02:50:37.478Z"
       }
     },
     "evansville-mbb-5313846": {
@@ -72783,13 +72854,13 @@
       "hometown": "Sydney, Australia",
       "height": "6' 11\"",
       "headshot": {
-        "cutout": null,
+        "cutout": "assets/headshots/evansville-mbb-5313846.webp",
         "original": "https://a.espncdn.com/i/headshots/mens-college-basketball/players/full/5313846.png",
         "source": "espn"
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-22T21:52:19.905Z"
+        "fetchedAt": "2026-12-23T02:50:37.478Z"
       }
     },
     "evansville-mbb-5460133": {
@@ -72806,13 +72877,13 @@
       "hometown": "Evansville, IN",
       "height": "6' 0\"",
       "headshot": {
-        "cutout": null,
+        "cutout": "assets/headshots/evansville-mbb-5460133.webp",
         "original": "https://a.espncdn.com/i/headshots/mens-college-basketball/players/full/5460133.png",
         "source": "espn"
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-22T21:52:19.905Z"
+        "fetchedAt": "2026-12-23T02:50:37.478Z"
       }
     },
     "evansville-mbb-5460137": {
@@ -72829,13 +72900,13 @@
       "hometown": "Boulder, CO",
       "height": "6' 6\"",
       "headshot": {
-        "cutout": null,
+        "cutout": "assets/headshots/evansville-mbb-5460137.webp",
         "original": "https://a.espncdn.com/i/headshots/mens-college-basketball/players/full/5460137.png",
         "source": "espn"
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-22T21:52:19.905Z"
+        "fetchedAt": "2026-12-23T02:50:37.478Z"
       }
     },
     "evansville-mbb-5313848": {
@@ -72852,13 +72923,13 @@
       "hometown": "Walton, KY",
       "height": "6' 7\"",
       "headshot": {
-        "cutout": null,
+        "cutout": "assets/headshots/evansville-mbb-5313848.webp",
         "original": "https://a.espncdn.com/i/headshots/mens-college-basketball/players/full/5313848.png",
         "source": "espn"
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-22T21:52:19.905Z"
+        "fetchedAt": "2026-12-23T02:50:37.478Z"
       }
     },
     "evansville-mbb-5460134": {
@@ -72875,13 +72946,13 @@
       "hometown": "Lausanne, Switzerland",
       "height": "6' 4\"",
       "headshot": {
-        "cutout": null,
+        "cutout": "assets/headshots/evansville-mbb-5460134.webp",
         "original": "https://a.espncdn.com/i/headshots/mens-college-basketball/players/full/5460134.png",
         "source": "espn"
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-22T21:52:19.905Z"
+        "fetchedAt": "2026-12-23T02:50:37.478Z"
       }
     },
     "evansville-mbb-5239839": {
@@ -72898,13 +72969,13 @@
       "hometown": "Ulm, Germany",
       "height": "6' 6\"",
       "headshot": {
-        "cutout": null,
+        "cutout": "assets/headshots/evansville-mbb-5239839.webp",
         "original": "https://a.espncdn.com/i/headshots/mens-college-basketball/players/full/5239839.png",
         "source": "espn"
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-22T21:52:19.905Z"
+        "fetchedAt": "2026-12-23T02:50:37.478Z"
       }
     },
     "evansville-mbb-5460132": {
@@ -72921,13 +72992,13 @@
       "hometown": "Los Angeles, CA",
       "height": "6' 7\"",
       "headshot": {
-        "cutout": null,
+        "cutout": "assets/headshots/evansville-mbb-5460132.webp",
         "original": "https://a.espncdn.com/i/headshots/mens-college-basketball/players/full/5460132.png",
         "source": "espn"
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-22T21:52:19.905Z"
+        "fetchedAt": "2026-12-23T02:50:37.478Z"
       }
     },
     "evansville-mbb-5460135": {
@@ -72944,13 +73015,13 @@
       "hometown": "Brno, Czech Republic",
       "height": "6' 8\"",
       "headshot": {
-        "cutout": null,
+        "cutout": "assets/headshots/evansville-mbb-5460135.webp",
         "original": "https://a.espncdn.com/i/headshots/mens-college-basketball/players/full/5460135.png",
         "source": "espn"
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-22T21:52:19.905Z"
+        "fetchedAt": "2026-12-23T02:50:37.478Z"
       }
     },
     "evansville-mbb-5460136": {
@@ -72967,13 +73038,13 @@
       "hometown": "Amsterdam, Netherlands",
       "height": "7' 0\"",
       "headshot": {
-        "cutout": null,
+        "cutout": "assets/headshots/evansville-mbb-5460136.webp",
         "original": "https://a.espncdn.com/i/headshots/mens-college-basketball/players/full/5460136.png",
         "source": "espn"
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-22T21:52:19.905Z"
+        "fetchedAt": "2026-12-23T02:50:37.478Z"
       }
     },
     "evansville-mbb-5313845": {
@@ -72990,13 +73061,13 @@
       "hometown": "Scottsdale, AZ",
       "height": "6' 3\"",
       "headshot": {
-        "cutout": null,
+        "cutout": "assets/headshots/evansville-mbb-5313845.webp",
         "original": "https://a.espncdn.com/i/headshots/mens-college-basketball/players/full/5313845.png",
         "source": "espn"
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-22T21:52:19.905Z"
+        "fetchedAt": "2026-12-23T02:50:37.478Z"
       }
     },
     "evansville-mbb-5460139": {
@@ -73013,13 +73084,13 @@
       "hometown": "Terre Haute, IN",
       "height": "6' 10\"",
       "headshot": {
-        "cutout": null,
+        "cutout": "assets/headshots/evansville-mbb-5460139.webp",
         "original": "https://a.espncdn.com/i/headshots/mens-college-basketball/players/full/5460139.png",
         "source": "espn"
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-22T21:52:19.905Z"
+        "fetchedAt": "2026-12-23T02:50:37.478Z"
       }
     },
     "evansville-mbb-5176833": {
@@ -73036,13 +73107,13 @@
       "hometown": "Rochester, MN",
       "height": "6' 6\"",
       "headshot": {
-        "cutout": null,
+        "cutout": "assets/headshots/evansville-mbb-5176833.webp",
         "original": "https://a.espncdn.com/i/headshots/mens-college-basketball/players/full/5176833.png",
         "source": "espn"
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-22T21:52:19.905Z"
+        "fetchedAt": "2026-12-23T02:50:37.478Z"
       }
     },
     "evansville-mbb-5460138": {
@@ -73059,13 +73130,13 @@
       "hometown": "Coeur d'Alene, ID",
       "height": "6' 4\"",
       "headshot": {
-        "cutout": null,
+        "cutout": "assets/headshots/evansville-mbb-5460138.webp",
         "original": "https://a.espncdn.com/i/headshots/mens-college-basketball/players/full/5460138.png",
         "source": "espn"
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-22T21:52:19.905Z"
+        "fetchedAt": "2026-12-23T02:50:37.478Z"
       }
     },
     "evansville-mbb-5314209": {
@@ -73082,13 +73153,13 @@
       "hometown": "Copenhagen, Denmark",
       "height": "6' 10\"",
       "headshot": {
-        "cutout": null,
+        "cutout": "assets/headshots/evansville-mbb-5314209.webp",
         "original": "https://a.espncdn.com/i/headshots/mens-college-basketball/players/full/5314209.png",
         "source": "espn"
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-22T21:52:19.905Z"
+        "fetchedAt": "2026-12-23T02:50:37.478Z"
       }
     },
     "uab-mbb-5311975": {
@@ -73105,13 +73176,13 @@
       "hometown": "Chicago, IL",
       "height": "6' 10\"",
       "headshot": {
-        "cutout": null,
+        "cutout": "assets/headshots/uab-mbb-5311975.webp",
         "original": "https://a.espncdn.com/i/headshots/mens-college-basketball/players/full/5311975.png",
         "source": "espn"
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-22T21:52:19.905Z"
+        "fetchedAt": "2026-12-23T02:50:37.478Z"
       }
     },
     "uab-mbb-5105545": {
@@ -73128,13 +73199,13 @@
       "hometown": "Dallas, TX",
       "height": "6' 4\"",
       "headshot": {
-        "cutout": null,
+        "cutout": "assets/headshots/uab-mbb-5105545.webp",
         "original": "https://a.espncdn.com/i/headshots/mens-college-basketball/players/full/5105545.png",
         "source": "espn"
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-22T21:52:19.905Z"
+        "fetchedAt": "2026-12-23T02:50:37.478Z"
       }
     },
     "uab-mbb-5144525": {
@@ -73157,7 +73228,7 @@
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-22T21:52:19.905Z"
+        "fetchedAt": "2026-12-23T02:50:37.478Z"
       }
     },
     "uab-mbb-5458763": {
@@ -73180,7 +73251,7 @@
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-22T21:52:19.905Z"
+        "fetchedAt": "2026-12-23T02:50:37.478Z"
       }
     },
     "uab-mbb-5314849": {
@@ -73197,13 +73268,13 @@
       "hometown": "Wilmington, DE",
       "height": "6' 3\"",
       "headshot": {
-        "cutout": null,
+        "cutout": "assets/headshots/uab-mbb-5314849.webp",
         "original": "https://a.espncdn.com/i/headshots/mens-college-basketball/players/full/5314849.png",
         "source": "espn"
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-22T21:52:19.905Z"
+        "fetchedAt": "2026-12-23T02:50:37.478Z"
       }
     },
     "uab-mbb-5243102": {
@@ -73220,13 +73291,13 @@
       "hometown": "Hialeah, FL",
       "height": "6' 7\"",
       "headshot": {
-        "cutout": null,
+        "cutout": "assets/headshots/uab-mbb-5243102.webp",
         "original": "https://a.espncdn.com/i/headshots/mens-college-basketball/players/full/5243102.png",
         "source": "espn"
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-22T21:52:19.905Z"
+        "fetchedAt": "2026-12-23T02:50:37.478Z"
       }
     },
     "uab-mbb-4917385": {
@@ -73243,13 +73314,13 @@
       "hometown": "Richmond, VA",
       "height": "6' 5\"",
       "headshot": {
-        "cutout": null,
+        "cutout": "assets/headshots/uab-mbb-4917385.webp",
         "original": "https://a.espncdn.com/i/headshots/mens-college-basketball/players/full/4917385.png",
         "source": "espn"
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-22T21:52:19.905Z"
+        "fetchedAt": "2026-12-23T02:50:37.478Z"
       }
     },
     "uab-mbb-5458762": {
@@ -73272,7 +73343,7 @@
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-22T21:52:19.905Z"
+        "fetchedAt": "2026-12-23T02:50:37.478Z"
       }
     },
     "uab-mbb-4873087": {
@@ -73289,13 +73360,13 @@
       "hometown": "Trenton, NJ",
       "height": "6' 2\"",
       "headshot": {
-        "cutout": null,
+        "cutout": "assets/headshots/uab-mbb-4873087.webp",
         "original": "https://a.espncdn.com/i/headshots/mens-college-basketball/players/full/4873087.png",
         "source": "espn"
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-22T21:52:19.905Z"
+        "fetchedAt": "2026-12-23T02:50:37.478Z"
       }
     },
     "uab-mbb-5105531": {
@@ -73312,13 +73383,13 @@
       "hometown": "Denton, TX",
       "height": "6' 8\"",
       "headshot": {
-        "cutout": null,
+        "cutout": "assets/headshots/uab-mbb-5105531.webp",
         "original": "https://a.espncdn.com/i/headshots/mens-college-basketball/players/full/5105531.png",
         "source": "espn"
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-22T21:52:19.905Z"
+        "fetchedAt": "2026-12-23T02:50:37.478Z"
       }
     },
     "uab-mbb-5101806": {
@@ -73335,13 +73406,13 @@
       "hometown": "Hoover, AL",
       "height": "6' 4\"",
       "headshot": {
-        "cutout": null,
+        "cutout": "assets/headshots/uab-mbb-5101806.webp",
         "original": "https://a.espncdn.com/i/headshots/mens-college-basketball/players/full/5101806.png",
         "source": "espn"
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-22T21:52:19.905Z"
+        "fetchedAt": "2026-12-23T02:50:37.478Z"
       }
     },
     "uab-mbb-5458761": {
@@ -73364,7 +73435,7 @@
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-22T21:52:19.905Z"
+        "fetchedAt": "2026-12-23T02:50:37.478Z"
       }
     },
     "uab-mbb-5177213": {
@@ -73381,13 +73452,13 @@
       "hometown": "Lincoln, NE",
       "height": "6' 9\"",
       "headshot": {
-        "cutout": null,
+        "cutout": "assets/headshots/uab-mbb-5177213.webp",
         "original": "https://a.espncdn.com/i/headshots/mens-college-basketball/players/full/5177213.png",
         "source": "espn"
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-22T21:52:19.905Z"
+        "fetchedAt": "2026-12-23T02:50:37.478Z"
       }
     },
     "lipscomb-mbb-5313706": {
@@ -73404,13 +73475,13 @@
       "hometown": "Eilat, Israel",
       "height": "6' 5\"",
       "headshot": {
-        "cutout": null,
+        "cutout": "assets/headshots/lipscomb-mbb-5313706.webp",
         "original": "https://a.espncdn.com/i/headshots/mens-college-basketball/players/full/5313706.png",
         "source": "espn"
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-22T21:52:19.905Z"
+        "fetchedAt": "2026-12-23T02:50:37.478Z"
       }
     },
     "lipscomb-mbb-5312919": {
@@ -73427,13 +73498,13 @@
       "hometown": "Melbourne, Australia",
       "height": "6' 10\"",
       "headshot": {
-        "cutout": null,
+        "cutout": "assets/headshots/lipscomb-mbb-5312919.webp",
         "original": "https://a.espncdn.com/i/headshots/mens-college-basketball/players/full/5312919.png",
         "source": "espn"
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-22T21:52:19.905Z"
+        "fetchedAt": "2026-12-23T02:50:37.478Z"
       }
     },
     "lipscomb-mbb-5327889": {
@@ -73450,13 +73521,13 @@
       "hometown": "North Richland Hills, TX",
       "height": "6' 8\"",
       "headshot": {
-        "cutout": null,
+        "cutout": "assets/headshots/lipscomb-mbb-5327889.webp",
         "original": "https://a.espncdn.com/i/headshots/mens-college-basketball/players/full/5327889.png",
         "source": "espn"
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-22T21:52:19.905Z"
+        "fetchedAt": "2026-12-23T02:50:37.478Z"
       }
     },
     "lipscomb-mbb-5107530": {
@@ -73473,13 +73544,13 @@
       "hometown": "Monroe, CT",
       "height": "6' 1\"",
       "headshot": {
-        "cutout": null,
+        "cutout": "assets/headshots/lipscomb-mbb-5107530.webp",
         "original": "https://a.espncdn.com/i/headshots/mens-college-basketball/players/full/5107530.png",
         "source": "espn"
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-22T21:52:19.905Z"
+        "fetchedAt": "2026-12-23T02:50:37.478Z"
       }
     },
     "lipscomb-mbb-5458821": {
@@ -73496,13 +73567,13 @@
       "hometown": "Mount Juliet, TN",
       "height": "6' 6\"",
       "headshot": {
-        "cutout": null,
+        "cutout": "assets/headshots/lipscomb-mbb-5458821.webp",
         "original": "https://a.espncdn.com/i/headshots/mens-college-basketball/players/full/5458821.png",
         "source": "espn"
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-22T21:52:19.905Z"
+        "fetchedAt": "2026-12-23T02:50:37.478Z"
       }
     },
     "lipscomb-mbb-5313703": {
@@ -73519,13 +73590,13 @@
       "hometown": "Canton, GA",
       "height": "6' 6\"",
       "headshot": {
-        "cutout": null,
+        "cutout": "assets/headshots/lipscomb-mbb-5313703.webp",
         "original": "https://a.espncdn.com/i/headshots/mens-college-basketball/players/full/5313703.png",
         "source": "espn"
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-22T21:52:19.905Z"
+        "fetchedAt": "2026-12-23T02:50:37.478Z"
       }
     },
     "lipscomb-mbb-5327883": {
@@ -73542,13 +73613,13 @@
       "hometown": "Gainesville, FL",
       "height": "7' 0\"",
       "headshot": {
-        "cutout": null,
+        "cutout": "assets/headshots/lipscomb-mbb-5327883.webp",
         "original": "https://a.espncdn.com/i/headshots/mens-college-basketball/players/full/5327883.png",
         "source": "espn"
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-22T21:52:19.905Z"
+        "fetchedAt": "2026-12-23T02:50:37.478Z"
       }
     },
     "lipscomb-mbb-5313704": {
@@ -73565,13 +73636,13 @@
       "hometown": "Knoxville, TN",
       "height": "6' 8\"",
       "headshot": {
-        "cutout": null,
+        "cutout": "assets/headshots/lipscomb-mbb-5313704.webp",
         "original": "https://a.espncdn.com/i/headshots/mens-college-basketball/players/full/5313704.png",
         "source": "espn"
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-22T21:52:19.905Z"
+        "fetchedAt": "2026-12-23T02:50:37.478Z"
       }
     },
     "lipscomb-mbb-5313705": {
@@ -73588,13 +73659,13 @@
       "hometown": "Lagos, Nigeria",
       "height": "6' 7\"",
       "headshot": {
-        "cutout": null,
+        "cutout": "assets/headshots/lipscomb-mbb-5313705.webp",
         "original": "https://a.espncdn.com/i/headshots/mens-college-basketball/players/full/5313705.png",
         "source": "espn"
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-22T21:52:19.905Z"
+        "fetchedAt": "2026-12-23T02:50:37.478Z"
       }
     },
     "lipscomb-mbb-5458820": {
@@ -73611,13 +73682,13 @@
       "hometown": "Nolensville, TN",
       "height": "6' 1\"",
       "headshot": {
-        "cutout": null,
+        "cutout": "assets/headshots/lipscomb-mbb-5458820.webp",
         "original": "https://a.espncdn.com/i/headshots/mens-college-basketball/players/full/5458820.png",
         "source": "espn"
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-22T21:52:19.905Z"
+        "fetchedAt": "2026-12-23T02:50:37.478Z"
       }
     },
     "lipscomb-mbb-5175660": {
@@ -73634,13 +73705,13 @@
       "hometown": "Kaunas, Lithuania",
       "height": "6' 4\"",
       "headshot": {
-        "cutout": null,
+        "cutout": "assets/headshots/lipscomb-mbb-5175660.webp",
         "original": "https://a.espncdn.com/i/headshots/mens-college-basketball/players/full/5175660.png",
         "source": "espn"
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-22T21:52:19.905Z"
+        "fetchedAt": "2026-12-23T02:50:37.478Z"
       }
     },
     "lipscomb-mbb-5313707": {
@@ -73657,13 +73728,13 @@
       "hometown": "Fort Payne, AL",
       "height": "6' 6\"",
       "headshot": {
-        "cutout": null,
+        "cutout": "assets/headshots/lipscomb-mbb-5313707.webp",
         "original": "https://a.espncdn.com/i/headshots/mens-college-basketball/players/full/5313707.png",
         "source": "espn"
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-22T21:52:19.905Z"
+        "fetchedAt": "2026-12-23T02:50:37.478Z"
       }
     },
     "lipscomb-mbb-5174937": {
@@ -73680,13 +73751,13 @@
       "hometown": "Brooklyn, NY",
       "height": "6' 5\"",
       "headshot": {
-        "cutout": null,
+        "cutout": "assets/headshots/lipscomb-mbb-5174937.webp",
         "original": "https://a.espncdn.com/i/headshots/mens-college-basketball/players/full/5174937.png",
         "source": "espn"
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-22T21:52:19.905Z"
+        "fetchedAt": "2026-12-23T02:50:37.478Z"
       }
     },
     "lipscomb-mbb-5458819": {
@@ -73703,13 +73774,13 @@
       "hometown": "Uppsala, Sweden",
       "height": "6' 6\"",
       "headshot": {
-        "cutout": null,
+        "cutout": "assets/headshots/lipscomb-mbb-5458819.webp",
         "original": "https://a.espncdn.com/i/headshots/mens-college-basketball/players/full/5458819.png",
         "source": "espn"
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-22T21:52:19.905Z"
+        "fetchedAt": "2026-12-23T02:50:37.478Z"
       }
     },
     "lipscomb-mbb-5458818": {
@@ -73726,13 +73797,13 @@
       "hometown": "Belgrade, Serbia",
       "height": "6' 4\"",
       "headshot": {
-        "cutout": null,
+        "cutout": "assets/headshots/lipscomb-mbb-5458818.webp",
         "original": "https://a.espncdn.com/i/headshots/mens-college-basketball/players/full/5458818.png",
         "source": "espn"
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-22T21:52:19.905Z"
+        "fetchedAt": "2026-12-23T02:50:37.478Z"
       }
     },
     "lipscomb-mbb-5327897": {
@@ -73749,13 +73820,13 @@
       "hometown": "Raleigh, NC",
       "height": "6' 4\"",
       "headshot": {
-        "cutout": null,
+        "cutout": "assets/headshots/lipscomb-mbb-5327897.webp",
         "original": "https://a.espncdn.com/i/headshots/mens-college-basketball/players/full/5327897.png",
         "source": "espn"
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-22T21:52:19.905Z"
+        "fetchedAt": "2026-12-23T02:50:37.478Z"
       }
     },
     "tulane-mbb-5458811": {
@@ -73772,13 +73843,13 @@
       "hometown": "Oviedo, FL",
       "height": "6' 7\"",
       "headshot": {
-        "cutout": null,
+        "cutout": "assets/headshots/tulane-mbb-5458811.webp",
         "original": "https://a.espncdn.com/i/headshots/mens-college-basketball/players/full/5458811.png",
         "source": "espn"
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-22T21:52:19.905Z"
+        "fetchedAt": "2026-12-23T02:50:37.478Z"
       }
     },
     "tulane-mbb-5210831": {
@@ -73795,13 +73866,13 @@
       "hometown": "Atlanta, GA",
       "height": "6' 7\"",
       "headshot": {
-        "cutout": null,
+        "cutout": "assets/headshots/tulane-mbb-5210831.webp",
         "original": "https://a.espncdn.com/i/headshots/mens-college-basketball/players/full/5210831.png",
         "source": "espn"
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-22T21:52:19.905Z"
+        "fetchedAt": "2026-12-23T02:50:37.478Z"
       }
     },
     "tulane-mbb-5313069": {
@@ -73818,13 +73889,13 @@
       "hometown": "Atlanta, GA",
       "height": "6' 8\"",
       "headshot": {
-        "cutout": null,
+        "cutout": "assets/headshots/tulane-mbb-5313069.webp",
         "original": "https://a.espncdn.com/i/headshots/mens-college-basketball/players/full/5313069.png",
         "source": "espn"
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-22T21:52:19.905Z"
+        "fetchedAt": "2026-12-23T02:50:37.478Z"
       }
     },
     "tulane-mbb-5174602": {
@@ -73841,13 +73912,13 @@
       "hometown": "Great Neck, NY",
       "height": "6' 8\"",
       "headshot": {
-        "cutout": null,
+        "cutout": "assets/headshots/tulane-mbb-5174602.webp",
         "original": "https://a.espncdn.com/i/headshots/mens-college-basketball/players/full/5174602.png",
         "source": "espn"
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-22T21:52:19.905Z"
+        "fetchedAt": "2026-12-23T02:50:37.478Z"
       }
     },
     "tulane-mbb-5117584": {
@@ -73864,13 +73935,13 @@
       "hometown": "Montreal, Canada",
       "height": "6' 8\"",
       "headshot": {
-        "cutout": null,
+        "cutout": "assets/headshots/tulane-mbb-5117584.webp",
         "original": "https://a.espncdn.com/i/headshots/mens-college-basketball/players/full/5117584.png",
         "source": "espn"
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-22T21:52:19.905Z"
+        "fetchedAt": "2026-12-23T02:50:37.478Z"
       }
     },
     "tulane-mbb-5240378": {
@@ -73887,13 +73958,13 @@
       "hometown": "Atlanta, GA",
       "height": "6' 3\"",
       "headshot": {
-        "cutout": null,
+        "cutout": "assets/headshots/tulane-mbb-5240378.webp",
         "original": "https://a.espncdn.com/i/headshots/mens-college-basketball/players/full/5240378.png",
         "source": "espn"
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-22T21:52:19.905Z"
+        "fetchedAt": "2026-12-23T02:50:37.478Z"
       }
     },
     "tulane-mbb-5313381": {
@@ -73910,13 +73981,13 @@
       "hometown": "Monroe, LA",
       "height": "6' 2\"",
       "headshot": {
-        "cutout": null,
+        "cutout": "assets/headshots/tulane-mbb-5313381.webp",
         "original": "https://a.espncdn.com/i/headshots/mens-college-basketball/players/full/5313381.png",
         "source": "espn"
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-22T21:52:19.905Z"
+        "fetchedAt": "2026-12-23T02:50:37.478Z"
       }
     },
     "tulane-mbb-5458809": {
@@ -73933,13 +74004,13 @@
       "hometown": "Miami Beach, FL",
       "height": "6' 1\"",
       "headshot": {
-        "cutout": null,
+        "cutout": "assets/headshots/tulane-mbb-5458809.webp",
         "original": "https://a.espncdn.com/i/headshots/mens-college-basketball/players/full/5458809.png",
         "source": "espn"
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-22T21:52:19.905Z"
+        "fetchedAt": "2026-12-23T02:50:37.478Z"
       }
     },
     "tulane-mbb-5458810": {
@@ -73956,13 +74027,13 @@
       "hometown": "Chicago, IL",
       "height": "6' 3\"",
       "headshot": {
-        "cutout": null,
+        "cutout": "assets/headshots/tulane-mbb-5458810.webp",
         "original": "https://a.espncdn.com/i/headshots/mens-college-basketball/players/full/5458810.png",
         "source": "espn"
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-22T21:52:19.905Z"
+        "fetchedAt": "2026-12-23T02:50:37.478Z"
       }
     },
     "tulane-mbb-5241622": {
@@ -73979,13 +74050,13 @@
       "hometown": "Leander, TX",
       "height": "6' 5\"",
       "headshot": {
-        "cutout": null,
+        "cutout": "assets/headshots/tulane-mbb-5241622.webp",
         "original": "https://a.espncdn.com/i/headshots/mens-college-basketball/players/full/5241622.png",
         "source": "espn"
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-22T21:52:19.905Z"
+        "fetchedAt": "2026-12-23T02:50:37.478Z"
       }
     },
     "tulane-mbb-5314344": {
@@ -74002,13 +74073,13 @@
       "hometown": "Charleston, SC",
       "height": "6' 7\"",
       "headshot": {
-        "cutout": null,
+        "cutout": "assets/headshots/tulane-mbb-5314344.webp",
         "original": "https://a.espncdn.com/i/headshots/mens-college-basketball/players/full/5314344.png",
         "source": "espn"
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-22T21:52:19.905Z"
+        "fetchedAt": "2026-12-23T02:50:37.478Z"
       }
     },
     "tulane-mbb-5241618": {
@@ -74025,13 +74096,13 @@
       "hometown": "South Lyon, MI",
       "height": "6' 5\"",
       "headshot": {
-        "cutout": null,
+        "cutout": "assets/headshots/tulane-mbb-5241618.webp",
         "original": "https://a.espncdn.com/i/headshots/mens-college-basketball/players/full/5241618.png",
         "source": "espn"
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-22T21:52:19.905Z"
+        "fetchedAt": "2026-12-23T02:50:37.478Z"
       }
     },
     "tulane-mbb-5174293": {
@@ -74048,13 +74119,13 @@
       "hometown": "Baton Rouge, LA",
       "height": "6' 8\"",
       "headshot": {
-        "cutout": null,
+        "cutout": "assets/headshots/tulane-mbb-5174293.webp",
         "original": "https://a.espncdn.com/i/headshots/mens-college-basketball/players/full/5174293.png",
         "source": "espn"
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-22T21:52:19.905Z"
+        "fetchedAt": "2026-12-23T02:50:37.478Z"
       }
     },
     "tulane-mbb-5311902": {
@@ -74071,13 +74142,13 @@
       "hometown": "Biella, Italy",
       "height": "7' 1\"",
       "headshot": {
-        "cutout": null,
+        "cutout": "assets/headshots/tulane-mbb-5311902.webp",
         "original": "https://a.espncdn.com/i/headshots/mens-college-basketball/players/full/5311902.png",
         "source": "espn"
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-22T21:52:19.905Z"
+        "fetchedAt": "2026-12-23T02:50:37.478Z"
       }
     },
     "tulane-mbb-5177217": {
@@ -74094,13 +74165,13 @@
       "hometown": "Overland Park, KS",
       "height": "6' 9\"",
       "headshot": {
-        "cutout": null,
+        "cutout": "assets/headshots/tulane-mbb-5177217.webp",
         "original": "https://a.espncdn.com/i/headshots/mens-college-basketball/players/full/5177217.png",
         "source": "espn"
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-22T21:52:19.905Z"
+        "fetchedAt": "2026-12-23T02:50:37.478Z"
       }
     },
     "bethel-tn-mbb-5319789": {
@@ -74123,7 +74194,7 @@
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-22T21:52:19.905Z"
+        "fetchedAt": "2026-12-23T02:50:37.478Z"
       }
     },
     "bethel-tn-mbb-5319798": {
@@ -74146,7 +74217,7 @@
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-22T21:52:19.905Z"
+        "fetchedAt": "2026-12-23T02:50:37.478Z"
       }
     },
     "bethel-tn-mbb-5477880": {
@@ -74169,7 +74240,7 @@
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-22T21:52:19.905Z"
+        "fetchedAt": "2026-12-23T02:50:37.478Z"
       }
     },
     "bethel-tn-mbb-5319795": {
@@ -74192,7 +74263,7 @@
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-22T21:52:19.905Z"
+        "fetchedAt": "2026-12-23T02:50:37.478Z"
       }
     },
     "bethel-tn-mbb-5319793": {
@@ -74215,7 +74286,7 @@
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-22T21:52:19.905Z"
+        "fetchedAt": "2026-12-23T02:50:37.478Z"
       }
     },
     "bethel-tn-mbb-5319794": {
@@ -74238,7 +74309,7 @@
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-22T21:52:19.905Z"
+        "fetchedAt": "2026-12-23T02:50:37.478Z"
       }
     },
     "bethel-tn-mbb-5477881": {
@@ -74261,7 +74332,7 @@
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-22T21:52:19.905Z"
+        "fetchedAt": "2026-12-23T02:50:37.478Z"
       }
     },
     "bethel-tn-mbb-5319790": {
@@ -74284,7 +74355,7 @@
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-22T21:52:19.905Z"
+        "fetchedAt": "2026-12-23T02:50:37.478Z"
       }
     },
     "bethel-tn-mbb-5319799": {
@@ -74307,7 +74378,7 @@
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-22T21:52:19.905Z"
+        "fetchedAt": "2026-12-23T02:50:37.478Z"
       }
     },
     "bethel-tn-mbb-5189053": {
@@ -74330,7 +74401,7 @@
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-22T21:52:19.905Z"
+        "fetchedAt": "2026-12-23T02:50:37.478Z"
       }
     },
     "bethel-tn-mbb-5477882": {
@@ -74353,7 +74424,7 @@
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-22T21:52:19.905Z"
+        "fetchedAt": "2026-12-23T02:50:37.478Z"
       }
     },
     "bethel-tn-mbb-5319792": {
@@ -74376,7 +74447,7 @@
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-22T21:52:19.905Z"
+        "fetchedAt": "2026-12-23T02:50:37.478Z"
       }
     },
     "bethel-tn-mbb-5319796": {
@@ -74399,7 +74470,7 @@
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-22T21:52:19.905Z"
+        "fetchedAt": "2026-12-23T02:50:37.478Z"
       }
     },
     "bethel-tn-mbb-5477884": {
@@ -74422,7 +74493,7 @@
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-22T21:52:19.905Z"
+        "fetchedAt": "2026-12-23T02:50:37.478Z"
       }
     },
     "bethel-tn-mbb-5189055": {
@@ -74445,7 +74516,7 @@
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-22T21:52:19.905Z"
+        "fetchedAt": "2026-12-23T02:50:37.478Z"
       }
     },
     "bethel-tn-mbb-5477883": {
@@ -74468,7 +74539,7 @@
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-22T21:52:19.905Z"
+        "fetchedAt": "2026-12-23T02:50:37.478Z"
       }
     },
     "bethel-tn-mbb-5247870": {
@@ -74491,7 +74562,7 @@
       },
       "prov": {
         "source": "espn",
-        "fetchedAt": "2026-12-22T21:52:19.905Z"
+        "fetchedAt": "2026-12-23T02:50:37.478Z"
       }
     }
   }

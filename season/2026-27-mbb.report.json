@@ -1,6 +1,6 @@
 {
   "kind": "season",
-  "generatedAt": "2026-12-22T21:52:19.905Z",
+  "generatedAt": "2026-12-23T02:50:37.478Z",
   "week": null,
   "season": "2026-27",
   "issues": [
@@ -20,9 +20,10 @@
     }
   ],
   "notes": [
-    "Headshots: 0 cut out, 138 unchanged, 0 photos downloaded",
+    "Headshots: 166 cut out, 138 unchanged, 166 photos downloaded",
     "Crosswalk: 1 of 24 teams confirmed. To confirm the rest, check season/2026-27-crosswalk.csv and add the \"confirm as\" keys to \"confirmed\" in config/teams.json",
     "Headshots: 138 of 148 players have one",
+    "Headshots of non-conference opponents: 166 of 212 have one",
     "Logos: 0 downloaded, 46 unchanged"
   ]
 }
