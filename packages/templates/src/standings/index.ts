@@ -62,7 +62,7 @@ export const standings: Template<StandingsData> = {
       logo.alt = '';
       const mono = el('span', '');
       logoBox.append(logo, mono);
-      drawPlate({ logo, mono }, row.team, ctx);
+      drawPlate({ logo, mono }, row.team, ctx, row.highlight ? 'team-color' : 'panel');
 
       node.append(el('span', 'st-rank', row.rank), logoBox, el('span', 'st-name', row.team.name));
       if (showConference) node.append(el('span', 'st-num', row.conference ?? ''));

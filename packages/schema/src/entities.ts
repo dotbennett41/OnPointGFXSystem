@@ -23,6 +23,8 @@ export const Team = z.object({
     primary: NullableText,
     onDark: NullableText,
     onLight: NullableText,
+    /** What to draw on the team's own color when the primary logo would vanish on it. */
+    onColor: NullableText.optional(),
   }),
   sourceIds: z.partialRecord(Sport, SourceIds),
   prov: Provenance,

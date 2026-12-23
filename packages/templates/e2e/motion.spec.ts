@@ -430,3 +430,40 @@ test('every visible piece of every template belongs to a part that motion moves'
     expect(loose, template).toEqual([]);
   }
 });
+
+// The entrance zoom once ended every logo at the pane watermark's opacity, which switched on the logo tile
+// that the theme had switched off.
+test('after the entrance, the logos behind a photo keep the opacity the theme gives them', async ({
+  page,
+}) => {
+  await page.goto('/packages/templates/preview/index.html?template=final-score&case=full');
+  await page.waitForFunction(() => window.__preview?.done === true);
+  await page.evaluate(() => {
+    window.__preview.stage!.panic();
+    window.__preview.stage!.take(
+      'full',
+      window.__preview.mountCase!('stat-leaders', 'team-with-headshots'),
+    );
+  });
+  await page.waitForTimeout(2500);
+  const seen = await page.evaluate(() => {
+    const token = (name: string) =>
+      Number(getComputedStyle(document.querySelector('.xp-photo')!).getPropertyValue(name));
+    const all = (selector: string) => [
+      ...new Set(
+        [...document.querySelectorAll(selector)].map((el) => Number(getComputedStyle(el).opacity)),
+      ),
+    ];
+    return {
+      zoomed: document.querySelector('.xp-p-wm-zoom') !== null,
+      logo: all('.xp-photo-logo'),
+      tile: all('.xp-photo-tile'),
+      logoToken: token('--photo-logo-opacity'),
+      tileToken: token('--photo-tile-opacity'),
+    };
+  });
+  expect(seen.zoomed).toBe(true);
+  expect(seen.logo).toEqual([seen.logoToken]);
+  expect(seen.tile).toEqual([seen.tileToken]);
+  expect(Math.min(seen.logoToken, seen.tileToken)).toBe(0);
+});

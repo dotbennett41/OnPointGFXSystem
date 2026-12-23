@@ -23,6 +23,7 @@ export const Side = z.object({
   abbrev: z.string().min(1),
   logo: nullableText,
   logoOnDark: nullableText,
+  logoOnColor: nullableText,
   colors: z.object({ primary: hex, secondary: hex }).default({ primary: null, secondary: null }),
   record: nullableText,
   score: z.number().int().nonnegative().nullable().default(null),

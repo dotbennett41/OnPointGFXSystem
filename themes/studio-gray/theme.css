@@ -134,10 +134,11 @@
   --tracking-display: 0.01em;
   --tracking-label: 0.12em;
 
-  /* Behind a player's photo: the medium logo tile (offset rows, turned a few degrees, one color).
+  /* Behind a player's photo: the medium logo tile (offset rows, turned a few degrees), in
+     the school's own colors.
      The big logo is off. Extra Point does the reverse. */
   --photo-logo-opacity: 0;
-  --photo-tile-opacity: 0.13;
+  --photo-tile-opacity: 0.25;
 
   /* Shape */
   --radius: 10px;

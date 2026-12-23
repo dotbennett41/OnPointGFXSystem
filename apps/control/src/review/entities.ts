@@ -136,6 +136,7 @@ const TEAM_FIELDS: FieldDef[] = [
   { path: 'colors.secondary', label: 'Secondary color', type: 'color' },
   { path: 'logos.primary', label: 'Logo', type: 'photo' },
   { path: 'logos.onDark', label: 'Logo for dark backgrounds', type: 'photo' },
+  { path: 'logos.onColor', label: 'Logo on the team color', type: 'photo' },
   { path: 'logos.onLight', label: 'Logo for light backgrounds', type: 'photo' },
 ];
 const PLAYER_FIELDS: FieldDef[] = [

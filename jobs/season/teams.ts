@@ -84,6 +84,7 @@ export function buildTeam(options: {
       primary: options.logoPaths.primary ?? existing?.logos.primary ?? null,
       onDark: options.logoPaths.onDark ?? existing?.logos.onDark ?? null,
       onLight: existing?.logos.onLight ?? null,
+      onColor: existing?.logos.onColor ?? null,
     },
     sourceIds: {
       ...existing?.sourceIds,

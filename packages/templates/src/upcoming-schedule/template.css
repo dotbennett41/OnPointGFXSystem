@@ -1,18 +1,18 @@
 /* Upcoming schedule: full screen, Reading Pane layout. A tall card for each game: the date in a
-   tab, then the opponent's color with its logo faint behind, VS or AT, the abbreviation large and
-   the time. Every color, font and duration is a theme token. */
+   tab, then the opponent's color with its logo in the middle, VS or AT above it, and the record and
+   time below. The school's name is under the field. Every color, font and duration is a theme token. */
 
 .xp-t-schedule {
   --us-inset-x: 110px;
   --us-inset-y: 64px;
   --us-card-width: 270px;
-  --us-abbr-size: 104px;
+  --us-mono-size: 110px;
 }
 .xp-t-schedule[data-n='1'],
 .xp-t-schedule[data-n='2'],
 .xp-t-schedule[data-n='3'] {
   --us-card-width: 380px;
-  --us-abbr-size: 128px;
+  --us-mono-size: 150px;
 }
 .xp-t-schedule[data-n='4'],
 .xp-t-schedule[data-n='5'] {
@@ -93,10 +93,11 @@
   inset: 4%;
   width: 92%;
   height: 92%;
+  /* Nothing is written over it here and it says who the opponent is, so it is stronger than a watermark. */
+  opacity: var(--logo-opacity, 0.5);
 }
-/* The big abbreviation already stands in when there is no logo, so no faint copy behind it. */
 .xp-t-schedule .us-field > .xp-wm-mono {
-  display: none;
+  font-size: var(--us-mono-size);
 }
 .xp-t-schedule .us-site {
   font-family: var(--font-display);
@@ -106,26 +107,12 @@
   letter-spacing: 0.1em;
   text-transform: uppercase;
 }
-.xp-t-schedule .us-center {
-  width: 100%;
-}
-.xp-t-schedule .us-abbr {
-  width: 100%;
-  height: var(--us-abbr-size);
-  font-family: var(--font-display);
-  font-weight: var(--weight-display);
-  font-size: var(--us-abbr-size);
-  line-height: var(--us-abbr-size);
-  text-transform: uppercase;
-  white-space: nowrap;
-  overflow: hidden;
-}
 .xp-t-schedule .us-record {
-  margin-top: 8px;
+  margin-bottom: 12px;
   font-family: var(--font-body);
   font-weight: var(--weight-body);
-  font-size: 28px;
-  line-height: 28px;
+  font-size: 34px;
+  line-height: 34px;
   letter-spacing: 0.1em;
 }
 .xp-t-schedule .us-time {

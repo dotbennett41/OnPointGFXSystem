@@ -33,6 +33,7 @@ import { readJsonFile, writeJsonFile } from '../shared/files.ts';
 import { downloadAsset, loadManifest, saveManifest } from './assets.ts';
 import { crosswalkReport, crosswalkRows, headshotGaps, writeCrosswalk } from './crosswalk.ts';
 import { runCutout, type CutoutFn } from './cutout.ts';
+import { runLogoOnColor, setLogosOnColor, type LogoOnColorFn } from './logo-on-color.ts';
 import { processHeadshots } from './headshots.ts';
 import { duplicatePlayers, mapRoster } from './roster.ts';
 import { assignTeamId, buildTeam, pickLogos } from './teams.ts';
@@ -50,6 +51,8 @@ export interface SeasonRunOptions {
   manualDir?: string;
   /** Makes a cutout from a photo. Tests replace it so they need no Python. */
   cutout?: CutoutFn;
+  /** Picks a logo that shows on the team's color. Tests replace it so they need no Python. */
+  logoOnColor?: LogoOnColorFn;
   now: () => Date;
 }
 
@@ -198,6 +201,13 @@ export async function runSeason(options: SeasonRunOptions): Promise<SeasonRunRes
         secondary: fix.secondary ?? team.colors.secondary,
       },
     };
+  }
+
+  // With every color final, make sure each school's logo shows on it.
+  try {
+    await setLogosOnColor(teams, dataDir, options.logoOnColor ?? runLogoOnColor);
+  } catch (error) {
+    warnings.push(`Logos were not checked against team colors: ${(error as Error).message}`);
   }
 
   // 3. Rosters for our team and our conference. This sport's old players for those teams are

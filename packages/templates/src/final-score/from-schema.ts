@@ -106,6 +106,7 @@ export function finalScoreFromGame(input: FinalScoreInput): FinalScoreData {
       abbrev: team.abbrev,
       logo: team.logos.primary ? assetUrl(team.logos.primary) : null,
       logoOnDark: team.logos.onDark ? assetUrl(team.logos.onDark) : null,
+      logoOnColor: team.logos.onColor ? assetUrl(team.logos.onColor) : null,
       colors: team.colors,
       record: record ? winLoss(record.overall) : null,
       score,

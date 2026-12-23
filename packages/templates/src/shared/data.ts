@@ -31,6 +31,8 @@ export const TeamLook = z.object({
   abbrev: z.string().min(1),
   logo: nullableText,
   logoOnDark: nullableText,
+  /** Drawn on the team's own color instead of `logo`, for a logo that would vanish on it. */
+  logoOnColor: nullableText,
   colors: z.object({ primary: hex, secondary: hex }).default({ primary: null, secondary: null }),
 });
 export type TeamLook = z.infer<typeof TeamLook>;
@@ -63,6 +65,7 @@ export function teamLookFromTeam(team: Team, assetUrl: AssetUrl = same): TeamLoo
     abbrev: team.abbrev,
     logo: team.logos.primary ? assetUrl(team.logos.primary) : null,
     logoOnDark: team.logos.onDark ? assetUrl(team.logos.onDark) : null,
+    logoOnColor: team.logos.onColor ? assetUrl(team.logos.onColor) : null,
     colors: team.colors,
   };
 }

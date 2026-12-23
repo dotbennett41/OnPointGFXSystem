@@ -59,14 +59,18 @@ Gray). In `theme.css`:
 --photo-logo-size: 130%; /* of the card's width; the card crops it */
 --photo-logo-x: 50%; /* where its center sits */
 --photo-logo-y: 37%;
---photo-logo-opacity: 0.14;
---photo-logo-filter: brightness(0) invert(1); /* a white silhouette. `none` keeps the logo's own colors */
+--photo-logo-opacity: 0.3; /* in the school's own colors */
 --photo-tile-opacity: 0; /* the tile is off here */
 ```
 
-For the tile instead, set `--photo-logo-opacity: 0` and `--photo-tile-opacity: 0.13`. For the big logo in the
-school's own colors, set the filter to `none` and the opacity to about 0.34. A school with no logo file falls
+For the tile instead, set `--photo-logo-opacity: 0` and `--photo-tile-opacity: 0.25`. A school with no logo file falls
 back to its abbreviation, and the tile draws nothing.
+
+A one-color logo that matches its school's color would vanish on the card. Season setup finds those and
+stores a version that shows (`logos.onColor`), which every team-color pane draws instead.
+
+Upcoming schedule draws the opponent's logo stronger (`--logo-opacity`, 0.5 unless a theme sets it),
+because there the logo says who the opponent is.
 
 ## Backgrounds
 

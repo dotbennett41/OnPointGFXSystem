@@ -597,13 +597,13 @@
     transform: none;
   }
 }
+/* The end names no opacity on purpose: each logo settles at its own, so one a theme turned off stays off. */
 @keyframes xp-k-wm-zoom {
   from {
     opacity: 0;
     transform: scale(1.25);
   }
   to {
-    opacity: var(--wm-opacity, 0.2);
     transform: none;
   }
 }

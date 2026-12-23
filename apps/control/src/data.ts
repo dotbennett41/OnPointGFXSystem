@@ -130,7 +130,12 @@ export async function loadData(options: LoadOptions): Promise<LoadedData> {
 export function logoUrls(season: SeasonData, assetUrl: (path: string) => string): string[] {
   const urls = new Set<string>();
   for (const team of Object.values(season.teams)) {
-    for (const path of [team.logos.primary, team.logos.onDark, team.logos.onLight]) {
+    for (const path of [
+      team.logos.primary,
+      team.logos.onDark,
+      team.logos.onLight,
+      team.logos.onColor,
+    ]) {
       if (path) urls.add(assetUrl(path));
     }
   }

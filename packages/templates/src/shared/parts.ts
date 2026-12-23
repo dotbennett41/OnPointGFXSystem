@@ -11,14 +11,26 @@ export interface PlateParts {
   mono: HTMLElement;
 }
 
-/** A team's logo, or its abbreviation when the logo is missing or fails to load. */
-export function drawPlate(parts: PlateParts, team: TeamLook, ctx: MountContext): void {
+/** The logo for a pane in the team's own color: the usual one, unless it would vanish there. */
+const paneLogo = (team: TeamLook): string | null => team.logoOnColor ?? team.logo;
+
+/**
+ * A team's logo, or its abbreviation when the logo is missing or fails to load. It is drawn for a pane
+ * in the team's color; pass `on: 'panel'` where the background is the show's own dark panel.
+ */
+export function drawPlate(
+  parts: PlateParts,
+  team: TeamLook,
+  ctx: MountContext,
+  on: 'team-color' | 'panel' = 'team-color',
+): void {
+  const src = on === 'panel' ? team.logo : paneLogo(team);
   parts.mono.textContent = team.abbrev;
   const showMono = () => {
     parts.logo.hidden = true;
     parts.mono.hidden = false;
   };
-  if (!team.logo) {
+  if (!src) {
     parts.logo.removeAttribute('src');
     showMono();
     return;
@@ -26,10 +38,10 @@ export function drawPlate(parts: PlateParts, team: TeamLook, ctx: MountContext):
   parts.logo.hidden = false;
   parts.mono.hidden = true;
   parts.logo.onerror = () => {
-    ctx.log('warn', `Logo for ${team.name} did not load: ${team.logo}`);
+    ctx.log('warn', `Logo for ${team.name} did not load: ${src}`);
     showMono();
   };
-  if (parts.logo.getAttribute('src') !== team.logo) parts.logo.src = team.logo;
+  if (parts.logo.getAttribute('src') !== src) parts.logo.src = src;
 }
 
 /**
@@ -169,7 +181,7 @@ export function drawPhoto(
     parts.number.toggleAttribute('data-empty', player.number === null);
   };
   drawPlate({ logo: parts.logo, mono: parts.mono }, player.team, ctx);
-  drawTile(parts.box, player.team.logo);
+  drawTile(parts.box, paneLogo(player.team));
   // A big logo runs past the card on purpose, and the card clips it.
   if (parts.box.classList.contains('xp-photo-wm')) parts.logo.dataset['clipped'] = '';
   if (!player.headshot) {

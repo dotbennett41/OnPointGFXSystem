@@ -60,17 +60,11 @@ export const upcomingSchedule: Template<ScheduleData> = {
       drawTeamColor(field, 'pane', game.opponent, ctx);
       const record = el('div', 'us-record', game.record ?? '');
       record.hidden = game.record === null;
-      const center = el('div', 'us-center');
-      center.append(el('div', 'us-abbr', game.opponent.abbrev), record);
       const time = el('div', 'us-time', game.time);
+      const when = el('div', 'us-when');
+      when.append(record, time);
       time.toggleAttribute('data-tba', game.time === 'TBA');
-      field.append(
-        logo,
-        mono,
-        el('div', 'us-site', game.site === 'home' ? 'vs' : 'at'),
-        center,
-        time,
-      );
+      field.append(logo, mono, el('div', 'us-site', game.site === 'home' ? 'vs' : 'at'), when);
 
       const foot = el('div', 'us-foot');
       foot.append(el('div', 'us-name', game.opponent.name));
@@ -120,13 +114,10 @@ export const upcomingSchedule: Template<ScheduleData> = {
           ctx.log,
           'Subtitle',
         );
-        const abbrMax =
-          parseFloat(getComputedStyle(root).getPropertyValue('--us-abbr-size')) || 104;
         cardsEl.querySelectorAll<HTMLElement>('.us-card').forEach((cardEl, i) => {
           const team = current.games[i]!.opponent;
-          // The big abbreviation and the school's name each shrink to the card; neither wraps.
+          // Each line shrinks to the card; none wraps.
           const lines: [string, string, number, number, string][] = [
-            ['.us-abbr', team.abbrev, abbrMax, 44, 'Abbreviation'],
             ['.us-name', team.name, 34, 18, 'School'],
             ['.us-md', cardEl.querySelector('.us-md')?.textContent ?? '', 56, 30, 'Date'],
           ];

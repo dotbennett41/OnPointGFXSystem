@@ -174,6 +174,19 @@ describe('drawPhoto', () => {
     expect(parts.box.querySelectorAll('svg.xp-photo-tile')).toHaveLength(1);
   });
 
+  it('draws the version that shows on the team color, except on a dark panel', () => {
+    const team = { ...look().team, logo: 'usual.png', logoOnColor: 'shows.png' };
+    const parts = make();
+    parts.box.classList.add('xp-photo-wm');
+    drawPhoto(parts, look({ team }), ctx);
+    expect(parts.logo.getAttribute('src')).toBe('shows.png');
+    expect(parts.box.querySelector('svg.xp-photo-tile image')?.getAttribute('href')).toBe(
+      'shows.png',
+    );
+    drawPlate({ logo: parts.logo, mono: parts.mono }, team, ctx, 'panel');
+    expect(parts.logo.getAttribute('src')).toBe('usual.png');
+  });
+
   it('gives each tile its own pattern, so two cards keep their own logos', () => {
     const a = make();
     const b = make();
