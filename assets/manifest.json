@@ -3378,5 +3378,675 @@
     "url": "from:c50b0b260a3c194bfce154feb1b949fc4e560d49dba07d05f48a2b29023da34e",
     "version": "crop-4x3-u2net_human_seg-1",
     "sha256": "2d249cb99630d7b719fbaccbc7e142dad0c9b3fc2b5459b2762c3c5679910352"
+  },
+  "headshots/chattanooga-wbb-5315353.webp": {
+    "url": "from:8869d3da1a54913bbe9477a05e6ff4e18a264fefbad2bc40daf1036b46ce70eb",
+    "version": "crop-4x3-u2net_human_seg-1",
+    "sha256": "948d8a99cb8bdf73d5c623a141307fb24c7a1e9eaeede58b24be7a46c5b5e2c3"
+  },
+  "headshots/chattanooga-wbb-5315351.webp": {
+    "url": "from:c06db10a46ad3dd6bafec33eb2c894d5fa24868e1ded6da5054d8a12afe3403b",
+    "version": "crop-4x3-u2net_human_seg-1",
+    "sha256": "a5ad0d5ac2c6f00a3a39a2521bce73bbb5d9e6d731d142993969d4954aeae55b"
+  },
+  "headshots/chattanooga-wbb-5243488.webp": {
+    "url": "from:5be671f208e3018f317a02ce682fcec19c5f9257662e1f41c8df6f6dd1eb07e3",
+    "version": "crop-4x3-u2net_human_seg-1",
+    "sha256": "a4632b774bc41adb9e31a354b7e97fe0f7868d7a508107c153d1ebea78b135aa"
+  },
+  "headshots/chattanooga-wbb-5109808.webp": {
+    "url": "from:b5b9f46e5bcb1218e8019c9fd235a2d0580c980470745c0df4c7a68010d7dd1b",
+    "version": "crop-4x3-u2net_human_seg-1",
+    "sha256": "5644d1fd82ba1e017e376db8a760924676b6507445fbe7850897d629be464fa9"
+  },
+  "headshots/chattanooga-wbb-5238285.webp": {
+    "url": "from:1d9a8c570a409b634637a38cfc9d1b572e1ec5c7777bd93dea91d20e77ede3be",
+    "version": "crop-4x3-u2net_human_seg-1",
+    "sha256": "b72fa5482f744cad57c8756c0168587e0004832dd1736bba09505a4250374310"
+  },
+  "headshots/chattanooga-wbb-5461855.webp": {
+    "url": "from:a1ce6d103b761ac5bdd0259c790ccd185b79aae2cf3e306d32e6da0c3933765e",
+    "version": "crop-4x3-u2net_human_seg-1",
+    "sha256": "5d7ca402c150a080bb4a438863e328935d24c1165b7907b74e198365090f7cfe"
+  },
+  "headshots/chattanooga-wbb-5461856.webp": {
+    "url": "from:a74363135ac99292dc22677a6fa6d50f2d4fcd5b51e94cb46348aec7ca417cdb",
+    "version": "crop-4x3-u2net_human_seg-1",
+    "sha256": "823056f5a0d8df5c6865af88c73710a07015ddd9ed030fe7a8e06650ecaa89b4"
+  },
+  "headshots/chattanooga-wbb-5243485.webp": {
+    "url": "from:678203f5cbc85313f14d03a75399bd586825a156cb8825af2015587f2b131394",
+    "version": "crop-4x3-u2net_human_seg-1",
+    "sha256": "9c38b732fbf9feed3bc9cee1746ce73f1a12967dccc9dd2a37e8c5f92582f4e2"
+  },
+  "headshots/chattanooga-wbb-5315350.webp": {
+    "url": "from:18fa8d5182e2cdc821fb345fc24b83fc90ab8412b7789600a7a99001781bfbaa",
+    "version": "crop-4x3-u2net_human_seg-1",
+    "sha256": "d3c94db59ba5ce8f01ac9358272acbf66a642e603a430b0cf03c8ed801f8d332"
+  },
+  "headshots/chattanooga-wbb-5461857.webp": {
+    "url": "from:93d3304fcd7b943ceed5ebaecb7983611b6d51691817a08ee4f83cc555d7fc81",
+    "version": "crop-4x3-u2net_human_seg-1",
+    "sha256": "03e7098de698614e754e1b4516644e01708c115f6e1818e5d3d1a762ed505f76"
+  },
+  "headshots/chattanooga-wbb-5312245.webp": {
+    "url": "from:3a6577d3ca355f45c732a45272537d7258d71697bb22a42013bd9661cbd1a563",
+    "version": "crop-4x3-u2net_human_seg-1",
+    "sha256": "8217da58017268f935a90f6516e03c86073c77df54a1d81e85678ce169283a7f"
+  },
+  "headshots/chattanooga-wbb-5315352.webp": {
+    "url": "from:a21d8714f1aebb3280fc5748e6798e716096659a8136b4dcbf421ebc0aa79c32",
+    "version": "crop-4x3-u2net_human_seg-1",
+    "sha256": "2558cdc384e943fccfe16b3303d3248a7cb28126797484b122a7e9de336d9634"
+  },
+  "headshots/chattanooga-wbb-5315354.webp": {
+    "url": "from:397d5dbd0009b1be51d47d19ff17db82e06698c5c4925e7e90cbbfc0acf0a76b",
+    "version": "crop-4x3-u2net_human_seg-1",
+    "sha256": "a6e5334759fed93e791834b55386ce686cdd2da20610e2bae97d47166d0bd41f"
+  },
+  "headshots/vanderbilt-wbb-5243322.webp": {
+    "url": "from:8245655f5b218f9542a3d67738bbc734a9b998d968e6f3618a8225178ad62d3d",
+    "version": "crop-4x3-u2net_human_seg-1",
+    "sha256": "e1455fcd15ca4925d5bd97194831883f20e8093ef410cf17e223d81aa1d79b4c"
+  },
+  "headshots/vanderbilt-wbb-5239107.webp": {
+    "url": "from:c19a040ef4b81e17edebcc1e44e4ad3cd759981a0dd404224c8a0680ab383197",
+    "version": "crop-4x3-u2net_human_seg-1",
+    "sha256": "23332def5781e6253399d32b72029a9db1f300ce743fe61c03921a2c0cbb448a"
+  },
+  "headshots/vanderbilt-wbb-5174269.webp": {
+    "url": "from:93500d29eb3ca695f2f2c978dee6f49b9b5e815fa8b6bbb2ff97f8ac03956e79",
+    "version": "crop-4x3-u2net_human_seg-1",
+    "sha256": "fb6bcce7a47c81280a81527ee874f5061d86f3e4cd2ecb519e8e337a5b83e94e"
+  },
+  "headshots/vanderbilt-wbb-5311546.webp": {
+    "url": "from:95a3de23a47986dbbe8fc0e0683f3d8c6a333374e14abd749cde42a1b92ad6bb",
+    "version": "crop-4x3-u2net_human_seg-1",
+    "sha256": "7166401c2b1b7d7919da8196d32a7905a20b202a1cbcac26810ebe5a4eab32b5"
+  },
+  "headshots/vanderbilt-wbb-4586315.webp": {
+    "url": "from:f7a61a950ca25483f92c57377e05cb0bb50759ff0628d7b03b9ecfeb180073ed",
+    "version": "crop-4x3-u2net_human_seg-1",
+    "sha256": "2d5f86417a2d220c8018c8c0da2c9d4879a3342db4fdc515889638d48bd8981f"
+  },
+  "headshots/vanderbilt-wbb-5174307.webp": {
+    "url": "from:d81cc89ca691024d095e7947ca549e6349739c20ca231e50884fc4868878f91e",
+    "version": "crop-4x3-u2net_human_seg-1",
+    "sha256": "f5e58ae7898cf4bb160e0f0a4c3efb54496b79b2a34dcaffe275a4a564b5576b"
+  },
+  "headshots/vanderbilt-wbb-5455535.webp": {
+    "url": "from:6b8c6a7912c41312573309c220267ad361088bd6d8f7794f4abafaf5b6fa3c31",
+    "version": "crop-4x3-u2net_human_seg-1",
+    "sha256": "795b2faa8c53c87b455e4d9516dea4075103bffacb827263c43437900bf3b41b"
+  },
+  "headshots/vanderbilt-wbb-5455534.webp": {
+    "url": "from:75c64010d8d2c168ce024880f18d00d5163c3193be31222056c695decc02b2ec",
+    "version": "crop-4x3-u2net_human_seg-1",
+    "sha256": "df622abdfef593cc53bcb3537da54a1fea22ab528c5939a7f3d0829f16e89ee3"
+  },
+  "headshots/vanderbilt-wbb-5174310.webp": {
+    "url": "from:76200a198ee72af62a0f1f4a328f37e8866191f62f2b07c8ccf677fe80df0190",
+    "version": "crop-4x3-u2net_human_seg-1",
+    "sha256": "223de77802ce286d4045bd264286a59575e90e260cded3110c1b035521b7c2b4"
+  },
+  "headshots/vanderbilt-wbb-5455536.webp": {
+    "url": "from:c4ccbbcda6f1b209ec1bbbd127defce747a99b145b7783a0292a019e24de00f4",
+    "version": "crop-4x3-u2net_human_seg-1",
+    "sha256": "ca267cd4184afaf05dbc515485b13f9d9e7f16280c929951d83e987442f277d6"
+  },
+  "headshots/vanderbilt-wbb-5311548.webp": {
+    "url": "from:7850ccf82d8396084aa97bfffc4f33c1ca30a8b52108bd97b2306d44eadee149",
+    "version": "crop-4x3-u2net_human_seg-1",
+    "sha256": "5c2815f6af5fff9dbde5b192a3a31454dc283cd58fa3f8f587d7cae49e849f96"
+  },
+  "headshots/vanderbilt-wbb-5239108.webp": {
+    "url": "from:f138ddabe8ca2314c12d3ec926b6a8006ffadcda90979d25e60963ed4264cb75",
+    "version": "crop-4x3-u2net_human_seg-1",
+    "sha256": "1af939c109609595c27e29fc943092bccb3d25318490eb0e767f35c378ef38b5"
+  },
+  "headshots/vanderbilt-wbb-5239076.webp": {
+    "url": "from:b270f5346b4d3f4f9dc3cc35dcf2eee686fb7fdf0d949a94bb4cefc757e3e6f1",
+    "version": "crop-4x3-u2net_human_seg-1",
+    "sha256": "8b8dd7289b0a77f2650a9fa1aaa021940ca6b2ec42974b920693dbc901bc46a3"
+  },
+  "headshots/kentucky-state-wbb-5315532.webp": {
+    "url": "from:ae852bc6d3e09c87ff04f3d47227cde2d1ee911af0e051134d04f860503ca20d",
+    "version": "crop-4x3-u2net_human_seg-1",
+    "sha256": "b09091c4d4b4b0c24eb95ef106d233def37a11ebac0afe92332f2f3c67b02f2e"
+  },
+  "headshots/southern-illinois-wbb-5459447.webp": {
+    "url": "from:f5b1289d3b66d8f5dcd8990187520da940baf08cd5b9f07d615aa11f04b10ac7",
+    "version": "crop-4x3-u2net_human_seg-1",
+    "sha256": "458e7d313ca56c0cd1eb32541f615899d7a516062c18b8fab939ced573cf9963"
+  },
+  "headshots/southern-illinois-wbb-5242182.webp": {
+    "url": "from:16a90756717e8a211c19453b571d3350a9db582d85a8a65e434426e828ad42f0",
+    "version": "crop-4x3-u2net_human_seg-1",
+    "sha256": "de41e9de788964e2f6fc8175e1eddaf107674bb134d538a5bdb2e89b2fa1d475"
+  },
+  "headshots/southern-illinois-wbb-5107698.webp": {
+    "url": "from:d515817213c866be53435ec11e2fe7103d23c98232c24713ed701b00ceaa27d2",
+    "version": "crop-4x3-u2net_human_seg-1",
+    "sha256": "c45cfd34acad378fff9432131d1443373cd15234150512961da0d9579ff47044"
+  },
+  "headshots/southern-illinois-wbb-5106163.webp": {
+    "url": "from:3b1b2ed8b560d1a12c7a73982d85d880b28ecd971d351582bb0c1ec77bb6992e",
+    "version": "crop-4x3-u2net_human_seg-1",
+    "sha256": "9db1165fa54a161d4f3fc6bbb4f2c3b5f6f4ce45c42116307f8064475636413d"
+  },
+  "headshots/southern-illinois-wbb-5314962.webp": {
+    "url": "from:93daeda8207a552b414afbc027c3222b2c6d59afec3ccab7b463c6b300d4a413",
+    "version": "crop-4x3-u2net_human_seg-1",
+    "sha256": "475de5ba7b4d94a38241db387f904acbd3354b8a4d7919ffa4dc4d03d575f72c"
+  },
+  "headshots/southern-illinois-wbb-5242205.webp": {
+    "url": "from:bccc9b8b9a0adce854b7701fdb797be4a3c2ab88c386ab6ecef158f791ecf0df",
+    "version": "crop-4x3-u2net_human_seg-1",
+    "sha256": "93beedfafa0088c45d1e8846770f586773c9b1e04cc69a774bf1344a6c91f188"
+  },
+  "headshots/southern-illinois-wbb-5459444.webp": {
+    "url": "from:ac47a4df8959d643b69f41dece53462f02749e1980a3af28897f10fe7ffe8aaf",
+    "version": "crop-4x3-u2net_human_seg-1",
+    "sha256": "5d858d5a4ed64955ff99f7ee8aaccbe79a39b4ef9651e44584267f2e3c27aa95"
+  },
+  "headshots/southern-illinois-wbb-5459443.webp": {
+    "url": "from:fc6459c4feaec307f690e8eedbaa6a13eaf41f120c29ce2134e024d3a061b4a3",
+    "version": "crop-4x3-u2net_human_seg-1",
+    "sha256": "7c197de5d459460c5ab81c76df9f31507bf5669ee9bcc4d8b5dcb40dce4c2ce8"
+  },
+  "headshots/southern-illinois-wbb-5175041.webp": {
+    "url": "from:1a35674f0e09c6f14e0427e7b1e7e6a20734c57ade4a53004841b70a2f94b0c1",
+    "version": "crop-4x3-u2net_human_seg-1",
+    "sha256": "62e83bdb214f3f9b779055eca438baf10d7c7209d5100340598db0eea4cd04b1"
+  },
+  "headshots/southern-illinois-wbb-5314964.webp": {
+    "url": "from:5cc3c313e7945b4cc6a1f5549a0ee854bf4cda59b1b8c88f2ff07218340d002e",
+    "version": "crop-4x3-u2net_human_seg-1",
+    "sha256": "0ce95c3870929683bcc568ae0d9e0705870a69af509b1e3a13842854f4e08e89"
+  },
+  "headshots/southern-illinois-wbb-5178537.webp": {
+    "url": "from:e66a92f01e9b1e1098353463a7b8443b295470e0efb26caaaf35588336fe6b42",
+    "version": "crop-4x3-u2net_human_seg-1",
+    "sha256": "5c2d8aa1bacd75ead4047036da7e9d6427881a747150154456d83c5697df290e"
+  },
+  "headshots/southern-illinois-wbb-5459445.webp": {
+    "url": "from:86d5d1834f71eb1ae77e0911fdcabdaa563e57b5b3d7ceac420549dad0d7afc5",
+    "version": "crop-4x3-u2net_human_seg-1",
+    "sha256": "294de6bab5a5e12d28aa2a095371b07c1ce3a7b63600ee060d1fc9eb8bd8b7d4"
+  },
+  "headshots/southern-illinois-wbb-5459446.webp": {
+    "url": "from:d726ec878c4e80f6d613b12056fc66ce9b89627a03483fd1301f90361c0d4779",
+    "version": "crop-4x3-u2net_human_seg-1",
+    "sha256": "58b7f3cd1e3e6d51784907c3481f43b339b48d82f93be98198aaf2df838cb49c"
+  },
+  "headshots/southern-illinois-wbb-5239464.webp": {
+    "url": "from:e7cf601018b0fbccd7d12db6b02ae57145c85d49edade00e06a3193e11136b4c",
+    "version": "crop-4x3-u2net_human_seg-1",
+    "sha256": "054fbe20662c1ff5f5240445c507f3574096f7ea0b76438a49a85445c2adaff9"
+  },
+  "headshots/florida-atlantic-wbb-5177810.webp": {
+    "url": "from:71fd720a8862351fd109f660f794d46b4d19a387443fd9c35953d0b5715e4045",
+    "version": "crop-4x3-u2net_human_seg-1",
+    "sha256": "20a7b058472469fda69acb770e2678cbdeaba0d3a418520e44fc5a13dbb29900"
+  },
+  "headshots/florida-atlantic-wbb-5460081.webp": {
+    "url": "from:977207e8e31c27bab2ae04db1641e477e849cdc253f3c02761530967f9203568",
+    "version": "crop-4x3-u2net_human_seg-1",
+    "sha256": "5e59afb314559166f12fc2c5e5c40675b59f03b145012ce294521a343dbc17bf"
+  },
+  "headshots/florida-atlantic-wbb-5175038.webp": {
+    "url": "from:bedd2275787054b3287bfd65eae87e3c9eb78f45d463a37fb2b9e8fd7136cdec",
+    "version": "crop-4x3-u2net_human_seg-1",
+    "sha256": "abe0dabc834c0f148fbe4557aa5903820e7714ad1f4108b0e184c06215787268"
+  },
+  "headshots/florida-atlantic-wbb-5239977.webp": {
+    "url": "from:399fa6c715f2472376ebafd54d54ad09a1b8983b2848050d6708ec08dd2d7ef0",
+    "version": "crop-4x3-u2net_human_seg-1",
+    "sha256": "89557fb51f4aa2f25b699397a730956aca75a51cffaaa84dc4b76386d2ae2a1d"
+  },
+  "headshots/florida-atlantic-wbb-5312411.webp": {
+    "url": "from:119c1e2f97a3130e8940c5dd1957138d82c4bf2f2511379c692fd127ca3bec2f",
+    "version": "crop-4x3-u2net_human_seg-1",
+    "sha256": "9e1b8bc1afc40bfa2318594e9afd59c9e4376e4974f4174273b63c2e8f912133"
+  },
+  "headshots/florida-atlantic-wbb-5460079.webp": {
+    "url": "from:9120ee0bec5646d6aba79fad2ce79760d2888fe64e128e1c39c0fd850ad9acb1",
+    "version": "crop-4x3-u2net_human_seg-1",
+    "sha256": "68676bf72be60b97204131b53155a2d0e4c3c2ee60732ed6961351b8702a397e"
+  },
+  "headshots/florida-atlantic-wbb-5313063.webp": {
+    "url": "from:35bf99f36170df8d82758dab25f20203106d32a1b35b9155bfb6b43065347760",
+    "version": "crop-4x3-u2net_human_seg-1",
+    "sha256": "3e7022996c9b3313f8020a12d6c7d3a005a0e66ccf9835b905605d68ee947bf3"
+  },
+  "headshots/florida-atlantic-wbb-5460080.webp": {
+    "url": "from:1adb2d7020d8ad66dc8ecbb3f107bd71996759fbce42f30778e97c5ceca254be",
+    "version": "crop-4x3-u2net_human_seg-1",
+    "sha256": "5a043e1e4cb1782d242b0a3be8a176088ce9450894a39883395b64f70de7ee49"
+  },
+  "headshots/florida-atlantic-wbb-5316854.webp": {
+    "url": "from:b53cf254bc00582d60f7c8ee21cddb1878a1d8d8fb1ebfba6e0bd42af47c9e0e",
+    "version": "crop-4x3-u2net_human_seg-1",
+    "sha256": "385b93dc9a7c3fa9750f7f907c8f645cc79618fa8d6be21d671ce00a1e12178e"
+  },
+  "headshots/florida-atlantic-wbb-5240693.webp": {
+    "url": "from:f1a936a90a35a68cfb433dcb84d15022ea80ca1c7c92ae0a97962eff9f55d92b",
+    "version": "crop-4x3-u2net_human_seg-1",
+    "sha256": "dd912ce2a27991da7002cca9e4451c96173477348267d8d3f20d1c32fcef233f"
+  },
+  "headshots/florida-atlantic-wbb-5240911.webp": {
+    "url": "from:8a977874832e3dee4abe8abea03dbb248803d6063f4154b73709c64578f54c49",
+    "version": "crop-4x3-u2net_human_seg-1",
+    "sha256": "9b0e2ced4984d3d8fe1a07f5d4b89080c3e22abe6c84d0fa70f1015c4904f82d"
+  },
+  "headshots/florida-atlantic-wbb-5460077.webp": {
+    "url": "from:94ec079db1e7fd5178fe4b6efcf0e0a2a8f8a477d3fe5f02a6c76bbafd5849d2",
+    "version": "crop-4x3-u2net_human_seg-1",
+    "sha256": "aec27dd222439916152a6414f853140d37e3aa072adeb323f5be548790dd1cb6"
+  },
+  "headshots/florida-atlantic-wbb-5315556.webp": {
+    "url": "from:534da469285eb9484193a43350ec70f2ad1b42bb269f36d05ee4f1e5b1d36ed0",
+    "version": "crop-4x3-u2net_human_seg-1",
+    "sha256": "71aeec1a2020d054959afc852ce53ae7d0d6366978d1313c10c78cf6b51dab66"
+  },
+  "headshots/florida-atlantic-wbb-5106184.webp": {
+    "url": "from:453c9978bd1f2a7a4ab42cc03f694362e3450551d865efa6e71c3d7c4cfba4a3",
+    "version": "crop-4x3-u2net_human_seg-1",
+    "sha256": "a34d1544a4bea028c454554548b5099230365754d4b52c5ebb0762c812602437"
+  },
+  "headshots/morehead-state-wbb-5177983.webp": {
+    "url": "from:dc5139d05eed0a77eba77a6afbd2f1f243cbad19feb779dd0d09a8411bb06048",
+    "version": "crop-4x3-u2net_human_seg-1",
+    "sha256": "65542f5236caf9f6d9588023562bc3daa5b4eb46c7a3d69235cd46e6cf54309a"
+  },
+  "headshots/morehead-state-wbb-5314969.webp": {
+    "url": "from:3a642b171c9b69810cc7339c9bfee664b8804834cd552a39bf5159d83a7946fa",
+    "version": "crop-4x3-u2net_human_seg-1",
+    "sha256": "4d868792af7b139795f43252acc390b93872687a9642f05895731dddc637670a"
+  },
+  "headshots/morehead-state-wbb-5462241.webp": {
+    "url": "from:dfaa837b4c882f3e073518ddbcf0a9b679e4854f7e8c9e6918c7173064d7e8d9",
+    "version": "crop-4x3-u2net_human_seg-1",
+    "sha256": "b3c761c117dd7847d5dbc23b6257bd1f04bbc20218d5a73f137447d91297d2e2"
+  },
+  "headshots/morehead-state-wbb-5241130.webp": {
+    "url": "from:a93deb95500e7343e410565e64228ee7368aaf27e25fb23720d2eb1ed3b59806",
+    "version": "crop-4x3-u2net_human_seg-1",
+    "sha256": "9cc38f2d401eda8792aaca7ea4762290d121b7993fae10b51c58ad258a76a886"
+  },
+  "headshots/morehead-state-wbb-5315560.webp": {
+    "url": "from:64670daae0a1dadd4d452600469ecc34120a99eb292e85f103211d6621350303",
+    "version": "crop-4x3-u2net_human_seg-1",
+    "sha256": "62163b794168889e4319a906aec6c475dfc299ddfe352d6433052cfd8a76d3c9"
+  },
+  "headshots/morehead-state-wbb-5240844.webp": {
+    "url": "from:0e63011a513aafefe419ea019b7987ac62845697d5d3a9c837cebeaf0e7025ba",
+    "version": "crop-4x3-u2net_human_seg-1",
+    "sha256": "f91760cf8a4206373c88dcd430853470a793df115c3da800a847e040fb3137fb"
+  },
+  "headshots/morehead-state-wbb-5107341.webp": {
+    "url": "from:7929713db90045906d21fe111f1e58cb46a4c8e46a3af651bfefbf84caedd27f",
+    "version": "crop-4x3-u2net_human_seg-1",
+    "sha256": "dffc57bde94ebdf92fe3b319df8b65ecabf7f0ea186be9024d08699bbe953f02"
+  },
+  "headshots/morehead-state-wbb-5462242.webp": {
+    "url": "from:2a49448516d9dfb212aa3942df246b385a1e6e014b925cdc1c88d2b5982d4152",
+    "version": "crop-4x3-u2net_human_seg-1",
+    "sha256": "9d2ecfe96056dacdf030b2bec998eb2c5ae8e768995b3cb982f4983db21b53da"
+  },
+  "headshots/morehead-state-wbb-5242215.webp": {
+    "url": "from:f5df65ed99766db16e89387807e4c1b13082876db458d8df9b59fabf9b089ac4",
+    "version": "crop-4x3-u2net_human_seg-1",
+    "sha256": "1c290b13e21901ee64936e1eaf9f3da23b210b508ec43376a3a1c4f985aacd63"
+  },
+  "headshots/morehead-state-wbb-5242211.webp": {
+    "url": "from:169f6b9c92ac91041a6739598d0176fac2170fabdd4ee5faa6f238ced8a9ee2f",
+    "version": "crop-4x3-u2net_human_seg-1",
+    "sha256": "ea18d960a4c6dcad99d43068a995dd6f225b0dafc377d96d2029c9bdc2f5dbd7"
+  },
+  "headshots/morehead-state-wbb-5313832.webp": {
+    "url": "from:f40405ae548ffea262f1c501eddba4471b081948e3d457eccbed7e5567411990",
+    "version": "crop-4x3-u2net_human_seg-1",
+    "sha256": "392e2938357e48017cea6e8e2f3bd982346308084a7a1e8c37e64eb005f6f50e"
+  },
+  "headshots/morehead-state-wbb-5243590.webp": {
+    "url": "from:8eff8d5af0f0a7e044dd16745b8901a7e3da9a30667d4b9d0d7034fd8a748b26",
+    "version": "crop-4x3-u2net_human_seg-1",
+    "sha256": "5cc027e47c9387ec68f1d35d7a192626e81f13d273fae3f4172988c41297ede4"
+  },
+  "headshots/campbell-wbb-5458376.webp": {
+    "url": "from:3ebd5b5f58d1dd0e7f89d82c16d6499be878279041f59840b4d662172ef9c903",
+    "version": "crop-4x3-u2net_human_seg-1",
+    "sha256": "7f20e4cdd637acbdaa7cc083bf99ccf04c08e2eed79ba70bd3276f1bf6ca1d01"
+  },
+  "headshots/campbell-wbb-5458374.webp": {
+    "url": "from:c9fae7795896c0f343775556ee72db0b7d4f73677398aa1a13bd6b19c6c5b7aa",
+    "version": "crop-4x3-u2net_human_seg-1",
+    "sha256": "eca41fe4a05b128485297c62959f9dbf69e39e1e0793ee2fde3e8effe6f8b3e9"
+  },
+  "headshots/campbell-wbb-5458380.webp": {
+    "url": "from:8a0e047613b7607f303e7e732b08e52e4616b424f136c8fbef66f7d8912a94cb",
+    "version": "crop-4x3-u2net_human_seg-1",
+    "sha256": "670f4d0868c0cca953dadc01790c740b8d943128bec9cd387698d43d4df79b74"
+  },
+  "headshots/campbell-wbb-5458375.webp": {
+    "url": "from:367ebf2ffbd96adb8d4cb6e059daa7d0845da310216e736986f9432e083c9dd4",
+    "version": "crop-4x3-u2net_human_seg-1",
+    "sha256": "3ff48ad57e20f5242d3993d8e236a8e94835258d5f6ab30c77185d685dc439a8"
+  },
+  "headshots/campbell-wbb-5458377.webp": {
+    "url": "from:d79a638218581072767716ca46c32417d5a5fe618ced950de0f708841d68e200",
+    "version": "crop-4x3-u2net_human_seg-1",
+    "sha256": "3128ac0062a6e0dbd4a0a5b8860f77fad849439a60569c9d1cf6970fe01a3fe4"
+  },
+  "headshots/campbell-wbb-5239386.webp": {
+    "url": "from:f992bef05d0dc5c0df455111e5dabcfe5f7b5d4025084f82fbdc4e056aa5bbc1",
+    "version": "crop-4x3-u2net_human_seg-1",
+    "sha256": "7f4bd781c43d278b4ae6156949e728726d176584facec449307d45dae1976de0"
+  },
+  "headshots/campbell-wbb-5458379.webp": {
+    "url": "from:28bb17ce2652a34470f31ea2853be9046cbfdc8401a0833d0a613316376348dc",
+    "version": "crop-4x3-u2net_human_seg-1",
+    "sha256": "d8aabf594f30f75366c2befdd29a019c920e2e67ddfd7a96a8e235649222f755"
+  },
+  "headshots/campbell-wbb-5458378.webp": {
+    "url": "from:c4fefc401a1917d3105b3abe06002085dcf03faba4d3a7be9d927ec7f926490e",
+    "version": "crop-4x3-u2net_human_seg-1",
+    "sha256": "80e4176d398b99ab27f74066c852aa6f0a536409b52f2bd1b25b112ecae62cd8"
+  },
+  "headshots/campbell-wbb-5458373.webp": {
+    "url": "from:34fb8cafb2151f97e3718fb7065aa536074d2448506ab67eb80d7a200b322574",
+    "version": "crop-4x3-u2net_human_seg-1",
+    "sha256": "7305569c672997840b56f9d1cbdcf8c025d3c9d123e6497d722565793d05c3df"
+  },
+  "headshots/campbell-wbb-5177748.webp": {
+    "url": "from:b97574fe886b627025f2c97641c8caad94ab5c7c39447c1e3bf84f4be30fb623",
+    "version": "crop-4x3-u2net_human_seg-1",
+    "sha256": "721d8ac134d84c2b5d00314b9f98ac934ab82884428cbc5eb247ea02993f2517"
+  },
+  "headshots/campbell-wbb-5239382.webp": {
+    "url": "from:3e67a85689bba66ecd46a09b2dcb3f5cae0ab0cc208cc4a04c9e411949981afb",
+    "version": "crop-4x3-u2net_human_seg-1",
+    "sha256": "853f58b781bc6ab1843e2a873a9dc5a20b8aa3ddd02860b3f024a64bcd5131a3"
+  },
+  "headshots/campbell-wbb-5239383.webp": {
+    "url": "from:de1e685765566b2fdab0276ba295ebacb868fa1d44bfaab8177de244e24c4f3c",
+    "version": "crop-4x3-u2net_human_seg-1",
+    "sha256": "8592feef721675220f2882d77dcbb7bd9a6a2fac136c099396601406892bfcb8"
+  },
+  "headshots/campbell-wbb-5177745.webp": {
+    "url": "from:3414b161e9d4ef80280dd7670c8339c3a6f45be9402c9f2f5f865f4f53a6073a",
+    "version": "crop-4x3-u2net_human_seg-1",
+    "sha256": "906e59b8fd02b91e8f653965cea15124c701cbd8bb47d3d58bb87078622c8463"
+  },
+  "headshots/evansville-wbb-5178260.webp": {
+    "url": "from:b859458e3cdd1e1018045978a0abb7de32012330594fe13dc4cdf25f718887e2",
+    "version": "crop-4x3-u2net_human_seg-1",
+    "sha256": "39a071379dacd2ea5cbeaecaf35103a1ff47757af7152e05c99351eacbe7f870"
+  },
+  "headshots/evansville-wbb-5459351.webp": {
+    "url": "from:99d409022b55fe729f17c471671073b64feebde31f9e8d12f8aab1e2890b6dbf",
+    "version": "crop-4x3-u2net_human_seg-1",
+    "sha256": "bf230a507ad1d50a560b366ffec9ab32312bc71bad67a158e57678cf9a6f4fb4"
+  },
+  "headshots/evansville-wbb-5459353.webp": {
+    "url": "from:60670d84ad2c90dacb1fce6673d8bba9ed4b1d4cfc30a16985524ac41072af25",
+    "version": "crop-4x3-u2net_human_seg-1",
+    "sha256": "32e1777a15ef5e509b6fd73afb0246c380d3e4d0915e555b7c0c0a7cf8cea00e"
+  },
+  "headshots/evansville-wbb-5242009.webp": {
+    "url": "from:96c29565691d22ebf01e8d362d00ab5a1a97af88783ff062849ff56243f4efd5",
+    "version": "crop-4x3-u2net_human_seg-1",
+    "sha256": "61130c8da99b03b01f49a111abbb6bcee7a1dcd1f2ca08cf4d9e0fc8e5e906cb"
+  },
+  "headshots/evansville-wbb-5242010.webp": {
+    "url": "from:e5a50771f56d338f12edbce7e409a5df7ec36911703bfc92035f3a096f9de8e7",
+    "version": "crop-4x3-u2net_human_seg-1",
+    "sha256": "ed329ed0b422d7742d65b0891ac10a375f4c3a6b82a9c9942a41c258dfeeee63"
+  },
+  "headshots/evansville-wbb-5314932.webp": {
+    "url": "from:03ff3bc9aa0a5a6f7cb36b1462d037a56d0b3574baa56148555d0f625322f7f3",
+    "version": "crop-4x3-u2net_human_seg-1",
+    "sha256": "a2206bea80b23eb2be530d691ca21cd26a97820aaaecb12c9fceae4ae4c28387"
+  },
+  "headshots/evansville-wbb-5459355.webp": {
+    "url": "from:f8973f5f469f3b9986d44bf017cad92eadb42083644d79db0ed279f50f127443",
+    "version": "crop-4x3-u2net_human_seg-1",
+    "sha256": "f93d427ffa97cc9034bd043638292d9e01441453fb9fb5d5dc350d8589f7efc1"
+  },
+  "headshots/evansville-wbb-5459357.webp": {
+    "url": "from:40530d83cd577eabd91b35dc9b33aea4c9e99e7327faf4f47e43308af54e3815",
+    "version": "crop-4x3-u2net_human_seg-1",
+    "sha256": "7ce566b6fcabac65c703a1238d07dbe91228bbe8a55bad93e9036d083c48a630"
+  },
+  "headshots/evansville-wbb-5459356.webp": {
+    "url": "from:d1e4ce3bf8d1aae514ee59cd590d4793a95a9c4a0918e7817235bf47507a29ad",
+    "version": "crop-4x3-u2net_human_seg-1",
+    "sha256": "411eee0007bf2347d6a5ea11333ca61734e0392314e14a520ba7e8bf32e0f24a"
+  },
+  "headshots/evansville-wbb-5459352.webp": {
+    "url": "from:56d3f02b4a7c55067043a5880e7f0803945d60f5b134cdd781b68c5123bfbee5",
+    "version": "crop-4x3-u2net_human_seg-1",
+    "sha256": "a5adf3aa3594f1ee71a655ae4cc4248dff66301726df3b83a9793708cd162f18"
+  },
+  "headshots/miami-oh-wbb-5312675.webp": {
+    "url": "from:49ea86259667c2b792656185a25a7e2cd7b2d8bc508dab78e7f4f9ebbed0b134",
+    "version": "crop-4x3-u2net_human_seg-1",
+    "sha256": "d6a4cd4c7635503ca429086f29ee87c0078ddd3951337ec9d81df0876d70fb4e"
+  },
+  "headshots/miami-oh-wbb-5238307.webp": {
+    "url": "from:a8b362c427d3e8d28b0f905d98d48509c158cfac13f634ca48a5565a24677a3f",
+    "version": "crop-4x3-u2net_human_seg-1",
+    "sha256": "2d9bf2f49cd047c7d05cedcdaf276039b11a94d6dfb4459e5c44f0927bff0993"
+  },
+  "headshots/miami-oh-wbb-5109039.webp": {
+    "url": "from:6f7c04dbebcab493a10cefe1909e1a64ae7ddecf7ec2b0f9bb211909b63eab95",
+    "version": "crop-4x3-u2net_human_seg-1",
+    "sha256": "ca331401b624a7d37f16da57fae894714e7bcb78fa0c0f834eb81a0a0d839a9e"
+  },
+  "headshots/miami-oh-wbb-5178500.webp": {
+    "url": "from:90661ffd96fdd5cf839aeafc0a64d1f7ba4a3d77aff8c703b365973fd306bfc8",
+    "version": "crop-4x3-u2net_human_seg-1",
+    "sha256": "5012b937e4a1da10c3c5d91ac45d0b8703583e8d1b4e570801dc8f9f582de03b"
+  },
+  "headshots/miami-oh-wbb-5175681.webp": {
+    "url": "from:e69527a2ad001e08dd461df04275ad6177c517343ab499d107c9758371d6385b",
+    "version": "crop-4x3-u2net_human_seg-1",
+    "sha256": "2ed70391e4e9a5b18c4023c108787693a0847fde33998e90531631978d1088d4"
+  },
+  "headshots/miami-oh-wbb-5240254.webp": {
+    "url": "from:654d3f08a146622ef6b7b3ea0c4e2fb8e1c88a4685d30a74a1327a9cb4fbccbe",
+    "version": "crop-4x3-u2net_human_seg-1",
+    "sha256": "fc40402d3c52ebc84dbdef936eb2bee322aae7ccbfa4c6a59a9a233141ea371b"
+  },
+  "headshots/miami-oh-wbb-5109038.webp": {
+    "url": "from:88ec488b93c392fc5eb86a249ec029e802881fe55358bf21137e53d9eed671e2",
+    "version": "crop-4x3-u2net_human_seg-1",
+    "sha256": "1683428ecba7ed717c1d7300fb279753cf51bfdbb7c9f7710df7da2678575d30"
+  },
+  "headshots/miami-oh-wbb-5311542.webp": {
+    "url": "from:3d2dc871b885d722225f751a098198a612faf853af7eccfbf3ba6a4c78508e49",
+    "version": "crop-4x3-u2net_human_seg-1",
+    "sha256": "86b173c0d18c0953e9df0ce7608ba528c294416ad0f581c9534878beae1549af"
+  },
+  "headshots/miami-oh-wbb-5109982.webp": {
+    "url": "from:08505b5863cdf13e3709b0d57f4e0fa5dacef3b6fe92a189d9e65d5cc59be10b",
+    "version": "crop-4x3-u2net_human_seg-1",
+    "sha256": "80d11fe099610d20fac360e5770c978953e49c775318c168062f60fa94cae391"
+  },
+  "headshots/miami-oh-wbb-5178499.webp": {
+    "url": "from:3b4db33430b82425ab86a2cdd8f9ab9b346a22eacd880b24256f5be34256e934",
+    "version": "crop-4x3-u2net_human_seg-1",
+    "sha256": "7091df8b0e0acf07bff6eff48c76d93b6529007f2f4b9b8dfbbcf81eefe3be1c"
+  },
+  "headshots/holy-cross-wbb-5178585.webp": {
+    "url": "from:abfa2d7abf62debb9cfe8dbcaca4725d0bcf3fae6486fb380fb92e55c92ab64f",
+    "version": "crop-4x3-u2net_human_seg-1",
+    "sha256": "7a4e77280e2442753582d076e6f9085648105c4eda13de8515128b7f25c2d243"
+  },
+  "headshots/holy-cross-wbb-5462322.webp": {
+    "url": "from:84eb6dc8fa60b7dd65dd21ae4a17b32dcf3b92997cd4f554ee689465d5ee8814",
+    "version": "crop-4x3-u2net_human_seg-1",
+    "sha256": "304c947315d2c62e774cdfb95f6fee6debb813300805a0da9e02bf2ec46c019a"
+  },
+  "headshots/holy-cross-wbb-5174969.webp": {
+    "url": "from:89c6ce07ac07c4477b3cf15e2eb3012084b491c4d615c32cfd64ef82cce05584",
+    "version": "crop-4x3-u2net_human_seg-1",
+    "sha256": "b4e2f955a2ebc52f89ce9f2780d2ff40f62b1ef9e30f4648dee09302b443165c"
+  },
+  "headshots/holy-cross-wbb-5462321.webp": {
+    "url": "from:790a3e12d4f4d2d1820f08dd736d4357794267631175893998310609307e93d0",
+    "version": "crop-4x3-u2net_human_seg-1",
+    "sha256": "ce20065409b6a6a6bc5e206203d921ea50a2d17b563f75740c0f2d113abbc083"
+  },
+  "headshots/holy-cross-wbb-5242733.webp": {
+    "url": "from:7ecf467ade8009a2ab29fb30ae6a7224045fd7e3c5b378ff6bc4fd3cfd1d522b",
+    "version": "crop-4x3-u2net_human_seg-1",
+    "sha256": "63dbbcf09e6be356efa608237a9c7b874cf8d82354c83da2675324a7699d4608"
+  },
+  "headshots/holy-cross-wbb-5242732.webp": {
+    "url": "from:400169d794de01bcc7e5495dca70a67bfce5d1357b347cab7c8a8a92ff427d14",
+    "version": "crop-4x3-u2net_human_seg-1",
+    "sha256": "18ff141eb500a16c64a5cb586ceeeebec4d55a68c5c097ed1b2ba25d614619d4"
+  },
+  "headshots/holy-cross-wbb-5178587.webp": {
+    "url": "from:cf536314cb2232a0e43af84fecac5b38a580c7e5e2a17b200c404fc65c6c2d65",
+    "version": "crop-4x3-u2net_human_seg-1",
+    "sha256": "4c59c9094576f0970f2fb0ed3842ef6d1482610910aed90c3a3aa88034856afc"
+  },
+  "headshots/holy-cross-wbb-5178586.webp": {
+    "url": "from:49f5e4789172858199e5612a1f8cd8361d55a974c5d2705a3733c55740123ffc",
+    "version": "crop-4x3-u2net_human_seg-1",
+    "sha256": "eaff4587c96db78a5d20e278a243d3df1bf9e714814b242f5a061a9b3158c697"
+  },
+  "headshots/holy-cross-wbb-5242254.webp": {
+    "url": "from:b4836d9a20cc0f5d895c6f418bd4c1a73c8d64ef39380f2e8cb95d0e6c13df0c",
+    "version": "crop-4x3-u2net_human_seg-1",
+    "sha256": "75939b2170e68ca36edab036157282b8112ed306c79eed4410801f21d5b025cf"
+  },
+  "headshots/holy-cross-wbb-5315314.webp": {
+    "url": "from:4a7f6dbdbcd66ec330eb19be381e6f5bd5786aff444f137ce911aa79b1161238",
+    "version": "crop-4x3-u2net_human_seg-1",
+    "sha256": "35ed8a2c3042e115836ca931f1be4d235150d1b7ecfbb6d49fbb928c3a59aa50"
+  },
+  "headshots/holy-cross-wbb-5312782.webp": {
+    "url": "from:528734d0faaf77e2918593982aa7bde9149bfc732120ad13d3ab2ff107c701fa",
+    "version": "crop-4x3-u2net_human_seg-1",
+    "sha256": "de798b1a6636df598523bfe2feeff69bc8c99412c657cc2bef7e91d20d4311ba"
+  },
+  "headshots/holy-cross-wbb-5462320.webp": {
+    "url": "from:f42a0bbb1393a7617d528dc457e840d941f4ffef8f47554ac6d3dc1a8f77f063",
+    "version": "crop-4x3-u2net_human_seg-1",
+    "sha256": "6293c3927120f6866990aaae2c7591038f005e2018c20668d7e2b0d368e4bc95"
+  },
+  "headshots/holy-cross-wbb-5315317.webp": {
+    "url": "from:a261d4ac43b6dfa398326d10cf8174c5adc74dadff579958ff9ff8549eacd1b5",
+    "version": "crop-4x3-u2net_human_seg-1",
+    "sha256": "9eb0eb33ac6bac716f62e6203a456d412a6aad701a1e1af61dd35c0449f102bf"
+  },
+  "headshots/holy-cross-wbb-5315316.webp": {
+    "url": "from:6e8131d251f537a68555b897589ed613edd0c838ad4b01c786b088f0b0dbff7b",
+    "version": "crop-4x3-u2net_human_seg-1",
+    "sha256": "1e3a0d07a4f55ce4cc92d073d846429bfe95efde8b37a44c179ae8a07a8659b8"
+  },
+  "headshots/yale-wbb-5241582.webp": {
+    "url": "from:86f40ce666be3955b19b087a462ae8fd24aed586b4b8949865efe4dba459ac39",
+    "version": "crop-4x3-u2net_human_seg-1",
+    "sha256": "728b6b23d351141f525dfe44e683e2f752a674bee8b2063823094f360c383dbd"
+  },
+  "headshots/yale-wbb-5461448.webp": {
+    "url": "from:80a219163ebd0352c3b39948ca10e1f5c216762bd426b6941f82e5fc88cf72e5",
+    "version": "crop-4x3-u2net_human_seg-1",
+    "sha256": "d9f5e39b3de4a5f34de0ca7b0c30cf9577de69365529f1d82af42b7b4e898149"
+  },
+  "headshots/yale-wbb-5461451.webp": {
+    "url": "from:38825cfad21311bb41797d7a05f0e14d4a42c6ae5a035a1fcb1a99af33d896f8",
+    "version": "crop-4x3-u2net_human_seg-1",
+    "sha256": "9da1a0d68d908992aa5d016b30bdd63c9aca23ecb5bd2971cdbf898d8ebabe53"
+  },
+  "headshots/yale-wbb-5313321.webp": {
+    "url": "from:62ca2dc26669cf63595adaad8b99215707e168d1c2acaa056b44f2d8737de740",
+    "version": "crop-4x3-u2net_human_seg-1",
+    "sha256": "9b8a9e7794ba1c88794561e5853bcef1c890b267308d66decff92f8a00568fa8"
+  },
+  "headshots/yale-wbb-5313323.webp": {
+    "url": "from:9813d594b97269276ebde67e99b65bb837af3d3f55364c106cfe9f0f1903752d",
+    "version": "crop-4x3-u2net_human_seg-1",
+    "sha256": "e99ede8b920ea7885d8b460808d7f933a48d5be57e4b0f31dcc3ae5928bd2e8e"
+  },
+  "headshots/yale-wbb-5175733.webp": {
+    "url": "from:275c5abbac26f83ca18b56c34e7f52f04d1f36b099d8ea041f4c5d22c2bf10f9",
+    "version": "crop-4x3-u2net_human_seg-1",
+    "sha256": "c561dbb24247f8f089554a9eaea22be027a340716ed4b037603577c346627e93"
+  },
+  "headshots/yale-wbb-5313322.webp": {
+    "url": "from:e083e1137d21cde0e70c2172e05b2654a92ee148067e94ee8b2e3c5d48cd4ea0",
+    "version": "crop-4x3-u2net_human_seg-1",
+    "sha256": "981ec5346f1f163a84f3007490bac504ae34ed4775253c98f1b9883ed65b871a"
+  },
+  "headshots/yale-wbb-5461449.webp": {
+    "url": "from:8f5b90de311b995d828e1bcb2469863f57d0fef1848f001529116f6876133e45",
+    "version": "crop-4x3-u2net_human_seg-1",
+    "sha256": "c0e3a5aa1f82cf7e8776f4e54cd22994f205f33a7235c891784b2e0105fece49"
+  },
+  "headshots/yale-wbb-5313319.webp": {
+    "url": "from:e7a6e2f819b2953e6eb549ca4dc4bda3e27a094ebcd29570d3488099a942c435",
+    "version": "crop-4x3-u2net_human_seg-1",
+    "sha256": "b6cb8fe65c0d15f2802eb33e6426cacf535d3208834e5e51855c9b8b1eb6c3f0"
+  },
+  "headshots/yale-wbb-5176462.webp": {
+    "url": "from:be1fc3dad7eb1d6a072177ebf3bb5457f0319904377e4bf7698a1e53a08ea04e",
+    "version": "crop-4x3-u2net_human_seg-1",
+    "sha256": "90e9bc32322258879a0bd0cf03c14c01522d607ea2200060062b3daa49e6edce"
+  },
+  "headshots/yale-wbb-5175695.webp": {
+    "url": "from:ee6d4c60be94878ca8f90e463942afc8ba85eb974f7f1f5b13c3e9462186d168",
+    "version": "crop-4x3-u2net_human_seg-1",
+    "sha256": "96a0f2d1eeac334a040546f377178c6ffd12c053f3d784ac7403ca4dc5385ba3"
+  },
+  "headshots/yale-wbb-5241578.webp": {
+    "url": "from:dfaeff4ad0207270ab2ed4920f40526f674cf2624ddd426a25547c357962adcb",
+    "version": "crop-4x3-u2net_human_seg-1",
+    "sha256": "6d065b14591f846f1c49eb53cbf3d0468bb1a1e63bde65932e5dda26cd6f1333"
+  },
+  "headshots/yale-wbb-5241581.webp": {
+    "url": "from:48117ed9caa49123bf0ef18db22ea5481acbe0beb889d01aa815a87c7db6d9a1",
+    "version": "crop-4x3-u2net_human_seg-1",
+    "sha256": "d279da9c262637720dfb190b5a65309bfd9b4e2787387cfd80c7d2ae917554f2"
+  },
+  "headshots/yale-wbb-5241580.webp": {
+    "url": "from:30e2d27b7783c84b03b3ce8955bd102fe76885383662d1a2fe12e8236c55cde9",
+    "version": "crop-4x3-u2net_human_seg-1",
+    "sha256": "be49aff888affeb05d8a04d83a1b5c827593762e8da88dfcc4111a5ce983837d"
+  },
+  "headshots/yale-wbb-5461450.webp": {
+    "url": "from:ea65d9dce1cec5b99ace50a649a6ec10845aa172d0cf5de586d0fc91ae2ff3cc",
+    "version": "crop-4x3-u2net_human_seg-1",
+    "sha256": "dbb4a5177c684952774c9e0aab1ce5d39e041ab9af77e1192c6948975b705221"
+  },
+  "headshots/yale-wbb-5240796.webp": {
+    "url": "from:004c8fff8fc67d225bdc3ad0aa711267454f73e6e5ca47c17e19cc982cf692b9",
+    "version": "crop-4x3-u2net_human_seg-1",
+    "sha256": "b67089710c048dd6d9058e9a736bdde5bb2ca55da0a1ff708d0e19cb6837a28f"
+  },
+  "headshots/yale-wbb-5461447.webp": {
+    "url": "from:803bcb0713db057ac3cfa31f50b8e393be0480691cf8e8e227abda02143a6921",
+    "version": "crop-4x3-u2net_human_seg-1",
+    "sha256": "0202cbf4f29d5b7477da9d20f88dd754ae28bc0dbd683b973f3c2b5069d588f8"
+  },
+  "headshots/yale-wbb-5177895.webp": {
+    "url": "from:ba7cce85fe66241b2c5501b3a09fc032d8e0b7da52e837e89e9d66231fe8bb3c",
+    "version": "crop-4x3-u2net_human_seg-1",
+    "sha256": "4a26c165ce6c72f17f94eb9aa108ca88bc06c743c9fe55252cce1a26bffcb415"
+  },
+  "headshots/yale-wbb-5313320.webp": {
+    "url": "from:7255557c5b86c53ad312364bcf904841e3341236d85444310d93db24110ce8f1",
+    "version": "crop-4x3-u2net_human_seg-1",
+    "sha256": "1d834f7293e7985af98e747aceccd0b90bfd28760cee87b913c99fbc0e3b9983"
+  },
+  "headshots/arkansas-tech-wbb-5314683.webp": {
+    "url": "from:162dea314e6815d856365d040f26241e6767db9c017d7acbc6fded608ef98d78",
+    "version": "crop-4x3-u2net_human_seg-1",
+    "sha256": "ba7d36d7c2e2ec670f17b0bc0d512177ca9538c76ba46d2e0dab6e0e2e8e9e90"
   }
 }
