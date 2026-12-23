@@ -123,6 +123,8 @@ export function ShellLayer(props: {
 export interface PieceMenuProps {
   item: RundownItem;
   slotId: string;
+  /** Goes up each time a piece is chosen, even the one already open. */
+  opens: number;
   env: RundownEnv;
   onChange: (patch: Patch, options?: { coalesce?: boolean }) => void;
   onSwap: (side: Side) => void;
@@ -138,10 +140,15 @@ export function PieceMenuView(props: PieceMenuProps) {
   const menu = useMemo(() => pieceMenu(item, props.slotId, env), [item, props.slotId, env]);
   const root = useRef<HTMLDivElement>(null);
 
-  // Focus goes into the menu when it opens, and Escape closes it.
+  // Focus goes into the menu when it opens, and Escape closes it. A piece that is typed gets the
+  // cursor in its box, after what is there, so the producer can type at once.
   useEffect(() => {
-    root.current?.querySelector<HTMLElement>('button, select, input, textarea')?.focus();
-  }, [props.slotId]);
+    const box = root.current?.querySelector<HTMLInputElement | HTMLTextAreaElement>(
+      'textarea, input[type="text"]',
+    );
+    box?.setSelectionRange(box.value.length, box.value.length);
+    (box ?? root.current?.querySelector<HTMLElement>('button, select'))?.focus();
+  }, [props.slotId, props.opens]);
   if (!menu) return null;
 
   const kindLabel = KINDS[item.template]?.label ?? item.template;

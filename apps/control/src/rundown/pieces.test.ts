@@ -204,6 +204,19 @@ describe('the path bar', () => {
     expect(people.every((p) => p.name.length > 0)).toBe(true);
   });
 
+  it('a quote with no player can be given a sport’s background', () => {
+    const item = make('full-screen-text', { text: 'A line' });
+    expect((resolveItem(item, env).graphic!.data as { sport?: string }).sport).toBeUndefined();
+    const choose = (i: typeof item, v: string) =>
+      apply(
+        i,
+        (entry(i, 'text', 'background') as never as { apply: (v: string) => object }).apply(v),
+      );
+    const court = choose(item, 'mbb');
+    expect(resolveItem(court, env).graphic!.data).toMatchObject({ sport: 'mbb' });
+    expect(choose(court, '').sport).toBeNull();
+  });
+
   describe('a quote can show a player in place of the logo', () => {
     const quote = () => make('full-screen-text', { text: 'We play for each other' });
 
@@ -231,6 +244,9 @@ describe('the path bar', () => {
       const data = drawn.graphic!.data as { player: { name: string } | null; attribution: string };
       expect(data.player?.name).toBe(person.displayName);
       expect(data.attribution).toBe(person.displayName);
+      // The background follows the player's sport, so there is nothing to choose.
+      expect(drawn.graphic!.data).toMatchObject({ sport: person.sport });
+      expect(pieceMenu(picked, 'text', env)!.entries.map((e) => e.id)).not.toContain('background');
       const other = Object.keys(env.season.teams).find((t) => t !== person.teamId)!;
       const switched = apply(
         picked,

@@ -94,6 +94,8 @@ export function RundownScreen(props: RundownProps) {
   // Pointing at the picture: where the pieces are, which one has its menu open, and the swap panel.
   const [slots, setSlots] = useState<SlotRect[]>([]);
   const [menuSlot, setMenuSlot] = useState<string | null>(null);
+  // Counts openings, so choosing a piece whose menu is already open puts the cursor back in it.
+  const [menuOpens, setMenuOpens] = useState(0);
   const [swap, setSwap] = useState<{ side: Side; slotId: string } | null>(null);
   const [previewPlayer, setPreviewPlayer] = useState<string | null>(null);
   // The theme's motion, told by the preview, and the Play button's run in it.
@@ -231,6 +233,7 @@ export function RundownScreen(props: RundownProps) {
     setSwap(null);
     setPreviewPlayer(null);
     setMenuSlot(slotId);
+    setMenuOpens((n) => n + 1);
   };
   const hideChoices = selectedItem
     ? slotsOf(selectedItem.template)
@@ -862,6 +865,7 @@ export function RundownScreen(props: RundownProps) {
                       <PieceMenuView
                         item={selectedItem}
                         slotId={menuSlot ?? swap!.slotId}
+                        opens={menuOpens}
                         env={env}
                         onChange={change}
                         onSwap={(side) => setSwap({ side, slotId: menuSlot ?? swap!.slotId })}

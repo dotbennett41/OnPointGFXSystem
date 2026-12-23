@@ -207,7 +207,7 @@ export const KINDS: Readonly<Record<string, Kind>> = {
           env.snapshot.guestPlayers[params['player'] as string])
         : undefined;
       const whoTeam = who ? env.season.teams[who.teamId] : undefined;
-      return textFromInput({
+      const data = textFromInput({
         kind: params['kind'] as 'quote' | 'stat' | 'note',
         text: typed(item, 'text'),
         attribution: typed(item, 'attribution') || null,
@@ -215,6 +215,8 @@ export const KINDS: Readonly<Record<string, Kind>> = {
         player: who && whoTeam ? { player: who, team: whoTeam } : null,
         assetUrl: env.assetUrl,
       });
+      // A player brings their sport's background. Without one it is the item's Background choice.
+      return data.player && who ? { ...data, sport: who.sport } : data;
     },
     title: (item, params) =>
       `${String(params['kind'])[0]!.toUpperCase()}${String(params['kind']).slice(1)}: ${typed(item, 'text').slice(0, 48) || '(no text yet)'}`,

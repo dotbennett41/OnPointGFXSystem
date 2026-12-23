@@ -259,6 +259,10 @@ test('pointing at the graphic: the real pieces are buttons, and a name or a play
   await ctl.page.keyboard.press('Enter');
   const menu = ctl.page.getByTestId('piece-menu');
   await expect(menu).toBeVisible();
+  // The cursor is already in the box, after the name.
+  await expect(menu.getByTestId('menu-text-name')).toBeFocused();
+  await ctl.page.keyboard.type(' Jr');
+  await expect(menu.getByTestId('menu-text-name')).toHaveValue('Sam Rivera Jr');
   await menu.getByTestId('menu-text-name').fill('Samuel Rivera');
   await expect(stage.locator('[data-slot="name"]')).toHaveText('Samuel Rivera');
   await ctl.page.keyboard.press('Escape');

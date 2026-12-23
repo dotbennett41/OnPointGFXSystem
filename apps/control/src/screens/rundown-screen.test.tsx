@@ -222,6 +222,8 @@ describe('the Rundown screen', () => {
     const h = $('[data-testid="headline-button"]');
     expect(h.className).not.toContain('set');
     await click(h);
+    // The box is ready to type in: no second click.
+    expect(document.activeElement).toBe($('[data-testid="menu-text-headline"]'));
     await type($('[data-testid="menu-text-headline"]'), 'Week 6');
     expect(editor.items()[0]!.text['headline']).toBe('Week 6');
     // Typed: the H stays (to change it), and says so.

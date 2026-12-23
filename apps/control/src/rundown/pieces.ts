@@ -302,6 +302,19 @@ export function pieceMenu(item: RundownItem, slotId: string, env: RundownEnv): P
           ],
           apply: (v) => setParams(item, { kind: v }),
         });
+      // A player's sport sets the background. Without a player the producer can choose one.
+      if (item.template === 'full-screen-text' && slot.id === 'text' && !item.params['player'])
+        entries.push({
+          type: 'choice',
+          id: 'background',
+          label: 'Background',
+          current: item.sport ?? '',
+          options: [
+            { value: '', label: 'Plain' },
+            ...Object.entries(env.sports).map(([value, info]) => ({ value, label: info.label })),
+          ],
+          apply: (v) => ({ sport: (v || null) as Sport | null }),
+        });
       break;
     }
     case 'game':

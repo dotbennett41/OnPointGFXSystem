@@ -123,7 +123,7 @@ The menu and the swap panel **float over the right side of the picture**, side b
   player and **Another team**. A player the graphic could not draw (no stats) or would draw with a gap (no
   photo) is flagged before you pick. Pointing at a name shows it on the picture without saving; choosing
   one saves it.
-- **Text** (a name, a headline, a quote): type in the menu.
+- **Text** (a name, a headline, a quote): the cursor is already in the box, so just type.
 - A **team**, a **game**, a **sport**, how many **rows**, which stat: a choice in the menu.
 - An optional piece (the line score, the detail line): **Hide** or **Show**. **Hide a piece** in the bar
   above the picture does the same.
@@ -137,7 +137,8 @@ The menu and the swap panel **float over the right side of the picture**, side b
   it in. The shell is only in the editor, never on air.
 - On a **quote**, the **Team or player** piece takes a team, and once one is chosen, **Show a player** puts
   that player's photo in the pane instead of the logo. The player's name becomes the attribution unless you
-  type one. A coach or an athletic director cannot be shown yet: the data has no staff.
+  type one, and the background follows the player's sport. With no player, choose the **Background** in the
+  text's menu (**Plain**, or a sport). A coach or an athletic director cannot be shown yet: the data has no staff.
 - The picture is as large as the window allows without pushing the status line below the fold.
 
 Building a lineup quickly: on a **player card**, **Copy to the next item** (or **Ctrl D**) makes the next
