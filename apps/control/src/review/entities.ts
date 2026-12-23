@@ -8,6 +8,7 @@ import type {
   Standings,
   Team,
 } from '@extra-point/schema';
+import { formatWhen } from '@extra-point/templates/src/data.ts';
 import { SPORT_LABEL } from '../games.ts';
 
 // Browsing and searching the data on the Review screen, and listing one entity's fields with
@@ -27,10 +28,11 @@ export interface EntityHit {
 export interface Data {
   season: SeasonData;
   snapshot: Snapshot;
+  /** The show's time zone: a night game's stored UTC time is already the next day. */
+  timezone: string;
 }
 
 const school = (data: Data, id: string) => data.season.teams[id]?.school ?? id;
-const day = (iso: string) => iso.slice(0, 10);
 
 export function gameLabel(data: Data, game: Game): string {
   return `${school(data, game.awayTeamId)} at ${school(data, game.homeTeamId)}`;
@@ -72,7 +74,7 @@ function buildHits(data: Data): EntityHit[] {
       key: `games.${game.id}`,
       kind: 'game',
       label: gameLabel(data, game),
-      detail: `${SPORT_LABEL[game.sport]} · ${day(game.date)} · ${game.status}`,
+      detail: `${SPORT_LABEL[game.sport]} · ${formatWhen(game.date, data.timezone).date} · ${game.status}`,
       sport: game.sport,
     });
   data.snapshot.standings.forEach((s, i) =>

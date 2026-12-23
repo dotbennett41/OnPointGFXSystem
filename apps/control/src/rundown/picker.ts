@@ -1,4 +1,5 @@
 import type { Game, Sport } from '@extra-point/schema';
+import { formatWhen } from '@extra-point/templates/src/data.ts';
 import type { RundownEnv } from './env.ts';
 import { newItem, type RundownItem } from './item.ts';
 import { KIND_LIST, KINDS } from './kinds.ts';
@@ -19,7 +20,6 @@ export interface PickerOption {
 }
 
 const schoolOf = (env: RundownEnv, id: string) => env.season.teams[id]?.school ?? id;
-const day = (iso: string) => iso.slice(0, 10);
 
 function baseOptions(env: RundownEnv): PickerOption[] {
   const out: PickerOption[] = [];
@@ -119,7 +119,7 @@ function gameOptions(env: RundownEnv, words: string[]): PickerOption[] {
     if (!info) continue;
     out.push({
       id: `${template}:${game.id}`,
-      label: `${KINDS[template]!.label} · ${away} at ${home} · ${day(game.date)}`,
+      label: `${KINDS[template]!.label} · ${away} at ${home} · ${formatWhen(game.date, env.timezone).date}`,
       detail: info.label,
       sport: game.sport,
       make: (newId) => newItem(newId(), template, game.sport, { game: { id: game.id } }),

@@ -95,3 +95,4 @@
 - **Typing starts at once in the editor.** Clicking the H, a name or a quote puts the cursor in its box. It used to land on the menu's close button.
 - **Full-screen text keeps the court.** With a player it uses that player's sport for the background. Without one, the text's menu has a **Background** choice (Plain, or a sport).
 - **Photos for non-conference basketball opponents.** `headshots` in `config/scope.json` has a new value, `schedule`, set for men's and women's basketball. Season setup makes a cutout for every opponent's player ESPN has a photo of. Run Season setup for `mbb` and `wbb` to get them.
+- **Game lists show the right day.** The Game menu, search and the Review screen listed night games a day late, because they read the stored UTC time. They now use the show's time zone and the same wording as the graphics ("Wed, Dec 16").

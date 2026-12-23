@@ -135,6 +135,9 @@ describe('text, team, game, sport and row pieces', () => {
     expect(e.current).toBe('last');
     const id = e.options[2]!.value;
     expect(apply(item, e.apply(id)).params['game']).toEqual({ id: id.slice(3) });
+    // The same day the graphic shows. The stored UTC time is already February 7.
+    const liberty = e.options.find((o) => o.value === 'id:mbb-2027-02-07-wku-lib');
+    expect(liberty!.label).toMatch(/^Sat, Feb 6 · Liberty at Western Kentucky/);
   });
 
   it('a sport piece resets the choices that belong to the old sport', () => {

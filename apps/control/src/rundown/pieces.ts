@@ -1,5 +1,5 @@
 import { playerGames, type Sport } from '@extra-point/schema';
-import { manifests } from '@extra-point/templates/src/data.ts';
+import { formatWhen, manifests } from '@extra-point/templates/src/data.ts';
 import { slotsOf, type SlotDef } from '@extra-point/templates/src/slots.ts';
 import { homeTeamId, type RundownEnv } from './env.ts';
 import type { GameRef, RundownItem } from './item.ts';
@@ -57,7 +57,7 @@ export const gameLabel = (env: RundownEnv, id: string) => {
   const g = env.snapshot.games[id];
   if (!g) return id;
   const s = (t: string) => env.season.teams[t]?.school ?? t;
-  return `${g.date.slice(0, 10)} · ${s(g.awayTeamId)} at ${s(g.homeTeamId)}${g.score ? ` (${g.score.away}-${g.score.home})` : ''}`;
+  return `${formatWhen(g.date, env.timezone).date} · ${s(g.awayTeamId)} at ${s(g.homeTeamId)}${g.score ? ` (${g.score.away}-${g.score.home})` : ''}`;
 };
 
 const setParams = (item: RundownItem, next: Record<string, unknown>): Patch => ({

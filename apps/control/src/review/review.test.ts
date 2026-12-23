@@ -15,7 +15,7 @@ import {
 
 const season = SeasonData.parse(seasonJson);
 const snapshot = Snapshot.parse(snapshotJson);
-const data = { season, snapshot };
+const data = { season, snapshot, timezone: 'America/Chicago' };
 const WEEK = '2027-W06';
 
 describe('csv', () => {
@@ -197,6 +197,12 @@ describe('searching the data', () => {
     expect(searchEntities(data, 'standings')[0]).toMatchObject({ kind: 'standings' });
   });
 
+  it('dates a night game by the show’s time zone, not by UTC', () => {
+    // Stored as 2027-02-07T00:00:00Z, which is 6 PM on February 6 in Bowling Green.
+    const game = searchEntities(data, 'western liberty').find((h) => h.kind === 'game');
+    expect(game!.detail).toContain('Sat, Feb 6');
+  });
+
   it('names that start with the query come before names that only contain it', () => {
     const hits = searchEntities(data, 'ken');
     expect(hits.length).toBeGreaterThan(0);
@@ -248,7 +254,7 @@ describe('the fields of one entity', () => {
       edit('players.wku-mbb-0012.hometown', null, 'week'),
     ];
     const applied = applyAll(season, snapshot, overrides, WEEK);
-    const rows = entityFields(data, applied, overrides, WEEK, hit);
+    const rows = entityFields(data, { ...applied, timezone: data.timezone }, overrides, WEEK, hit);
     expect(rows.find((r) => r.label === 'Name on graphics')).toMatchObject({
       value: 'Marc Hale',
       original: 'Marcus Hale',
@@ -266,9 +272,13 @@ describe('the fields of one entity', () => {
       edit('players.wku-mbb-0012.displayName', 'Week', 'week'),
     ];
     const applied = applyAll(season, snapshot, overrides, WEEK);
-    const row = entityFields(data, applied, overrides, WEEK, hit).find(
-      (r) => r.label === 'Name on graphics',
-    )!;
+    const row = entityFields(
+      data,
+      { ...applied, timezone: data.timezone },
+      overrides,
+      WEEK,
+      hit,
+    ).find((r) => r.label === 'Name on graphics')!;
     expect(row.override).toBe('week');
   });
 

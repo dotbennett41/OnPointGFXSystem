@@ -17,6 +17,7 @@ import {
   hitForEntity,
   searchEntities,
   standingsRows,
+  type Data,
   type EntityHit,
   type FieldRow,
 } from '../review/entities.ts';
@@ -56,7 +57,8 @@ export function ReviewScreen(props: ReviewProps) {
   const [query, setQuery] = useState('');
   const [open, setOpen] = useState<EntityHit | null>(null);
 
-  const base = { season: data.season, snapshot: data.snapshot };
+  const { timezone } = data;
+  const base: Data = { season: data.season, snapshot: data.snapshot, timezone };
   const applied = useMemo(
     () => applyAll(data.season, data.snapshot, doc.overrides, week),
     [data, doc.overrides, week],
@@ -69,7 +71,7 @@ export function ReviewScreen(props: ReviewProps) {
 
   const fix = (entity: string | null) => {
     if (!entity) return;
-    const hit = hitForEntity(applied, entity);
+    const hit = hitForEntity({ ...applied, timezone }, entity);
     if (hit) setOpen(hit);
   };
 
@@ -129,7 +131,7 @@ export function ReviewScreen(props: ReviewProps) {
               <li class={`issue ${i.severity}`} key={`${i.code}${n}`}>
                 <span class="sev">{i.severity === 'error' ? 'Error' : 'Warning'}</span>
                 <span class="msg">{i.message}</span>
-                {i.entity && hitForEntity(applied, i.entity) && (
+                {i.entity && hitForEntity({ ...applied, timezone }, i.entity) && (
                   <button type="button" onClick={() => fix(i.entity)}>
                     Fix
                   </button>
@@ -210,7 +212,7 @@ export function ReviewScreen(props: ReviewProps) {
           key={open_.key}
           hit={open_}
           base={base}
-          applied={{ season: applied.season, snapshot: applied.snapshot }}
+          applied={{ season: applied.season, snapshot: applied.snapshot, timezone }}
           overrides={doc.overrides}
           week={week}
           store={store}
@@ -286,8 +288,8 @@ function OverrideList(props: { overrides: readonly OverrideEntry[]; week: string
 
 interface EditorProps {
   hit: EntityHit;
-  base: { season: LoadedData['season']; snapshot: LoadedData['snapshot'] };
-  applied: { season: LoadedData['season']; snapshot: LoadedData['snapshot'] };
+  base: Data;
+  applied: Data;
   overrides: readonly OverrideEntry[];
   week: string;
   store: Store;

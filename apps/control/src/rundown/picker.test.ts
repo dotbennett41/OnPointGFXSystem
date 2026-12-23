@@ -66,6 +66,8 @@ describe('the picker', () => {
   it('a team name finds its games, final ones as a score and coming ones as a preview', () => {
     const found = labels('liberty');
     expect(found.some((l) => l.startsWith('Final score · Liberty at Western Kentucky'))).toBe(true);
+    // Stored as 2027-02-07T00:00:00Z: the night of February 6 for the show, as the graphic says.
+    expect(found).toContain('Final score · Liberty at Western Kentucky · Sat, Feb 6');
     const next = pickerOptions(env, 'middle tennessee').find((o) =>
       o.label.startsWith('Matchup preview'),
     );
