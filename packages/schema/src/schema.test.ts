@@ -283,6 +283,41 @@ describe("a player's game stats", () => {
     expect(playerSeasonStats(withBox, 'liberty-mbb-9999')).toBeNull();
   });
 
+  it('topPlayer falls back to season stats for a team outside the leader lists', () => {
+    const base = snapshot.stats.find((l) => l.scope === 'season' && l.subject.kind === 'player')!;
+    const someone = Object.values(season.players).find((p) => p.sport === 'mbb')!;
+    const add = [
+      { id: 'tulane-mbb-1', gp: 12, ppg: 20 },
+      { id: 'tulane-mbb-2', gp: 10, ppg: 11 },
+      // One big night is not a season.
+      { id: 'tulane-mbb-3', gp: 1, ppg: 31 },
+    ];
+    const outside = {
+      season: {
+        ...season,
+        players: {
+          ...season.players,
+          ...Object.fromEntries(add.map(({ id }) => [id, { ...someone, id, teamId: 'tulane' }])),
+        },
+      },
+      snapshot: {
+        ...snapshot,
+        stats: [
+          ...snapshot.stats,
+          ...add.map(({ id, gp, ppg }) => ({
+            ...base,
+            sport: 'mbb' as const,
+            subject: { kind: 'player' as const, id },
+            stats: { gp, ppg },
+          })),
+        ],
+      },
+    };
+    expect(topPlayer(outside, 'tulane', 'mbb', 'ppg')).toBe('tulane-mbb-1');
+    expect(topPlayer(outside, 'tulane', 'mbb', 'rpg')).toBeNull();
+    expect(topPlayer(outside, 'tulane', 'wbb', 'ppg')).toBeNull();
+  });
+
   it('topPlayer works for an opponent too, and the resolver validates', () => {
     expect(topPlayer(ctx, 'liberty', 'mbb', 'ppg')).toBe('liberty-mbb-0003');
     const r = Resolver.parse({ name: 'playerGameStats', player: 'wku-mbb-0012', game: 'last' });

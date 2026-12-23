@@ -93,7 +93,8 @@ export function leadersFor(
   );
 }
 
-// The team's leader in a category, for a Player card.
+// The team's leader in a category, for a Player card or Head to head. The leader lists cover our team
+// and our conference; any other opponent's leader comes from its players' season stats.
 export function topPlayer(
   ctx: ResolveContext,
   team: string,
@@ -105,7 +106,33 @@ export function topPlayer(
     const hit = leaders?.rows.find((r) => playerFor(ctx, r.subjectId)?.teamId === team);
     if (hit) return hit.subjectId;
   }
-  return null;
+  return topFromStats(ctx, team, sport, category);
+}
+
+/** The best season value on a team, among players who were in at least half of its games. */
+function topFromStats(
+  ctx: ResolveContext,
+  team: string,
+  sport: string,
+  category: string,
+): string | null {
+  const number = (line: StatLine, key: string) => {
+    const value = line.stats[key];
+    return typeof value === 'number' ? value : null;
+  };
+  const lines = ctx.snapshot.stats.filter(
+    (l) =>
+      l.scope === 'season' &&
+      l.sport === sport &&
+      l.subject.kind === 'player' &&
+      number(l, category) !== null &&
+      playerFor(ctx, l.subject.id)?.teamId === team,
+  );
+  const most = Math.max(0, ...lines.map((l) => number(l, 'gp') ?? 0));
+  const best = lines
+    .filter((l) => (number(l, 'gp') ?? most) >= most / 2)
+    .sort((a, b) => number(b, category)! - number(a, category)!)[0];
+  return best?.subject.id ?? null;
 }
 
 // A player from the season data, or a guest from a box score (an opponent's player the season

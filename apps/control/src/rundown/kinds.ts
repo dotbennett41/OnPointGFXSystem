@@ -97,7 +97,8 @@ export function playerIdFor(ref: PlayerRef, env: RundownEnv): string {
     ref.sport,
     ref.category,
   );
-  if (!found) throw new Error(`${school(env, ref.team)} has no ${ref.category} leader this week.`);
+  if (!found)
+    throw new Error(`${school(env, ref.team)} has no player stats this week. Choose a player.`);
   return found;
 }
 
