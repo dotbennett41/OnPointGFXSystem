@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-18T15:58:48.026Z",
-  "week": "2026-W51",
-  "snapshot": "snapshots/2026-W51-20261218T155848Z.json",
-  "report": "snapshots/2026-W51-20261218T155848Z.report.json",
+  "generatedAt": "2026-12-25T16:55:30.723Z",
+  "week": "2026-W52",
+  "snapshot": "snapshots/2026-W52-20261225T165530Z.json",
+  "report": "snapshots/2026-W52-20261225T165530Z.report.json",
   "seasonData": "season/2026-27.json",
   "errors": 1,
   "warnings": 1

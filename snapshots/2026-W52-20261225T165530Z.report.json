@@ -1,0 +1,35 @@
+{
+  "kind": "weekly",
+  "generatedAt": "2026-12-25T16:55:30.723Z",
+  "week": "2026-W52",
+  "season": "2026-27",
+  "issues": [
+    {
+      "severity": "error",
+      "code": "no_home_games",
+      "message": "No Western Kentucky games were found",
+      "sport": "football",
+      "entity": null
+    },
+    {
+      "severity": "warning",
+      "code": "standings_disagree",
+      "message": "ESPN and NCAA.com disagree on overall records: Liberty 11-2 on ESPN, 11-3 on NCAA.com; Jacksonville State 10-3 on ESPN, 10-4 on NCAA.com; Middle Tennessee 7-5 on ESPN, 7-6 on NCAA.com; Kennesaw State 6-6 on ESPN, 6-7 on NCAA.com; Delaware 6-6 on ESPN, 6-7 on NCAA.com. One of them is behind",
+      "sport": "football",
+      "entity": null
+    }
+  ],
+  "notes": [
+    "Football: headshot check found 0 new, 2 of 2 players still have none",
+    "Men's basketball: season stats for 331 players, 16 leader lists, 29 players have not played",
+    "Men's basketball: game stats from 3 of 3 box scores, 61 player lines, 0 players not on a loaded roster",
+    "Women's basketball: season stats for 300 players, 16 leader lists, 33 players have not played",
+    "Women's basketball: game stats from 3 of 3 box scores, 53 player lines, 0 players not on a loaded roster",
+    "Football: conference standings come from NCAA.com",
+    "Football: season stats for 587 players, 28 leader lists, 413 players have not played",
+    "Football: game stats from 0 of 0 box scores, 0 player lines, 0 players not on a loaded roster",
+    "Volleyball: No Western Kentucky game in the last two weeks",
+    "Volleyball: ESPN has no conference records for this sport, so standings are ordered by overall record",
+    "Women's soccer: No Western Kentucky game in the last two weeks"
+  ]
+}
